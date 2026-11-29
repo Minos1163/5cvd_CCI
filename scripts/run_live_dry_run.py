@@ -2080,6 +2080,11 @@ def apply_main_channel_war_fund_circuit(
 ) -> tuple[EntryChainDecision, dict[str, Any]]:
     """F1：主通道累计已实现亏损触线时，阻断**主通道新开仓**。
 
+    **2026-11-21 实测结论（决定默认关闭）**：主通道 17 笔渐进亏损，−150 直到第 16 笔
+    （11-27 19:30 AVAXUSDT，累计 −156.39）才首次触及，触发后窗口内仅剩 1 笔
+    （11-27 21:00 NEARUSDT，−2.70 USDT）。即 `-150` 的全部收益 = 少亏 2.70 USDT，
+    代价是此后停止开仓——**跨日累计熔断对渐进式亏损无效，不要在没有新证据前开启**。
+
     边界（刻意收紧，避免误伤）：
     - 只在 `action in {PROBE, DIRECT}` 时生效——这两个动作才是"新开仓请求"；
       平仓/减仓/防御性退出由 `PaperTradingLedger.on_decision` 的 `_update_position`

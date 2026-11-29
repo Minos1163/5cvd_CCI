@@ -1,27 +1,31 @@
 """F1/F2：新增的两道「主通道开仓前置门」（2026-11-29 评审）。
 
-## 这条测试锁的是什么
+## 这个文件锁什么
 
 `experiment_entry_circuit_active` 只看 `experiment_id == FOUR_QUADRANT_EXPERIMENT_ID`
-的账本行，于是**主通道**（`experiment_id` 为空）完全在保护之外。实测 11-22~11-28：
+的账本行，于是**主通道**（`experiment_id` 为空）没有**跨日**累计阀门。
+11-22~11-28 实测：主通道 17 笔 −159.09 USDT，实验通道 10 笔 −4.18 USDT。
 
-    主通道 17 笔  −159.09 USDT   ← 没有任何阀门
-    实验通道 10 笔  −4.18 USDT   ← 有 war_fund / daily 两道阀门
+**但跨日累计熔断对这类亏损无效，F1 已按实测结论默认关闭**：主通道 17 笔按平仓时序
+累加，−150 要到**第 16 笔**（11-27 19:30 AVAX，累计 −156.39）才首次触及，触发后
+窗口内只剩 1 笔（NEAR，−2.70）。所以本文件对 F1 的断言重点落在"**默认不生效**"
+而不是"拦得对不对"——后者保留用例是为了这条排除路径可复用、可验证。
 
 同一个文件里也放了 F2（`net_beta_enforcement`）的用例：两者是同一处、同一批改动的
 两道门，拆两个文件只会让"开仓前检查有哪些"更难一眼看全。
 
-本文件锁六件事：
+本文件锁七件事：
 
 1. `_main_channel_pnl` 真的**只**累计主通道行（既不能漏、也不能把实验行算进来）；
-2. `limit >= 0` 时熔断**禁用**（与 `experiment_war_fund_loss_limit` 的 `limit < 0` 同语义），
-   即"关闭状态 = 逐位不变"，这是 F1 默认安全性的唯一凭据；
-3. 触发时**只拦新开仓**：主通道 PROBE/DIRECT → WATCH + `MAIN_CHANNEL_WAR_FUND_CIRCUIT`；
-   带 `experiment_id` 的决策与已是非开仓动作（WATCH/NO_TRADE）一律不动；
-4. 阈值边界用 `<=`（等于阈值即触发），不是 `<`——否则"亏到正好 −150"会漏掉；
-5. `net_beta_enforcement=False`（默认）时 `apply_net_beta_entry_gate` 逐位不变，
+2. **默认配置（`limit = 0.0`）下熔断禁用**，即使已经亏穿也不改写任何决策；
+3. `limit >= 0` 一律禁用（与 `experiment_war_fund_loss_limit` 的 `limit < 0` 同语义）；
+4. 显式开启后**只拦新开仓**：主通道 PROBE/DIRECT → WATCH +
+   `MAIN_CHANNEL_WAR_FUND_CIRCUIT`；带 `experiment_id` 的决策与已是非开仓动作
+   （WATCH/NO_TRADE）一律不动；
+5. 阈值边界用 `<=`（等于阈值即触发），不是 `<`——否则"亏到正好等于阈值"会漏掉；
+6. `net_beta_enforcement=False`（默认）时 `apply_net_beta_entry_gate` 逐位不变，
    连 `compute_net_beta_exposure` 都不调用（payload 里连键都不出现）；
-6. `net_beta_enforcement=True` 时超 `NET_BETA_EXPOSURE_CAP_PCT` 则拒绝并写
+7. `net_beta_enforcement=True` 时超 `NET_BETA_EXPOSURE_CAP_PCT` 则拒绝并写
    `NET_BETA_EXCEEDED`；没超则放行且只写诊断字段，不改判定。
 """
 
@@ -273,25 +277,65 @@ def test_active_circuit_does_not_touch_non_entry_actions(tmp_path):
 # ---------------------------------------------------------------- 4. 默认值
 
 
-def test_config_default_is_minus_150_and_documented():
-    """默认值与 team-lead 规格一致；同时锁住"负数才生效"的方向。"""
+def test_config_default_is_disabled():
+    """默认必须是 0.0 = 禁用。
+
+    这条不是"值相等"的形式检查：`main_channel_war_fund_loss_limit` 的默认值一旦
+    回到负数，熔断就会在**所有**配置（包括没写这个键的历史配置与 VPS 生产配置）上
+    自动生效。而 2026-11-21 的实测结论是它对该类亏损无效（−150 要到第 16 笔才触及，
+    收益仅 2.70 USDT），所以"默认禁用"本身就是一个被数据支撑的决定，必须有测试守着。
+    """
     config = EntryChainConfig()
 
-    assert config.main_channel_war_fund_loss_limit == -150.0
+    assert config.main_channel_war_fund_loss_limit == 0.0
     assert config.net_beta_enforcement is False
+
+
+def test_default_config_leaves_the_gate_disabled_end_to_end(tmp_path):
+    """默认配置下：即使主通道已经亏穿，也不会改写任何决策。"""
+    ledger = make_ledger(tmp_path, [close_row(net_pnl_full=-9_999.0, experiment_id=None)])
+    config = EntryChainConfig()
+    state = main_channel_war_fund_circuit_state(config=config, ledger=ledger)
+
+    assert state["enabled"] is False
+    assert state["active"] is False
+
+    decision = entry_decision(action="DIRECT")
+    got, payload = apply_main_channel_war_fund_circuit(
+        decision=decision,
+        decision_payload={"action": "DIRECT", "symbol": "SOLUSDT"},
+        circuit=state,
+    )
+
+    assert got is decision
+    assert got.action == "DIRECT"
+    assert "MAIN_CHANNEL_WAR_FUND_CIRCUIT" not in got.reasons
+    assert payload["action"] == "DIRECT"
 
 
 def test_shipped_shadow_config_carries_both_new_keys():
-    """生产影子配置必须显式写出两个新键，否则"配了没有"永远靠猜。"""
+    """生产影子配置必须显式写出两个新键，否则"配了没有"永远靠猜。
+
+    2026-11-29 落地时的两个默认值，各自有实测依据：
+
+    - `main_channel_war_fund_loss_limit = 0.0`（**禁用**）：主通道 17 笔渐进亏损，
+      −150 直到第 16 笔才触及，触发后只剩 1 笔（−2.70）。跨日累计熔断对渐进式流血
+      无效，阈值设为 −100 / −60 在这段样本上仍是 0 笔拦截（进场时就已 −57.52），
+      只有 −55 才拦 1 笔——那已经是贴着噪声调参。故保留代码、默认关闭。
+    - `net_beta_enforcement = True`（**启用**）：`NET_BETA_EXPOSURE_CAP_PCT=0.50`
+      是既有常量，11-23 收盘日志里 net_beta 已 −0.606、11-27 两笔开仓时为
+      −0.5879 / −0.7265，而 `net_beta_exposure_within_limit` 从未被调用过。
+      让一个写了配置、算了值、却从不判定的门限生效，属于修正确性，不是调参。
+    """
     path = Path(__file__).resolve().parents[1] / "configs" / "entry_chain.dry_run_regime_shadow.json"
     payload = json.loads(path.read_text(encoding="utf-8"))
 
-    assert payload["main_channel_war_fund_loss_limit"] == -150.0
-    assert payload["net_beta_enforcement"] is False
+    assert payload["main_channel_war_fund_loss_limit"] == 0.0
+    assert payload["net_beta_enforcement"] is True
     # 显式写出后仍必须能被 from_mapping 吃下（防"加了键却没加字段"）
     config = EntryChainConfig.from_mapping(payload)
-    assert config.main_channel_war_fund_loss_limit == -150.0
-    assert config.net_beta_enforcement is False
+    assert config.main_channel_war_fund_loss_limit == 0.0
+    assert config.net_beta_enforcement is True
 
 
 # ---------------------------------------------------------------- 5. F2: net_beta 门禁
@@ -460,15 +504,15 @@ def test_summary_carries_circuit_block_and_keeps_config_echo_types(tmp_path):
     assumptions = summary["dry_run_assumptions"]
 
     # 配置回显：两个新键必须以配置的原类型出现
-    assert assumptions["main_channel_war_fund_loss_limit"] == -150.0
+    assert assumptions["main_channel_war_fund_loss_limit"] == 0.0
     assert assumptions["net_beta_enforcement"] is False
 
     # 状态块：熔断必须报出 enabled/active/limit/累计值四个字段
     circuit = assumptions["main_channel_war_fund_circuit"]
     assert set(circuit) == {"enabled", "active", "limit", "cumulative_realized_pnl"}
-    assert circuit["enabled"] is True
+    assert circuit["enabled"] is False  # 默认 0.0 = 禁用（实测否决后刻意关闭）
     assert circuit["active"] is False
-    assert circuit["limit"] == -150.0
+    assert circuit["limit"] == 0.0
 
     # net_beta 状态块用 `_state` 后缀，不与配置回显的 bool 撞名
     assert assumptions["net_beta_enforcement_state"]["enabled"] is False

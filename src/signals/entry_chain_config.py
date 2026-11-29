@@ -213,26 +213,34 @@ class EntryChainConfig:
     experiment_daily_loss_limit: float = -200.0
     # 主通道战争基金熔断（2026-11-29 评审 F1）。
     #
-    # 为什么需要它：`experiment_entry_circuit_active` 的 `_experiment_pnl` 只累计
-    # `experiment_id == FOUR_QUADRANT_EXPERIMENT_ID` 的账本行，于是**主通道**
-    # （`experiment_id is None`，entry_channel=main_probe/main_direct）完全在保护之外。
-    # 实测 11-22~11-28：主通道 17 笔 −159.09 USDT，实验通道 10 笔 −4.18 USDT——
-    # 亏得更多的是**没人守的那一半**。
+    # **默认 0.0 = 禁用。这类"跨日累计"熔断已被数据否决，不要在拿到新证据前打开。**
     #
-    # 语义（与 `experiment_war_fund_loss_limit` 完全一致）：
+    # 为什么当初要做：`experiment_entry_circuit_active` 的 `_experiment_pnl` 只累计
+    # `experiment_id == four_quadrant_navigation_v1` 的账本行，主通道
+    # （`experiment_id is None`，entry_channel=main_probe/main_direct）没有**跨日**
+    # 阀门。11-22~11-28 实测：主通道 17 笔 −159.09 USDT，实验通道 10 笔 −4.18 USDT。
+    #
+    # 为什么最后禁用（实测，不是推断）：把主通道 17 笔按平仓时序累加，
+    # −150 直到**第 16 笔**（11-27 19:30 AVAXUSDT，累计 −156.39）才首次触及，
+    # 触发之后窗口内只剩 1 笔（11-27 21:00 NEARUSDT，−2.70）。
+    # 也就是说 `-150` 的全部收益 = 少亏 2.70 USDT，代价是此后停止开仓。
+    # **渐进式出血下，跨日累计熔断触发时血已经流完了。**
+    # 另注：这里的累计是"同一 ledger 生命周期内"的，账本在 2026-10-31 被重置过，
+    # 主通道进入 11-22 时带着 +12.50 的底，因此整周亏 −159.09 之后累计只落到 −146.59。
+    #
+    # 保留代码而不是删掉：一是这条排除路径本身是结论的一部分（避免以后有人重新提出
+    # 同一个想法再跑一遍），二是接线位置（开仓前、只拦主通道、不碰平仓）是可以复用的。
+    #
+    # 语义（若将来真有证据要启用）：
     # - **负数才生效**；`0` 或正数 = 禁用（`limit >= 0` 直接短路返回未触发）；
-    # - 比较对象是**主通道累计已实现盈亏**（全成本口径 `net_pnl_full`，与
-    #   `_experiment_pnl` 同口径，同一个 ledger 生命周期内累计）；
+    # - 比较对象是**主通道累计已实现盈亏**（全成本口径 `net_pnl_full`，
+    #   与 `_experiment_pnl` 同口径）；
     # - 触发后**只阻断主通道新开仓**，不影响平仓/减仓/防御性退出，
     #   也不影响实验通道（实验通道有自己的 war_fund / daily 熔断）。
     #
-    # 注意（必须知道的事实）：因为它是"同一 ledger 生命周期内的累计值"，所以
-    # - 它不是"本周亏损"阀门。账本在 2026-10-31 被重置过，主通道进入 11-22 时
-    #   累计 **+12.50**；整周亏 −159.09 之后累计只落到 **−146.59**，
-    #   **在 −150 这个阈值上一笔都不会被拦**（见 commit body 的量化）。
-    #   按窗口熔断需要另加窗口化字段，本字段刻意不做。
-    # - 它是可复位的：累计值回到阈值之上后熔断自动解除（而不是锁死到重启）。
-    main_channel_war_fund_loss_limit: float = -150.0
+    # 真正在起作用的日内保护是 `portfolio_daily_loss_circuit_*`（默认 enabled=True、
+    # limit=-30）；它的触发时点审计见 `scripts/analysis/daily_circuit_audit.py`。
+    main_channel_war_fund_loss_limit: float = 0.0
     # net_beta 敞口门禁（2026-11-29 评审 F2）。
     #
     # 为什么需要它：`src/risk/net_beta_exposure_model.py` 里的
