@@ -50,6 +50,9 @@ def test_decision_audit_gate_rejections_jsonl_is_visible_before_close(tmp_path):
             "score": 61,
             "primary_reason": "WAITING_DIRECT_THRESHOLD",
             "reasons": "WAITING_DIRECT_THRESHOLD",
+            # F3（2026-11-29）：新增两个字段，老字段一个都没改。
+            "reason_tags": ["WAITING_DIRECT_THRESHOLD"],
+            "primary_reason_v2": "WAITING_DIRECT_THRESHOLD",
         }
     ]
     assert csv_rows[0]["primary_reason"] == "WAITING_DIRECT_THRESHOLD"

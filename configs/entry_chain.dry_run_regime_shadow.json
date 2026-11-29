@@ -204,6 +204,8 @@
   "dry_run_q1_green_channel_exit_mode": "trend_capture",
   "experiment_war_fund_loss_limit": -150.0,
   "experiment_daily_loss_limit": -200.0,
+  "main_channel_war_fund_loss_limit": -150.0,
+  "net_beta_enforcement": false,
   "scout_micro_same_side_cooldown_hours": 2,
   "scout_micro_initial_stop_cooldown_hours": 6,
   "scout_micro_mission_stop_circuit_enabled": true,

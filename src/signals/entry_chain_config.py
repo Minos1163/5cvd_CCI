@@ -211,6 +211,44 @@ class EntryChainConfig:
     dry_run_q1_green_channel_exit_mode: str = "trend_capture"
     experiment_war_fund_loss_limit: float = -150.0
     experiment_daily_loss_limit: float = -200.0
+    # 主通道战争基金熔断（2026-11-29 评审 F1）。
+    #
+    # 为什么需要它：`experiment_entry_circuit_active` 的 `_experiment_pnl` 只累计
+    # `experiment_id == FOUR_QUADRANT_EXPERIMENT_ID` 的账本行，于是**主通道**
+    # （`experiment_id is None`，entry_channel=main_probe/main_direct）完全在保护之外。
+    # 实测 11-22~11-28：主通道 17 笔 −159.09 USDT，实验通道 10 笔 −4.18 USDT——
+    # 亏得更多的是**没人守的那一半**。
+    #
+    # 语义（与 `experiment_war_fund_loss_limit` 完全一致）：
+    # - **负数才生效**；`0` 或正数 = 禁用（`limit >= 0` 直接短路返回未触发）；
+    # - 比较对象是**主通道累计已实现盈亏**（全成本口径 `net_pnl_full`，与
+    #   `_experiment_pnl` 同口径，同一个 ledger 生命周期内累计）；
+    # - 触发后**只阻断主通道新开仓**，不影响平仓/减仓/防御性退出，
+    #   也不影响实验通道（实验通道有自己的 war_fund / daily 熔断）。
+    #
+    # 注意（必须知道的事实）：因为它是"同一 ledger 生命周期内的累计值"，所以
+    # - 它不是"本周亏损"阀门。账本在 2026-10-31 被重置过，主通道进入 11-22 时
+    #   累计 **+12.50**；整周亏 −159.09 之后累计只落到 **−146.59**，
+    #   **在 −150 这个阈值上一笔都不会被拦**（见 commit body 的量化）。
+    #   按窗口熔断需要另加窗口化字段，本字段刻意不做。
+    # - 它是可复位的：累计值回到阈值之上后熔断自动解除（而不是锁死到重启）。
+    main_channel_war_fund_loss_limit: float = -150.0
+    # net_beta 敞口门禁（2026-11-29 评审 F2）。
+    #
+    # 为什么需要它：`src/risk/net_beta_exposure_model.py` 里的
+    # `net_beta_exposure_within_limit` 在本次改动前**全仓从未被调用**——
+    # `compute_net_beta_exposure` 只把值写进 `portfolio_snapshot` 供人看，
+    # `NET_BETA_EXPOSURE_CAP_PCT = 0.50` 因此是"看起来生效、实际从不判定"。
+    #
+    # 置 True 时：开仓前置检查调用
+    # `net_beta_exposure_within_limit(value, NET_BETA_EXPOSURE_CAP_PCT)`，
+    # 不通过则把 action 降为 WATCH 并写 `NET_BETA_EXCEEDED`。
+    #
+    # **默认 False**，这是刻意的：打开它会改变交易（11-22~11-28 的 27 笔里实测有
+    # **2 笔**会因开仓前 |net_beta| 已超 0.50 被拒，那 2 笔合计 −24.11 USDT），
+    # 属于"改行为"，必须先有独立配置 + 观察期，不能用默认值悄悄生效。
+    # 本字段存在的意义是让"门限到底有没有接线"从代码里可回答，而不是靠 grep 猜。
+    net_beta_enforcement: bool = False
     scout_micro_same_side_cooldown_hours: int = 2
     scout_micro_initial_stop_cooldown_hours: int = 6
     scout_micro_mission_stop_circuit_enabled: bool = False

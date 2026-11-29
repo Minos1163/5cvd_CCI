@@ -8,6 +8,78 @@ from typing import Mapping
 
 GATE_REJECTION_FIELDS = ["timestamp", "symbol", "action", "score", "primary_reason", "reasons"]
 
+# ---- 拒单标签口径（2026-11-29 评审 F3）------------------------------------------
+#
+# 问题：`primary_reason` 直接取 `reasons[0]`，而 `reasons[0]` 恒定是评分架构的出处说明
+# （`resolve_architecture` 总是先 append 权重来源标记）。实测 11-22~11-28 的 16771 条
+# 拒单里 `primary_reason` **100% = FIB_PA_ARCHITECTURE_WEIGHTS**，`reasons` 100% 是多标签。
+# 也就是说"为什么被拒"这个信息一直都在 `reasons` 里，只是被 `primary_reason` 掩盖了。
+#
+# 修法刻意**不改 `primary_reason`**（历史日志必须可比），只**追加**两个字段：
+# - `reason_tags`：去掉架构标记后的去重标签（保持 `reasons` 原有顺序）；
+# - `primary_reason_v2`：`reason_tags[0]`，空则为 None。
+#
+# 判为"架构标记"的是**权重来源类别说明**，用穷举的后缀/前缀规则而不是黑名单匹配：
+#   1. 后缀 `_ARCHITECTURE_WEIGHTS` → FIB_PA_ARCHITECTURE_WEIGHTS / EMA_ARCHITECTURE_WEIGHTS
+#   2. 后缀 `_DYNAMIC_WEIGHTS`      → HIGH_VOL_DYNAMIC_WEIGHTS / LOW_VOL_DYNAMIC_WEIGHTS
+#   3. 后缀 `_WEIGHTS_V2`           → FIB_PA_WEIGHTS_V2（`scoring_repair_v2="on"` 时）
+#   4. 前缀 `SCORING_ARCHITECTURE_EXPLICIT_` → 显式枚举架构的出处说明
+#
+# 为什么 1 之外还要有 2 和 3（超出"后缀 `_ARCHITECTURE_WEIGHTS`"的原始规格）：
+# 这三类都由 `dynamic_weights` 直接 append 进 `decision.reasons`，语义完全相同——
+# 都是在说"这张权重表从哪来"，没有一个字回答"为什么被拒"。只堵 `_ARCHITECTURE_WEIGHTS`
+# 会让 **auto 架构的配置**（`configs/entry_chain.dry_run_conservative.json` 等三份
+# balance/conservative/aggressive 都不设 `scoring_architecture`，走 atr 分支）继续被
+# `HIGH_VOL_DYNAMIC_WEIGHTS` 100% 占满 `primary_reason_v2`——等于把同一个 bug 换个标签
+# 留着。这三条后缀在全部历史日志里分别只命中那几个标记本身，不会误伤真实拒单原因。
+#
+# 刻意**不**把下面三个算作架构标记：
+# - `ARCHITECTURE_FLAGS_BOTH_TRUE`：配置冲突告警，可行动（虽然 `_NON_WEIGHT_REASONS`
+#   已把它挡在 `decision.reasons` 之外，这里再声明一次"即使出现也要保留"）；
+# - `SIDE_THRESHOLD_OFFSET_*`：真实的方向偏移门槛事实（谁被哪个 offset 挡住），
+#   抹掉它不是"降噪"，是丢信息。
+ARCHITECTURE_MARKER_SUFFIXES: tuple[str, ...] = (
+    "_ARCHITECTURE_WEIGHTS",
+    "_DYNAMIC_WEIGHTS",
+    "_WEIGHTS_V2",
+)
+ARCHITECTURE_MARKER_PREFIXES: tuple[str, ...] = ("SCORING_ARCHITECTURE_EXPLICIT_",)
+
+
+def is_architecture_marker(reason: str) -> bool:
+    tag = str(reason).strip()
+    if any(tag.startswith(prefix) for prefix in ARCHITECTURE_MARKER_PREFIXES):
+        return True
+    return any(tag.endswith(suffix) for suffix in ARCHITECTURE_MARKER_SUFFIXES)
+
+
+def split_reasons(reasons: object) -> list[str]:
+    """把 `reasons` 归一化成标签列表。
+
+    接受 `decision.reasons` 的原始形态（list/tuple/单字符串/`gate_rejections.jsonl`
+    里那种 `A|B|C` 的字符串），使**历史日志无需迁移**就能被新口径重算。
+    """
+    if reasons is None:
+        return []
+    if isinstance(reasons, str):
+        raw = reasons.split("|")
+    elif isinstance(reasons, (list, tuple, set)):
+        raw = [str(item) for item in reasons]
+    else:
+        raw = [str(reasons)]
+    return [tag for item in raw if (tag := str(item).strip())]
+
+
+def reason_tags(reasons: object) -> list[str]:
+    """去掉架构标记后的去重标签列表（保持首次出现顺序）。"""
+    tags = [tag for tag in split_reasons(reasons) if not is_architecture_marker(tag)]
+    return list(dict.fromkeys(tags))
+
+
+def primary_reason_v2(reasons: object) -> str | None:
+    tags = reason_tags(reasons)
+    return tags[0] if tags else None
+
 # lean 模式下从 decisions.jsonl 每行移除的字段：
 # - `s1_core`：S1 影子核快照（234 B/行），无任何分析脚本读取；
 # - `component_points_v2_meta.volatility_regime_gauss_v2`：3 个 sigma 的敏感性中间值
@@ -54,7 +126,8 @@ class DecisionAuditWriter:
         action = str(payload.get("action", ""))
         if action not in {"PROBE", "DIRECT"}:
             reasons = payload.get("reasons", [])
-            reason_list = [str(item) for item in reasons] if isinstance(reasons, list) else [str(reasons)]
+            reason_list = split_reasons(reasons)
+            tags = reason_tags(reasons)
             gate_row = {
                 "timestamp": payload.get("timestamp", ""),
                 "symbol": payload.get("symbol", ""),
@@ -62,11 +135,16 @@ class DecisionAuditWriter:
                 "score": payload.get("score", ""),
                 "primary_reason": reason_list[0] if reason_list else "",
                 "reasons": "|".join(reason_list),
+                # 追加字段（F3）：不改 primary_reason，只把被架构标记盖住的信息露出来。
+                "reason_tags": tags,
+                "primary_reason_v2": tags[0] if tags else None,
             }
             self._gate_rejections.write(json.dumps(gate_row, ensure_ascii=False, sort_keys=True) + "\n")
             self._gate_rejections.flush()
             if self._gate_csv_writer is not None:
-                self._gate_csv_writer.writerow(gate_row)
+                # CSV 保持**原有 6 列**：历史 gate_rejections.csv 的 header 已落盘，
+                # 换 fieldnames 会让新行比 header 多出几列、整表错位。新字段只进 jsonl。
+                self._gate_csv_writer.writerow({key: gate_row[key] for key in GATE_REJECTION_FIELDS})
                 self._gate_csv.flush()
         self._decisions.flush()
 

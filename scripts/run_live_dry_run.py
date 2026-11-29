@@ -29,6 +29,7 @@ from src.risk.net_beta_exposure_model import (
     NET_BETA_EXPOSURE_CAP_PCT,
     NET_BETA_EXPOSURE_MODEL_NAME,
     compute_net_beta_exposure,
+    net_beta_exposure_within_limit,
 )
 from src.risk.stress_simulator import stress_decision
 from src.signals.entry_chain import EntryChainContext, EntryChainDecision, _notional_cap_diagnostics, evaluate_entry_chain
@@ -275,6 +276,14 @@ def run(args: argparse.Namespace) -> None:
             )
             runtime_lines.extend(alignment_lines)
             processed = 0
+            # F1：主通道熔断状态块。循环里每标的都会重算并覆盖，这里先给初值，
+            # 保证 `symbols` 为空时 summary 里仍有这个键（否则 summary.json 的键集合
+            # 会随"本轮有没有标的"漂移，历史对比脚本会 KeyError）。
+            main_channel_circuit: dict[str, Any] = main_channel_war_fund_circuit_state(
+                config=config,
+                ledger=paper,
+                timestamp=now,
+            )
             for symbol in symbols:
                 started = time.perf_counter()
                 context, context_health, debug = build_context(symbol, now, args, config, warmup_state.get(symbol))
@@ -471,6 +480,47 @@ def run(args: argparse.Namespace) -> None:
                     if _overlay_from_action != str(_action):
                         decision_payload["gate_adjusted_from"] = _overlay_from_action
                         decision_payload["gate_adjusted_to"] = str(_action)
+                # F1/F2（2026-11-29 评审）：两道**只拦主通道新开仓**的门。
+                # 放在 overlay cap 之后、写账本之前，理由有二：
+                # 1) 它们读的是"这一刻的组合状态"（累计已实现盈亏 / 当前 net_beta），
+                #    必须与 `paper.on_decision` 真正开仓的位置相邻，中间不能再夹改写；
+                # 2) 必须在写 decisions.jsonl 之前，否则被拦的决策不会出现在
+                #    `gate_rejections.jsonl` 里（那里只看 action 字段）。
+                # 两门都自带 `enable` 判据（F1 看 limit<0、F2 看 net_beta_enforcement），
+                # 默认配置下 F2 逐位不变；F1 在阈值 −150 下本次历史重放零触发（见 commit）。
+                main_channel_circuit = main_channel_war_fund_circuit_state(
+                    config=config,
+                    ledger=paper,
+                    timestamp=now,
+                )
+                decision, decision_payload = _record_gate_adjustment(
+                    decision,
+                    decision_payload,
+                    *apply_net_beta_entry_gate(
+                        decision=decision,
+                        decision_payload=decision_payload,
+                        config=config,
+                        ledger=paper,
+                    ),
+                )
+                decision, decision_payload = _record_gate_adjustment(
+                    decision,
+                    decision_payload,
+                    *apply_main_channel_war_fund_circuit(
+                        decision=decision,
+                        decision_payload=decision_payload,
+                        circuit=main_channel_circuit,
+                    ),
+                )
+                # 逐条记录里固定带一个熔断状态块：`active` 是"当前累计是否已触线"，
+                # `blocked_this_decision` 是"这一条决策是否因此被拦"。两者分开是为了
+                # 区分"阀门开着但本次不需要拦"和"阀门真的拦了"——只写 active 会让人
+                # 误以为每条 active 的决策都被拒了。
+                decision_payload["main_channel_war_fund_circuit"] = {
+                    **main_channel_circuit,
+                    "blocked_this_decision": "MAIN_CHANNEL_WAR_FUND_CIRCUIT"
+                    in set(decision_payload.get("reasons") or ()),
+                }
                 # P0 Task 4:把"这套配置在跑哪套评分架构"写进逐笔记录。
                 # 只加键，不改判定；放在所有改写（通道替换/闸门/overlay）之后，
                 # 确保每条账本行都带得到，而不是只有主路径有。
@@ -583,6 +633,18 @@ def run(args: argparse.Namespace) -> None:
                 if isinstance(ab_report, Mapping)
                 else None,
                 "paper_ab_switch_state": load_paper_ab_state(paper_ab_switch_state_path(resolve_paper_state_dir(args))),
+                # F1：summary 里的熔断状态块。`enabled=False` 时这三个数仍然写，
+                # 目的是让人能从 summary.json 直接回答"这个阀门配了没有、离阈值多远"，
+                # 而不是去 grep 代码。
+                "main_channel_war_fund_circuit": dict(main_channel_circuit),
+                # 注意键名带 `_state`：`dry_run_assumptions(config)` 里 `net_beta_enforcement`
+                # 是配置回显（bool），这里要是同名就成了 dict，同一个键两种类型，
+                # 读 summary 的人无法判断拿到的是开关还是快照。
+                "net_beta_enforcement_state": {
+                    "enabled": bool(config.net_beta_enforcement),
+                    "cap_pct": NET_BETA_EXPOSURE_CAP_PCT,
+                    "model": NET_BETA_EXPOSURE_MODEL_NAME,
+                },
             }
             write_summary(output_dir / "summary.json", summary, orders_submitted=orders_submitted, data_health=data_health)
             write_paper_summary_with_ab(output_dir, paper, paper_exit_ab_ledgers, now)
@@ -696,6 +758,8 @@ def dry_run_assumptions(config: EntryChainConfig) -> dict[str, Any]:
         "dry_run_q1_green_channel_exit_mode": config.dry_run_q1_green_channel_exit_mode,
         "experiment_war_fund_loss_limit": config.experiment_war_fund_loss_limit,
         "experiment_daily_loss_limit": config.experiment_daily_loss_limit,
+        "main_channel_war_fund_loss_limit": config.main_channel_war_fund_loss_limit,
+        "net_beta_enforcement": config.net_beta_enforcement,
         "scout_micro_mission_stop_circuit_enabled": config.scout_micro_mission_stop_circuit_enabled,
         "scout_micro_mission_stop_circuit_count": config.scout_micro_mission_stop_circuit_count,
         "scout_micro_mission_stop_circuit_hours": config.scout_micro_mission_stop_circuit_hours,
@@ -1942,6 +2006,186 @@ def _experiment_pnl(
             # 40-50 USDT 时就触发。改用全成本绝对额。
             total += float(row.get("net_pnl_full") or row.get("net_pnl") or 0.0)
     return total
+
+
+def _main_channel_pnl(
+    ledgers: Sequence[PaperTradingLedger],
+    *,
+    since_ts: int | None = None,
+    until_ts: int | None = None,
+) -> float:
+    """主通道（`experiment_id` 为空）的累计已实现盈亏，口径与 `_experiment_pnl` 完全一致。
+
+    **为什么不能用 `_experiment_pnl` 反推**：`_experiment_pnl` 是**同一批 ledger 上按行
+    过滤 `experiment_id == FOUR_QUADRANT_EXPERIMENT_ID`**，`experiment_ledgers` 并不是
+    "实验账本子集"，而是"包含主通道与实验通道的完整 ledger"。主通道行**就在同一个
+    `paper` ledger 里**（`PAPER_OPEN`/`PAPER_CLOSE` 带 `experiment_id: None`，
+    见 `paper_trading._open_position`）。所以这里既不需要换 ledger、也不能换成
+    `daily_ledgers`——只要把过滤条件取反。
+
+    `net_pnl_full` 已经按比例摊入了建仓成本（`paper_trading` PNL_SCHEMA_VERSION=2），
+    且 `PAPER_OPEN` 行不带 `net_pnl_full`/`net_pnl`（贡献 0），因此直接对 close/reduce
+    行求和 = 全部已实现盈亏（含全成本），与 `_experiment_pnl` 同构。
+    """
+    total = 0.0
+    for ledger in ledgers:
+        for row in ledger.trade_events():
+            if row.get("experiment_id"):
+                continue
+            ts = int(row.get("timestamp") or 0)
+            if since_ts is not None and ts < since_ts:
+                continue
+            if until_ts is not None and ts > until_ts:
+                continue
+            total += float(row.get("net_pnl_full") or row.get("net_pnl") or 0.0)
+    return total
+
+
+def main_channel_war_fund_circuit_state(
+    *,
+    config: EntryChainConfig,
+    ledger: PaperTradingLedger,
+    timestamp: int | None = None,
+) -> dict[str, Any]:
+    """F1：主通道战争基金熔断状态（**纯计算**，不改变任何决定）。
+
+    返回的 `active` 由调用方决定怎么用；这里只负责把"用什么数、跟什么比"写清楚，
+    避免熔断判据散落在主循环里。
+
+    语义与 `experiment_entry_circuit_active` 的 war_fund 一支逐位对齐：
+    `limit < 0` 才生效；`limit >= 0`（含 0）= 禁用。
+    """
+    limit = float(config.main_channel_war_fund_loss_limit)
+    cumulative = _main_channel_pnl([ledger], until_ts=timestamp)
+    if limit >= 0:
+        return {
+            "enabled": False,
+            "active": False,
+            "limit": limit,
+            "cumulative_realized_pnl": cumulative,
+        }
+    return {
+        "enabled": True,
+        "active": cumulative <= limit,
+        "limit": limit,
+        "cumulative_realized_pnl": cumulative,
+    }
+
+
+def apply_main_channel_war_fund_circuit(
+    *,
+    decision: EntryChainDecision,
+    decision_payload: Mapping[str, Any],
+    circuit: Mapping[str, Any],
+) -> tuple[EntryChainDecision, dict[str, Any]]:
+    """F1：主通道累计已实现亏损触线时，阻断**主通道新开仓**。
+
+    边界（刻意收紧，避免误伤）：
+    - 只在 `action in {PROBE, DIRECT}` 时生效——这两个动作才是"新开仓请求"；
+      平仓/减仓/防御性退出由 `PaperTradingLedger.on_decision` 的 `_update_position`
+      先于开仓执行，且不看 `action`，因此本函数**不可能**阻止退出。
+    - 带 `experiment_id` 的决策直接放行：实验通道有它自己的 war_fund / daily 熔断，
+      主通道阀门不应该把实验通道也一起关掉。
+    """
+    payload = dict(decision_payload)
+    if not circuit.get("active"):
+        return decision, payload
+    if decision.action not in {"PROBE", "DIRECT"}:
+        return decision, payload
+    experiment_id = payload.get("experiment_id") or decision.metadata.get("experiment_id")
+    if experiment_id:
+        return decision, payload
+    reasons = list(dict.fromkeys([*decision.reasons, "MAIN_CHANNEL_WAR_FUND_CIRCUIT"]))
+    metadata = dict(decision.metadata)
+    metadata["main_channel_war_fund_circuit"] = {
+        "limit": circuit.get("limit"),
+        "cumulative_realized_pnl": circuit.get("cumulative_realized_pnl"),
+    }
+    blocked = replace(
+        decision,
+        action="WATCH",
+        reasons=tuple(reasons),
+        risk_allowed=False,
+        leverage=0,
+        max_symbol_exposure_pct=0.0,
+        notional_hint=0.0,
+        metadata=metadata,
+    )
+    payload.update(
+        {
+            "action": "WATCH",
+            "risk_allowed": False,
+            "leverage": 0,
+            "max_symbol_exposure_pct": 0.0,
+            "notional_hint": 0.0,
+            "reasons": reasons,
+            "main_channel_war_fund_circuit": dict(metadata["main_channel_war_fund_circuit"]),
+        }
+    )
+    return blocked, payload
+
+
+def apply_net_beta_entry_gate(
+    *,
+    decision: EntryChainDecision,
+    decision_payload: Mapping[str, Any],
+    config: EntryChainConfig,
+    ledger: PaperTradingLedger,
+) -> tuple[EntryChainDecision, dict[str, Any]]:
+    """F2：`net_beta_exposure_within_limit` 的接线点（默认关闭）。
+
+    `config.net_beta_enforcement=False`（默认）时**逐位不变**：连
+    `compute_net_beta_exposure` 都不调用，直接 return。
+
+    打开后：用**开仓前**的现有持仓算 net_beta，超 `NET_BETA_EXPOSURE_CAP_PCT` 则降级为
+    WATCH 并写 `NET_BETA_EXCEEDED`。分母沿用 `portfolio_exposure_snapshot` 的调用方式
+    （`compute_net_beta_exposure(positions)`，equity 取默认 10000），目的是让"门禁判据"
+    与 summary 里记录的那个 `net_beta_exposure_pct` **是同一个数**，避免出现
+    "日志 0.45 但被 0.50 拦住"这种无法复盘的错位。
+
+    已知局限（写在代码里而不是留给人猜）：本门禁看的是**开仓前**的组合 net_beta，
+    因此**单笔就足以超限**的大仓位不会被它拦住；它拦的是"再加一笔会把组合推向单边"。
+    """
+    payload = dict(decision_payload)
+    if not config.net_beta_enforcement:
+        return decision, payload
+    if decision.action not in {"PROBE", "DIRECT"}:
+        return decision, payload
+    experiment_id = payload.get("experiment_id") or decision.metadata.get("experiment_id")
+    if experiment_id:
+        return decision, payload
+    net_beta = compute_net_beta_exposure(ledger.positions)
+    payload["net_beta_entry_gate"] = {
+        "value": net_beta,
+        "cap": NET_BETA_EXPOSURE_CAP_PCT,
+        "model": NET_BETA_EXPOSURE_MODEL_NAME,
+    }
+    if net_beta_exposure_within_limit(net_beta, NET_BETA_EXPOSURE_CAP_PCT):
+        return decision, payload
+    reasons = list(dict.fromkeys([*decision.reasons, "NET_BETA_EXCEEDED"]))
+    metadata = dict(decision.metadata)
+    metadata["net_beta_entry_gate"] = dict(payload["net_beta_entry_gate"])
+    blocked = replace(
+        decision,
+        action="WATCH",
+        reasons=tuple(reasons),
+        risk_allowed=False,
+        leverage=0,
+        max_symbol_exposure_pct=0.0,
+        notional_hint=0.0,
+        metadata=metadata,
+    )
+    payload.update(
+        {
+            "action": "WATCH",
+            "risk_allowed": False,
+            "leverage": 0,
+            "max_symbol_exposure_pct": 0.0,
+            "notional_hint": 0.0,
+            "reasons": reasons,
+        }
+    )
+    return blocked, payload
 
 
 def _day_start(timestamp: int) -> int:
