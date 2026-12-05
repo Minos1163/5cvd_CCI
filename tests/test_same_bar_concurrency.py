@@ -280,8 +280,13 @@ def test_window_replay_rejects_six_trades_worth_minus_71_21() -> None:
 # 配置默认值
 # ---------------------------------------------------------------------------
 
-def test_default_limit_is_one() -> None:
-    assert EntryChainConfig().same_bar_same_side_limit == 1
+def test_default_limit_is_disabled() -> None:
+    """dataclass 默认值必须是 0（关闭），理由同流动性门槛：
+
+    研究配置靠默认值复现历史行为，默认开启会让它们悄悄开始互斥。
+    生产配置 `regime_shadow.json` 显式写 1。
+    """
+    assert EntryChainConfig().same_bar_same_side_limit == 0
 
 
 def test_production_config_enables_same_bar_limit() -> None:

@@ -346,8 +346,14 @@ def test_universe_version_label_only_when_filter_applied() -> None:
     assert universe_version_label({}) is None
 
 
-def test_default_threshold_is_fifty_million() -> None:
-    assert EntryChainConfig().min_quote_volume_24h == THRESHOLD
+def test_default_threshold_is_disabled() -> None:
+    """dataclass 默认值必须是 0（关闭）。
+
+    本仓库惯例是"默认值 = 历史行为"：`conservative` / `highest_win` / `fib_pa_v1`
+    等研究配置都没写这个键，它们用于复现历史，默认开启会让历史对比失效。
+    生产配置 `regime_shadow.json` 显式写 THRESHOLD，效果相同。
+    """
+    assert EntryChainConfig().min_quote_volume_24h == 0.0
 
 
 def test_production_config_enables_liquidity_threshold() -> None:

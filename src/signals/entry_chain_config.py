@@ -345,9 +345,12 @@ class EntryChainConfig:
     # 池子也不会自动跟随流动性变化。这是有意的（中途换池会让账本不可比），采样时刻
     # 与逐标的成交额都写进启动日志（`universe_filtered_by_liquidity`）与 run_manifest。
     #
-    # 注意默认值是**开启**（50M）：流动性门槛是风险项、不是实验项，所以连没写这个键的
-    # 历史配置也会生效。要让某份研究配置保持旧行为，显式写 `0`。
-    min_quote_volume_24h: float = 50_000_000.0
+    # 注意默认值是**关闭**（0）。虽然流动性门槛是风险项而非实验项，但本仓库的惯例是
+    # "dataclass 默认值 = 历史行为"：`entry_chain.dry_run_conservative.json`、
+    # `highest_win.json`、`fib_pa_v1.json` 等研究配置都没写这个键，它们用于复现历史，
+    # 若默认开启会被悄悄改掉行为、让历史对比失效。生产配置
+    # （`regime_shadow.json`）显式写 `50000000.0`，效果与默认开启相同。
+    min_quote_volume_24h: float = 0.0
     # 同刻同向互斥（2026-12-05 外部建议 F2，实测口径见 tests 与 docs/plans）。
     #
     # 语义：**同一根 15m K 线内、同一方向**最多放行 N 笔新开仓（按 `score` 取最高的 N 笔）；
@@ -363,8 +366,9 @@ class EntryChainConfig:
     # 为什么按 score 而不是按名义/风险排序：score 是入场的**事前**排序，名义是波动率
     # 与止损宽度的函数，拿它排序等于按"谁止损更宽"选，没有信号含义。
     #
-    # 注意默认值是**开启**（1）。要让某份研究配置保持旧行为，显式写 `0`。
-    same_bar_same_side_limit: int = 1
+    # 注意默认值是**关闭**（0），理由同上：研究配置靠默认值复现历史行为，
+    # 生产配置显式写 `1`。`<= 0` = 关闭。
+    same_bar_same_side_limit: int = 0
     dry_run_warmup_15m_bars: int = 240
     use_fib_pa_architecture: bool = False
     fib_swing_fractal_k: int = 2  # DEAD: 无读取点，见 DEAD_CONFIG_KEYS
