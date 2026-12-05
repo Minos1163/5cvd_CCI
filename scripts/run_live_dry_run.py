@@ -7,7 +7,7 @@ import os
 import sys
 import time
 import traceback
-from dataclasses import asdict, replace
+from dataclasses import asdict, dataclass, replace
 from pathlib import Path
 from datetime import UTC, datetime
 from typing import Any, Mapping, Sequence
@@ -70,11 +70,52 @@ from src.signals.score_core import s1_shadow
 
 COINGECKO_MARKETS_URL = "https://api.coingecko.com/api/v3/coins/markets"
 BINANCE_EXCHANGE_INFO_URL = "https://fapi.binance.com/fapi/v1/exchangeInfo"
+#: Binance USDT 永续 24h 行情，用于标的池的流动性门槛（`min_quote_volume_24h`）。
+#: 取 `quoteVolume`（**该交易所该合约的 24h 成交额，USDT 计价**），
+#: 不取 `volume`（那是币数量），也不用 CoinGecko 的 `total_volume`（全球现货总量，
+#: 量纲差一个数量级，会让门槛直接失效）。
+BINANCE_TICKER_24HR_URL = "https://fapi.binance.com/fapi/v1/ticker/24hr"
 
 #: 公网行情请求超时(秒)。由 ``--http-timeout`` 覆盖;默认值 10.0 保持历史行为
 #: (klines 10s / 其他 15s)。代理链路或网络拥塞时调大,否则热身取数会 URLError
 #: 并**静默退化到 synthetic 数据**(日志里表现为 warmup.source=synthetic)。
 HTTP_TIMEOUT = 10.0
+
+
+# ------------------------------------------------------- 同刻同向互斥（F2）
+#
+# 这两个结构只承载"这一根 K 线上谁想开仓"的信息，不含账本/网络上下文，
+# 因此可以被离线重放（tests/test_same_bar_concurrency.py）与实盘主循环共用。
+
+
+@dataclass(frozen=True)
+class SameBarEntryCandidate:
+    """一根 K 线内某个标的的**新开仓意图**。
+
+    ``openable`` 是"这次决策真的会开出一笔新仓"：action∈{DIRECT,PROBE}、风控放行、
+    名义>0、且当前没有该标的的持仓（有持仓时 `on_decision` 只更新，不开新仓）。
+    """
+
+    symbol: str
+    side: str
+    action: str
+    score: float
+    bar_timestamp: int
+    openable: bool = True
+
+
+@dataclass(frozen=True)
+class SameBarClusterRejection:
+    """一次同刻同向互斥的判定结果（被拒的那一笔 + 谁占了名额）。"""
+
+    symbol: str
+    side: str
+    bar_timestamp: int
+    score: float
+    kept_symbols: tuple[str, ...]
+    kept_score: float
+    cluster_size: int
+    limit: int
 
 
 # ---------------------------------------------------------------- 日志档位
@@ -284,326 +325,92 @@ def run(args: argparse.Namespace) -> None:
                 ledger=paper,
                 timestamp=now,
             )
+            # --------------------------------------------------------- 每轮扫描
+            # 结构：本循环原来把"算决策"和"写账本"揉在一个 for 里。同刻同向互斥
+            # （`same_bar_same_side_limit > 0`）必须**先看到本轮所有标的的 score**
+            # 才能决定谁留下，所以拆成两阶段：
+            #   `evaluate_symbol_in_cycle` —— 只算不写（不碰 audit，不开平仓）
+            #   `commit_symbol_in_cycle`   —— 写 decisions / 开平仓 / 出日志
+            # 开关关闭（`same_bar_same_side_limit <= 0`）时两阶段**逐标的交替**调用，
+            # 顺序与拆分前的单 for 完全一致；只有开启时才改成"全评估 → 互斥 → 全提交"。
+            #
+            # 开启时的已知副作用（写在这里，不藏着）：同一轮里后一个标的的"组合水位"
+            # （active_symbols / 敞口 / 当日成交数 / net_beta）不再包含前一个标的刚开的仓，
+            # 因为它看到的都是本轮开始时的账本。互斥本身要求这种"同刻同起跑线"，
+            # 但方向上它会让同一簇里被放行的那笔**更可能**开出（少了同簇的挤占），
+            # 所以离线重放（看不到这点）与实盘首日可能出现笔数差异，必须核对。
+            same_bar_limit = int(getattr(config, "same_bar_same_side_limit", 0) or 0)
+            cycle_results: list[SymbolCycleEvaluation] = []
             for symbol in symbols:
-                started = time.perf_counter()
-                context, context_health, debug = build_context(symbol, now, args, config, warmup_state.get(symbol))
-                context = apply_paper_state_to_context(context, paper, now)
-                debug["entry_context"] = context_snapshot(context)
-                if context_health != "OK":
-                    data_health = context_health
-                decision = apply_dry_run_decision_controls(
-                    evaluate_entry_chain(context, config),
-                    config=config,
-                    paper=paper,
-                    timestamp=now,
-                )
-                latency_ms = int((time.perf_counter() - started) * 1000)
-                market_snapshot = synthetic_market_snapshot()
-                decision_payload = decision.to_dict()
-                decision_payload["timestamp"] = now
-                decision_payload["symbol"] = symbol
-                decision_payload["model_version"] = f"entry-chain-vps-dry-run:{args.target_tier}"
-                decision_payload["market_snapshot"] = market_snapshot
-                decision_payload["latency_ms"] = latency_ms
-                decision_payload["warmup"] = debug.get("warmup", {})
-                decision_payload["kline"] = debug.get("kline", {})
-                decision_payload["score_detail"] = {
-                    "scores": debug.get("scores", {}),
-                    "points": decision_payload.get("component_points", {}),
-                    "weights": decision_payload.get("weights", {}),
-                    "diagnostics": debug.get("score_diagnostics", {}),
-                    "total_score": decision_payload.get("score"),
-                }
-                decision_payload["entry_context"] = debug.get("entry_context", {})
-                # P0 影子(只记录,不参与决策):五正交因子分量与元信息
-                if "component_points_v2" in debug:
-                    decision_payload["component_points_v2"] = debug["component_points_v2"]
-                if "component_points_v2_meta" in debug:
-                    decision_payload["component_points_v2_meta"] = debug["component_points_v2_meta"]
-                # S1 影子核(只写日志,不参与决策;legacy 模式下该字段不存在)
-                if "s1_core" in debug:
-                    decision_payload["s1_core"] = debug["s1_core"]
-                if "regime_overlay" in debug:
-                    decision_payload["regime_overlay"] = debug["regime_overlay"]
-                decision_payload = annotate_quadrant(decision_payload, config)
-                near_miss = build_near_miss_payload(
-                    decision_payload,
-                    min_score=args.near_miss_min_score,
-                    # Task A:Q2 pending 候选不被全局 82 截断(08-11 报告管道未对齐修复)
-                    min_score_by_quadrant={"Q2": float(config.scout_micro_q2_pending_min_score)},
-                )
-                kline_timestamp = int(debug.get("kline", {}).get("timestamp") or now)
-                if near_miss is not None:
-                    confirmed = confirm_q3_to_q1_pending(symbol, near_miss, config, quadrant_pending_by_symbol.get(symbol), kline_timestamp)
-                    if confirmed is None:
-                        confirmed = confirm_q2_to_q1_pending(symbol, near_miss, config, quadrant_pending_by_symbol.get(symbol), kline_timestamp)
-                    if confirmed is not None:
-                        near_miss = confirmed
-                        quadrant_pending_by_symbol.pop(symbol, None)
-                    else:
-                        pending = build_q3_pending_candidate(near_miss, config, kline_timestamp)
-                        if pending is None:
-                            pending = build_q2_pending_candidate(near_miss, config, kline_timestamp)
-                        if pending is not None:
-                            quadrant_pending_by_symbol[symbol] = pending
-                        elif symbol in quadrant_pending_by_symbol and kline_timestamp > int(quadrant_pending_by_symbol[symbol].get("expires_at") or 0):
-                            quadrant_pending_by_symbol.pop(symbol, None)
-                if near_miss is not None:
-                    near_miss = annotate_quadrant(near_miss, config)
-                # mirror_ab_mode=shadow_only(08-18 评审):mirror 账本继续记录假设成交(诊断),
-                # 但不计入实验熔断统计/敞口——停止实质亏损,保留 reactivation 观察。
-                _mirror_ledgers = [] if str(config.mirror_ab_mode).lower() == "shadow_only" else list(paper_exit_ab_ledgers.values())
-                experiment_circuit_active = experiment_entry_circuit_active(
-                    config=config,
-                    timestamp=now,
-                    experiment_ledgers=[paper, scout_paper, *_mirror_ledgers],
-                    daily_ledgers=[paper, scout_paper],
-                )
-                entry_near_miss = None if experiment_circuit_active else near_miss
-                # P0 Task 5:留主决策原件。通道一旦替换,账本里就再也查不到"原本是什么"。
-                primary_decision = decision
-                primary_payload = dict(decision_payload)
-                green_channel_decision = build_q1_green_channel_decision(
-                    base_decision=decision,
-                    near_miss=entry_near_miss,
-                    config=config,
-                    data_health=data_health,
-                    paper=paper,
-                    entry_context=context,
-                )
-                if green_channel_decision is not None:
-                    decision = apply_dry_run_decision_controls(
-                        green_channel_decision,
-                        config=config,
-                        paper=paper,
-                        timestamp=now,
-                    )
-                    decision_payload = annotate_quadrant(
-                        enrich_decision_payload(
-                            decision.to_dict(),
-                            symbol=symbol,
-                            timestamp=now,
-                            target_tier=args.target_tier,
-                            market_snapshot=market_snapshot,
-                            latency_ms=latency_ms,
-                            debug=debug,
-                        ),
-                        config,
-                    )
-                    if config.q1_trend_launch_shadow_only:
-                        # P0 A5:实验通道只记录不覆盖。返回值第一项就是 primary_decision,
-                        # 主决策的 action/score/leverage/notional 因此机械不变;
-                        # payload 写 shadow_decision 而**不写** replaced_decision_id。
-                        decision, decision_payload = annotate_shadow_decision(
-                            primary_decision,
-                            primary_payload,
-                            decision,
-                            decision_payload,
-                            origin="q1_green_channel",
-                        )
-                    else:
-                        # P0 Task 5:通道替换留痕。此时 payload 已由控件后的 decision 重建，
-                        # 标注不会与 decision 错位。else 分支不替换，保持 decision_origin=primary。
-                        decision, decision_payload = annotate_replacement(
-                            primary_decision,
-                            primary_payload,
-                            decision,
-                            decision_payload,
-                            origin="q1_green_channel",
-                        )
-                else:
-                    q1_policy_reason = q1_symbol_policy_rejection_reason(near_miss, config)
-                    if q1_policy_reason is not None and decision_quadrant(near_miss, config) == "Q1":
-                        decision = _add_decision_reasons(decision, [q1_policy_reason])
-                        decision_payload = annotate_quadrant(
-                            enrich_decision_payload(
-                                decision.to_dict(),
-                                symbol=symbol,
-                                timestamp=now,
-                                target_tier=args.target_tier,
-                                market_snapshot=market_snapshot,
-                                latency_ms=latency_ms,
-                                debug=debug,
-                            ),
-                            config,
-                        )
-                    # P0 Task 5:未替换也要标记 decision_origin=primary，否则账本里
-                    # "没有这个键"和"是主决策"无法区分。传当前 decision/payload 而非原件，
-                    # 避免把本分支刚加的 q1_policy_reason 回滚掉。
-                    decision, decision_payload = annotate_replacement(
-                        decision,
-                        decision_payload,
-                        None,
-                        None,
-                    )
-                # P0 Task 6:仓位轨迹。放在两分支汇合后、闸门之前——
-                # 闸门只改 action，不改 cap 数值，这里取的正是"决定名义的那一刻"。
-                decision_payload = _attach_sizing_trace(decision, decision_payload)
-                decision, decision_payload = _record_gate_adjustment(
-                    decision,
-                    decision_payload,
-                    *apply_experimental_quadrant_entry_rules(
-                        decision=decision,
-                        decision_payload=decision_payload,
-                        paper=paper,
-                    ),
-                )
-                decision, decision_payload = _record_gate_adjustment(
-                    decision,
-                    decision_payload,
-                    *apply_entry_gates(
-                        decision=decision,
-                        decision_payload=decision_payload,
-                        config=config,
-                        context=context,
-                        scores=debug.get("scores", {}),
-                        kline=debug.get("kline", {}),
-                    ),
-                )
-                # 组合层仓位上限:目标仓位 0 时拦截新开仓(只降级,不平已持仓)
-                _overlay = decision_payload.get("regime_overlay") or {}
-                _action, _notional, _reasons, _blocked = cap_decision(
-                    mode=getattr(config, "regime_overlay", "off"),
-                    target=int(_overlay.get("target", 1)),
-                    action=str(decision.action),
-                    notional_hint=float(decision.notional_hint or 0.0),
-                    reasons=tuple(decision.reasons),
-                )
-                if _blocked:
-                    _overlay_from_action = str(decision.action)
-                    decision = replace(decision, action=_action, notional_hint=_notional,
-                                       reasons=_reasons)
-                    decision_payload["action"] = _action
-                    decision_payload["notional_hint"] = _notional
-                    decision_payload["reasons"] = list(_reasons)
-                    # P0 Task 5:组合层 cap 只降级、不平仓；降级留痕（action 未变则不写）
-                    if _overlay_from_action != str(_action):
-                        decision_payload["gate_adjusted_from"] = _overlay_from_action
-                        decision_payload["gate_adjusted_to"] = str(_action)
-                # F1/F2（2026-11-29 评审）：两道**只拦主通道新开仓**的门。
-                # 放在 overlay cap 之后、写账本之前，理由有二：
-                # 1) 它们读的是"这一刻的组合状态"（累计已实现盈亏 / 当前 net_beta），
-                #    必须与 `paper.on_decision` 真正开仓的位置相邻，中间不能再夹改写；
-                # 2) 必须在写 decisions.jsonl 之前，否则被拦的决策不会出现在
-                #    `gate_rejections.jsonl` 里（那里只看 action 字段）。
-                # 两门都自带 `enable` 判据（F1 看 limit<0、F2 看 net_beta_enforcement），
-                # 默认配置下 F2 逐位不变；F1 在阈值 −150 下本次历史重放零触发（见 commit）。
-                main_channel_circuit = main_channel_war_fund_circuit_state(
-                    config=config,
-                    ledger=paper,
-                    timestamp=now,
-                )
-                decision, decision_payload = _record_gate_adjustment(
-                    decision,
-                    decision_payload,
-                    *apply_net_beta_entry_gate(
-                        decision=decision,
-                        decision_payload=decision_payload,
-                        config=config,
-                        ledger=paper,
-                    ),
-                )
-                decision, decision_payload = _record_gate_adjustment(
-                    decision,
-                    decision_payload,
-                    *apply_main_channel_war_fund_circuit(
-                        decision=decision,
-                        decision_payload=decision_payload,
-                        circuit=main_channel_circuit,
-                    ),
-                )
-                # 逐条记录里固定带一个熔断状态块：`active` 是"当前累计是否已触线"，
-                # `blocked_this_decision` 是"这一条决策是否因此被拦"。两者分开是为了
-                # 区分"阀门开着但本次不需要拦"和"阀门真的拦了"——只写 active 会让人
-                # 误以为每条 active 的决策都被拒了。
-                decision_payload["main_channel_war_fund_circuit"] = {
-                    **main_channel_circuit,
-                    "blocked_this_decision": "MAIN_CHANNEL_WAR_FUND_CIRCUIT"
-                    in set(decision_payload.get("reasons") or ()),
-                }
-                # P0 Task 4:把"这套配置在跑哪套评分架构"写进逐笔记录。
-                # 只加键，不改判定；放在所有改写（通道替换/闸门/overlay）之后，
-                # 确保每条账本行都带得到，而不是只有主路径有。
-                decision_payload["active_architecture"] = architecture_name
-                decision_payload["active_architecture_reasons"] = list(architecture_reasons)
-                audit.write_decision(decision_payload)
-                summary.record_decision(decision_payload)
-                if near_miss is not None:
-                    audit.write_near_miss(near_miss)
-                    summary.record_near_miss(near_miss)
-                stress = stress_decision(
-                    exposure_pct=decision.max_symbol_exposure_pct if decision.action in {"PROBE", "DIRECT"} else 0.0,
-                    leverage=decision.leverage,
-                    adverse_move_pct=args.stress_move_pct,
-                    max_loss_pct=args.max_stress_loss_pct,
-                )
-                stress["symbol"] = symbol
-                summary.record_stress(stress)
-                price = float(debug.get("kline", {}).get("close") or synthetic_price(symbol))
-                draft = build_live_entry_order_draft(
-                    decision,
-                    event_id=f"dry-run-{symbol}-{now}",
-                    trace_id=f"dry-run-{now}",
-                    correlation_id=f"dry-run-{symbol}",
-                    price=price,
-                    timestamp=now,
-                    strategy_version="entry-chain-vps-dry-run",
-                )
-                draft_payload = draft.to_dict()
-                draft_payload["stress"] = stress
-                audit.write_order_draft(draft_payload)
-                for attribution_row in attribution_events(symbol, now, decision_payload, draft_payload, price):
-                    audit.write_attribution(attribution_row)
-                paper_events = paper.on_decision(
+                result = evaluate_symbol_in_cycle(
                     symbol=symbol,
-                    decision_payload=decision_payload,
-                    draft_payload=draft_payload,
-                    kline=debug.get("kline", {}),
-                    timestamp=int(debug.get("kline", {}).get("timestamp") or now),
-                )
-                for ab_ledger in paper_exit_ab_ledgers.values():
-                    ab_ledger.on_decision(
-                        symbol=symbol,
-                        decision_payload=decision_payload,
-                        draft_payload=draft_payload,
-                        kline=debug.get("kline", {}),
-                        timestamp=kline_timestamp,
-                    )
-                mirror_ab_events = update_mirror_ab_ledgers(
-                    ab_ledgers=paper_exit_ab_ledgers,
-                    symbol=symbol,
-                    near_miss=entry_near_miss,
+                    now=now,
+                    args=args,
                     config=config,
-                    kline=debug.get("kline", {}),
-                    timestamp=kline_timestamp,
-                )
-                scout_events = update_scout_micro_ledger(
+                    warmup_state=warmup_state,
+                    paper=paper,
                     scout_paper=scout_paper,
-                    symbol=symbol,
-                    near_miss=entry_near_miss,
-                    config=config,
+                    paper_exit_ab_ledgers=paper_exit_ab_ledgers,
+                    quadrant_pending_by_symbol=quadrant_pending_by_symbol,
                     data_health=data_health,
-                    kline=debug.get("kline", {}),
-                    timestamp=kline_timestamp,
+                    architecture_name=architecture_name,
+                    architecture_reasons=architecture_reasons,
                 )
-                if near_miss is not None:
-                    audit.write_scout_decision(
-                        build_scout_decision_audit(
-                            symbol=symbol,
-                            near_miss=near_miss,
-                            config=config,
-                            data_health=data_health,
-                            scout_paper=scout_paper,
-                            timestamp=kline_timestamp,
-                            experiment_circuit_active=experiment_circuit_active,
-                            accepted=bool(scout_events and any(event.startswith("PAPER_OPEN:") for event in scout_events)),
-                        )
-                    )
-                runtime_lines.extend(render_symbol_log(symbol, context, decision_payload, draft_payload, stress, debug))
-                runtime_lines.extend(render_paper_log(symbol, paper_events))
-                runtime_lines.extend(render_mirror_ab_log(symbol, mirror_ab_events))
-                runtime_lines.extend(render_scout_micro_log(symbol, scout_events))
+                # data_health 是**轮内粘滞**的（任一标的非 OK 就保持到本轮结束），
+                # evaluate 里已经按"本标的自己的 context_health"更新过一次，
+                # 这里把更新后的值带回来，语义与拆分前逐位一致。
+                data_health = result.data_health
+                main_channel_circuit = result.main_channel_circuit
+                if same_bar_limit > 0:
+                    cycle_results.append(result)
+                    continue
+                commit_symbol_in_cycle(
+                    result,
+                    now=now,
+                    args=args,
+                    config=config,
+                    audit=audit,
+                    summary=summary,
+                    paper=paper,
+                    scout_paper=scout_paper,
+                    paper_exit_ab_ledgers=paper_exit_ab_ledgers,
+                    runtime_lines=runtime_lines,
+                )
                 processed += 1
+            if same_bar_limit > 0 and cycle_results:
+                same_bar_rejections = same_bar_same_side_rejections(
+                    [result.same_bar_candidate for result in cycle_results],
+                    limit=same_bar_limit,
+                )
+                for result in cycle_results:
+                    rejection = same_bar_rejections.get((result.kline_timestamp, result.symbol))
+                    if rejection is None:
+                        continue
+                    result.decision, result.decision_payload = reject_same_bar_cluster_entry(
+                        result.decision,
+                        result.decision_payload,
+                        rejection,
+                    )
+                    result.same_bar_candidate = replace(result.same_bar_candidate, openable=False)
+                for result in cycle_results:
+                    commit_symbol_in_cycle(
+                        result,
+                        now=now,
+                        args=args,
+                        config=config,
+                        audit=audit,
+                        summary=summary,
+                        paper=paper,
+                        scout_paper=scout_paper,
+                        paper_exit_ab_ledgers=paper_exit_ab_ledgers,
+                        runtime_lines=runtime_lines,
+                    )
+                    # 被拒的那行紧跟自己标的的日志块（放在这里而不是上面那个循环，
+                    # 是为了让 runtime 日志里"这个标的为什么 WATCH"与它的明细相邻）
+                    rejection = same_bar_rejections.get((result.kline_timestamp, result.symbol))
+                    if rejection is not None:
+                        runtime_lines.append(render_same_bar_cluster_log(rejection))
+                    processed += 1
             elapsed = time.perf_counter() - cycle_started
             cycle_finished_ts = time.time()
             runtime_lines.append(f"本轮扫描完成: processed={processed}/{len(symbols)}, elapsed={elapsed:.2f}s, orders_submitted={orders_submitted}")
@@ -645,6 +452,10 @@ def run(args: argparse.Namespace) -> None:
                     "cap_pct": NET_BETA_EXPOSURE_CAP_PCT,
                     "model": NET_BETA_EXPOSURE_MODEL_NAME,
                 },
+                # 流动性门槛的**运行时**采样快照（配置回显在 dry_run_assumptions 里）。
+                # 带 sampled_at 与逐标的成交额，这样"这个标的为什么没跑"能从 summary
+                # 直接回答，不必翻启动日志。
+                "universe_liquidity_filter": dict(symbol_meta.get("liquidity_filter") or {}),
             }
             write_summary(output_dir / "summary.json", summary, orders_submitted=orders_submitted, data_health=data_health)
             write_paper_summary_with_ab(output_dir, paper, paper_exit_ab_ledgers, now)
@@ -656,6 +467,433 @@ def run(args: argparse.Namespace) -> None:
         if audit is not None:
             audit.close()
     print(json.dumps({"status": "dry_run_completed", "orders_submitted": orders_submitted}, ensure_ascii=False))
+
+
+@dataclass
+class SymbolCycleEvaluation:
+    """一轮扫描里单个标的"算完但还没写账本"的全部中间结果。
+
+    为什么需要它：同刻同向互斥必须先看到本轮所有标的的决策才能选谁留下，
+    而"写 decisions.jsonl / 开平仓 / 写运行日志"必须留到选完再做（否则被拦的那笔
+    已经在账本里了）。这个结构就是两个阶段之间的传递载体。
+    """
+
+    symbol: str
+    context: EntryChainContext
+    context_health: str
+    debug: dict[str, Any]
+    decision: EntryChainDecision
+    decision_payload: dict[str, Any]
+    near_miss: Any
+    entry_near_miss: Any
+    experiment_circuit_active: bool
+    kline_timestamp: int
+    data_health: str
+    main_channel_circuit: dict[str, Any]
+    same_bar_candidate: SameBarEntryCandidate
+
+
+def evaluate_symbol_in_cycle(
+    *,
+    symbol: str,
+    now: int,
+    args: argparse.Namespace,
+    config: EntryChainConfig,
+    warmup_state: Mapping[str, Mapping[str, Sequence[BacktestBar]]],
+    paper: PaperTradingLedger,
+    scout_paper: PaperTradingLedger,
+    paper_exit_ab_ledgers: Mapping[str, PaperTradingLedger],
+    quadrant_pending_by_symbol: dict[str, dict[str, Any]],
+    data_health: str,
+    architecture_name: str,
+    architecture_reasons: Sequence[str],
+) -> SymbolCycleEvaluation:
+    """**只算不写**：算出本标的这一根 K 线的最终 decision / payload。
+
+    约束：本函数不许写 audit、不许碰 `paper.on_decision`，但**会**改
+    `quadrant_pending_by_symbol`（按 symbol 分键，与标的顺序无关）并且读账本状态
+    （敞口、熔断、冷却）。读账本这一步是刻意的：它必须与拆分前的单 for 语义一致。
+    """
+    started = time.perf_counter()
+    context, context_health, debug = build_context(symbol, now, args, config, warmup_state.get(symbol))
+    context = apply_paper_state_to_context(context, paper, now)
+    debug["entry_context"] = context_snapshot(context)
+    if context_health != "OK":
+        data_health = context_health
+    decision = apply_dry_run_decision_controls(
+        evaluate_entry_chain(context, config),
+        config=config,
+        paper=paper,
+        timestamp=now,
+    )
+    latency_ms = int((time.perf_counter() - started) * 1000)
+    market_snapshot = synthetic_market_snapshot()
+    decision_payload = decision.to_dict()
+    decision_payload["timestamp"] = now
+    decision_payload["symbol"] = symbol
+    decision_payload["model_version"] = f"entry-chain-vps-dry-run:{args.target_tier}"
+    decision_payload["market_snapshot"] = market_snapshot
+    decision_payload["latency_ms"] = latency_ms
+    decision_payload["warmup"] = debug.get("warmup", {})
+    decision_payload["kline"] = debug.get("kline", {})
+    decision_payload["score_detail"] = {
+        "scores": debug.get("scores", {}),
+        "points": decision_payload.get("component_points", {}),
+        "weights": decision_payload.get("weights", {}),
+        "diagnostics": debug.get("score_diagnostics", {}),
+        "total_score": decision_payload.get("score"),
+    }
+    decision_payload["entry_context"] = debug.get("entry_context", {})
+    # P0 影子(只记录,不参与决策):五正交因子分量与元信息
+    if "component_points_v2" in debug:
+        decision_payload["component_points_v2"] = debug["component_points_v2"]
+    if "component_points_v2_meta" in debug:
+        decision_payload["component_points_v2_meta"] = debug["component_points_v2_meta"]
+    # S1 影子核(只写日志,不参与决策;legacy 模式下该字段不存在)
+    if "s1_core" in debug:
+        decision_payload["s1_core"] = debug["s1_core"]
+    if "regime_overlay" in debug:
+        decision_payload["regime_overlay"] = debug["regime_overlay"]
+    decision_payload = annotate_quadrant(decision_payload, config)
+    near_miss = build_near_miss_payload(
+        decision_payload,
+        min_score=args.near_miss_min_score,
+        # Task A:Q2 pending 候选不被全局 82 截断(08-11 报告管道未对齐修复)
+        min_score_by_quadrant={"Q2": float(config.scout_micro_q2_pending_min_score)},
+    )
+    kline_timestamp = int(debug.get("kline", {}).get("timestamp") or now)
+    if near_miss is not None:
+        confirmed = confirm_q3_to_q1_pending(symbol, near_miss, config, quadrant_pending_by_symbol.get(symbol), kline_timestamp)
+        if confirmed is None:
+            confirmed = confirm_q2_to_q1_pending(symbol, near_miss, config, quadrant_pending_by_symbol.get(symbol), kline_timestamp)
+        if confirmed is not None:
+            near_miss = confirmed
+            quadrant_pending_by_symbol.pop(symbol, None)
+        else:
+            pending = build_q3_pending_candidate(near_miss, config, kline_timestamp)
+            if pending is None:
+                pending = build_q2_pending_candidate(near_miss, config, kline_timestamp)
+            if pending is not None:
+                quadrant_pending_by_symbol[symbol] = pending
+            elif symbol in quadrant_pending_by_symbol and kline_timestamp > int(quadrant_pending_by_symbol[symbol].get("expires_at") or 0):
+                quadrant_pending_by_symbol.pop(symbol, None)
+    if near_miss is not None:
+        near_miss = annotate_quadrant(near_miss, config)
+    # mirror_ab_mode=shadow_only(08-18 评审):mirror 账本继续记录假设成交(诊断),
+    # 但不计入实验熔断统计/敞口——停止实质亏损,保留 reactivation 观察。
+    _mirror_ledgers = [] if str(config.mirror_ab_mode).lower() == "shadow_only" else list(paper_exit_ab_ledgers.values())
+    experiment_circuit_active = experiment_entry_circuit_active(
+        config=config,
+        timestamp=now,
+        experiment_ledgers=[paper, scout_paper, *_mirror_ledgers],
+        daily_ledgers=[paper, scout_paper],
+    )
+    entry_near_miss = None if experiment_circuit_active else near_miss
+    # P0 Task 5:留主决策原件。通道一旦替换,账本里就再也查不到"原本是什么"。
+    primary_decision = decision
+    primary_payload = dict(decision_payload)
+    green_channel_decision = build_q1_green_channel_decision(
+        base_decision=decision,
+        near_miss=entry_near_miss,
+        config=config,
+        data_health=data_health,
+        paper=paper,
+        entry_context=context,
+    )
+    if green_channel_decision is not None:
+        decision = apply_dry_run_decision_controls(
+            green_channel_decision,
+            config=config,
+            paper=paper,
+            timestamp=now,
+        )
+        decision_payload = annotate_quadrant(
+            enrich_decision_payload(
+                decision.to_dict(),
+                symbol=symbol,
+                timestamp=now,
+                target_tier=args.target_tier,
+                market_snapshot=market_snapshot,
+                latency_ms=latency_ms,
+                debug=debug,
+            ),
+            config,
+        )
+        if config.q1_trend_launch_shadow_only:
+            # P0 A5:实验通道只记录不覆盖。返回值第一项就是 primary_decision,
+            # 主决策的 action/score/leverage/notional 因此机械不变;
+            # payload 写 shadow_decision 而**不写** replaced_decision_id。
+            decision, decision_payload = annotate_shadow_decision(
+                primary_decision,
+                primary_payload,
+                decision,
+                decision_payload,
+                origin="q1_green_channel",
+            )
+        else:
+            # P0 Task 5:通道替换留痕。此时 payload 已由控件后的 decision 重建，
+            # 标注不会与 decision 错位。else 分支不替换，保持 decision_origin=primary。
+            decision, decision_payload = annotate_replacement(
+                primary_decision,
+                primary_payload,
+                decision,
+                decision_payload,
+                origin="q1_green_channel",
+            )
+    else:
+        q1_policy_reason = q1_symbol_policy_rejection_reason(near_miss, config)
+        if q1_policy_reason is not None and decision_quadrant(near_miss, config) == "Q1":
+            decision = _add_decision_reasons(decision, [q1_policy_reason])
+            decision_payload = annotate_quadrant(
+                enrich_decision_payload(
+                    decision.to_dict(),
+                    symbol=symbol,
+                    timestamp=now,
+                    target_tier=args.target_tier,
+                    market_snapshot=market_snapshot,
+                    latency_ms=latency_ms,
+                    debug=debug,
+                ),
+                config,
+            )
+        # P0 Task 5:未替换也要标记 decision_origin=primary，否则账本里
+        # "没有这个键"和"是主决策"无法区分。传当前 decision/payload 而非原件，
+        # 避免把本分支刚加的 q1_policy_reason 回滚掉。
+        decision, decision_payload = annotate_replacement(
+            decision,
+            decision_payload,
+            None,
+            None,
+        )
+    # P0 Task 6:仓位轨迹。放在两分支汇合后、闸门之前——
+    # 闸门只改 action，不改 cap 数值，这里取的正是"决定名义的那一刻"。
+    decision_payload = _attach_sizing_trace(decision, decision_payload)
+    decision, decision_payload = _record_gate_adjustment(
+        decision,
+        decision_payload,
+        *apply_experimental_quadrant_entry_rules(
+            decision=decision,
+            decision_payload=decision_payload,
+            paper=paper,
+        ),
+    )
+    decision, decision_payload = _record_gate_adjustment(
+        decision,
+        decision_payload,
+        *apply_entry_gates(
+            decision=decision,
+            decision_payload=decision_payload,
+            config=config,
+            context=context,
+            scores=debug.get("scores", {}),
+            kline=debug.get("kline", {}),
+        ),
+    )
+    # 组合层仓位上限:目标仓位 0 时拦截新开仓(只降级,不平已持仓)
+    _overlay = decision_payload.get("regime_overlay") or {}
+    _action, _notional, _reasons, _blocked = cap_decision(
+        mode=getattr(config, "regime_overlay", "off"),
+        target=int(_overlay.get("target", 1)),
+        action=str(decision.action),
+        notional_hint=float(decision.notional_hint or 0.0),
+        reasons=tuple(decision.reasons),
+    )
+    if _blocked:
+        _overlay_from_action = str(decision.action)
+        decision = replace(decision, action=_action, notional_hint=_notional,
+                           reasons=_reasons)
+        decision_payload["action"] = _action
+        decision_payload["notional_hint"] = _notional
+        decision_payload["reasons"] = list(_reasons)
+        # P0 Task 5:组合层 cap 只降级、不平仓；降级留痕（action 未变则不写）
+        if _overlay_from_action != str(_action):
+            decision_payload["gate_adjusted_from"] = _overlay_from_action
+            decision_payload["gate_adjusted_to"] = str(_action)
+    # F1/F2（2026-11-29 评审）：两道**只拦主通道新开仓**的门。
+    # 放在 overlay cap 之后、写账本之前，理由有二：
+    # 1) 它们读的是"这一刻的组合状态"（累计已实现盈亏 / 当前 net_beta），
+    #    必须与 `paper.on_decision` 真正开仓的位置相邻，中间不能再夹改写；
+    # 2) 必须在写 decisions.jsonl 之前，否则被拦的决策不会出现在
+    #    `gate_rejections.jsonl` 里（那里只看 action 字段）。
+    # 两门都自带 `enable` 判据（F1 看 limit<0、F2 看 net_beta_enforcement），
+    # 默认配置下 F2 逐位不变；F1 在阈值 −150 下本次历史重放零触发（见 commit）。
+    main_channel_circuit = main_channel_war_fund_circuit_state(
+        config=config,
+        ledger=paper,
+        timestamp=now,
+    )
+    decision, decision_payload = _record_gate_adjustment(
+        decision,
+        decision_payload,
+        *apply_net_beta_entry_gate(
+            decision=decision,
+            decision_payload=decision_payload,
+            config=config,
+            ledger=paper,
+        ),
+    )
+    decision, decision_payload = _record_gate_adjustment(
+        decision,
+        decision_payload,
+        *apply_main_channel_war_fund_circuit(
+            decision=decision,
+            decision_payload=decision_payload,
+            circuit=main_channel_circuit,
+        ),
+    )
+    # 逐条记录里固定带一个熔断状态块：`active` 是"当前累计是否已触线"，
+    # `blocked_this_decision` 是"这一条决策是否因此被拦"。两者分开是为了
+    # 区分"阀门开着但本次不需要拦"和"阀门真的拦了"——只写 active 会让人
+    # 误以为每条 active 的决策都被拒了。
+    decision_payload["main_channel_war_fund_circuit"] = {
+        **main_channel_circuit,
+        "blocked_this_decision": "MAIN_CHANNEL_WAR_FUND_CIRCUIT"
+        in set(decision_payload.get("reasons") or ()),
+    }
+    # P0 Task 4:把"这套配置在跑哪套评分架构"写进逐笔记录。
+    # 只加键，不改判定；放在所有改写（通道替换/闸门/overlay）之后，
+    # 确保每条账本行都带得到，而不是只有主路径有。
+    decision_payload["active_architecture"] = architecture_name
+    decision_payload["active_architecture_reasons"] = list(architecture_reasons)
+    # 同刻互斥的输入：**这一刻的**开仓意图。`openable` 复刻
+    # `build_live_entry_order_draft` 的放行条件（action/risk_allowed/名义>0）再加上
+    # "该标的当前无持仓"——有持仓时 `on_decision` 只更新不开仓，不该占同簇名额。
+    price = float(debug.get("kline", {}).get("close") or synthetic_price(symbol))
+    openable = (
+        str(decision.action) in {"DIRECT", "PROBE"}
+        and bool(decision.risk_allowed)
+        and float(decision.notional_hint or 0.0) > 0.0
+        and price > 0.0
+        and symbol not in paper.positions
+    )
+    same_bar_candidate = SameBarEntryCandidate(
+        symbol=symbol,
+        side=str(decision.side),
+        action=str(decision.action),
+        score=float(decision.score or 0.0),
+        bar_timestamp=kline_timestamp,
+        openable=openable,
+    )
+    return SymbolCycleEvaluation(
+        symbol=symbol,
+        context=context,
+        context_health=context_health,
+        debug=debug,
+        decision=decision,
+        decision_payload=decision_payload,
+        near_miss=near_miss,
+        entry_near_miss=entry_near_miss,
+        experiment_circuit_active=experiment_circuit_active,
+        kline_timestamp=kline_timestamp,
+        data_health=data_health,
+        main_channel_circuit=main_channel_circuit,
+        same_bar_candidate=same_bar_candidate,
+    )
+
+
+def commit_symbol_in_cycle(
+    result: SymbolCycleEvaluation,
+    *,
+    now: int,
+    args: argparse.Namespace,
+    config: EntryChainConfig,
+    audit: DecisionAuditWriter,
+    summary: DryRunSummary,
+    paper: PaperTradingLedger,
+    scout_paper: PaperTradingLedger,
+    paper_exit_ab_ledgers: Mapping[str, PaperTradingLedger],
+    runtime_lines: list[str],
+) -> None:
+    """把算好的决策落盘/落账本/落日志（第二阶段，唯一有副作用的地方）。
+
+    与拆分前的单 for 逐行等价，除了 `data_health` 取自本标的自己的快照
+    （轮内粘滞语义在 `evaluate_symbol_in_cycle` 里已经算好）。
+    """
+    symbol = result.symbol
+    decision = result.decision
+    decision_payload = result.decision_payload
+    near_miss = result.near_miss
+    entry_near_miss = result.entry_near_miss
+    debug = result.debug
+    kline_timestamp = result.kline_timestamp
+    data_health = result.data_health
+    audit.write_decision(decision_payload)
+    summary.record_decision(decision_payload)
+    if near_miss is not None:
+        audit.write_near_miss(near_miss)
+        summary.record_near_miss(near_miss)
+    stress = stress_decision(
+        exposure_pct=decision.max_symbol_exposure_pct if decision.action in {"PROBE", "DIRECT"} else 0.0,
+        leverage=decision.leverage,
+        adverse_move_pct=args.stress_move_pct,
+        max_loss_pct=args.max_stress_loss_pct,
+    )
+    stress["symbol"] = symbol
+    summary.record_stress(stress)
+    price = float(debug.get("kline", {}).get("close") or synthetic_price(symbol))
+    draft = build_live_entry_order_draft(
+        decision,
+        event_id=f"dry-run-{symbol}-{now}",
+        trace_id=f"dry-run-{now}",
+        correlation_id=f"dry-run-{symbol}",
+        price=price,
+        timestamp=now,
+        strategy_version="entry-chain-vps-dry-run",
+    )
+    draft_payload = draft.to_dict()
+    draft_payload["stress"] = stress
+    audit.write_order_draft(draft_payload)
+    for attribution_row in attribution_events(symbol, now, decision_payload, draft_payload, price):
+        audit.write_attribution(attribution_row)
+    paper_events = paper.on_decision(
+        symbol=symbol,
+        decision_payload=decision_payload,
+        draft_payload=draft_payload,
+        kline=debug.get("kline", {}),
+        timestamp=int(debug.get("kline", {}).get("timestamp") or now),
+    )
+    for ab_ledger in paper_exit_ab_ledgers.values():
+        ab_ledger.on_decision(
+            symbol=symbol,
+            decision_payload=decision_payload,
+            draft_payload=draft_payload,
+            kline=debug.get("kline", {}),
+            timestamp=kline_timestamp,
+        )
+    mirror_ab_events = update_mirror_ab_ledgers(
+        ab_ledgers=paper_exit_ab_ledgers,
+        symbol=symbol,
+        near_miss=entry_near_miss,
+        config=config,
+        kline=debug.get("kline", {}),
+        timestamp=kline_timestamp,
+    )
+    scout_events = update_scout_micro_ledger(
+        scout_paper=scout_paper,
+        symbol=symbol,
+        near_miss=entry_near_miss,
+        config=config,
+        data_health=data_health,
+        kline=debug.get("kline", {}),
+        timestamp=kline_timestamp,
+    )
+    if near_miss is not None:
+        audit.write_scout_decision(
+            build_scout_decision_audit(
+                symbol=symbol,
+                near_miss=near_miss,
+                config=config,
+                data_health=data_health,
+                scout_paper=scout_paper,
+                timestamp=kline_timestamp,
+                experiment_circuit_active=result.experiment_circuit_active,
+                accepted=bool(scout_events and any(event.startswith("PAPER_OPEN:") for event in scout_events)),
+            )
+        )
+    runtime_lines.extend(render_symbol_log(symbol, result.context, decision_payload, draft_payload, stress, debug))
+    runtime_lines.extend(render_paper_log(symbol, paper_events))
+    runtime_lines.extend(render_mirror_ab_log(symbol, mirror_ab_events))
+    runtime_lines.extend(render_scout_micro_log(symbol, scout_events))
 
 
 def parse_args() -> argparse.Namespace:
@@ -769,6 +1007,10 @@ def dry_run_assumptions(config: EntryChainConfig) -> dict[str, Any]:
         "scout_micro_reversal_pivot_max_cvd_score": config.scout_micro_reversal_pivot_max_cvd_score,
         "scout_micro_reversal_pivot_max_cci_score": config.scout_micro_reversal_pivot_max_cci_score,
         "scout_micro_reversal_pivot_notional": config.scout_micro_reversal_pivot_notional,
+        # 2026-12-05 两项：配置回显。这里只是"配了什么"，运行时**生效情况**（采样时刻、
+        # 被拦标的）在 summary 的 `universe_liquidity_filter` 块与启动日志里。
+        "min_quote_volume_24h": float(getattr(config, "min_quote_volume_24h", 0.0) or 0.0),
+        "same_bar_same_side_limit": int(getattr(config, "same_bar_same_side_limit", 0) or 0),
     }
 
 
@@ -2588,6 +2830,111 @@ def _cap_decision_to_watch(decision: EntryChainDecision, reasons: Sequence[str])
     )
 
 
+def same_bar_same_side_rejections(
+    candidates: Sequence[SameBarEntryCandidate],
+    *,
+    limit: int,
+) -> dict[str, SameBarClusterRejection]:
+    """同刻同向互斥：同一根 K 线、同一方向最多放行 ``limit`` 笔新开仓，按 ``score`` 取最高。
+
+    纯函数（不读网络/账本），生产与离线重放共用同一份实现，所以"回测里被拦的笔"
+    与"实盘会拦的笔"不会出现两套判定。
+
+    规则细节（都是刻意的）：
+    - **分组键是 ``(bar_timestamp, side)``，不是"第几轮扫描"**。同一轮里不同标的的
+      最新 15m 收盘可能不是同一根（个别标的取数失败会滞后），按 K 线时间戳分组才能
+      保证"同刻"是价格意义上的同刻，而不是时间循环意义上的同一轮；
+    - 返回的字典键是 ``(bar_timestamp, symbol)``，**不是 symbol**：同一个标的可以在
+      不同 K 线上各开一笔（例如 LINK 在 11-30 LONG、12-04 SHORT 各被拒一次），
+      用 symbol 做键会让"这一根被拒"误伤"另一根"的那笔——离线重放踩过这个坑；
+    - 多空各自独立计数：同一根 K 线上 1 个 LONG + 1 个 SHORT 不冲突（方向对冲，
+      不是重复押注）；
+    - 只有 ``action in {DIRECT, PROBE}`` 且 ``openable`` 的候选参与计数——已有持仓
+      的标的这次决策不会开新仓（`PaperTradingLedger.on_decision` 里
+      `symbol in self.positions` 会走更新分支），让它占名额会把真正的开仓挤掉；
+    - 排序键 ``(-score, 输入顺序)``：分数相同时**保留输入顺序在前者**（标的池按市值
+      排名构造，等于"市值大的优先"）。这是稳定排序，同一份输入永远得到同一结果，
+      不引入随机性；
+    - 只提供"该拒谁"，不负责改 action——调用方必须自己走 `_cap_decision_to_watch`，
+      避免这个函数悄悄改到不该改的字段。
+    """
+    if limit is None or int(limit) <= 0:
+        return {}
+    allowed = int(limit)
+    groups: dict[tuple[int, str], list[SameBarEntryCandidate]] = {}
+    for index, candidate in enumerate(candidates):
+        if not candidate.openable:
+            continue
+        side = str(candidate.side).upper()
+        if side not in {"LONG", "SHORT"}:
+            continue
+        if str(candidate.action).upper() not in {"DIRECT", "PROBE"}:
+            continue
+        groups.setdefault((int(candidate.bar_timestamp), side), []).append(candidate)
+    rejections: dict[tuple[int, str], SameBarClusterRejection] = {}
+    for (bar_timestamp, side), group in groups.items():
+        if len(group) <= allowed:
+            continue
+        ranked = sorted(group, key=lambda item: -float(item.score))
+        kept = ranked[:allowed]
+        kept_symbols = [item.symbol for item in kept]
+        for candidate in ranked[allowed:]:
+            rejections[(bar_timestamp, candidate.symbol)] = SameBarClusterRejection(
+                symbol=candidate.symbol,
+                side=side,
+                bar_timestamp=bar_timestamp,
+                score=float(candidate.score),
+                kept_symbols=tuple(kept_symbols),
+                kept_score=float(kept[0].score),
+                cluster_size=len(group),
+                limit=allowed,
+            )
+    return rejections
+
+
+def reject_same_bar_cluster_entry(
+    decision: EntryChainDecision,
+    decision_payload: Mapping[str, Any],
+    rejection: SameBarClusterRejection,
+) -> tuple[EntryChainDecision, dict[str, Any]]:
+    """把被同刻互斥降级的决策改成 WATCH，并把"被谁挤掉"写进逐笔记录。
+
+    ``reason`` 用固定码 ``CONCURRENT_CLUSTER_REJECTED``（可 grep）；
+    ``same_bar_cluster`` 块带 ``kept_symbol``/``kept_score``，回答"这笔为什么被拦下、
+    本该是谁的仓位"。同时写 ``gate_adjusted_from/to``，与其它闸门的留痕口径一致。
+    """
+    from_action = str(decision.action)
+    capped = _cap_decision_to_watch(
+        decision,
+        [
+            "CONCURRENT_CLUSTER_REJECTED",
+            f"CONCURRENT_CLUSTER_KEPT={','.join(rejection.kept_symbols)}",
+        ],
+    )
+    payload = dict(decision_payload)
+    payload["action"] = "WATCH"
+    payload["side"] = "NONE"
+    payload["reasons"] = list(capped.reasons)
+    payload["risk_allowed"] = False
+    payload["leverage"] = 0
+    payload["notional_hint"] = 0.0
+    if from_action != "WATCH":
+        payload["gate_adjusted_from"] = from_action
+        payload["gate_adjusted_to"] = "WATCH"
+    payload["same_bar_cluster"] = {
+        "rejected": True,
+        "bar_timestamp": int(rejection.bar_timestamp),
+        "side": rejection.side,
+        "score": float(rejection.score),
+        "kept_symbols": list(rejection.kept_symbols),
+        "kept_symbol": rejection.kept_symbols[0] if rejection.kept_symbols else None,
+        "kept_score": float(rejection.kept_score),
+        "cluster_size": int(rejection.cluster_size),
+        "limit": int(rejection.limit),
+    }
+    return capped, payload
+
+
 def _post_initial_stop_cooldown_active(
     symbol: str,
     config: EntryChainConfig,
@@ -2777,6 +3124,25 @@ def _record_gate_adjustment(
     return after_decision, merged
 
 
+def universe_version_label(symbol_meta: Mapping[str, Any]) -> str | None:
+    """标的池构造版本标签：门槛生效时把**采样时刻**写进 run_manifest。
+
+    为什么借用 ``universe_version`` 而不是给 manifest 加字段：manifest 的 schema 是
+    别处维护的（`src/observability/run_manifest.py`），本轮不改它。这个字段本来就
+    用于"这份标的池是哪一版"，带上成交额门槛与采样时刻正好回答同一个问题。
+
+    门槛没生效（``status != ok``）时返回 ``None``，与改造前一致——不制造假的版本标签。
+    """
+    report = symbol_meta.get("liquidity_filter")
+    if not isinstance(report, Mapping):
+        return None
+    if str(report.get("status") or "") != "ok":
+        return None
+    threshold = float(report.get("min_quote_volume_24h") or 0.0)
+    sampled_at = str(report.get("sampled_at_utc") or "")
+    return f"market_cap_rank+min_quote_volume_24h={threshold:.0f}@sampled_at={sampled_at}"
+
+
 def write_run_manifest(
     args: argparse.Namespace,
     config: EntryChainConfig,
@@ -2802,7 +3168,7 @@ def write_run_manifest(
             kline_align=bool(args.align_to_kline_close),
             base_timeframe_seconds=int(args.kline_interval_seconds),
             universe_source=str(symbol_meta.get("source") or "unknown"),
-            universe_version=None,
+            universe_version=universe_version_label(symbol_meta),
             resolved_symbols=tuple(symbols),
             pnl_schema_version=PNL_SCHEMA_VERSION,
             pnl_accounting_mode=PNL_ACCOUNTING_MODE,
@@ -2839,10 +3205,19 @@ def resolve_runtime_symbols(args: argparse.Namespace, config) -> tuple[list[str]
         symbols = resolve_symbols(None, config.dry_run_symbols)
         return symbols, {"source": "configured_synthetic", "rank_start": None, "rank_end": None, "fallback_used": False, "error": None}
     if config.dry_run_symbol_source == "market_cap_rank":
+        liquidity_rejections: list[dict[str, Any]] = []
         try:
             target_size = int(getattr(config, "dry_run_universe_size", 0) or 0)
+            volumes, liquidity_report = sample_quote_volumes_24h(
+                config, liquidity_rejections=liquidity_rejections
+            )
             symbols, assets = resolve_market_cap_rank_symbols(
-                config.dry_run_rank_start, config.dry_run_rank_end, target_size
+                config.dry_run_rank_start,
+                config.dry_run_rank_end,
+                target_size,
+                min_quote_volume_24h=float(getattr(config, "min_quote_volume_24h", 0.0) or 0.0),
+                quote_volumes_24h=volumes,
+                liquidity_rejections=liquidity_rejections,
             )
             if symbols:
                 return symbols, {
@@ -2853,6 +3228,7 @@ def resolve_runtime_symbols(args: argparse.Namespace, config) -> tuple[list[str]
                     "fallback_used": False,
                     "error": None,
                     "assets": assets,
+                    "liquidity_filter": liquidity_report,
                 }
         except Exception as exc:
             fallback_symbols = resolve_symbols(None, config.dry_run_symbols)
@@ -2863,6 +3239,13 @@ def resolve_runtime_symbols(args: argparse.Namespace, config) -> tuple[list[str]
                 "target_size": int(getattr(config, "dry_run_universe_size", 0) or 0),
                 "fallback_used": True,
                 "error": exc.__class__.__name__,
+                # 走 fallback 时门槛状态必须跟着走：这里回显的是**配置值**，
+                # `status=not_applicable` 明说"这一轮没跑过滤"，不假装过滤过。
+                "liquidity_filter": {
+                    "min_quote_volume_24h": float(getattr(config, "min_quote_volume_24h", 0.0) or 0.0),
+                    "status": "not_applicable",
+                    "filtered": liquidity_rejections,
+                },
             }
     symbols = resolve_symbols(None, config.dry_run_symbols)
     return symbols, {"source": "configured", "rank_start": None, "rank_end": None, "fallback_used": False, "error": None}
@@ -2874,20 +3257,60 @@ def resolve_symbols(value: str | None, config_symbols: Sequence[str]) -> list[st
     return symbols or ["BNBUSDT"]
 
 
+def is_liquid_enough(
+    symbol: str,
+    quote_volumes_24h: Mapping[str, float] | None,
+    min_quote_volume_24h: float,
+) -> bool:
+    """标的是否过得了 24h 成交额门槛。
+
+    纯函数，`select_universe_assets` 与离线重放共用同一份判据，避免"回测里的门槛"
+    与"实盘的门槛"两套逻辑。
+
+    **口径**：成交额表里**没有**这个标的时返回 True（放行）。这是 fail-open：
+    门槛靠一次网络采样，缺数据时宁可少拦，也不因为一行缺席把标的静默摘掉；
+    缺席本身会在启动日志的 `quote_volume_symbols` 计数里对比出来。
+    """
+    threshold = float(min_quote_volume_24h or 0.0)
+    if threshold <= 0.0 or not quote_volumes_24h:
+        return True
+    value = quote_volumes_24h.get(symbol)
+    if value is None:
+        return True
+    return float(value) >= threshold
+
+
 def select_universe_assets(
     markets: Sequence[Mapping[str, Any]],
     tradable: Mapping[str, str],
     rank_start: int,
     rank_end: int,
     target_size: int = 0,
+    min_quote_volume_24h: float = 0.0,
+    quote_volumes_24h: Mapping[str, float] | None = None,
+    liquidity_rejections: list[dict[str, Any]] | None = None,
 ) -> tuple[list[str], list[dict[str, Any]]]:
     """从 CoinGecko markets + Binance 可交易表里挑标的（纯函数，不联网，便于测试）。
 
-    过滤顺序：rank 区间 → 稳定币 → 该 base 在 Binance 有 USDT 永续。
-    ``target_size > 0`` 时凑满即停。
+    过滤顺序：rank 区间 → 稳定币 → 该 base 在 Binance 有 USDT 永续 → 24h 成交额门槛。
+
+    ``target_size > 0`` 时凑满即停。``min_quote_volume_24h > 0`` 且给了
+    ``quote_volumes_24h`` 时，成交额低于门槛的标的被剔除，明细追加到
+    ``liquidity_rejections``（形如 ``{"symbol", "quote_volume_24h", "market_cap_rank"}``）。
+
+    **不补位**（刻意）：门槛拦掉的标的不再从更低的 rank 里找替代品填满 ``target_size``。
+    理由：本窗口的 44 笔统计只覆盖现有这 25 个标的，补位会把"从未回测过、也没有
+    任何样本"的标的塞进实盘。宁可池子变小（实测 25 → 18），也不引入未验证标的。
+    要补位就先把 rank 区间放深、并做一轮回测——那是另一件事。
+    副作用：``target_size`` 的计数在门槛之前（``candidates``），所以默认门槛为 0 时
+    本函数与改造前**逐位一致**。
     """
+    threshold = float(min_quote_volume_24h or 0.0)
+    volumes = quote_volumes_24h or {}
+    filtering = threshold > 0.0 and bool(volumes)
     symbols: list[str] = []
     assets: list[dict[str, Any]] = []
+    candidates = 0  # 已通过 rank/稳定币/永续 的候选数（门槛之前计数，见 docstring）
     for asset in markets:
         rank = int(asset.get("market_cap_rank") or 0)
         if rank < rank_start or rank > rank_end:
@@ -2899,17 +3322,60 @@ def select_universe_assets(
         symbol = tradable.get(base)
         if symbol is None:
             continue
-        symbols.append(symbol)
-        assets.append({"market_cap_rank": rank, "id": coin_id, "base_asset": base, "symbol": symbol})
-        if target_size > 0 and len(symbols) >= target_size:
+        candidates += 1
+        if not is_liquid_enough(symbol, volumes if filtering else None, threshold):
+            if liquidity_rejections is not None:
+                liquidity_rejections.append(
+                    {
+                        "symbol": symbol,
+                        "quote_volume_24h": float(volumes[symbol]),
+                        "market_cap_rank": rank,
+                        "base_asset": base,
+                        "min_quote_volume_24h": threshold,
+                    }
+                )
+        else:
+            symbols.append(symbol)
+            record = {"market_cap_rank": rank, "id": coin_id, "base_asset": base, "symbol": symbol}
+            if filtering and symbol in volumes:
+                # 只有真正开了门槛才写这个键：默认路径的 assets 结构必须逐位不变。
+                record["quote_volume_24h"] = float(volumes[symbol])
+            assets.append(record)
+        if target_size > 0 and candidates >= target_size:
             break
     return symbols, assets
+
+
+def fetch_quote_volumes_24h() -> dict[str, float]:
+    """拉一次 Binance USDT 永续 24h 成交额表：``{symbol: quoteVolume}``。
+
+    只保留 ``quoteVolume`` 可解析为有限正数的行；单行脏数据跳过，不整表失败。
+    网络/格式错误向上抛，由 ``resolve_runtime_symbols`` 决定 fail-open + 留痕。
+    """
+    payload = fetch_json(BINANCE_TICKER_24HR_URL, {})
+    rows = payload if isinstance(payload, list) else []
+    volumes: dict[str, float] = {}
+    for row in rows:
+        if not isinstance(row, Mapping):
+            continue
+        symbol = str(row.get("symbol") or "").strip().upper()
+        raw = row.get("quoteVolume")
+        try:
+            value = float(raw)
+        except (TypeError, ValueError):
+            continue
+        if symbol and isfinite(value):
+            volumes[symbol] = value
+    return volumes
 
 
 def resolve_market_cap_rank_symbols(
     rank_start: int,
     rank_end: int,
     target_size: int = 0,
+    min_quote_volume_24h: float = 0.0,
+    quote_volumes_24h: Mapping[str, float] | None = None,
+    liquidity_rejections: list[dict[str, Any]] | None = None,
 ) -> tuple[list[str], list[dict[str, Any]]]:
     """按市值排名取可交易的 USDT 永续标的。
 
@@ -2920,6 +3386,10 @@ def resolve_market_cap_rank_symbols(
     排名，扣掉稳定币与"Binance 无 USDT 永续"的，只命中 14 个；想稳定拿到 25 个必须
     放宽 rank_end（当日第 25 个可交易标的落在 rank 49）并按数量截断，否则标的池
     每天随排名漂移。
+
+    流动性门槛由调用方传入 ``quote_volumes_24h``（``min_quote_volume_24h <= 0`` 或
+    传空表 = 不过滤）。把"拉 24h 成交额"留在 ``resolve_runtime_symbols`` 里，
+    是为了让本函数在测试里可以完全离线、且**拉取失败时的 fail-open 只有一处**。
     """
     markets = fetch_json(
         COINGECKO_MARKETS_URL,
@@ -2938,7 +3408,55 @@ def resolve_market_cap_rank_symbols(
         for item in exchange_info.get("symbols", [])
         if item.get("quoteAsset") == "USDT" and item.get("contractType") == "PERPETUAL" and item.get("status") == "TRADING"
     }
-    return select_universe_assets(markets, tradable, rank_start, rank_end, target_size)
+    return select_universe_assets(
+        markets,
+        tradable,
+        rank_start,
+        rank_end,
+        target_size,
+        min_quote_volume_24h=min_quote_volume_24h,
+        quote_volumes_24h=quote_volumes_24h,
+        liquidity_rejections=liquidity_rejections,
+    )
+
+
+def sample_quote_volumes_24h(
+    config,
+    *,
+    liquidity_rejections: list[dict[str, Any]],
+) -> tuple[dict[str, float] | None, dict[str, Any]]:
+    """拉一次 24h 成交额，返回 ``(成交额表, 采样报告)``。
+
+    **fail-open 且必须留痕**：拉不到成交额时返回 ``(None, 报告)``，调用方据此不过滤
+    （否则一次网络抖动会把整个标的池清零，等于静默停机），但报告里的 ``status``
+    会写成 ``fetch_failed:<Exc>`` / ``no_rows``，启动日志明写"本轮流动性门槛未生效"。
+    这样"这个标的为什么没跑"永远能从日志回答，不会变成猜。
+
+    ``报告["filtered"]`` 与传入的列表是**同一个对象**：`select_universe_assets`
+    往里追加被拦标的时，报告自动同步（不复制，避免"填了但没带走"）。
+    """
+    threshold = float(getattr(config, "min_quote_volume_24h", 0.0) or 0.0)
+    report: dict[str, Any] = {
+        "min_quote_volume_24h": threshold,
+        "sampled_at_utc": utc_text(int(time.time())),
+        "source": "binance_fapi_v1_ticker_24hr.quoteVolume",
+        "status": "disabled",
+        "quote_volume_symbols": 0,
+        "filtered": liquidity_rejections,
+    }
+    if threshold <= 0.0:
+        return None, report
+    try:
+        volumes = fetch_quote_volumes_24h()
+    except Exception as exc:  # noqa: BLE001 —— fail-open，但必须写清楚是哪一类失败
+        report["status"] = f"fetch_failed:{exc.__class__.__name__}"
+        return None, report
+    if not volumes:
+        report["status"] = "no_rows"
+        return None, report
+    report["status"] = "ok"
+    report["quote_volume_symbols"] = len(volumes)
+    return volumes, report
 
 
 def fetch_json(url: str, params: Mapping[str, Any]) -> Any:
@@ -3696,6 +4214,46 @@ def render_cycle_header(
     ]
 
 
+def render_same_bar_cluster_log(rejection: SameBarClusterRejection) -> str:
+    """一行日志回答"这笔为什么被同刻互斥拦下、本该是谁的仓位"。"""
+    return (
+        f"same_bar_cluster_rejected: symbol={rejection.symbol} side={rejection.side} "
+        f"bar_utc={utc_text(int(rejection.bar_timestamp))} score={rejection.score:.2f} "
+        f"kept={','.join(rejection.kept_symbols)} kept_score={rejection.kept_score:.2f} "
+        f"cluster_size={rejection.cluster_size} limit={rejection.limit}"
+    )
+
+
+def render_liquidity_filter_log(symbol_meta: Mapping[str, Any]) -> list[str]:
+    """日志行：流动性门槛的采样结果与被拦标的。
+
+    为什么一定要写进日志：门槛一旦生效，"这个标的为什么没跑"就是一个只有代码知道的
+    问题。`universe_filtered_by_liquidity` 行把 symbol 与测到的 24h 成交额一起写出来，
+    让"没跑"和"跑了但没信号"在日志层面可区分。
+    """
+    report = symbol_meta.get("liquidity_filter")
+    if not isinstance(report, Mapping):
+        return []
+    filtered = [item for item in (report.get("filtered") or []) if isinstance(item, Mapping)]
+    header = (
+        "universe_liquidity_filter: "
+        f"min_quote_volume_24h={float(report.get('min_quote_volume_24h') or 0.0):.0f} "
+        f"status={report.get('status')} "
+        f"sampled_at_utc={report.get('sampled_at_utc')} "
+        f"source={report.get('source')} "
+        f"quote_volume_symbols={int(report.get('quote_volume_symbols') or 0)} "
+        f"filtered_count={len(filtered)}"
+    )
+    lines = [header]
+    if filtered:
+        payload = [
+            {"symbol": str(item.get("symbol")), "quote_volume_24h": item.get("quote_volume_24h")}
+            for item in filtered
+        ]
+        lines.append(f"universe_filtered_by_liquidity: {json.dumps(payload, ensure_ascii=False)}")
+    return lines
+
+
 def render_startup_log(
     args: argparse.Namespace,
     startup_ts: int,
@@ -3712,6 +4270,7 @@ def render_startup_log(
         f"fallback={symbol_meta.get('fallback_used')} error={symbol_meta.get('error')} symbols={len(symbols)}",
         f"启动预热完成: {format_warmup_summary(warmup_state, symbols, required_15m)}",
     ]
+    lines.extend(render_liquidity_filter_log(symbol_meta))
     if args.align_to_kline_close:
         next_ts = next_kline_run_timestamp(float(startup_ts), args.kline_interval_seconds, args.post_close_delay_seconds)
         lines.append(
