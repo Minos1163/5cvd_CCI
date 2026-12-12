@@ -3275,7 +3275,21 @@ def load_previous_universe(
         candidates.append((started, path, payload))
     if not candidates:
         return None, meta
-    started, path, payload = max(candidates, key=lambda item: item[0])
+    # 2026-12-12：取**最近 N 份** manifest 的并集，而不是只取最近一份。
+    #
+    # 原因（实测）：滞回带只保护"当前池成员"。12-10 那次重启把 BCH（24h 成交额
+    # 44.74M，中位 72M，是 12-05 窗口净额第一 +27.19）剔出了池，于是 12-10 的
+    # manifest 里没有 BCH；下一次重启若只读这一份，BCH 就永远按"新候选 50M"判，
+    # 滞回带救不回它——等于白做。
+    #
+    # 改成读最近 3 份的并集后，BCH 会因为在 12-05 那份里而被视为"曾在池内"，
+    # 落到 [35M, 50M) 就保留。仍受 35M 下限约束，不会无限留住缩量标的。
+    recent_n = 3
+    recent = sorted(candidates, key=lambda item: item[0], reverse=True)[:recent_n]
+    merged: set[str] = set()
+    for _, _, payload in recent:
+        merged |= {str(s).strip().upper() for s in (payload.get("resolved_symbols") or ())}
+    started, path, payload = recent[0]
     meta.update(
         {
             "path": str(path),
@@ -3284,9 +3298,11 @@ def load_previous_universe(
             "universe_source": str(payload.get("universe_source") or ""),
             "run_id": str(payload.get("run_id") or ""),
             "universe_version": payload.get("universe_version"),
+            "merged_manifest_count": len(recent),
+            "merged_symbol_count": len(merged),
         }
     )
-    return [str(symbol).strip().upper() for symbol in payload.get("resolved_symbols") or ()], meta
+    return sorted(merged), meta
 
 
 def _manifest_started_ts(payload: Mapping[str, Any]) -> int:

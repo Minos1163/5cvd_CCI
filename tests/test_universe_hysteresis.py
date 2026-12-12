@@ -313,7 +313,14 @@ def _write_manifest(path: Path, run_id: str, symbols: list[str], source: str = "
     )
 
 
-def test_load_previous_universe_picks_latest_before_startup(tmp_path: Path) -> None:
+def test_load_previous_universe_merges_recent_manifests(tmp_path: Path) -> None:
+    """取最近 N 份 manifest 的**并集**，不是只取最近一份。
+
+    2026-12-12 改语义的原因（实测）：滞回带只保护"当前池成员"。12-10 重启把 BCH
+    （24h 44.74M、中位 72M、窗口净额第一 +27.19）剔出池，此后 BCH 就不在最新那份
+    manifest 里；若只读最近一份，BCH 永远按"新候选 50M"判，滞回带救不回它。
+    读并集后它会因出现在 12-05 那份里而被视为"曾在池内"，落到 [35M,50M) 就保留。
+    """
     _write_manifest(tmp_path / "2026-12" / "2026-12-05" / "run_manifest-20261205T124538Z-aaaaaaaa.json",
                     "20261205T124538Z-aaaaaaaa", ["BNBUSDT", "BCHUSDT"])
     _write_manifest(tmp_path / "2026-12" / "2026-12-10" / "run_manifest-20261210T220031Z-bbbbbbbb.json",
@@ -321,12 +328,15 @@ def test_load_previous_universe_picks_latest_before_startup(tmp_path: Path) -> N
     # 启动时刻 = 12-10 22:00:31 UTC（由 run_id 解出，等于 1796940031）
     startup = 1796940031
     symbols, meta = load_previous_universe(tmp_path, before_ts=startup + 1)
-    assert symbols == ["BNBUSDT", "SOLUSDT"]
+    # 并集：BNB 出现在两份里，BCH 只在 12-05 里，SOL 只在 12-10 里
+    assert symbols == ["BCHUSDT", "BNBUSDT", "SOLUSDT"]
     assert meta["status"] == "ok"
     assert "20261210T220031Z" in meta["path"]
+    assert meta["merged_manifest_count"] == 2
+    assert meta["merged_symbol_count"] == 3
 
     earlier, earlier_meta = load_previous_universe(tmp_path, before_ts=startup)
-    assert earlier == ["BNBUSDT", "BCHUSDT"]
+    assert earlier == ["BCHUSDT", "BNBUSDT"]
     assert earlier_meta["started_at_utc"].startswith("2026-12-05")
 
 

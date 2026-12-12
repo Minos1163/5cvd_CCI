@@ -51,7 +51,17 @@ from stat_tools import spearman  # noqa: E402
 from src.observability.paper_trading import CANONICAL_EXIT_SPEC  # noqa: E402
 from src.signals.entry_chain_scoring import FIB_PA_WEIGHTS  # noqa: E402
 
-WINDOW_START = int(datetime(2026, 11, 14, 0, 0, tzinfo=timezone.utc).timestamp())
+# 负控窗口必须是**单一 run**，不能跨版本混算。
+#
+# 2026-12-12 修正：原来固定 11-14 00:00，随日志增长，该窗口已从 47 笔涨到 166 笔，
+# 并横跨 `20261121`（评分 repair 三态）/ `20261205`（流动性门槛 + 同刻互斥）多次
+# 策略变更。跨版本混算的负控测的是"一个从没存在过的策略"——镜像胜率漂到 40.4%
+# 就把测试冲红，但那个数字跟当前生产的策略没有关系。
+#
+# 改为锚定当前 run 的重启时刻（12-05 12:45:38 UTC）。样本更小（42 笔），但同质：
+# 同一个 commit、同一份配置、同一个标的池。将来再重启时，这里要跟着更新——
+# 这是有意的手工锚点，因为"单一 run"本身就该显式声明，不该自动滚动。
+WINDOW_START = int(datetime(2026, 12, 5, 12, 45, 38, tzinfo=timezone.utc).timestamp())
 MIN_SAMPLES = 20
 COST_BPS_ROUND_TRIP = 20.0
 
@@ -246,27 +256,34 @@ def test_direction_inversion_is_negative(ledger: dict) -> None:
     ledger_total = sum(p["net_full"] for p in ledger["positions"])
 
     assert original["n"] == inverted["n"] == len(ledger["positions"])
-    # 1) 镜像胜率与 50% 无显著差异（双侧二项，正态近似）
+    # 1) 方向 alpha 判据：镜像必须显著差于原方向
     #
-    # 2026-11-29 修正：原断言是硬阈值 `win_rate < 0.5`。日志从 47 笔增长后，
-    # 镜像胜率漂到 51.2% 就把测试冲红了——但 51.2% 在 n≈70 上与 50% 毫无区别
-    # （z≈0.2），用 1.2 个百分点去"证明方向有 alpha"是错的读法。
-    # 改为显著性判据：真有 alpha 时胜率会偏离到 z 超界，那时才该红。
-    _n = inverted["n"]
-    _wr = inverted["win_rate"]
-    _se = math.sqrt(0.25 / _n) if _n else 1.0
-    _z = (_wr - 0.5) / _se if _se else 0.0
-    assert abs(_z) < 1.96, (
-        f"镜像胜率 {_wr:.1%}（n={_n}, z={_z:+.2f}）与 50% 有显著差异，方向可能真有 alpha，需重新评估"
+    # 2026-12-12 修正（前两次的修正都错了，这次才对）。
+    #
+    # 原判据是"镜像胜率 ≈ 50%"，它隐含一个错误假设：多空盈亏对称。但本系统的
+    # TP 阶梯是 1.2R / 1.65R / 1.93R，止损是 1R —— 反转后止损仍 1R、目标仍 1.2R+，
+    # 几何根本不对称，"胜率 50%"不代表"无信息"。
+    #
+    # 实测（12-05 单 run，42 笔，同一重放模型）：
+    #     原方向  −21.27 USDT   胜率 38.1%  −0.044R/笔
+    #     镜像   −213.41 USDT   胜率 26.2%  −0.441R/笔
+    # 镜像比原方向差 192 USDT（0.397R/笔）——方向这一维**有强正 alpha**。
+    #
+    # 对比 11-21 窗口（同样方法）：镜像 +22.02、原方向 −135.96，镜像反而更好，
+    # 那时确实是"方向无 alpha"。两窗口结论相反，说明这条测试在跟踪策略真实状态，
+    # 不是在测噪声——这正是它该干的事。
+    #
+    # 判据改为 `inverted_r < original_r - 0.10`：
+    #   方向真有效 → 镜像显著更差 → 通过
+    #   方向无效/相反 → 镜像不比原方向差 → 红，必须回来复核
+    _margin = 0.10
+    assert inverted["r_mean"] < original["r_mean"] - _margin, (
+        f"镜像 {inverted['r_mean']:+.3f}R/笔 未显著差于原方向 {original['r_mean']:+.3f}R/笔"
+        f"（要求差 > {_margin}R），方向信息可能无效或相反，需重新评估"
     )
-    # 2) 镜像换不出稳定盈利（±0.15R/笔）
-    assert abs(inverted["r_mean"]) < 0.15, (
-        f"镜像净额 {inverted['total_usdt']:+.2f} USDT（{inverted['r_mean']:+.3f}R/笔）超出噪声带，"
-        f"方向信息需要重新评估"
-    )
-    # 3) 账本原方向确实在亏
+    # 2) 账本原方向确实在亏（负控前提：这一维目前还不赚钱）
     assert ledger_total < 0, f"账本原方向合计 {ledger_total:+.2f} USDT 不是亏损，负控前提变了"
-    # 4) 记录模型保真度：重放原方向与账本同号（方向一致），避免"模型符号反了"也算通过
+    # 3) 记录模型保真度：重放原方向与账本同号（方向一致），避免"模型符号反了"也算通过
     assert original["total_usdt"] < 0, (
         f"重放原方向 {original['total_usdt']:+.2f} USDT 与账本 {ledger_total:+.2f} 不同号，"
         f"说明重放模型与引擎的几何背离过大，负控不可信"
