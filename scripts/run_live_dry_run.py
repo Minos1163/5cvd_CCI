@@ -3178,7 +3178,12 @@ def write_run_manifest(
             paper_or_backtest_mode="paper",
             started_at_utc=datetime.fromtimestamp(startup_ts, tz=UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
         )
-        return manifest.write(output_dir / f"run_manifest-{manifest.run_id}.json")
+        manifest_path = manifest.write(output_dir / f"run_manifest-{manifest.run_id}.json")
+        # F3 留痕：滞回带生效时把 retained_by_band / dropped 一并写进 manifest。
+        hysteresis = symbol_meta.get("universe_hysteresis")
+        if isinstance(hysteresis, Mapping) and hysteresis.get("band_active"):
+            attach_universe_hysteresis(manifest_path, hysteresis)
+        return manifest_path
     except OSError as exc:
         message = f"RUN_MANIFEST_WRITE_FAILED: {exc}"
         print(message)
@@ -3189,12 +3194,113 @@ def write_run_manifest(
         return None
 
 
+def attach_universe_hysteresis(path: str | Path, payload: Mapping[str, Any]) -> bool:
+    """把 ``universe_hysteresis`` 追加进已落盘的 manifest（F3 留痕要求）。
+
+    为什么用"写完再补一个键"而不是给 ``RunManifest`` 加字段：manifest 的 schema 由
+    ``src/observability/run_manifest.py`` 维护，本轮不改它（改 dataclass 会让
+    ``to_dict`` 的结构变化、影响所有读 manifest 的地方）。manifest 是 JSON 对象，
+    追加一个键对旧读取方无害，且 ``schema_version`` 仍是 1。
+
+    只在滞回带真正生效时调用；首次部署/门槛关闭时不追加，manifest 形状不变。
+    失败按 fail-open：磁盘问题不该杀掉刚起来的 dry-run，但必须在 stdout 留痕。
+    """
+    target = Path(path)
+    try:
+        data = json.loads(target.read_text(encoding="utf-8"))
+        if not isinstance(data, dict):
+            return False
+        data["universe_hysteresis"] = dict(payload)
+        target.write_text(json.dumps(data, ensure_ascii=False, indent=2, sort_keys=True), encoding="utf-8")
+        return True
+    except (OSError, ValueError) as exc:
+        print(f"RUN_MANIFEST_HYSTERESIS_ATTACH_FAILED: {exc}")
+        return False
+
+
 def resolve_paper_state_dir(args: argparse.Namespace) -> Path:
     if args.paper_state_dir:
         return Path(args.paper_state_dir)
     if args.output_dir:
         return Path(args.output_dir)
     return Path(args.log_root).parent / "state" / "paper"
+
+
+def load_previous_universe(
+    search_root: str | Path | None,
+    *,
+    before_ts: int,
+    universe_source: str = "market_cap_rank",
+) -> tuple[list[str] | None, dict[str, Any]]:
+    """读"上一轮池成员"：从 ``search_root`` 下最近一份 ``run_manifest-*.json``。
+
+    为什么读 manifest 而不是读某个状态文件：manifest 是仓库里**唯一**一份"这一轮
+    实际用了哪些标的 + 用的是哪个池版本"的落盘事实（`resolved_symbols` /
+    `universe_version`）。另造一个状态文件会引入第二个真相源。
+
+    匹配规则（三条都必须满足，避免读错那一份）：
+    1. ``universe_source == "market_cap_rank"``——显式名单/synthetic 的池子不是
+       "按成交额选出来的"，拿它做滞回等于拿苹果比橘子；
+    2. ``resolved_symbols`` 非空；
+    3. manifest 的 ``started_at_utc`` **早于** 本轮启动时刻——防止在同一秒重启时
+       读到自己（本轮的 manifest 在符号解析之后才写，但重启场景仍要挡住）。
+
+    返回 ``(symbols | None, meta)``。读不到时返回 ``(None, {"path": None, "status": ...})``，
+    调用方据此按"首次部署"处理（全部按 50M，行为等同现状）——**不抛错**：一次
+    缺 manifest 不该让 dry-run 起不来，但它必须在启动日志与 manifest 里留痕。
+    """
+    meta: dict[str, Any] = {"path": None, "status": "not_found", "started_at_utc": None, "universe_source": None}
+    if not search_root:
+        meta["status"] = "disabled_no_log_root"
+        return None, meta
+    root = Path(search_root)
+    if not root.exists():
+        meta["status"] = "log_root_missing"
+        return None, meta
+    candidates: list[tuple[int, Path, Mapping[str, Any]]] = []
+    for path in root.rglob("run_manifest-*.json"):
+        try:
+            payload = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if not isinstance(payload, Mapping):
+            continue
+        if str(payload.get("universe_source") or "") != universe_source:
+            continue
+        if not tuple(payload.get("resolved_symbols") or ()):
+            continue
+        started = _manifest_started_ts(payload)
+        if started <= 0 or started >= before_ts:
+            continue
+        candidates.append((started, path, payload))
+    if not candidates:
+        return None, meta
+    started, path, payload = max(candidates, key=lambda item: item[0])
+    meta.update(
+        {
+            "path": str(path),
+            "status": "ok",
+            "started_at_utc": str(payload.get("started_at_utc") or ""),
+            "universe_source": str(payload.get("universe_source") or ""),
+            "run_id": str(payload.get("run_id") or ""),
+            "universe_version": payload.get("universe_version"),
+        }
+    )
+    return [str(symbol).strip().upper() for symbol in payload.get("resolved_symbols") or ()], meta
+
+
+def _manifest_started_ts(payload: Mapping[str, Any]) -> int:
+    """从 manifest 解启动时刻（run_id 前缀 ``YYYYMMDDTHHMMSSZ``，退化到 ``started_at_utc``）。"""
+    run_id = str(payload.get("run_id") or "")
+    head = run_id.split("-")[0]
+    for text, fmt in ((head, "%Y%m%dT%H%M%SZ"), (str(payload.get("started_at_utc") or ""), "%Y-%m-%dT%H:%M:%SZ")):
+        if not text:
+            continue
+        try:
+            return int(datetime.strptime(text, fmt).replace(tzinfo=UTC).timestamp())
+        except ValueError:
+            continue
+    return 0
 
 
 def resolve_runtime_symbols(args: argparse.Namespace, config) -> tuple[list[str], dict[str, Any]]:
@@ -3206,8 +3312,20 @@ def resolve_runtime_symbols(args: argparse.Namespace, config) -> tuple[list[str]
         return symbols, {"source": "configured_synthetic", "rank_start": None, "rank_end": None, "fallback_used": False, "error": None}
     if config.dry_run_symbol_source == "market_cap_rank":
         liquidity_rejections: list[dict[str, Any]] = []
+        hysteresis: dict[str, Any] = {}
         try:
             target_size = int(getattr(config, "dry_run_universe_size", 0) or 0)
+            threshold = float(getattr(config, "min_quote_volume_24h", 0.0) or 0.0)
+            retain = float(getattr(config, "min_quote_volume_retain_24h", 0.0) or 0.0)
+            previous_symbols, previous_meta = (
+                None,
+                {"status": "disabled_threshold_off" if threshold <= 0.0 else "band_inactive", "path": None},
+            )
+            if threshold > 0.0 and 0.0 < retain < threshold:
+                # 只有门槛生效时才需要"上一轮池"；门槛关闭时读 manifest 是白读。
+                previous_symbols, previous_meta = load_previous_universe(
+                    getattr(args, "log_root", None), before_ts=int(time.time())
+                )
             volumes, liquidity_report = sample_quote_volumes_24h(
                 config, liquidity_rejections=liquidity_rejections
             )
@@ -3215,9 +3333,22 @@ def resolve_runtime_symbols(args: argparse.Namespace, config) -> tuple[list[str]
                 config.dry_run_rank_start,
                 config.dry_run_rank_end,
                 target_size,
-                min_quote_volume_24h=float(getattr(config, "min_quote_volume_24h", 0.0) or 0.0),
+                min_quote_volume_24h=threshold,
                 quote_volumes_24h=volumes,
                 liquidity_rejections=liquidity_rejections,
+                min_quote_volume_retain_24h=retain,
+                previous_symbols=previous_symbols,
+                hysteresis=hysteresis,
+            )
+            hysteresis.update(
+                {
+                    "min_quote_volume_24h": threshold,
+                    "min_quote_volume_retain_24h": retain,
+                    "band_active": bool(threshold > 0.0 and 0.0 < retain < threshold),
+                    "previous_manifest": previous_meta,
+                    "previous_pool_size": len(previous_symbols or ()),
+                    "applied": bool(hysteresis.get("retained_by_band") or hysteresis.get("dropped")),
+                }
             )
             if symbols:
                 return symbols, {
@@ -3229,6 +3360,7 @@ def resolve_runtime_symbols(args: argparse.Namespace, config) -> tuple[list[str]
                     "error": None,
                     "assets": assets,
                     "liquidity_filter": liquidity_report,
+                    "universe_hysteresis": hysteresis,
                 }
         except Exception as exc:
             fallback_symbols = resolve_symbols(None, config.dry_run_symbols)
@@ -3246,6 +3378,7 @@ def resolve_runtime_symbols(args: argparse.Namespace, config) -> tuple[list[str]
                     "status": "not_applicable",
                     "filtered": liquidity_rejections,
                 },
+                "universe_hysteresis": dict(hysteresis, status="fallback_not_applied"),
             }
     symbols = resolve_symbols(None, config.dry_run_symbols)
     return symbols, {"source": "configured", "rank_start": None, "rank_end": None, "fallback_used": False, "error": None}
@@ -3289,6 +3422,9 @@ def select_universe_assets(
     min_quote_volume_24h: float = 0.0,
     quote_volumes_24h: Mapping[str, float] | None = None,
     liquidity_rejections: list[dict[str, Any]] | None = None,
+    min_quote_volume_retain_24h: float = 0.0,
+    previous_symbols: Sequence[str] | None = None,
+    hysteresis: dict[str, Any] | None = None,
 ) -> tuple[list[str], list[dict[str, Any]]]:
     """从 CoinGecko markets + Binance 可交易表里挑标的（纯函数，不联网，便于测试）。
 
@@ -3298,6 +3434,14 @@ def select_universe_assets(
     ``quote_volumes_24h`` 时，成交额低于门槛的标的被剔除，明细追加到
     ``liquidity_rejections``（形如 ``{"symbol", "quote_volume_24h", "market_cap_rank"}``）。
 
+    **滞回缓冲（F3）**：``previous_symbols`` 是上一轮池成员（来自最近一份 run_manifest
+    的 ``resolved_symbols``）。``0 < min_quote_volume_retain_24h < min_quote_volume_24h``
+    时，池内成员的门槛降到 retain，新候选仍按 min：
+    ``retain <= volume < min`` 的池内成员被**保留**（记入
+    ``hysteresis["retained_by_band"]``），``volume < retain`` 的池内成员被**剔除**
+    （记入 ``hysteresis["dropped"]``）。不给 ``previous_symbols``（首次部署）时
+    全部按 min，行为与改造前逐位一致。
+
     **不补位**（刻意）：门槛拦掉的标的不再从更低的 rank 里找替代品填满 ``target_size``。
     理由：本窗口的 44 笔统计只覆盖现有这 25 个标的，补位会把"从未回测过、也没有
     任何样本"的标的塞进实盘。宁可池子变小（实测 25 → 18），也不引入未验证标的。
@@ -3306,6 +3450,12 @@ def select_universe_assets(
     本函数与改造前**逐位一致**。
     """
     threshold = float(min_quote_volume_24h or 0.0)
+    retain = float(min_quote_volume_retain_24h or 0.0)
+    # 宽限带只在 retain 落在 (0, threshold) 内才成立；否则池内成员与新候选同门槛。
+    band_active = 0.0 < retain < threshold
+    previous = {str(symbol).strip().upper() for symbol in (previous_symbols or ()) if str(symbol).strip()}
+    retained_by_band: list[str] = []
+    dropped: list[str] = []
     volumes = quote_volumes_24h or {}
     filtering = threshold > 0.0 and bool(volumes)
     symbols: list[str] = []
@@ -3323,19 +3473,30 @@ def select_universe_assets(
         if symbol is None:
             continue
         candidates += 1
-        if not is_liquid_enough(symbol, volumes if filtering else None, threshold):
+        is_member = band_active and symbol in previous
+        symbol_threshold = retain if is_member else threshold
+        if not is_liquid_enough(symbol, volumes if filtering else None, symbol_threshold):
+            volume = float(volumes[symbol])
+            if is_member:
+                # 池内成员掉出宽限带：这是"上一轮在池里、这一轮被摘掉"，必须留痕。
+                dropped.append(symbol)
             if liquidity_rejections is not None:
                 liquidity_rejections.append(
                     {
                         "symbol": symbol,
-                        "quote_volume_24h": float(volumes[symbol]),
+                        "quote_volume_24h": volume,
                         "market_cap_rank": rank,
                         "base_asset": base,
-                        "min_quote_volume_24h": threshold,
+                        "min_quote_volume_24h": symbol_threshold,
+                        "previous_member": is_member,
                     }
                 )
         else:
             symbols.append(symbol)
+            # 只在成交额表里真有这个标的时候才判"宽限带保留"：表里缺席是 fail-open
+            # 放行（见 is_liquid_enough），没有证据就不能记成"被宽限带救下"。
+            if is_member and symbol in volumes and float(volumes[symbol]) < threshold:
+                retained_by_band.append(symbol)
             record = {"market_cap_rank": rank, "id": coin_id, "base_asset": base, "symbol": symbol}
             if filtering and symbol in volumes:
                 # 只有真正开了门槛才写这个键：默认路径的 assets 结构必须逐位不变。
@@ -3343,6 +3504,9 @@ def select_universe_assets(
             assets.append(record)
         if target_size > 0 and candidates >= target_size:
             break
+    if hysteresis is not None:
+        hysteresis["retained_by_band"] = retained_by_band
+        hysteresis["dropped"] = dropped
     return symbols, assets
 
 
@@ -3376,6 +3540,9 @@ def resolve_market_cap_rank_symbols(
     min_quote_volume_24h: float = 0.0,
     quote_volumes_24h: Mapping[str, float] | None = None,
     liquidity_rejections: list[dict[str, Any]] | None = None,
+    min_quote_volume_retain_24h: float = 0.0,
+    previous_symbols: Sequence[str] | None = None,
+    hysteresis: dict[str, Any] | None = None,
 ) -> tuple[list[str], list[dict[str, Any]]]:
     """按市值排名取可交易的 USDT 永续标的。
 
@@ -3417,6 +3584,9 @@ def resolve_market_cap_rank_symbols(
         min_quote_volume_24h=min_quote_volume_24h,
         quote_volumes_24h=quote_volumes_24h,
         liquidity_rejections=liquidity_rejections,
+        min_quote_volume_retain_24h=min_quote_volume_retain_24h,
+        previous_symbols=previous_symbols,
+        hysteresis=hysteresis,
     )
 
 
@@ -4251,7 +4421,37 @@ def render_liquidity_filter_log(symbol_meta: Mapping[str, Any]) -> list[str]:
             for item in filtered
         ]
         lines.append(f"universe_filtered_by_liquidity: {json.dumps(payload, ensure_ascii=False)}")
+    lines.extend(render_universe_hysteresis_log(symbol_meta))
     return lines
+
+
+def render_universe_hysteresis_log(symbol_meta: Mapping[str, Any]) -> list[str]:
+    """F3 滞回缓冲的启动日志行：**保留与剔除都必须留痕**。
+
+    - ``universe_hysteresis_context``：上一轮池来自哪份 manifest、两个门槛是多少；
+    - ``universe_hysteresis``：结构化 ``{"retained_by_band": [...], "dropped": [...]}``。
+
+    没有读上一份 manifest（首次部署）或池内成员全部在门槛以上/以下时，这两行仍会写
+    （``retained_by_band=[]``），因为"这次没有宽限对象"本身也是需要能回答的问题。
+    滞回带未启用（门槛关闭 / retain 不在 (0, min) 内）时返回空列表，与改造前逐位一致。
+    """
+    hysteresis = symbol_meta.get("universe_hysteresis")
+    if not isinstance(hysteresis, Mapping) or not hysteresis.get("band_active"):
+        return []
+    previous = hysteresis.get("previous_manifest")
+    previous_path = previous.get("path") if isinstance(previous, Mapping) else None
+    previous_status = previous.get("status") if isinstance(previous, Mapping) else None
+    retained = [str(symbol) for symbol in (hysteresis.get("retained_by_band") or [])]
+    dropped = [str(symbol) for symbol in (hysteresis.get("dropped") or [])]
+    return [
+        "universe_hysteresis_context: "
+        f"min_quote_volume_24h={float(hysteresis.get('min_quote_volume_24h') or 0.0):.0f} "
+        f"min_quote_volume_retain_24h={float(hysteresis.get('min_quote_volume_retain_24h') or 0.0):.0f} "
+        f"previous_manifest={previous_path or 'NONE'} previous_manifest_status={previous_status} "
+        f"previous_pool_size={int(hysteresis.get('previous_pool_size') or 0)} "
+        f"retained_by_band={len(retained)} dropped={len(dropped)}",
+        f"universe_hysteresis: {json.dumps({'retained_by_band': retained, 'dropped': dropped}, ensure_ascii=False)}",
+    ]
 
 
 def render_startup_log(

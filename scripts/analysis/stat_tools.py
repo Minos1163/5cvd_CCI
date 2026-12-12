@@ -24,7 +24,7 @@ from __future__ import annotations
 import math
 import random
 from statistics import mean
-from typing import Iterable, Sequence
+from typing import Any, Iterable, Mapping, Sequence
 
 
 # ---------------------------------------------------------------- 秩与相关
@@ -286,6 +286,141 @@ def permutation_test(
     return (1.0 + hits) / (n_perm + 1.0)
 
 
+# ---------------------------------------------------------------- 成本闭合闸门（F1）
+
+#: 残差容差。1e-4 USDT 远小于任何一笔交易的成本（单笔往返 ≈1.57 USDT），
+#: 只用来吸收浮点加法的末位误差，不会掩盖"少扣一半成本"这类错误（那会是 30+ USDT）。
+COST_CLOSURE_TOL = 1e-4
+
+
+class CostClosureError(AssertionError):
+    """成本不闭合。`code` 给下游脚本一个稳定的判据字符串，不用去解析消息文本。"""
+
+    code = "COST_NOT_CLOSED"
+
+
+class MissingEntryCost(CostClosureError):
+    """行里没有 `entry_cost`。
+
+    **这一类必须单独成异常，不能按 0 处理**：2026-12-05 窗口报告把双边成本算成
+    35.65（只加了 fee+slippage），真实值是 71.29（entry_cost ≈ 35.64 被漏掉）——
+    `entry_cost` 缺失时静默按 0，正是那个错的口子。按 0 处理会让残差恰好等于
+    漏掉的建仓成本，从而"闭合"，闸门形同虚设。
+    """
+
+    code = "MISSING_ENTRY_COST"
+
+
+#: 生产账本里只有这两类事件带 `net_pnl_full`/`gross_pnl`（PAPER_OPEN 不写 entry_cost）。
+COST_CLOSURE_EVENTS = frozenset({"PAPER_CLOSE", "PAPER_REDUCE"})
+
+
+def _require_number(row: Mapping[str, Any], key: str, *, index: int) -> float:
+    if key not in row or row[key] is None:
+        raise CostClosureError(f"{CostClosureError.code}: 第 {index} 行缺字段 {key}（position_id={row.get('position_id')!r}）")
+    try:
+        return float(row[key])
+    except (TypeError, ValueError) as exc:
+        raise CostClosureError(
+            f"{CostClosureError.code}: 第 {index} 行 {key}={row[key]!r} 不是数字（position_id={row.get('position_id')!r}）"
+        ) from exc
+
+
+def assert_cost_closed(
+    rows: Iterable[Mapping[str, Any]],
+    *,
+    tol: float = COST_CLOSURE_TOL,
+) -> dict:
+    """F1 成本闭合闸门：逐行断言 ``gross_pnl − (entry_cost+fee+slippage) − net_pnl_full ≈ 0``。
+
+    为什么要有它：分维度归因表里的"成本"列如果少了 `entry_cost`，结论会**静默**偏
+    乐观一半。2026-12-05 那份 11-29 窗口报告就写成了 35.65（真实 71.29），而所有下游
+    汇总都只是把这些字段相加——没有任何一处会自己发现少加了一项。这个函数把那句
+    "相加应该闭合"变成可执行的断言，不闭合就拒绝出报告。
+
+    参数
+    ----
+    rows:
+        账本事件行（`paper_trades.jsonl` 的 `PAPER_CLOSE` / `PAPER_REDUCE` 行）。
+        传入 `PAPER_OPEN` 行会因缺 `entry_cost`/`net_pnl_full` 抛
+        `MISSING_ENTRY_COST` / `COST_NOT_CLOSED`——这是刻意的：闸门只认平仓行。
+        `event` 字段存在且不在 `COST_CLOSURE_EVENTS` 里时抛 `COST_NOT_CLOSED`。
+    tol:
+        残差绝对值上限（USDT）。
+
+    返回
+    ----
+    ``{"n_rows", "n_positions", "gross", "entry_cost", "fee", "slippage",
+    "cost_two_sided", "net", "residual", "max_abs_row_residual", "tol"}``
+    其中 ``residual = gross - cost_two_sided - net``，``cost_two_sided`` 是三项之和。
+
+    异常
+    ----
+    - `MissingEntryCost`（`code="MISSING_ENTRY_COST"`）：缺 `entry_cost` 字段或为 None；
+    - `CostClosureError`（`code="COST_NOT_CLOSED"`）：残差超容差 / 缺其他字段 / 非数字 / 非平仓行。
+    """
+    gross_total = 0.0
+    entry_total = 0.0
+    fee_total = 0.0
+    slippage_total = 0.0
+    net_total = 0.0
+    max_abs_row_residual = 0.0
+    n_rows = 0
+    positions: set[str] = set()
+
+    for index, row in enumerate(rows):
+        event = row.get("event")
+        if event is not None and str(event) not in COST_CLOSURE_EVENTS:
+            raise CostClosureError(
+                f"{CostClosureError.code}: 第 {index} 行 event={event!r} 不是平仓/减仓行"
+                f"（position_id={row.get('position_id')!r}）"
+            )
+        # entry_cost 单独判：缺失时绝不能落进下面的 `or 0` 路径。
+        if "entry_cost" not in row or row["entry_cost"] is None:
+            raise MissingEntryCost(
+                f"{MissingEntryCost.code}: 第 {index} 行缺 entry_cost（position_id={row.get('position_id')!r}）。"
+                "建仓成本不允许按 0 处理——上期成本 35.65 vs 71.29 就是这个口子。"
+            )
+        entry_cost = _require_number(row, "entry_cost", index=index)
+        fee = _require_number(row, "fee", index=index)
+        slippage = _require_number(row, "slippage", index=index)
+        gross = _require_number(row, "gross_pnl", index=index)
+        net = _require_number(row, "net_pnl_full", index=index)
+
+        residual = gross - (entry_cost + fee + slippage) - net
+        if abs(residual) > tol:
+            raise CostClosureError(
+                f"{CostClosureError.code}: 第 {index} 行残差 {residual:.10f} 超容差 {tol}"
+                f"（position_id={row.get('position_id')!r} event={event!r} "
+                f"gross={gross} entry_cost={entry_cost} fee={fee} slippage={slippage} net={net}）"
+            )
+        max_abs_row_residual = max(max_abs_row_residual, abs(residual))
+        gross_total += gross
+        entry_total += entry_cost
+        fee_total += fee
+        slippage_total += slippage
+        net_total += net
+        n_rows += 1
+        pid = row.get("position_id")
+        if pid is not None:
+            positions.add(str(pid))
+
+    cost_two_sided = entry_total + fee_total + slippage_total
+    return {
+        "n_rows": n_rows,
+        "n_positions": len(positions),
+        "gross": gross_total,
+        "entry_cost": entry_total,
+        "fee": fee_total,
+        "slippage": slippage_total,
+        "cost_two_sided": cost_two_sided,
+        "net": net_total,
+        "residual": gross_total - cost_two_sided - net_total,
+        "max_abs_row_residual": max_abs_row_residual,
+        "tol": tol,
+    }
+
+
 # ---------------------------------------------------------------- 对齐守卫
 
 
@@ -308,3 +443,162 @@ def assert_alignment(entry_time: int | None, kline_ts: int | None, tol: int = 0)
             f"相差 {delta} 秒（容差 {tol}）。常见原因：用了 decisions.timestamp（周期处理时刻，"
             f"通常比 K 线晚 10 秒）而不是 decisions.kline.timestamp。"
         )
+
+
+# ---------------------------------------------------------------- F1 可运行入口
+
+#: 12-05 窗口起点 = 2026-12-05 12:45:38 UTC（进程 process_start 实跑时刻）。
+WINDOW_12_05_START_TS = 1796474738
+#: 11-29 窗口起点 = 2026-11-29 07:26:44 UTC。
+WINDOW_11_29_START_TS = 1795937204
+
+
+def ledger_legs_from_logs(log_dirs: Sequence[str]) -> tuple[list[dict[str, Any]], dict[str, int]]:
+    """读若干日志目录下的 `paper_trades.jsonl`，去重后只留平仓/减仓行。
+
+    去重键沿用 `restart_attribution_*` 系列脚本的口径
+    ``(position_id, event, recorded_at, fraction, reason)``：同一行会被日志轮转复制到
+    多个目录，不去重会重复计成本。
+
+    返回 ``(legs, stats)``；`stats` 里带读入行数/去重命中数/缺 position_id 的行数，
+    用来判断"这份账本是否完整到可以做闭合校验"。
+    """
+    import json as _json
+    import os as _os
+
+    seen: set[tuple] = set()
+    legs: list[dict[str, Any]] = []
+    stats = {"files": 0, "rows": 0, "duplicates": 0, "missing_position_id": 0}
+    for directory in log_dirs:
+        path = _os.path.join(directory, "paper_trades.jsonl")
+        if not _os.path.exists(path):
+            continue
+        stats["files"] += 1
+        with open(path, encoding="utf-8", errors="ignore") as handle:
+            for line in handle:
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    row = _json.loads(line)
+                except Exception:
+                    continue
+                stats["rows"] += 1
+                event = str(row.get("event") or "")
+                key = (row.get("position_id"), event, row.get("recorded_at"), row.get("fraction"), row.get("reason"))
+                if key in seen:
+                    stats["duplicates"] += 1
+                    continue
+                seen.add(key)
+                if not row.get("position_id"):
+                    stats["missing_position_id"] += 1
+                    continue
+                if event in COST_CLOSURE_EVENTS:
+                    legs.append(row)
+    return legs, stats
+
+
+def select_window_legs(
+    legs: Iterable[Mapping[str, Any]],
+    *,
+    entry_start_ts: int,
+    entry_end_ts: int | None = None,
+) -> list[Mapping[str, Any]]:
+    """按**持仓 entry_time** 切窗口（不是按平仓时间，也不是按事件时间）。
+
+    为什么按入场时间：一笔 12-04 开的仓可能在 12-05 平掉，按平仓时间切会让两个窗口
+    互相偷单，成本归属也跟着错位。`restart_attribution_*` 系列一直用入场时间。
+
+    **只保留已平仓持仓**（有 `PAPER_CLOSE` 行）：窗口末尾仍开着的仓位只有部分减仓行，
+    把它们的 TP 收益算进来会让"窗口内已实现盈亏"多出一截（实测 12-05 窗口会多算
+    +7.36 USDT / 1 笔），与归因报告的口径对不上。
+    """
+    materialized = list(legs)
+    entry_time_by_position: dict[str, int] = {}
+    closed_positions: set[str] = set()
+    for leg in materialized:
+        pid = str(leg.get("position_id") or "")
+        ts = leg.get("entry_time")
+        if pid and ts is not None:
+            entry_time_by_position.setdefault(pid, int(ts))
+        if pid and str(leg.get("event") or "") == "PAPER_CLOSE":
+            closed_positions.add(pid)
+    picked = []
+    for leg in materialized:
+        pid = str(leg.get("position_id") or "")
+        if pid not in closed_positions:
+            continue
+        entry_time = entry_time_by_position.get(pid)
+        if entry_time is None:
+            continue
+        if entry_time < entry_start_ts:
+            continue
+        if entry_end_ts is not None and entry_time >= entry_end_ts:
+            continue
+        picked.append(leg)
+    return picked
+
+
+def cost_closure_windows(root: str = ".") -> dict[str, dict[str, Any]]:
+    """对 11-29 与 12-05 两个窗口各跑一遍闭合闸门，返回每窗口的汇总。
+
+    目录口径与 `scripts/analysis/restart_attribution_20261205.py` / `_20261212.py` 对齐：
+    11-29 窗口取 `2026-11-28` 起的日志目录，12-05 窗口取 `2026-12-05` 起的目录；
+    两个窗口用入场时间切成互不重叠的两段。
+    """
+    import glob as _glob
+    import os as _os
+
+    dirs = [
+        d
+        for d in sorted(_glob.glob(_os.path.join(root, "logs", "2026-11", "2026-11-*")))
+        if _os.path.basename(d) >= "2026-11-28"
+    ] + sorted(_glob.glob(_os.path.join(root, "logs", "2026-12", "2026-12-*")))
+    legs, stats = ledger_legs_from_logs(dirs)
+    windows = {
+        "11-29": select_window_legs(
+            legs, entry_start_ts=WINDOW_11_29_START_TS, entry_end_ts=WINDOW_12_05_START_TS
+        ),
+        "12-05": select_window_legs(legs, entry_start_ts=WINDOW_12_05_START_TS),
+    }
+    report: dict[str, dict[str, Any]] = {"_ledger": stats}
+    for name, rows in windows.items():
+        report[name] = assert_cost_closed(rows)
+    return report
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    """``python scripts/analysis/stat_tools.py --cost-closure``：打印两个窗口的残差。"""
+    import argparse
+    import json as _json
+
+    parser = argparse.ArgumentParser(description="离线统计工具（当前只有 F1 成本闭合入口）")
+    parser.add_argument(
+        "--cost-closure",
+        action="store_true",
+        help="对 11-29 与 12-05 两个窗口各跑一遍 assert_cost_closed 并打印残差",
+    )
+    parser.add_argument("--root", default=".", help="仓库根目录（默认当前目录）")
+    args = parser.parse_args(argv)
+    if not args.cost_closure:
+        parser.print_help()
+        return 2
+    report = cost_closure_windows(args.root)
+    ledger = report.pop("_ledger")
+    print(f"ledger: files={ledger['files']} rows={ledger['rows']} duplicates={ledger['duplicates']} "
+          f"missing_position_id={ledger['missing_position_id']}")
+    for name in ("11-29", "12-05"):
+        row = report[name]
+        print(
+            f"[{name}] positions={row['n_positions']} legs={row['n_rows']} "
+            f"gross={row['gross']:.4f} cost_two_sided={row['cost_two_sided']:.4f} "
+            f"(entry_cost={row['entry_cost']:.4f} fee={row['fee']:.4f} slippage={row['slippage']:.4f}) "
+            f"net={row['net']:.4f} residual={row['residual']:.10f} "
+            f"max_abs_row_residual={row['max_abs_row_residual']:.3e}"
+        )
+    print(_json.dumps(report, ensure_ascii=False, sort_keys=True))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

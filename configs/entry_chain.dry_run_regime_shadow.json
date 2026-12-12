@@ -53,6 +53,7 @@
   "dry_run_rank_end": 60,
   "dry_run_universe_size": 25,
   "min_quote_volume_24h": 50000000.0,
+  "min_quote_volume_retain_24h": 35000000.0,
   "same_bar_same_side_limit": 1,
   "dry_run_warmup_15m_bars": 240,
   "dry_run_symbols": [

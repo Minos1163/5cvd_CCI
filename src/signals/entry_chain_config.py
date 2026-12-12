@@ -351,6 +351,26 @@ class EntryChainConfig:
     # 若默认开启会被悄悄改掉行为、让历史对比失效。生产配置
     # （`regime_shadow.json`）显式写 `50000000.0`，效果与默认开启相同。
     min_quote_volume_24h: float = 0.0
+    # 池内滞回缓冲（2026-12-12 外部评审 F3，**改行为**，有直接证据）。
+    #
+    # 语义（与 `min_quote_volume_24h` 配合，构成"双阈值 + 池内优先"）：
+    # - 已在上一轮池内（从最近一份 `run_manifest` 的 `resolved_symbols` 读）：
+    #   成交额 >= 本字段 → **保留**；< 本字段 → 剔除；
+    # - 新候选（不在上一轮池内）：仍按 `min_quote_volume_24h`（生产 50M）。
+    # 因此正常关系是 `0 < min_quote_volume_retain_24h <= min_quote_volume_24h`
+    # （宽限带 = [retain, min)）。本字段 <= 0 或 >= min 时等价于"没有宽限带"。
+    #
+    # 为什么需要它（12-05 窗口实测，不是理论担忧）：BCHUSDT 窗口内 4 笔 +27.19，
+    # 是整个窗口净额第一；它的 24h 成交额中位 72M、12-05 采样 127M，但 12-10 22:00:27
+    # 那**一次**采样掉到 44.7M，于是被 50M 门槛永久剔除（池 24 → 17）。
+    # 逐日成交额普遍腰斩的市场里，"一次采样低于门槛就永久出局"是抽取时点的运气，
+    # 不是流动性判断。
+    #
+    # dataclass 默认给 35M（而不是 0）的理由与 `min_quote_volume_24h` 默认 0 的理由不同：
+    # 这不是"一个新门槛"，而是**已生效门槛的宽限带**。它只在 `min_quote_volume_24h > 0`
+    # 且能读到上一份 manifest 时才起作用；两者都不满足时行为与改造前逐位一致
+    # （见 `scripts/run_live_dry_run.select_universe_assets` 的 docstring）。
+    min_quote_volume_retain_24h: float = 35_000_000.0
     # 同刻同向互斥（2026-12-05 外部建议 F2，实测口径见 tests 与 docs/plans）。
     #
     # 语义：**同一根 15m K 线内、同一方向**最多放行 N 笔新开仓（按 `score` 取最高的 N 笔）；
