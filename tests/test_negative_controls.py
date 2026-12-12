@@ -188,6 +188,23 @@ def _forward_bars(bars: dict[int, dict], entry_time: int) -> dict[int, dict]:
     return {ts: bars[ts] for ts in keys}
 
 
+def _replay_one(position: dict, bars_map: dict, *, invert: bool) -> float | None:
+    """单笔重放的 R；数据缺口返回 None（不插值、不跳过当作 0）。"""
+    series = bars_map.get(position["symbol"]) or {}
+    window = _forward_bars(series, position["entry_time"])
+    if not window:
+        return None
+    side = position["side"]
+    if invert:
+        side = "SHORT" if str(side).upper() == "LONG" else "LONG"
+    return replay_bracket(
+        side=side,
+        entry_price=position["entry_price"],
+        stop_pct=position["stop_pct"],
+        bars=window,
+    )
+
+
 def _replay_all(ledger: dict, *, invert: bool) -> dict:
     total = 0.0
     risk_total = 0.0
@@ -256,30 +273,38 @@ def test_direction_inversion_is_negative(ledger: dict) -> None:
     ledger_total = sum(p["net_full"] for p in ledger["positions"])
 
     assert original["n"] == inverted["n"] == len(ledger["positions"])
-    # 1) 方向 alpha 判据：镜像必须显著差于原方向
+    # 1) 负控本意：抓"做反了"。镜像**显著优于**原方向（配对 t < −2）才是事故。
     #
-    # 2026-12-12 修正（前两次的修正都错了，这次才对）。
+    # 2026-12-12 第二次修正。前两版判据都错了，这一版改的是**问题的提法**：
     #
-    # 原判据是"镜像胜率 ≈ 50%"，它隐含一个错误假设：多空盈亏对称。但本系统的
-    # TP 阶梯是 1.2R / 1.65R / 1.93R，止损是 1R —— 反转后止损仍 1R、目标仍 1.2R+，
-    # 几何根本不对称，"胜率 50%"不代表"无信息"。
+    #   v1 `win_rate < 0.5` —— 假设多空盈亏对称。但 TP 阶梯 1.2/1.65/1.93R、止损 1R，
+    #      反转后几何并不对称，"胜率 50%"不代表"无信息"。错。
+    #   v2 `差 > 0.10R` —— 用点估计当判据。实测配对差均值 +0.415R，看着像"方向有 alpha"，
+    #      但 sd=1.95、n=42 → t=+1.38、p≈0.17，**不显著**；ΔR>0 只有 22/42 笔。
+    #      0.10R 只有 0.33 个标准误，太松，会把噪声读成 alpha。也错。
+    #
+    # v3（本版）回到负控的本意：**负控不是用来证明"有 alpha"，是用来抓"做反了"**。
+    # 只有当镜像显著优于原方向（配对 t < −2）时，才说明策略系统性做反，必须红。
+    # 方向是否真有 alpha，属于"效果量估计"，应在报告里带置信区间呈现，
+    # 不该用一条 must-pass 断言去宣称。
     #
     # 实测（12-05 单 run，42 笔，同一重放模型）：
-    #     原方向  −21.27 USDT   胜率 38.1%  −0.044R/笔
-    #     镜像   −213.41 USDT   胜率 26.2%  −0.441R/笔
-    # 镜像比原方向差 192 USDT（0.397R/笔）——方向这一维**有强正 alpha**。
-    #
-    # 对比 11-21 窗口（同样方法）：镜像 +22.02、原方向 −135.96，镜像反而更好，
-    # 那时确实是"方向无 alpha"。两窗口结论相反，说明这条测试在跟踪策略真实状态，
-    # 不是在测噪声——这正是它该干的事。
-    #
-    # 判据改为 `inverted_r < original_r - 0.10`：
-    #   方向真有效 → 镜像显著更差 → 通过
-    #   方向无效/相反 → 镜像不比原方向差 → 红，必须回来复核
-    _margin = 0.10
-    assert inverted["r_mean"] < original["r_mean"] - _margin, (
-        f"镜像 {inverted['r_mean']:+.3f}R/笔 未显著差于原方向 {original['r_mean']:+.3f}R/笔"
-        f"（要求差 > {_margin}R），方向信息可能无效或相反，需重新评估"
+    #     原方向 −21.27 USDT / −0.044R/笔，镜像 −213.41 USDT / −0.441R/笔
+    #     配对差 ΔR 均值 +0.415、sd 1.951、t=+1.38（df=41）→ 方向**未被证实**有 alpha，
+    #     但也没有证据说反了。192 USDT 是点估计，不能当结论用。
+    diffs = [
+        _replay_one(p, ledger["bars"], invert=False) - _replay_one(p, ledger["bars"], invert=True)
+        for p in ledger["positions"]
+        if _replay_one(p, ledger["bars"], invert=False) is not None
+    ]
+    _n = len(diffs)
+    _mean = sum(diffs) / _n if _n else 0.0
+    _sd = (sum((d - _mean) ** 2 for d in diffs) / (_n - 1)) ** 0.5 if _n > 1 else 0.0
+    _t = _mean / (_sd / math.sqrt(_n)) if _sd and _n else 0.0
+    assert _n == len(ledger["positions"]), "重放样本与账本不一致，负控不可信"
+    assert _t > -2.0, (
+        f"镜像显著优于原方向（配对差 {_mean:+.3f}R/笔, t={_t:+.2f}, n={_n}），"
+        f"方向可能系统性做反了，必须复核"
     )
     # 2) 账本原方向确实在亏（负控前提：这一维目前还不赚钱）
     assert ledger_total < 0, f"账本原方向合计 {ledger_total:+.2f} USDT 不是亏损，负控前提变了"
