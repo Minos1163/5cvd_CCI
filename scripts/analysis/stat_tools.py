@@ -286,6 +286,79 @@ def permutation_test(
     return (1.0 + hits) / (n_perm + 1.0)
 
 
+def cluster_permutation_spearman(
+    x: Sequence[float],
+    y: Sequence[float],
+    block_ids: Sequence[str],
+    *,
+    n_perm: int = 4000,
+    seed: int = 42,
+) -> dict:
+    """**簇级**置换的 Spearman 双侧 p 值（主口径；逐笔 `permutation_test` 只作参考）。
+
+    做法：把 y 按 `symbol|utc_day` 分块，每次重排时**整块**把某块的 y 值搬到另一块
+    的位置（块大小保持不变）。这样同一标的同一天的持仓在零假设下仍绑在一起，
+    不会像逐笔 shuffle 那样把簇内相关性打散、把 p 值算小（任务书 §8.1 / §13.4
+    NC-STAT-09）。
+    """
+    obs, _ = spearman(x, y)
+    if math.isnan(obs) or n_perm <= 0:
+        return {"n": len(x), "n_blocks": 0, "rho": obs, "p_cluster_perm": float("nan"),
+                "method": "cluster_block_shuffle_v1"}
+    blocks: dict[str, list[int]] = {}
+    for idx, bid in enumerate(block_ids):
+        blocks.setdefault(str(bid), []).append(idx)
+    keys = sorted(blocks)
+    if len(keys) < 2:
+        return {"n": len(x), "n_blocks": len(keys), "rho": obs, "p_cluster_perm": float("nan"),
+                "method": "cluster_block_shuffle_v1"}
+    rng = random.Random(seed)
+    hits = 0
+    y_list = list(y)
+    for _ in range(n_perm):
+        order = keys[:]
+        rng.shuffle(order)
+        perm_y = [0.0] * len(y_list)
+        for src_key, dst_key in zip(keys, order):
+            src = blocks[src_key]
+            dst = blocks[dst_key]
+            for s_idx, d_idx in zip(src, dst):
+                perm_y[d_idx] = y_list[s_idx]
+        rho, _p = spearman(list(x), perm_y)
+        if not math.isnan(rho) and abs(rho) >= abs(obs):
+            hits += 1
+    return {
+        "n": len(x),
+        "n_blocks": len(keys),
+        "rho": obs,
+        "p_cluster_perm": (1.0 + hits) / (n_perm + 1.0),
+        "n_perm": n_perm,
+        "seed": seed,
+        "method": "cluster_block_shuffle_v1",
+    }
+
+
+def effective_sample_size(cluster_sizes: Sequence[int]) -> float:
+    """Kish 有效样本量 n_eff = (Σn_i)² / Σn_i²。
+
+    43 笔分布在 31 个 `symbol|utc_day` 块里时 n_eff < 43：块越大，独立信息越少。
+    """
+    total = sum(int(n) for n in cluster_sizes)
+    denom = sum(int(n) ** 2 for n in cluster_sizes)
+    return 0.0 if denom <= 0 else (total * total) / denom
+
+
+def mde_two_sided(sd: float, n_eff: float, *, alpha: float = 0.05, power: float = 0.8) -> float | None:
+    """双侧检验的最小可检测效应（均值尺度）：(z_{1-α/2}+z_{power})·sd/√n_eff。"""
+    if sd is None or n_eff is None or sd <= 0 or n_eff <= 0:
+        return None
+    from statistics import NormalDist
+
+    z_alpha = NormalDist().inv_cdf(1.0 - alpha / 2.0)
+    z_power = NormalDist().inv_cdf(power)
+    return (z_alpha + z_power) * float(sd) / math.sqrt(float(n_eff))
+
+
 # ---------------------------------------------------------------- 成本闭合闸门（F1）
 
 #: 残差容差。1e-4 USDT 远小于任何一笔交易的成本（单笔往返 ≈1.57 USDT），
@@ -451,6 +524,9 @@ def assert_alignment(entry_time: int | None, kline_ts: int | None, tol: int = 0)
 WINDOW_12_05_START_TS = 1796474738
 #: 11-29 窗口起点 = 2026-11-29 07:26:44 UTC。
 WINDOW_11_29_START_TS = 1795937204
+#: 12-12 窗口起点 = 2026-12-12 11:03:22 UTC（process_start 实跑）。
+#: 12-05 窗口必须以此为**上界**，否则随日志增长会把 12-12 之后的持仓吞进 12-05 窗口。
+WINDOW_12_12_START_TS = 1797073402
 
 
 def ledger_legs_from_logs(log_dirs: Sequence[str]) -> tuple[list[dict[str, Any]], dict[str, int]]:
@@ -559,7 +635,9 @@ def cost_closure_windows(root: str = ".") -> dict[str, dict[str, Any]]:
         "11-29": select_window_legs(
             legs, entry_start_ts=WINDOW_11_29_START_TS, entry_end_ts=WINDOW_12_05_START_TS
         ),
-        "12-05": select_window_legs(legs, entry_start_ts=WINDOW_12_05_START_TS),
+        "12-05": select_window_legs(
+            legs, entry_start_ts=WINDOW_12_05_START_TS, entry_end_ts=WINDOW_12_12_START_TS
+        ),
     }
     report: dict[str, dict[str, Any]] = {"_ledger": stats}
     for name, rows in windows.items():

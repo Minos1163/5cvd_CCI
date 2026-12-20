@@ -1,0 +1,765 @@
+{
+ "collected_at": "2026-12-20T15:10:01Z",
+ "deps": {
+  "pytest_ini_sha256": "9967856c61c01559966a75195f5a4e9db078be8e2304e136ff389cde14833b70",
+  "requirements_sha256": "ab34e17bffa8ee6e982f097b1ab139733e249f4fd1b7c6ca65d1aeb10e99482d"
+ },
+ "git": {
+  "branch": "20261212",
+  "commit": "59576e4fd9e13fd0b1dd5903fccbce2e9a7ea482",
+  "dirty": true,
+  "dirty_files": [
+   "M scripts/analysis/cost_headroom.py",
+   " M scripts/analysis/stat_tools.py",
+   " M scripts/run_live_dry_run.py",
+   " M scripts/vps_dry_run_healthcheck.py",
+   " M tests/test_negative_controls.py",
+   "?? \"configs/entry_chain.dry_run - \\345\\211\\257\\346\\234\\254.json\"",
+   "?? configs/trading_config_fund_flow.json",
+   "?? docs/2026-11-21-deep-research-report.md",
+   "?? docs/2026-11-29-deep-research-report.md",
+   "?? \"docs/2026-12-05-gemini\\345\\273\\272\\350\\256\\256.md\"",
+   "?? \"docs/2026-12-05-gemini\\345\\273\\272\\350\\256\\256.txt\"",
+   "?? \"docs/2026-12-12_AI300_12-05\\347\\252\\227\\345\\217\\243\\347\\233\\210\\344\\272\\217\\345\\275\\222\\345\\233\\240\\344\\270\\216\\345\\244\\226\\351\\203\\250\\345\\273\\272\\350\\256\\256\\347\\273\\274\\345\\220\\210.md\"",
+   "?? docs/AI300_strategy_optimization_recommendations_20261212.md",
+   "?? \"docs/AI300_\\347\\255\\226\\347\\225\\245\\344\\274\\230\\345\\214\\226\\344\\270\\216\\351\\227\\255\\347\\216\\257\\346\\211\\247\\350\\241\\214\\344\\273\\273\\345\\212\\241\\344\\271\\246_20261220.md\"",
+   "?? docs/_facts_brief_20261212.md",
+   "?? docs/analysis/2026-11-21_restart_attribution_and_agent_advice.md",
+   "?? \"docs/analysis/2026-11-29_AI300_11-22\\347\\252\\227\\345\\217\\243\\347\\233\\210\\344\\272\\217\\345\\275\\222\\345\\233\\240\\344\\270\\216\\345\\244\\226\\351\\203\\250\\345\\273\\272\\350\\256\\256\\347\\273\\274\\345\\220\\210.md\"",
+   "?? \"docs/analysis/2026-12-05_AI300_11-29\\347\\252\\227\\345\\217\\243\\347\\233\\210\\344\\272\\217\\345\\275\\222\\345\\233\\240\\344\\270\\216\\345\\244\\226\\351\\203\\250\\345\\273\\272\\350\\256\\256\\347\\273\\274\\345\\220\\210.md\"",
+   "?? \"docs/analysis/2026-12-12_AI300_12-05\\347\\252\\227\\345\\217\\243\\347\\233\\210\\344\\272\\217\\345\\275\\222\\345\\233\\240\\344\\270\\216\\345\\244\\226\\351\\203\\250\\345\\273\\272\\350\\256\\256\\347\\273\\274\\345\\220\\210.md\"",
+   "?? \"docs/analysis/2026-12-20_AI300_12-12\\347\\252\\227\\345\\217\\243\\347\\233\\210\\344\\272\\217\\345\\275\\222\\345\\233\\240\\344\\270\\216\\345\\244\\226\\351\\203\\250\\345\\273\\272\\350\\256\\256\\347\\273\\274\\345\\220\\210.md\"",
+   "?? docs/analysis/ai300_cost_caliber_v2.md",
+   "?? docs/analysis/ai300_criterion_registry_v1.md",
+   "?? docs/audit/config-wiring-20261205.json",
+   "?? docs/audit/config-wiring-20261205.md",
+   "?? docs/plans/2026-12-05-liquidity-and-concurrency.md",
+   "?? docs/plans/ai300_oos_prereg_v1.json",
+   "?? docs/plans/ai300_oos_prereg_v1.md",
+   "?? scripts/analysis/entry_position_probe_20261205.py",
+   "?? scripts/analysis/ledger_audit_20261117.py",
+   "?? scripts/analysis/ledger_audit_20261119.py",
+   "?? scripts/analysis/opt20261220/",
+   "?? scripts/analysis/research_probe_20261129.py",
+   "?? scripts/analysis/restart_attribution_20261121.py",
+   "?? scripts/analysis/restart_attribution_20261122.py",
+   "?? scripts/analysis/restart_attribution_20261205.py",
+   "?? scripts/analysis/restart_attribution_20261212.py",
+   "?? scripts/analysis/restart_attribution_20261220.py",
+   "?? scripts/analysis/restart_counterfactual_20261205.py",
+   "?? scripts/analysis/restart_counterfactual_20261212.py",
+   "?? scripts/analysis/restart_counterfactual_20261220.py",
+   "?? src/observability/cost_caliber.py",
+   "?? src/observability/criterion_registry.py",
+   "?? tests/test_strategy_optimization_20261220.py"
+  ],
+  "recent_commits": [
+   "59576e4 fix(test): 负控判据 v3——回到\"抓做反\"，不再用点估计宣称 alpha",
+   "739d264 docs: 20261212 实施计划（核实表 + BCH 误杀机制 + 保本 A/B/C 回放结论）",
+   "6021b09 fix(test): 负控改单 run + 方向 alpha 判据；滞回改读近 3 份 manifest 并集",
+   "3e14df0 feat(analysis): 成本闭合闸门 + cost_headroom + 池内滞回带 + 保本 A/B/C 回放",
+   "e7ba65f fix(config): 两个新门槛的默认值改为关闭，只由生产配置显式开启"
+  ]
+ },
+ "input_manifest_hash": "286091ef3f15f770edf7f66c90655eaf278dc56768b9580c25774e3cfc81e7ef",
+ "inputs": [
+  {
+   "exists": true,
+   "lines": 9,
+   "mtime": "2026-12-12T14:30:15Z",
+   "path": "logs/2026-12/2026-12-12/paper_trades.jsonl",
+   "sha256": "601df7acc910d749add9e87f22777b07e1685f415deca974dcdb7ae0919446b0",
+   "size": 11381
+  },
+  {
+   "exists": true,
+   "lines": null,
+   "mtime": "2026-12-12T23:45:15Z",
+   "path": "logs/2026-12/2026-12-12/health.json",
+   "sha256": "c570ab6f5f6c76dfb9314f1287455b78b263938dba81fc57cfeb0adb588bb461",
+   "size": 10319
+  },
+  {
+   "exists": true,
+   "lines": null,
+   "mtime": "2026-12-12T23:45:15Z",
+   "path": "logs/2026-12/2026-12-12/paper_equity.json",
+   "sha256": "e3d96ea25de9eb0a21fb62d96b4bec236b653a80bf2fd827112f3f37c0f0940f",
+   "size": 707
+  },
+  {
+   "exists": true,
+   "lines": null,
+   "mtime": "2026-12-12T23:45:15Z",
+   "path": "logs/2026-12/2026-12-12/summary.json",
+   "sha256": "7062ece5c910d65c20ecd82a47bff8e86fc802c307d05516110df92d2a35397f",
+   "size": 15872
+  },
+  {
+   "exists": true,
+   "lines": 1781,
+   "mtime": "2026-12-12T23:45:15Z",
+   "path": "logs/2026-12/2026-12-12/gate_rejections.jsonl",
+   "sha256": "f7af0a37a6f219aaa0ff7d402e7bf00d413590b3b26be151a83a5b3620a045bb",
+   "size": 513098
+  },
+  {
+   "exists": true,
+   "lines": 1785,
+   "mtime": "2026-12-12T23:45:15Z",
+   "path": "logs/2026-12/2026-12-12/decisions.jsonl",
+   "sha256": "b3a2d33824efdca858e671eaa1e4f5670c8817c3a8f8efa9bf996433aaa5a5bc",
+   "size": 9287472
+  },
+  {
+   "exists": true,
+   "lines": null,
+   "mtime": "2026-12-12T11:03:22Z",
+   "path": "logs/2026-12/2026-12-12/run_manifest-20261212T110322Z-b637ffb2.json",
+   "sha256": "96b0553d3c4e63764eb134338134e08fb5d1d07082273071dcb811abb7eb8c9e",
+   "size": 13529
+  },
+  {
+   "exists": true,
+   "lines": 72,
+   "mtime": "2026-12-12T23:45:15Z",
+   "path": "logs/2026-12/2026-12-12/paper_ab/legacy/paper_trades.jsonl",
+   "sha256": "d9c911464cd28280c2df33dabbefa48acc71ba7e0929ddb5f4589db726b0d7ab",
+   "size": 90202
+  },
+  {
+   "exists": true,
+   "lines": 70,
+   "mtime": "2026-12-12T23:45:15Z",
+   "path": "logs/2026-12/2026-12-12/paper_ab/trend_capture/paper_trades.jsonl",
+   "sha256": "20ecef270371686bb65ab5026ea433981cd8947098285079d15307b79febe0a1",
+   "size": 88448
+  },
+  {
+   "exists": true,
+   "lines": 9,
+   "mtime": "2026-12-13T23:45:15Z",
+   "path": "logs/2026-12/2026-12-13/paper_trades.jsonl",
+   "sha256": "5b5a93510c3bddb28a163e0d0c57920ad35d9fd0c0eb3cd837e025d65716bf9b",
+   "size": 11174
+  },
+  {
+   "exists": true,
+   "lines": null,
+   "mtime": "2026-12-13T23:45:15Z",
+   "path": "logs/2026-12/2026-12-13/health.json",
+   "sha256": "cf6b04abc9320da763a7328777277eed536e1f24c2518e97fb5efcc59cecf389",
+   "size": 10319
+  },
+  {
+   "exists": true,
+   "lines": null,
+   "mtime": "2026-12-13T23:45:15Z",
+   "path": "logs/2026-12/2026-12-13/paper_equity.json",
+   "sha256": "940f76af2e4667efa933e59f06ec3efec7b1d1a600630231294c6f6d5c903fad",
+   "size": 709
+  },
+  {
+   "exists": true,
+   "lines": null,
+   "mtime": "2026-12-13T23:45:15Z",
+   "path": "logs/2026-12/2026-12-13/summary.json",
+   "sha256": "2d4a13d108cbf21c2c781712e82cf711aaef108fc9d77444ee05486f6a64bc31",
+   "size": 17332
+  },
+  {
+   "exists": true,
+   "lines": 1915,
+   "mtime": "2026-12-13T23:45:15Z",
+   "path": "logs/2026-12/2026-12-13/gate_rejections.jsonl",
+   "sha256": "5a3d984ac5c15433c4766f738063be4147d4e611c28a98c938afe9d2a0685bd7",
+   "size": 543369
+  },
+  {
+   "exists": true,
+   "lines": 1920,
+   "mtime": "2026-12-13T23:45:15Z",
+   "path": "logs/2026-12/2026-12-13/decisions.jsonl",
+   "sha256": "2f2810081b03ebeb4107a8ba5f33c04902baa1aa4e1055ddd8291968177502f7",
+   "size": 9991980
+  },
+  {
+   "exists": true,
+   "lines": 45,
+   "mtime": "2026-12-13T23:30:15Z",
+   "path": "logs/2026-12/2026-12-13/paper_ab/legacy/paper_trades.jsonl",
+   "sha256": "f0054e470def49822fd07e9066e06fb5257e200e0b98293900313b88563ff10e",
+   "size": 56343
+  },
+  {
+   "exists": true,
+   "lines": 45,
+   "mtime": "2026-12-13T23:30:15Z",
+   "path": "logs/2026-12/2026-12-13/paper_ab/trend_capture/paper_trades.jsonl",
+   "sha256": "bbb89cabf15a6b6a4cf4d78a864ea4297ed1cbe71d970ee45c47138081a98dc6",
+   "size": 56912
+  },
+  {
+   "exists": true,
+   "lines": 12,
+   "mtime": "2026-12-14T21:15:15Z",
+   "path": "logs/2026-12/2026-12-14/paper_trades.jsonl",
+   "sha256": "fa066f9b61a16efa517e901dbad24ee906edb1c0529f300a28b3ec38635fbc82",
+   "size": 14406
+  },
+  {
+   "exists": true,
+   "lines": null,
+   "mtime": "2026-12-14T23:45:15Z",
+   "path": "logs/2026-12/2026-12-14/health.json",
+   "sha256": "25b0994e0e05bc65033663cfab40a623dc0f5874eb283b597078dd659323fa64",
+   "size": 10319
+  },
+  {
+   "exists": true,
+   "lines": null,
+   "mtime": "2026-12-14T23:45:15Z",
+   "path": "logs/2026-12/2026-12-14/paper_equity.json",
+   "sha256": "2cfb6969e82417186ccd4a808d2f887ed881dd0157124cfcb8518f7c9a03965b",
+   "size": 708
+  },
+  {
+   "exists": true,
+   "lines": null,
+   "mtime": "2026-12-14T23:45:15Z",
+   "path": "logs/2026-12/2026-12-14/summary.json",
+   "sha256": "2e482f0cf5441fb5c2563d61af7926df5ec73b3323ae7b914b9151f44300e866",
+   "size": 18228
+  },
+  {
+   "exists": true,
+   "lines": 1914,
+   "mtime": "2026-12-14T23:45:15Z",
+   "path": "logs/2026-12/2026-12-14/gate_rejections.jsonl",
+   "sha256": "4ff4e5335d642d0acb90c0c272524de8d7d0b006d9094222208286d7cce5cbf8",
+   "size": 529832
+  },
+  {
+   "exists": true,
+   "lines": 1920,
+   "mtime": "2026-12-14T23:45:15Z",
+   "path": "logs/2026-12/2026-12-14/decisions.jsonl",
+   "sha256": "d31ea411a9a26696084791142691d9af900cd2431c8da1fc10a3a001ec9207f4",
+   "size": 10010320
+  },
+  {
+   "exists": true,
+   "lines": 45,
+   "mtime": "2026-12-14T23:30:15Z",
+   "path": "logs/2026-12/2026-12-14/paper_ab/legacy/paper_trades.jsonl",
+   "sha256": "9043985aed594e1337036087f38dbf592110953be0a641d9ed8079f63bbae984",
+   "size": 56209
+  },
+  {
+   "exists": true,
+   "lines": 43,
+   "mtime": "2026-12-14T23:30:15Z",
+   "path": "logs/2026-12/2026-12-14/paper_ab/trend_capture/paper_trades.jsonl",
+   "sha256": "598470452726e8878ac2b4dd13f8c25428bdafd2d1ca38fc9c86093aedc53cf8",
+   "size": 54318
+  },
+  {
+   "exists": true,
+   "lines": 19,
+   "mtime": "2026-12-15T23:30:15Z",
+   "path": "logs/2026-12/2026-12-15/paper_trades.jsonl",
+   "sha256": "3643eec2e6ecdd230270df774604c14959f325daf23a642bcb067fb4b71e854e",
+   "size": 22983
+  },
+  {
+   "exists": true,
+   "lines": null,
+   "mtime": "2026-12-15T23:45:15Z",
+   "path": "logs/2026-12/2026-12-15/health.json",
+   "sha256": "a9461f3934f313b6c88954a45d11780273d611526b460aef258f173862d0393e",
+   "size": 10319
+  },
+  {
+   "exists": true,
+   "lines": null,
+   "mtime": "2026-12-15T23:45:15Z",
+   "path": "logs/2026-12/2026-12-15/paper_equity.json",
+   "sha256": "597962baf0d8da69dad321e60d056835add2f0273390f079b78e25c945648c8a",
+   "size": 707
+  },
+  {
+   "exists": true,
+   "lines": null,
+   "mtime": "2026-12-15T23:45:15Z",
+   "path": "logs/2026-12/2026-12-15/summary.json",
+   "sha256": "bb1964465243d4aaca6655cd3b6701f077d8157ac142397a563db2091f886ca5",
+   "size": 18581
+  },
+  {
+   "exists": true,
+   "lines": 1913,
+   "mtime": "2026-12-15T23:45:15Z",
+   "path": "logs/2026-12/2026-12-15/gate_rejections.jsonl",
+   "sha256": "a6714adc69fca4387581341308b6d85ac74434d18f8a13d5caf1cfc85bda194f",
+   "size": 536432
+  },
+  {
+   "exists": true,
+   "lines": 1920,
+   "mtime": "2026-12-15T23:45:15Z",
+   "path": "logs/2026-12/2026-12-15/decisions.jsonl",
+   "sha256": "a70e10059148391162ebff48ee677b5bd641a32b5fb24aa3de477c82d3df9c5f",
+   "size": 10000683
+  },
+  {
+   "exists": true,
+   "lines": 78,
+   "mtime": "2026-12-15T23:45:15Z",
+   "path": "logs/2026-12/2026-12-15/paper_ab/legacy/paper_trades.jsonl",
+   "sha256": "d2c9ffe0be4186e4c91510694f2aed5f9b2c5ad399d5bf84be2624c5da2c6650",
+   "size": 97019
+  },
+  {
+   "exists": true,
+   "lines": 68,
+   "mtime": "2026-12-15T23:45:15Z",
+   "path": "logs/2026-12/2026-12-15/paper_ab/trend_capture/paper_trades.jsonl",
+   "sha256": "ea514ecc627561674c21c9181b55ea22d91973dc476d3d7fde2ce1a2a98ac9ea",
+   "size": 84766
+  },
+  {
+   "exists": true,
+   "lines": 22,
+   "mtime": "2026-12-16T23:15:16Z",
+   "path": "logs/2026-12/2026-12-16/paper_trades.jsonl",
+   "sha256": "b514807b24f65b4f067f6a225ff7f3a6e404d7a8d1149ef5a2cf8cd3c7aa3273",
+   "size": 26127
+  },
+  {
+   "exists": true,
+   "lines": null,
+   "mtime": "2026-12-16T23:45:16Z",
+   "path": "logs/2026-12/2026-12-16/health.json",
+   "sha256": "5e24d51f06da4ffe1f013511a67678ff4d48af423646fe9defd83d45158ef1bb",
+   "size": 10319
+  },
+  {
+   "exists": true,
+   "lines": null,
+   "mtime": "2026-12-16T23:45:16Z",
+   "path": "logs/2026-12/2026-12-16/paper_equity.json",
+   "sha256": "f120edcd992dccb6bcbc684a263e18a2b3c7ccdb95d3f2e3195b12a6a7bce6fd",
+   "size": 707
+  },
+  {
+   "exists": true,
+   "lines": null,
+   "mtime": "2026-12-16T23:45:16Z",
+   "path": "logs/2026-12/2026-12-16/summary.json",
+   "sha256": "017454ce101ed6c19814c5374899433c0383a2994dd69ff44149efbb92c7e262",
+   "size": 19204
+  },
+  {
+   "exists": true,
+   "lines": 1909,
+   "mtime": "2026-12-16T23:45:16Z",
+   "path": "logs/2026-12/2026-12-16/gate_rejections.jsonl",
+   "sha256": "a47aa9c2ae40de4c96c799ce650b07cf5559d850b6e9c240024ca2137db378b8",
+   "size": 534841
+  },
+  {
+   "exists": true,
+   "lines": 1920,
+   "mtime": "2026-12-16T23:45:16Z",
+   "path": "logs/2026-12/2026-12-16/decisions.jsonl",
+   "sha256": "04acac210d6392a7586d5c1b91915dc4807091eadf60b52a6390ce58180070b2",
+   "size": 10003604
+  },
+  {
+   "exists": true,
+   "lines": 72,
+   "mtime": "2026-12-16T23:45:16Z",
+   "path": "logs/2026-12/2026-12-16/paper_ab/legacy/paper_trades.jsonl",
+   "sha256": "7b28e095fdf0e8f48aebd3d75fb4bb380385cfe0a98f9c3f72e6911dc3698f93",
+   "size": 89597
+  },
+  {
+   "exists": true,
+   "lines": 72,
+   "mtime": "2026-12-16T23:45:16Z",
+   "path": "logs/2026-12/2026-12-16/paper_ab/trend_capture/paper_trades.jsonl",
+   "sha256": "cd6bca3a3f246d27fbdd4107f889350f77a13216a857606bbb91448320e6d5b0",
+   "size": 90437
+  },
+  {
+   "exists": true,
+   "lines": 22,
+   "mtime": "2026-12-17T23:45:16Z",
+   "path": "logs/2026-12/2026-12-17/paper_trades.jsonl",
+   "sha256": "d7a5c97405172408017ae17ccc343043f6f18f342f2c3e8712ab6d8d60e31c22",
+   "size": 26159
+  },
+  {
+   "exists": true,
+   "lines": null,
+   "mtime": "2026-12-17T23:45:16Z",
+   "path": "logs/2026-12/2026-12-17/health.json",
+   "sha256": "5cb85e8523e7101e4318fe29e5eeb9d23d04482469cc98a4475767b5f0d2f306",
+   "size": 10319
+  },
+  {
+   "exists": true,
+   "lines": null,
+   "mtime": "2026-12-17T23:45:16Z",
+   "path": "logs/2026-12/2026-12-17/paper_equity.json",
+   "sha256": "3d0d2164d6c5495f184959055cdf6f6b7be73a7bf2cc9e486ccf900ea12daf06",
+   "size": 705
+  },
+  {
+   "exists": true,
+   "lines": null,
+   "mtime": "2026-12-17T23:45:16Z",
+   "path": "logs/2026-12/2026-12-17/summary.json",
+   "sha256": "76d32d227d5550b4696a16c5f184b748395b317aef921acc03cdd8537918f231",
+   "size": 19159
+  },
+  {
+   "exists": true,
+   "lines": 1912,
+   "mtime": "2026-12-17T23:45:16Z",
+   "path": "logs/2026-12/2026-12-17/gate_rejections.jsonl",
+   "sha256": "807fe3776b748b78a5833a04f7aefe1f3242367b04b041c62e84fac46ceca898",
+   "size": 572848
+  },
+  {
+   "exists": true,
+   "lines": 1920,
+   "mtime": "2026-12-17T23:45:16Z",
+   "path": "logs/2026-12/2026-12-17/decisions.jsonl",
+   "sha256": "44d6c31599e8ae1bf0094239691539b4f453d82a28fe9be503d44bb7bbdbdeb6",
+   "size": 9999915
+  },
+  {
+   "exists": true,
+   "lines": 69,
+   "mtime": "2026-12-17T23:45:16Z",
+   "path": "logs/2026-12/2026-12-17/paper_ab/legacy/paper_trades.jsonl",
+   "sha256": "54b2a667f2b9ee2aa500f14eca6213bf93b38dcc13f876058c7933d89aa28f89",
+   "size": 86069
+  },
+  {
+   "exists": true,
+   "lines": 58,
+   "mtime": "2026-12-17T23:45:16Z",
+   "path": "logs/2026-12/2026-12-17/paper_ab/trend_capture/paper_trades.jsonl",
+   "sha256": "14600741329e7f39d1c427d4a644caab026e8d7180b162ccde30ed6ce4e367e0",
+   "size": 72652
+  },
+  {
+   "exists": true,
+   "lines": 17,
+   "mtime": "2026-12-18T19:45:15Z",
+   "path": "logs/2026-12/2026-12-18/paper_trades.jsonl",
+   "sha256": "1300640094cc7caf69cd4483e311a61e9d33ac0088781f839af53312c96c2cd5",
+   "size": 21005
+  },
+  {
+   "exists": true,
+   "lines": null,
+   "mtime": "2026-12-18T23:45:16Z",
+   "path": "logs/2026-12/2026-12-18/health.json",
+   "sha256": "c2582df26ea95bf3e00a2fabc479b2e6f781f8032c717a0e9f4c040495490b0c",
+   "size": 10319
+  },
+  {
+   "exists": true,
+   "lines": null,
+   "mtime": "2026-12-18T23:45:16Z",
+   "path": "logs/2026-12/2026-12-18/paper_equity.json",
+   "sha256": "5060319d1fac9bc6515d6b3ddbe96ea289b27ec0d93ffa43dd0bcb825b1e2240",
+   "size": 708
+  },
+  {
+   "exists": true,
+   "lines": null,
+   "mtime": "2026-12-18T23:45:16Z",
+   "path": "logs/2026-12/2026-12-18/summary.json",
+   "sha256": "cfa3e56f470de9842c1390450112da901f7aaa679c3adeb0163f69e5981766e1",
+   "size": 19743
+  },
+  {
+   "exists": true,
+   "lines": 1913,
+   "mtime": "2026-12-18T23:45:16Z",
+   "path": "logs/2026-12/2026-12-18/gate_rejections.jsonl",
+   "sha256": "18560b437b791c20a9b2dab868a5dd7eef824d4c3aff2c7770a271cb2b4e8969",
+   "size": 551020
+  },
+  {
+   "exists": true,
+   "lines": 1920,
+   "mtime": "2026-12-18T23:45:16Z",
+   "path": "logs/2026-12/2026-12-18/decisions.jsonl",
+   "sha256": "5af98700e187067dc9535879ab9d7f9a73d99348b3fc283360cd5001a843548e",
+   "size": 9983879
+  },
+  {
+   "exists": true,
+   "lines": 79,
+   "mtime": "2026-12-18T23:00:18Z",
+   "path": "logs/2026-12/2026-12-18/paper_ab/legacy/paper_trades.jsonl",
+   "sha256": "b92d67eb93f6142be3e424c52499a44bd4f058f85cb454b2ae110b25b6fa6637",
+   "size": 99676
+  },
+  {
+   "exists": true,
+   "lines": 73,
+   "mtime": "2026-12-18T23:00:18Z",
+   "path": "logs/2026-12/2026-12-18/paper_ab/trend_capture/paper_trades.jsonl",
+   "sha256": "43066715ef19c5d4817cdcb6c7f425a81c815b6f1f564cafd64bd50b66aaee7c",
+   "size": 92680
+  },
+  {
+   "exists": true,
+   "lines": 8,
+   "mtime": "2026-12-19T19:15:15Z",
+   "path": "logs/2026-12/2026-12-19/paper_trades.jsonl",
+   "sha256": "7abb8116ae0e3229499ea4febef0bfcc61af3328881e8f297291e321eb1f2255",
+   "size": 9481
+  },
+  {
+   "exists": true,
+   "lines": null,
+   "mtime": "2026-12-19T23:45:16Z",
+   "path": "logs/2026-12/2026-12-19/health.json",
+   "sha256": "9768cebebd0791eccc78b4b56a47cecf034021332c4c7d482c78d186e2cd8f13",
+   "size": 10319
+  },
+  {
+   "exists": true,
+   "lines": null,
+   "mtime": "2026-12-19T23:45:16Z",
+   "path": "logs/2026-12/2026-12-19/paper_equity.json",
+   "sha256": "dd52751c499e2c513108a3c8c055daede1b1c95ee0137c2024af71837b628f19",
+   "size": 704
+  },
+  {
+   "exists": true,
+   "lines": null,
+   "mtime": "2026-12-19T23:45:16Z",
+   "path": "logs/2026-12/2026-12-19/summary.json",
+   "sha256": "6e76285dd0b2fa66acc6bd7d68d65613fad8a74fee7e3520c0f85d8fe29fe2d2",
+   "size": 19931
+  },
+  {
+   "exists": true,
+   "lines": 1917,
+   "mtime": "2026-12-19T23:45:16Z",
+   "path": "logs/2026-12/2026-12-19/gate_rejections.jsonl",
+   "sha256": "028471858136c18875daaf02c9016f223a64b9bcb05a34ee2f0f97477e33750d",
+   "size": 547112
+  },
+  {
+   "exists": true,
+   "lines": 1920,
+   "mtime": "2026-12-19T23:45:16Z",
+   "path": "logs/2026-12/2026-12-19/decisions.jsonl",
+   "sha256": "673f1f64d73592adda5f06e78ba862d995cec1ae1137768bdf296de7cd7b35d8",
+   "size": 9981483
+  },
+  {
+   "exists": true,
+   "lines": 42,
+   "mtime": "2026-12-19T19:00:16Z",
+   "path": "logs/2026-12/2026-12-19/paper_ab/legacy/paper_trades.jsonl",
+   "sha256": "9a66935fec08531d43a93b4cd3a15711b4404bb65eb7681bb2a69d29237b2d8d",
+   "size": 53249
+  },
+  {
+   "exists": true,
+   "lines": 37,
+   "mtime": "2026-12-19T19:00:16Z",
+   "path": "logs/2026-12/2026-12-19/paper_ab/trend_capture/paper_trades.jsonl",
+   "sha256": "fa49ff462688950dbaf72bffdbe7015416fe62160a7e7f930cb8ceda03bc345b",
+   "size": 46758
+  },
+  {
+   "exists": true,
+   "lines": 2,
+   "mtime": "2026-12-20T06:00:16Z",
+   "path": "logs/2026-12/2026-12-20/paper_trades.jsonl",
+   "sha256": "dc5fdf09c0da97c609c5372843156b6a40c8ae7bf7bb07c6cf765fb8b521708b",
+   "size": 2489
+  },
+  {
+   "exists": true,
+   "lines": null,
+   "mtime": "2026-12-20T13:30:16Z",
+   "path": "logs/2026-12/2026-12-20/health.json",
+   "sha256": "0dee86d5a8e5568635a984ef80af6321b26b1668791bcc1e673c55eb67909f4e",
+   "size": 10319
+  },
+  {
+   "exists": true,
+   "lines": null,
+   "mtime": "2026-12-20T13:30:16Z",
+   "path": "logs/2026-12/2026-12-20/paper_equity.json",
+   "sha256": "d1f8239c3d07060ba715a3b69e44ce1488a2a555f014825f320549db45559fd8",
+   "size": 705
+  },
+  {
+   "exists": true,
+   "lines": null,
+   "mtime": "2026-12-20T13:30:16Z",
+   "path": "logs/2026-12/2026-12-20/summary.json",
+   "sha256": "fd5eea835e973bb1575142a992d6fa5b48afc43ac679d43a10505cc12887248f",
+   "size": 19833
+  },
+  {
+   "exists": true,
+   "lines": 1099,
+   "mtime": "2026-12-20T13:30:16Z",
+   "path": "logs/2026-12/2026-12-20/gate_rejections.jsonl",
+   "sha256": "524947554d698b8e6d419f3bd5a3b3fe2a15a04869ffee382434e34ab1656af9",
+   "size": 302158
+  },
+  {
+   "exists": true,
+   "lines": 1100,
+   "mtime": "2026-12-20T13:30:16Z",
+   "path": "logs/2026-12/2026-12-20/decisions.jsonl",
+   "sha256": "78fa65a3e3a9b2bf96c502808304743295a8503b7e9cc348f8d4761eebb90c88",
+   "size": 5711545
+  },
+  {
+   "exists": true,
+   "lines": 20,
+   "mtime": "2026-12-20T13:15:17Z",
+   "path": "logs/2026-12/2026-12-20/paper_ab/legacy/paper_trades.jsonl",
+   "sha256": "775098a86933599a86a27969e3f85cd78bc961fe2cc2c85fe476bf65c11a4606",
+   "size": 25034
+  },
+  {
+   "exists": true,
+   "lines": 20,
+   "mtime": "2026-12-20T13:15:17Z",
+   "path": "logs/2026-12/2026-12-20/paper_ab/trend_capture/paper_trades.jsonl",
+   "sha256": "78d35a460b13f50497908592881ce0db32993077aa656adacc888c98491713db",
+   "size": 25300
+  },
+  {
+   "exists": true,
+   "lines": null,
+   "mtime": "2026-12-12T10:50:35Z",
+   "path": "configs/entry_chain.dry_run_regime_shadow.json",
+   "sha256": "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea",
+   "size": 8619
+  },
+  {
+   "exists": true,
+   "lines": null,
+   "mtime": "2026-12-20T13:46:09Z",
+   "path": "scripts/analysis/restart_attribution_20261220.py",
+   "sha256": "1abada7213873feea53191607d88f53a8f63f9c03e5d1afbe3ec71c2e73f6dc5",
+   "size": 28887
+  },
+  {
+   "exists": true,
+   "lines": null,
+   "mtime": "2026-12-20T13:46:04Z",
+   "path": "scripts/analysis/restart_counterfactual_20261220.py",
+   "sha256": "9fa21396111b446733737309507070a15d903a3ca50eb34821dbd3e81c631efd",
+   "size": 8434
+  },
+  {
+   "exists": true,
+   "lines": null,
+   "mtime": "2026-12-20T15:02:02Z",
+   "path": "scripts/analysis/cost_headroom.py",
+   "sha256": "36e1025d1161384489b290ba13dc45e5de1e755c93e6061a1e148231ddfd7631",
+   "size": 12914
+  },
+  {
+   "exists": true,
+   "lines": null,
+   "mtime": "2026-12-20T15:01:58Z",
+   "path": "scripts/analysis/stat_tools.py",
+   "sha256": "0062498aea8000c6b0aa05b582eee353e0e95cc1b3d7e82cf1a36ec292fbad92",
+   "size": 27895
+  },
+  {
+   "exists": true,
+   "lines": null,
+   "mtime": "2026-12-20T15:07:41Z",
+   "path": "scripts/run_live_dry_run.py",
+   "sha256": "f890544cf7d3b4facda1be7e3daecb6ada09e53239c16ff658992025ae8775c7",
+   "size": 214303
+  },
+  {
+   "exists": true,
+   "lines": null,
+   "mtime": "2026-12-20T15:08:15Z",
+   "path": "scripts/vps_dry_run_healthcheck.py",
+   "sha256": "0d2a1b1469b8c70c0a5ba1aca778c5b18f8ec0179da301782be2333c96d5da06",
+   "size": 7979
+  },
+  {
+   "exists": true,
+   "lines": null,
+   "mtime": "2026-12-20T15:00:42Z",
+   "path": "src/observability/cost_caliber.py",
+   "sha256": "ac1e73eaf6572db2ca73f59f74d286b7e631e2dd30fc053aa35d2244d9adf405",
+   "size": 3656
+  },
+  {
+   "exists": true,
+   "lines": null,
+   "mtime": "2026-12-20T15:00:54Z",
+   "path": "src/observability/criterion_registry.py",
+   "sha256": "fe9ada25b8e39e8caf094535313f7ee822bb445d76bd1306769fe99bb5e459a8",
+   "size": 5104
+  },
+  {
+   "exists": true,
+   "lines": null,
+   "mtime": "2026-10-19T11:18:33Z",
+   "path": "requirements.txt",
+   "sha256": "ab34e17bffa8ee6e982f097b1ab139733e249f4fd1b7c6ca65d1aeb10e99482d",
+   "size": 144
+  }
+ ],
+ "python": {
+  "executable": "D:\\AIDCA\\AI300-fwdlib\\.venv\\Scripts\\python.exe",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "version": "3.13.14"
+ },
+ "run_id": "20261220T151001Z-59576e4f",
+ "versions": {
+  "allocation_method": "per_position_two_sided_leg_sum",
+  "cost_caliber": "ai300-cost-caliber-v2-20261220",
+  "cost_caliber_hash": "db59af8274e3b10e6e70395bef4196fbd093bc45e5074dc81e017e6e94f2e33c",
+  "cost_model_version": "const_5bps_plus_5bps_no_funding_v1",
+  "criterion_hash": "5673d804466b7031ce3c33eb6916e066a71551ab8fec20f3af8a17453fa1af11",
+  "criterion_version": "ai300-criterion-v1-20261220",
+  "data_schema_version": 2,
+  "universe_rule_version": "market_cap_rank+min_quote_volume_24h=50000000+retain=35000000@2026-12-12"
+ },
+ "window": {
+  "days_scanned": [
+   "2026-12-12",
+   "2026-12-13",
+   "2026-12-14",
+   "2026-12-15",
+   "2026-12-16",
+   "2026-12-17",
+   "2026-12-18",
+   "2026-12-19",
+   "2026-12-20"
+  ],
+  "end_utc_note": "日志最后一天 2026-12-20（窗口截止以最后一笔已平仓持仓为准）",
+  "start_ts": 1797073402,
+  "start_utc": "2026-12-12T11:03:22Z",
+  "timezone_display": "BJT(UTC+8)",
+  "timezone_machine": "UTC"
+ }
+}

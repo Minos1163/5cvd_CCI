@@ -1,0 +1,181 @@
+{
+ "prereg_version": "ai300-oos-prereg-v1",
+ "issued_at": "2026-12-20T00:00:00Z",
+ "issuer": "AI300 研发闭环执行代理（WorkBuddy）",
+ "locked_at": null,
+ "immutable": true,
+ "sample": {
+  "start": null,
+  "end": null,
+  "start_rule": "下一独立 process_start",
+  "end_rule": "其后第 8 个完整 UTC 日或下一次重启（先到者）",
+  "timezone": "UTC",
+  "display_timezone": "BJT(UTC+8)",
+  "market_regime_scope": "全市场状态；分层仅用当时已知信息"
+ },
+ "universe": {
+  "rule": "窗口起点 manifest resolved_symbols",
+  "reference_universe_version": "market_cap_rank+min_quote_volume_24h=50000000@sampled_at=2026-12-12 11:03:17 UTC",
+  "reference_members_hash": "8391d6a4ed34d4c5fa435ebe6090ccc297f823f40e17fbb570f07075f137c01c",
+  "cross_window_comparable": false
+ },
+ "data_source": {
+  "source": "Binance USDT 永续公开 K 线 + logs/*/paper_trades.jsonl/decisions.jsonl/run_manifest-*.json",
+  "schema_version": 2,
+  "price_source": "15m close (intrabar UNVERIFIED_INTRABAR)"
+ },
+ "denominators": {
+  "signal_denominator": "窗口内满足候选扫描条件的全部事件（decisions.jsonl symbol×bar）",
+  "performance_denominator": "窗口内开仓且已平仓持仓（entry_time>=window_start）",
+  "filters": [
+   "entry_time>=window_start",
+   "PAPER_CLOSE 存在"
+  ],
+  "exclusion_rules": [
+   "不剔除任何已平仓交易",
+   "重启前开仓单列",
+   "UNKNOWN/NOT_RUN 单列"
+  ],
+  "sample_exit": "不因中途结果延长窗口；四格账 N=M+K+J 闭合",
+  "unknown_handling": "UNKNOWN/NOT_RUN 不进成功或失败分子，单列并计入分母差额"
+ },
+ "cost_model": {
+  "cost_caliber": "ai300-cost-caliber-v2-20261220",
+  "cost_caliber_hash": "db59af8274e3b10e6e70395bef4196fbd093bc45e5074dc81e017e6e94f2e33c",
+  "price_anchor": "kline_align=ON + post_close_delay_seconds=10",
+  "fee_model": "constant 5bps assumed (maker/taker UNKNOWN)",
+  "slippage_model": "constant 5bps assumed",
+  "funding_model": "UNKNOWN_not_recorded_in_ledger（禁止补 0）",
+  "impact_model": "MODELLED_NOT_OBSERVED",
+  "allocation_method": "per_position_two_sided_leg_sum"
+ },
+ "code_and_config": {
+  "entry_code_hash": "f890544cf7d3b4facda1be7e3daecb6ada09e53239c16ff658992025ae8775c7",
+  "exit_code_hash": "4d333d09b14d4fd437d158e1d13313f115ee8bc1adafcafeae2fce981eabbff6",
+  "config_hash": "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea",
+  "run_script_hash": "b677f4072a726fedf5d096b604c481090dc3eb8a5fc81ae9a1f48bb166cf652d",
+  "requirements_hash": "ab34e17bffa8ee6e982f097b1ab139733e249f4fd1b7c6ca65d1aeb10e99482d",
+  "dependency_versions": {
+   "python": "3.13.14",
+   "pytest": ">=8,<9"
+  },
+  "random_seed": 42
+ },
+ "statistics": {
+  "primary_metric": "mean(net_pnl_full) & cost_headroom",
+  "secondary_metrics": [
+   "median net",
+   "win_rate",
+   "PF",
+   "max_drawdown",
+   "cost_share",
+   "CI"
+  ],
+  "cluster_unit": "symbol|utc_day",
+  "bootstrap_method": "block_bootstrap",
+  "n_boot": 4000,
+  "seed": 42,
+  "permutation_method": "cluster_block_shuffle_v1",
+  "n_perm": 4000,
+  "alpha": 0.05,
+  "mde_rule": "(z_{1-alpha/2}+z_power)*sd/sqrt(n_eff)",
+  "target_effect_usdt_per_trade": 1.4048,
+  "power": 0.8,
+  "stopping_rule": "窗口结束或达预注册样本量即停止",
+  "multiple_testing": "Holm family-wise 0.05；H1 优先",
+  "min_blocks": 10
+ },
+ "sensitivities": {
+  "top_days_removed": [
+   3,
+   5
+  ],
+  "top_trades_removed": [
+   3,
+   5
+  ],
+  "leave_one_symbol_out": true,
+  "btw_ltc_combined": "diagnostic_only",
+  "cost_multiples": [
+   0.5,
+   1.0,
+   1.5,
+   2.0
+  ]
+ },
+ "hypotheses": [
+  {
+   "hypothesis_id": "H1",
+   "research_question": "完整成本后持仓级期望净收益是否为正且超过成本安全垫",
+   "primary_variable": null,
+   "control": "现行 legacy 主账本",
+   "treatment": null,
+   "primary_metric": "mean(net_pnl_full) & cost_headroom",
+   "target_effect": "cost_headroom>=1 且 95% 簇级 CI 不跨 0",
+   "failure_direction": "cost_headroom<1 或 CI 跨 0"
+  },
+  {
+   "hypothesis_id": "H2",
+   "research_question": "score 是否对净收益存在样本外排序能力，且控制 regime 后仍有增量",
+   "primary_variable": "score 排名",
+   "control": "无 score 排序",
+   "treatment": "score 排序",
+   "primary_metric": "Spearman(score, net_pnl_full) 簇级置换",
+   "target_effect": "|rho|>=0.15 且簇级 p<0.05；控制 regime 后同向",
+   "failure_direction": "不显著或控制后消失"
+  },
+  {
+   "hypothesis_id": "H3",
+   "research_question": "固定入场和仓位后 trend_capture 是否相对 legacy 改善净收益分布",
+   "primary_variable": "出场规则",
+   "control": "legacy",
+   "treatment": "trend_capture",
+   "primary_metric": "配对净收益差",
+   "target_effect": "差值中位>0 且 95% 簇级 CI 下界>0",
+   "failure_direction": "CI 跨 0 或方向为负"
+  },
+  {
+   "hypothesis_id": "H4",
+   "research_question": "保本/移动止盈候选是否改善捕获率且不显著增加左尾损失",
+   "primary_variable": "保本触发定义（单一预注册值）",
+   "control": "现行保本",
+   "treatment": "候选保本",
+   "primary_metric": "配对净收益差 & 5% 分位亏损",
+   "target_effect": "净收益差 CI 下界>0 且左尾不恶化",
+   "failure_direction": "左尾显著恶化或净收益变差"
+  },
+  {
+   "hypothesis_id": "H5",
+   "research_question": "不同交易通道在相同风险预算下是否存在独立于杠杆的净收益差异",
+   "primary_variable": "通道（同风险预算）",
+   "control": "3-4x 主通道",
+   "treatment": "1x q1_trend_launch",
+   "primary_metric": "风险标准化净收益差",
+   "target_effect": "差 CI 下界>0",
+   "failure_direction": "CI 跨 0 或方向为负"
+  },
+  {
+   "hypothesis_id": "H6",
+   "research_question": "1x 小风险金额通道是否因成本地板导致结构性负期望",
+   "primary_variable": "通道成本地板",
+   "control": "关闭 1x 通道",
+   "treatment": "开启 1x 通道",
+   "primary_metric": "1x 净期望 & cost_over_risk",
+   "target_effect": "1x 期望>0 且 cost_over_risk 中位<0.15",
+   "failure_direction": "期望<=0 或成本/风险过高"
+  },
+  {
+   "hypothesis_id": "H7",
+   "research_question": "BTW/LTC 的亏损是否由可复现条件触发还是少数日期/事件造成的集中噪声",
+   "primary_variable": "标的准入条件（预注册条件）",
+   "control": "保留",
+   "treatment": "剔除/条件化",
+   "primary_metric": "剔除后窗口净额 & 条件命中率",
+   "target_effect": "条件在独立窗口可复现且剔除后净额改善 CI 下界>0",
+   "failure_direction": "不可复现或仅少数日期贡献"
+  }
+ ],
+ "criterion_version": "ai300-criterion-v1-20261220",
+ "criterion_hash": "5673d804466b7031ce3c33eb6916e066a71551ab8fec20f3af8a17453fa1af11",
+ "prereg_hash": "a1dfa644dde08a7a12f8fb48d9fd49e6a48258c34e819d0c20928747fff38911"
+}

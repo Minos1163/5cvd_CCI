@@ -1,0 +1,419 @@
+{
+ "cross_window_comparability": "NOT_COMPARABLE_WITH_12_05_OR_12_10",
+ "distinct_members_hashes_in_window": [
+  "8391d6a4ed34d4c5fa435ebe6090ccc297f823f40e17fbb570f07075f137c01c"
+ ],
+ "distinct_universe_versions_in_window": [
+  "market_cap_rank+min_quote_volume_24h=50000000@sampled_at=2026-12-12 11:03:17 UTC"
+ ],
+ "hysteresis": {
+  "applied": true,
+  "band_active": true,
+  "dropped": [
+   "TRXUSDT",
+   "XAUTUSDT",
+   "CCUSDT",
+   "HBARUSDT",
+   "QNTUSDT"
+  ],
+  "min_quote_volume_24h": 50000000.0,
+  "min_quote_volume_retain_24h": 35000000.0,
+  "previous_pool_size": 27,
+  "retained_by_band": [
+   "XMRUSDT",
+   "XLMUSDT",
+   "UNIUSDT",
+   "TAOUSDT",
+   "PAXGUSDT"
+  ]
+ },
+ "manifest_path": "logs/2026-12/2026-12-12/run_manifest-20261212T110322Z-b637ffb2.json",
+ "manifest_run_id": "20261212T110322Z-b637ffb2",
+ "manifests_in_window": 1,
+ "multi_pool_in_window": false,
+ "out_of_pool_existing_positions_policy": "存量仓位单列追踪退出，不因池剔除自动平仓",
+ "reason_code": "UNIVERSE_OK",
+ "resolved_symbols": [
+  "AAVEUSDT",
+  "ADAUSDT",
+  "AVAXUSDT",
+  "BCHUSDT",
+  "BNBUSDT",
+  "BTWUSDT",
+  "DOGEUSDT",
+  "HYPEUSDT",
+  "LINKUSDT",
+  "LTCUSDT",
+  "NEARUSDT",
+  "PAXGUSDT",
+  "SOLUSDT",
+  "SUIUSDT",
+  "TAOUSDT",
+  "UNIUSDT",
+  "XLMUSDT",
+  "XMRUSDT",
+  "XRPUSDT",
+  "ZECUSDT"
+ ],
+ "run_id": "20261220T151001Z-59576e4f",
+ "started_at_utc": "2026-12-12T11:03:22Z",
+ "status": "PASS",
+ "trade_check": {
+  "mismatches": [],
+  "n_after_window_start": 43,
+  "n_in_pool": 43,
+  "n_trades": 43,
+  "pool_members_hash": "8391d6a4ed34d4c5fa435ebe6090ccc297f823f40e17fbb570f07075f137c01c",
+  "pool_size": 20,
+  "reason_code": "UNIVERSE_OK",
+  "rows": [
+   {
+    "after_window_start": true,
+    "entry_time": 1797082200,
+    "in_pool": true,
+    "position_id": "LINKUSDT:1797082200:SHORT",
+    "status": "OK",
+    "symbol": "LINKUSDT"
+   },
+   {
+    "after_window_start": true,
+    "entry_time": 1797148800,
+    "in_pool": true,
+    "position_id": "NEARUSDT:1797148800:LONG",
+    "status": "OK",
+    "symbol": "NEARUSDT"
+   },
+   {
+    "after_window_start": true,
+    "entry_time": 1797162300,
+    "in_pool": true,
+    "position_id": "BCHUSDT:1797162300:SHORT",
+    "status": "OK",
+    "symbol": "BCHUSDT"
+   },
+   {
+    "after_window_start": true,
+    "entry_time": 1797165900,
+    "in_pool": true,
+    "position_id": "UNIUSDT:1797165900:SHORT",
+    "status": "OK",
+    "symbol": "UNIUSDT"
+   },
+   {
+    "after_window_start": true,
+    "entry_time": 1797204600,
+    "in_pool": true,
+    "position_id": "TAOUSDT:1797204600:SHORT",
+    "status": "OK",
+    "symbol": "TAOUSDT"
+   },
+   {
+    "after_window_start": true,
+    "entry_time": 1797216300,
+    "in_pool": true,
+    "position_id": "HYPEUSDT:1797216300:SHORT",
+    "status": "OK",
+    "symbol": "HYPEUSDT"
+   },
+   {
+    "after_window_start": true,
+    "entry_time": 1797220800,
+    "in_pool": true,
+    "position_id": "BTWUSDT:1797220800:SHORT",
+    "status": "OK",
+    "symbol": "BTWUSDT"
+   },
+   {
+    "after_window_start": true,
+    "entry_time": 1797235200,
+    "in_pool": true,
+    "position_id": "BTWUSDT:1797235200:SHORT",
+    "status": "OK",
+    "symbol": "BTWUSDT"
+   },
+   {
+    "after_window_start": true,
+    "entry_time": 1797264900,
+    "in_pool": true,
+    "position_id": "UNIUSDT:1797264900:SHORT",
+    "status": "OK",
+    "symbol": "UNIUSDT"
+   },
+   {
+    "after_window_start": true,
+    "entry_time": 1797311700,
+    "in_pool": true,
+    "position_id": "LTCUSDT:1797311700:SHORT",
+    "status": "OK",
+    "symbol": "LTCUSDT"
+   },
+   {
+    "after_window_start": true,
+    "entry_time": 1797336900,
+    "in_pool": true,
+    "position_id": "AAVEUSDT:1797336900:LONG",
+    "status": "OK",
+    "symbol": "AAVEUSDT"
+   },
+   {
+    "after_window_start": true,
+    "entry_time": 1797337800,
+    "in_pool": true,
+    "position_id": "PAXGUSDT:1797337800:LONG",
+    "status": "OK",
+    "symbol": "PAXGUSDT"
+   },
+   {
+    "after_window_start": true,
+    "entry_time": 1797356700,
+    "in_pool": true,
+    "position_id": "LINKUSDT:1797356700:LONG",
+    "status": "OK",
+    "symbol": "LINKUSDT"
+   },
+   {
+    "after_window_start": true,
+    "entry_time": 1797361200,
+    "in_pool": true,
+    "position_id": "BNBUSDT:1797361200:LONG",
+    "status": "OK",
+    "symbol": "BNBUSDT"
+   },
+   {
+    "after_window_start": true,
+    "entry_time": 1797362100,
+    "in_pool": true,
+    "position_id": "LTCUSDT:1797362100:LONG",
+    "status": "OK",
+    "symbol": "LTCUSDT"
+   },
+   {
+    "after_window_start": true,
+    "entry_time": 1797375600,
+    "in_pool": true,
+    "position_id": "UNIUSDT:1797375600:SHORT",
+    "status": "OK",
+    "symbol": "UNIUSDT"
+   },
+   {
+    "after_window_start": true,
+    "entry_time": 1797381900,
+    "in_pool": true,
+    "position_id": "LINKUSDT:1797381900:SHORT",
+    "status": "OK",
+    "symbol": "LINKUSDT"
+   },
+   {
+    "after_window_start": true,
+    "entry_time": 1797390000,
+    "in_pool": true,
+    "position_id": "NEARUSDT:1797390000:LONG",
+    "status": "OK",
+    "symbol": "NEARUSDT"
+   },
+   {
+    "after_window_start": true,
+    "entry_time": 1797415200,
+    "in_pool": true,
+    "position_id": "BTWUSDT:1797415200:LONG",
+    "status": "OK",
+    "symbol": "BTWUSDT"
+   },
+   {
+    "after_window_start": true,
+    "entry_time": 1797417000,
+    "in_pool": true,
+    "position_id": "LTCUSDT:1797417000:SHORT",
+    "status": "OK",
+    "symbol": "LTCUSDT"
+   },
+   {
+    "after_window_start": true,
+    "entry_time": 1797427800,
+    "in_pool": true,
+    "position_id": "LINKUSDT:1797427800:SHORT",
+    "status": "OK",
+    "symbol": "LINKUSDT"
+   },
+   {
+    "after_window_start": true,
+    "entry_time": 1797429600,
+    "in_pool": true,
+    "position_id": "TAOUSDT:1797429600:SHORT",
+    "status": "OK",
+    "symbol": "TAOUSDT"
+   },
+   {
+    "after_window_start": true,
+    "entry_time": 1797431400,
+    "in_pool": true,
+    "position_id": "LTCUSDT:1797431400:SHORT",
+    "status": "OK",
+    "symbol": "LTCUSDT"
+   },
+   {
+    "after_window_start": true,
+    "entry_time": 1797433200,
+    "in_pool": true,
+    "position_id": "HYPEUSDT:1797433200:SHORT",
+    "status": "OK",
+    "symbol": "HYPEUSDT"
+   },
+   {
+    "after_window_start": true,
+    "entry_time": 1797453000,
+    "in_pool": true,
+    "position_id": "BTWUSDT:1797453000:SHORT",
+    "status": "OK",
+    "symbol": "BTWUSDT"
+   },
+   {
+    "after_window_start": true,
+    "entry_time": 1797460200,
+    "in_pool": true,
+    "position_id": "UNIUSDT:1797460200:LONG",
+    "status": "OK",
+    "symbol": "UNIUSDT"
+   },
+   {
+    "after_window_start": true,
+    "entry_time": 1797465600,
+    "in_pool": true,
+    "position_id": "LTCUSDT:1797465600:SHORT",
+    "status": "OK",
+    "symbol": "LTCUSDT"
+   },
+   {
+    "after_window_start": true,
+    "entry_time": 1797467400,
+    "in_pool": true,
+    "position_id": "NEARUSDT:1797467400:LONG",
+    "status": "OK",
+    "symbol": "NEARUSDT"
+   },
+   {
+    "after_window_start": true,
+    "entry_time": 1797475500,
+    "in_pool": true,
+    "position_id": "BTWUSDT:1797475500:LONG",
+    "status": "OK",
+    "symbol": "BTWUSDT"
+   },
+   {
+    "after_window_start": true,
+    "entry_time": 1797494400,
+    "in_pool": true,
+    "position_id": "BTWUSDT:1797494400:SHORT",
+    "status": "OK",
+    "symbol": "BTWUSDT"
+   },
+   {
+    "after_window_start": true,
+    "entry_time": 1797531300,
+    "in_pool": true,
+    "position_id": "LTCUSDT:1797531300:LONG",
+    "status": "OK",
+    "symbol": "LTCUSDT"
+   },
+   {
+    "after_window_start": true,
+    "entry_time": 1797541200,
+    "in_pool": true,
+    "position_id": "HYPEUSDT:1797541200:SHORT",
+    "status": "OK",
+    "symbol": "HYPEUSDT"
+   },
+   {
+    "after_window_start": true,
+    "entry_time": 1797543000,
+    "in_pool": true,
+    "position_id": "NEARUSDT:1797543000:SHORT",
+    "status": "OK",
+    "symbol": "NEARUSDT"
+   },
+   {
+    "after_window_start": true,
+    "entry_time": 1797553800,
+    "in_pool": true,
+    "position_id": "BCHUSDT:1797553800:SHORT",
+    "status": "OK",
+    "symbol": "BCHUSDT"
+   },
+   {
+    "after_window_start": true,
+    "entry_time": 1797559200,
+    "in_pool": true,
+    "position_id": "NEARUSDT:1797559200:SHORT",
+    "status": "OK",
+    "symbol": "NEARUSDT"
+   },
+   {
+    "after_window_start": true,
+    "entry_time": 1797570000,
+    "in_pool": true,
+    "position_id": "NEARUSDT:1797570000:SHORT",
+    "status": "OK",
+    "symbol": "NEARUSDT"
+   },
+   {
+    "after_window_start": true,
+    "entry_time": 1797582600,
+    "in_pool": true,
+    "position_id": "PAXGUSDT:1797582600:SHORT",
+    "status": "OK",
+    "symbol": "PAXGUSDT"
+   },
+   {
+    "after_window_start": true,
+    "entry_time": 1797587100,
+    "in_pool": true,
+    "position_id": "NEARUSDT:1797587100:SHORT",
+    "status": "OK",
+    "symbol": "NEARUSDT"
+   },
+   {
+    "after_window_start": true,
+    "entry_time": 1797615000,
+    "in_pool": true,
+    "position_id": "BCHUSDT:1797615000:LONG",
+    "status": "OK",
+    "symbol": "BCHUSDT"
+   },
+   {
+    "after_window_start": true,
+    "entry_time": 1797665400,
+    "in_pool": true,
+    "position_id": "BTWUSDT:1797665400:SHORT",
+    "status": "OK",
+    "symbol": "BTWUSDT"
+   },
+   {
+    "after_window_start": true,
+    "entry_time": 1797699600,
+    "in_pool": true,
+    "position_id": "BTWUSDT:1797699600:SHORT",
+    "status": "OK",
+    "symbol": "BTWUSDT"
+   },
+   {
+    "after_window_start": true,
+    "entry_time": 1797700500,
+    "in_pool": true,
+    "position_id": "AVAXUSDT:1797700500:SHORT",
+    "status": "OK",
+    "symbol": "AVAXUSDT"
+   },
+   {
+    "after_window_start": true,
+    "entry_time": 1797743700,
+    "in_pool": true,
+    "position_id": "LINKUSDT:1797743700:SHORT",
+    "status": "OK",
+    "symbol": "LINKUSDT"
+   }
+  ],
+  "status": "PASS"
+ },
+ "universe_members_hash": "8391d6a4ed34d4c5fa435ebe6090ccc297f823f40e17fbb570f07075f137c01c",
+ "universe_version": "market_cap_rank+min_quote_volume_24h=50000000@sampled_at=2026-12-12 11:03:17 UTC"
+}

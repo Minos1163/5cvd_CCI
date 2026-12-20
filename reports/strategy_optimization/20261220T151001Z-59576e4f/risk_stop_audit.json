@@ -1,0 +1,2301 @@
+{
+ "cross_leverage_r_comparability": "NOT_COMPARABLE_WITHOUT_RISK_NORMALIZATION",
+ "fill_vs_stop_distribution": {
+  "max": -0.0,
+  "mean": 0.0,
+  "median": 0.0,
+  "min": 0.0,
+  "n": 16,
+  "p10": -0.0,
+  "p90": -0.0
+ },
+ "legacy_stop_slippage_r": {
+  "interpretation": "NOT_EXECUTION_SLIPPAGE",
+  "note": "旧 cuts.stop_slippage_r（中位 0.43R）是 6 笔 3-4x 与 10 笔 1x 小分母的混合，禁止解读为平均滑出 0.43R",
+  "values_distribution": {
+   "max": 1.0023,
+   "mean": 0.3889,
+   "median": 0.4257,
+   "min": -0.3279,
+   "n": 16,
+   "p10": -0.1915,
+   "p90": 0.8975
+  }
+ },
+ "n_positions": 43,
+ "n_stops": 16,
+ "path_mae_definition": "in-position 15m close (exit 后价格不计入实际持仓 MAE)；entry_to_8h 为反事实口径",
+ "path_mae_distribution": {
+  "max": -0.1898,
+  "mean": -0.7835,
+  "median": -0.7041,
+  "min": -1.6404,
+  "n": 16,
+  "p10": -1.5496,
+  "p90": -0.3176
+ },
+ "path_mae_entry_to_8h_reached_1r": 13,
+ "path_mae_reached_1r": 4,
+ "reason_code": "STOP_SPLIT_OK",
+ "rows": [
+  {
+   "channel": "q1_trend_launch",
+   "cost_over_risk": 0.4004,
+   "entry_price": 7.191,
+   "exit_price": 7.205,
+   "fees": 0.1209,
+   "fill_vs_stop": -0.610624,
+   "gross_pnl": -0.1176,
+   "gross_r": -0.3894,
+   "leverage": 1,
+   "net_pnl_full": -0.2385,
+   "net_r": -0.7898,
+   "notional": 60.39,
+   "path": {
+    "intrabar_status": "UNVERIFIED_INTRABAR",
+    "mae_counterfactual_after_exit": -1.5297,
+    "mae_counterfactual_entry_to_8h": -1.5297,
+    "mae_in_position": -0.8066,
+    "mfe_counterfactual_after_exit": 2.0025,
+    "mfe_counterfactual_entry_to_8h": 2.0025,
+    "mfe_in_position": 0.2225,
+    "path_status": "VERIFIED_15M_CLOSE",
+    "t2h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797088510,
+     "counterfactual": true,
+     "r": -0.5006
+    },
+    "t4h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797095710,
+     "counterfactual": true,
+     "r": 0.2225
+    },
+    "t8h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797110110,
+     "counterfactual": true,
+     "r": 0.9456
+    }
+   },
+   "path_mae": -0.8066,
+   "position_id": "LINKUSDT:1797082200:SHORT",
+   "price_equals_stop": false,
+   "reason": "Q4_DEFENSIVE_EXIT",
+   "risk_usdt": 0.302,
+   "side": "SHORT",
+   "stop_pct": 0.005,
+   "stop_price": 7.226955,
+   "symbol": "LINKUSDT"
+  },
+  {
+   "channel": "main_probe",
+   "cost_over_risk": 0.1915,
+   "entry_price": 2.545,
+   "exit_price": 2.5185523599999997,
+   "fees": 2.775,
+   "fill_vs_stop": 0.0,
+   "gross_pnl": -14.4941,
+   "gross_r": -1.0,
+   "leverage": 3,
+   "net_pnl_full": -17.269,
+   "net_r": -1.1915,
+   "notional": 1394.73,
+   "path": {
+    "intrabar_status": "UNVERIFIED_INTRABAR",
+    "mae_counterfactual_after_exit": -2.004,
+    "mae_counterfactual_entry_to_8h": -2.004,
+    "mae_in_position": -1.1343,
+    "mfe_counterfactual_after_exit": -0.3403,
+    "mfe_counterfactual_entry_to_8h": 0.0,
+    "mfe_in_position": 0.0,
+    "path_status": "VERIFIED_15M_CLOSE",
+    "t2h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797155110,
+     "counterfactual": true,
+     "r": -1.2099
+    },
+    "t4h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797162310,
+     "counterfactual": true,
+     "r": -1.9283
+    },
+    "t8h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797176710,
+     "counterfactual": true,
+     "r": -0.7184
+    }
+   },
+   "path_mae": -1.1343,
+   "position_id": "NEARUSDT:1797148800:LONG",
+   "price_equals_stop": true,
+   "reason": "INITIAL_STOP_HIT",
+   "risk_usdt": 14.4941,
+   "side": "LONG",
+   "stop_pct": 0.010392,
+   "stop_price": 2.5185523599999997,
+   "symbol": "NEARUSDT"
+  },
+  {
+   "channel": "q1_trend_launch",
+   "cost_over_risk": 0.3908,
+   "entry_price": 185.49,
+   "exit_price": 185.30451000000002,
+   "fees": 0.1204,
+   "fill_vs_stop": -0.0,
+   "gross_pnl": 0.1211,
+   "gross_r": 0.3931,
+   "leverage": 1,
+   "net_pnl_full": 0.0007,
+   "net_r": 0.0023,
+   "notional": 60.28,
+   "path": {
+    "intrabar_status": "UNVERIFIED_INTRABAR",
+    "mae_counterfactual_after_exit": -3.1427,
+    "mae_counterfactual_entry_to_8h": -3.1427,
+    "mae_in_position": -0.1898,
+    "mfe_counterfactual_after_exit": -0.5168,
+    "mfe_counterfactual_entry_to_8h": 1.0335,
+    "mfe_in_position": 1.0335,
+    "path_status": "VERIFIED_15M_CLOSE",
+    "t2h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797168610,
+     "counterfactual": false,
+     "r": 1.0335
+    },
+    "t4h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797175810,
+     "counterfactual": true,
+     "r": -0.5168
+    },
+    "t8h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797190210,
+     "counterfactual": true,
+     "r": -2.0565
+    }
+   },
+   "path_mae": -0.1898,
+   "position_id": "BCHUSDT:1797162300:SHORT",
+   "price_equals_stop": true,
+   "reason": "INITIAL_STOP_HIT",
+   "risk_usdt": 0.3082,
+   "side": "SHORT",
+   "stop_pct": 0.005112,
+   "stop_price": 185.30451000000002,
+   "symbol": "BCHUSDT"
+  },
+  {
+   "channel": "q1_trend_launch",
+   "cost_over_risk": 0.2427,
+   "entry_price": 3.921,
+   "exit_price": 3.9170789999999998,
+   "fees": 0.1205,
+   "fill_vs_stop": -0.0,
+   "gross_pnl": 0.0686,
+   "gross_r": 0.1381,
+   "leverage": 1,
+   "net_pnl_full": -0.0519,
+   "net_r": -0.1046,
+   "notional": 60.28,
+   "path": {
+    "intrabar_status": "UNVERIFIED_INTRABAR",
+    "mae_counterfactual_after_exit": -2.013,
+    "mae_counterfactual_entry_to_8h": -2.013,
+    "mae_in_position": -0.5265,
+    "mfe_counterfactual_after_exit": -0.2478,
+    "mfe_counterfactual_entry_to_8h": 0.1548,
+    "mfe_in_position": 0.1548,
+    "path_status": "VERIFIED_15M_CLOSE",
+    "t2h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797172210,
+     "counterfactual": true,
+     "r": -0.2478
+    },
+    "t4h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797179410,
+     "counterfactual": true,
+     "r": -0.8981
+    },
+    "t8h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797193810,
+     "counterfactual": true,
+     "r": -2.013
+    }
+   },
+   "path_mae": -0.5265,
+   "position_id": "UNIUSDT:1797165900:SHORT",
+   "price_equals_stop": true,
+   "reason": "INITIAL_STOP_HIT",
+   "risk_usdt": 0.4964,
+   "side": "SHORT",
+   "stop_pct": 0.008235,
+   "stop_price": 3.9170789999999998,
+   "symbol": "UNIUSDT"
+  },
+  {
+   "channel": "q1_trend_launch",
+   "cost_over_risk": 0.3968,
+   "entry_price": 148.05,
+   "exit_price": 148.3,
+   "fees": 0.1207,
+   "fill_vs_stop": -0.665289,
+   "gross_pnl": -0.1018,
+   "gross_r": -0.3347,
+   "leverage": 1,
+   "net_pnl_full": -0.2225,
+   "net_r": -0.7315,
+   "notional": 60.28,
+   "path": {
+    "intrabar_status": "UNVERIFIED_INTRABAR",
+    "mae_counterfactual_after_exit": -2.3564,
+    "mae_counterfactual_entry_to_8h": -2.3564,
+    "mae_in_position": -0.3347,
+    "mfe_counterfactual_after_exit": 1.2317,
+    "mfe_counterfactual_entry_to_8h": 1.2317,
+    "mfe_in_position": -0.0,
+    "path_status": "VERIFIED_15M_CLOSE",
+    "t2h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797210910,
+     "counterfactual": true,
+     "r": -0.2945
+    },
+    "t4h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797218110,
+     "counterfactual": true,
+     "r": -1.1782
+    },
+    "t8h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797232510,
+     "counterfactual": true,
+     "r": -2.035
+    }
+   },
+   "path_mae": -0.3347,
+   "position_id": "TAOUSDT:1797204600:SHORT",
+   "price_equals_stop": false,
+   "reason": "Q4_DEFENSIVE_EXIT",
+   "risk_usdt": 0.3041,
+   "side": "SHORT",
+   "stop_pct": 0.005045,
+   "stop_price": 148.79691225000002,
+   "symbol": "TAOUSDT"
+  },
+  {
+   "channel": "q1_trend_launch",
+   "cost_over_risk": 0.234,
+   "entry_price": 60.907,
+   "exit_price": 60.846092999999996,
+   "fees": 0.1205,
+   "fill_vs_stop": -0.0,
+   "gross_pnl": 0.0173,
+   "gross_r": 0.0335,
+   "leverage": 1,
+   "net_pnl_full": -0.1033,
+   "net_r": -0.2005,
+   "notional": 60.28,
+   "path": {
+    "intrabar_status": "UNVERIFIED_INTRABAR",
+    "mae_counterfactual_after_exit": -1.608,
+    "mae_counterfactual_entry_to_8h": -1.608,
+    "mae_in_position": -0.586,
+    "mfe_counterfactual_after_exit": 0.4131,
+    "mfe_counterfactual_entry_to_8h": 0.4131,
+    "mfe_in_position": 0.4073,
+    "path_status": "VERIFIED_15M_CLOSE",
+    "t2h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797222610,
+     "counterfactual": true,
+     "r": -0.2613
+    },
+    "t4h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797229810,
+     "counterfactual": true,
+     "r": -0.8876
+    },
+    "t8h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797244210,
+     "counterfactual": true,
+     "r": -0.7704
+    }
+   },
+   "path_mae": -0.586,
+   "position_id": "HYPEUSDT:1797216300:SHORT",
+   "price_equals_stop": true,
+   "reason": "INITIAL_STOP_HIT",
+   "risk_usdt": 0.5152,
+   "side": "SHORT",
+   "stop_pct": 0.008546,
+   "stop_price": 60.846092999999996,
+   "symbol": "HYPEUSDT"
+  },
+  {
+   "channel": "main_direct",
+   "cost_over_risk": 0.0721,
+   "entry_price": 4.1252,
+   "exit_price": 4.1416,
+   "fees": 1.304,
+   "fill_vs_stop": -0.856953,
+   "gross_pnl": -2.5869,
+   "gross_r": -0.143,
+   "leverage": 4,
+   "net_pnl_full": -3.8909,
+   "net_r": -0.2152,
+   "notional": 650.7,
+   "path": {
+    "intrabar_status": "UNVERIFIED_INTRABAR",
+    "mae_counterfactual_after_exit": -0.0471,
+    "mae_counterfactual_entry_to_8h": -0.4858,
+    "mae_in_position": -0.4858,
+    "mfe_counterfactual_after_exit": 3.3023,
+    "mfe_counterfactual_entry_to_8h": 3.3023,
+    "mfe_in_position": 0.485,
+    "path_status": "VERIFIED_15M_CLOSE",
+    "t2h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797227110,
+     "counterfactual": false,
+     "r": 0.2826
+    },
+    "t4h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797234310,
+     "counterfactual": true,
+     "r": 0.5373
+    },
+    "t8h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797248710,
+     "counterfactual": true,
+     "r": 0.273
+    }
+   },
+   "path_mae": -0.4858,
+   "position_id": "BTWUSDT:1797220800:SHORT",
+   "price_equals_stop": false,
+   "reason": "COST_BREAKEVEN_TIMEOUT",
+   "risk_usdt": 18.0843,
+   "side": "SHORT",
+   "stop_pct": 0.027792,
+   "stop_price": 4.2398475584,
+   "symbol": "BTWUSDT"
+  },
+  {
+   "channel": "main_direct",
+   "cost_over_risk": 0.0611,
+   "entry_price": 3.9468,
+   "exit_price": 4.0781139828,
+   "fees": 1.1047,
+   "fill_vs_stop": -0.0,
+   "gross_pnl": -18.0771,
+   "gross_r": -1.0,
+   "leverage": 4,
+   "net_pnl_full": -19.1819,
+   "net_r": -1.0611,
+   "notional": 543.33,
+   "path": {
+    "intrabar_status": "UNVERIFIED_INTRABAR",
+    "mae_counterfactual_after_exit": -2.1803,
+    "mae_counterfactual_entry_to_8h": -2.1803,
+    "mae_in_position": -0.9862,
+    "mfe_counterfactual_after_exit": 1.5246,
+    "mfe_counterfactual_entry_to_8h": 1.5246,
+    "mfe_in_position": -0.0,
+    "path_status": "VERIFIED_15M_CLOSE",
+    "t2h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797241510,
+     "counterfactual": true,
+     "r": -0.1119
+    },
+    "t4h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797248710,
+     "counterfactual": true,
+     "r": -1.1202
+    },
+    "t8h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797263110,
+     "counterfactual": true,
+     "r": -1.1819
+    }
+   },
+   "path_mae": -0.9862,
+   "position_id": "BTWUSDT:1797235200:SHORT",
+   "price_equals_stop": true,
+   "reason": "INITIAL_STOP_HIT",
+   "risk_usdt": 18.0771,
+   "side": "SHORT",
+   "stop_pct": 0.033271,
+   "stop_price": 4.0781139828,
+   "symbol": "BTWUSDT"
+  },
+  {
+   "channel": "main_direct",
+   "cost_over_risk": 0.178,
+   "entry_price": 3.97,
+   "exit_price": 3.8376084400000003,
+   "fees": 3.2111,
+   "fill_vs_stop": -2.91004,
+   "gross_pnl": 34.8184,
+   "gross_r": 1.93,
+   "leverage": 4,
+   "net_pnl_full": 31.6073,
+   "net_r": 1.752,
+   "notional": 1622.94,
+   "path": {
+    "intrabar_status": "UNVERIFIED_INTRABAR",
+    "mae_counterfactual_after_exit": 2.6965,
+    "mae_counterfactual_entry_to_8h": -0.7251,
+    "mae_in_position": -0.7251,
+    "mfe_counterfactual_after_exit": 4.9626,
+    "mfe_counterfactual_entry_to_8h": 4.9626,
+    "mfe_in_position": 2.9231,
+    "path_status": "VERIFIED_15M_CLOSE",
+    "t2h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797271210,
+     "counterfactual": false,
+     "r": 1.133
+    },
+    "t4h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797278410,
+     "counterfactual": false,
+     "r": 1.201
+    },
+    "t8h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797292810,
+     "counterfactual": true,
+     "r": 3.9655
+    }
+   },
+   "path_mae": -0.7251,
+   "position_id": "UNIUSDT:1797264900:SHORT",
+   "price_equals_stop": false,
+   "reason": "TP3_HIT",
+   "risk_usdt": 18.0406,
+   "side": "SHORT",
+   "stop_pct": 0.011116,
+   "stop_price": 3.9660300000000004,
+   "symbol": "UNIUSDT"
+  },
+  {
+   "channel": "main_direct",
+   "cost_over_risk": 0.1798,
+   "entry_price": 39.04,
+   "exit_price": 39.47658432,
+   "fees": 3.2553,
+   "fill_vs_stop": -0.0,
+   "gross_pnl": -18.1005,
+   "gross_r": -1.0,
+   "leverage": 4,
+   "net_pnl_full": -21.3558,
+   "net_r": -1.1798,
+   "notional": 1618.58,
+   "path": {
+    "intrabar_status": "UNVERIFIED_INTRABAR",
+    "mae_counterfactual_after_exit": -0.9162,
+    "mae_counterfactual_entry_to_8h": -0.9162,
+    "mae_in_position": -0.4581,
+    "mfe_counterfactual_after_exit": 1.2598,
+    "mfe_counterfactual_entry_to_8h": 1.2598,
+    "mfe_in_position": -0.0,
+    "path_status": "VERIFIED_15M_CLOSE",
+    "t2h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797318010,
+     "counterfactual": true,
+     "r": 0.1145
+    },
+    "t4h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797325210,
+     "counterfactual": true,
+     "r": 0.7788
+    },
+    "t8h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797339610,
+     "counterfactual": true,
+     "r": -0.9162
+    }
+   },
+   "path_mae": -0.4581,
+   "position_id": "LTCUSDT:1797311700:SHORT",
+   "price_equals_stop": true,
+   "reason": "INITIAL_STOP_HIT",
+   "risk_usdt": 18.1005,
+   "side": "SHORT",
+   "stop_pct": 0.011183,
+   "stop_price": 39.47658432,
+   "symbol": "LTCUSDT"
+  },
+  {
+   "channel": "main_probe",
+   "cost_over_risk": 0.1914,
+   "entry_price": 87.78,
+   "exit_price": 87.86778,
+   "fees": 2.7656,
+   "fill_vs_stop": 0.0,
+   "gross_pnl": 7.7627,
+   "gross_r": 0.5373,
+   "leverage": 3,
+   "net_pnl_full": 4.997,
+   "net_r": 0.3458,
+   "notional": 1378.94,
+   "path": {
+    "intrabar_status": "UNVERIFIED_INTRABAR",
+    "mae_counterfactual_after_exit": -2.1092,
+    "mae_counterfactual_entry_to_8h": -2.1092,
+    "mae_in_position": -1.2286,
+    "mfe_counterfactual_after_exit": 0.4023,
+    "mfe_counterfactual_entry_to_8h": 0.4023,
+    "mfe_in_position": 0.2718,
+    "path_status": "VERIFIED_15M_CLOSE",
+    "t2h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797343210,
+     "counterfactual": true,
+     "r": 0.4023
+    },
+    "t4h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797350410,
+     "counterfactual": true,
+     "r": -0.7828
+    },
+    "t8h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797364810,
+     "counterfactual": true,
+     "r": -1.1416
+    }
+   },
+   "path_mae": -1.2286,
+   "position_id": "AAVEUSDT:1797336900:LONG",
+   "price_equals_stop": true,
+   "reason": "BREAKEVEN_STOP_HIT",
+   "risk_usdt": 14.4486,
+   "side": "LONG",
+   "stop_pct": 0.010478,
+   "stop_price": 87.86778,
+   "symbol": "AAVEUSDT"
+  },
+  {
+   "channel": "q1_trend_launch",
+   "cost_over_risk": 0.3991,
+   "entry_price": 3689.3,
+   "exit_price": 3670.8535,
+   "fees": 0.1201,
+   "fill_vs_stop": 0.0,
+   "gross_pnl": -0.2795,
+   "gross_r": -0.9288,
+   "leverage": 1,
+   "net_pnl_full": -0.3996,
+   "net_r": -1.3279,
+   "notional": 60.19,
+   "path": {
+    "intrabar_status": "UNVERIFIED_INTRABAR",
+    "mae_counterfactual_after_exit": -1.5504,
+    "mae_counterfactual_entry_to_8h": -1.6404,
+    "mae_in_position": -1.6404,
+    "mfe_counterfactual_after_exit": 0.9536,
+    "mfe_counterfactual_entry_to_8h": 0.9536,
+    "mfe_in_position": 0.135,
+    "path_status": "VERIFIED_15M_CLOSE",
+    "t2h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797344110,
+     "counterfactual": true,
+     "r": -1.5504
+    },
+    "t4h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797351310,
+     "counterfactual": true,
+     "r": -0.5665
+    },
+    "t8h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797365710,
+     "counterfactual": true,
+     "r": 0.5437
+    }
+   },
+   "path_mae": -1.6404,
+   "position_id": "PAXGUSDT:1797337800:LONG",
+   "price_equals_stop": true,
+   "reason": "INITIAL_STOP_HIT",
+   "risk_usdt": 0.301,
+   "side": "LONG",
+   "stop_pct": 0.005,
+   "stop_price": 3670.8535,
+   "symbol": "PAXGUSDT"
+  },
+  {
+   "channel": "main_probe",
+   "cost_over_risk": 0.1917,
+   "entry_price": 6.969,
+   "exit_price": 6.975968999999999,
+   "fees": 2.7704,
+   "fill_vs_stop": 0.0,
+   "gross_pnl": 17.4005,
+   "gross_r": 1.2038,
+   "leverage": 3,
+   "net_pnl_full": 14.6301,
+   "net_r": 1.0121,
+   "notional": 1376.49,
+   "path": {
+    "intrabar_status": "UNVERIFIED_INTRABAR",
+    "mae_counterfactual_after_exit": -1.0522,
+    "mae_counterfactual_entry_to_8h": -1.0522,
+    "mae_in_position": -0.082,
+    "mfe_counterfactual_after_exit": -0.123,
+    "mfe_counterfactual_entry_to_8h": 2.7466,
+    "mfe_in_position": 2.7466,
+    "path_status": "VERIFIED_15M_CLOSE",
+    "t2h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797363010,
+     "counterfactual": false,
+     "r": 2.7466
+    },
+    "t4h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797370210,
+     "counterfactual": false,
+     "r": 1.2298
+    },
+    "t8h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797384610,
+     "counterfactual": true,
+     "r": -0.123
+    }
+   },
+   "path_mae": -0.082,
+   "position_id": "LINKUSDT:1797356700:LONG",
+   "price_equals_stop": true,
+   "reason": "BREAKEVEN_STOP_HIT",
+   "risk_usdt": 14.4546,
+   "side": "LONG",
+   "stop_pct": 0.010501,
+   "stop_price": 6.975968999999999,
+   "symbol": "LINKUSDT"
+  },
+  {
+   "channel": "q1_trend_launch",
+   "cost_over_risk": 0.2044,
+   "entry_price": 437.28,
+   "exit_price": 437.7172799999999,
+   "fees": 0.1206,
+   "fill_vs_stop": 0.0,
+   "gross_pnl": 0.0997,
+   "gross_r": 0.169,
+   "leverage": 1,
+   "net_pnl_full": -0.0209,
+   "net_r": -0.0354,
+   "notional": 60.26,
+   "path": {
+    "intrabar_status": "UNVERIFIED_INTRABAR",
+    "mae_counterfactual_after_exit": -1.8259,
+    "mae_counterfactual_entry_to_8h": -1.8259,
+    "mae_in_position": -0.3176,
+    "mfe_counterfactual_after_exit": 0.2335,
+    "mfe_counterfactual_entry_to_8h": 0.6445,
+    "mfe_in_position": 0.6445,
+    "path_status": "VERIFIED_15M_CLOSE",
+    "t2h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797367510,
+     "counterfactual": false,
+     "r": 0.6164
+    },
+    "t4h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797374710,
+     "counterfactual": true,
+     "r": -0.2615
+    },
+    "t8h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797389110,
+     "counterfactual": true,
+     "r": -0.5557
+    }
+   },
+   "path_mae": -0.3176,
+   "position_id": "BNBUSDT:1797361200:LONG",
+   "price_equals_stop": true,
+   "reason": "INITIAL_STOP_HIT",
+   "risk_usdt": 0.5902,
+   "side": "LONG",
+   "stop_pct": 0.009794,
+   "stop_price": 437.7172799999999,
+   "symbol": "BNBUSDT"
+  },
+  {
+   "channel": "main_probe",
+   "cost_over_risk": 0.1575,
+   "entry_price": 39.98,
+   "exit_price": 40.01997999999999,
+   "fees": 2.2786,
+   "fill_vs_stop": 0.0,
+   "gross_pnl": 7.6235,
+   "gross_r": 0.5271,
+   "leverage": 3,
+   "net_pnl_full": 5.3449,
+   "net_r": 0.3696,
+   "notional": 1135.51,
+   "path": {
+    "intrabar_status": "UNVERIFIED_INTRABAR",
+    "mae_counterfactual_after_exit": -0.2946,
+    "mae_counterfactual_entry_to_8h": -0.7462,
+    "mae_in_position": -0.7462,
+    "mfe_counterfactual_after_exit": 4.7916,
+    "mfe_counterfactual_entry_to_8h": 4.7916,
+    "mfe_in_position": 1.3354,
+    "path_status": "VERIFIED_15M_CLOSE",
+    "t2h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797368410,
+     "counterfactual": false,
+     "r": 0.4909
+    },
+    "t4h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797375610,
+     "counterfactual": true,
+     "r": 0.8837
+    },
+    "t8h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797390010,
+     "counterfactual": true,
+     "r": 4.1435
+    }
+   },
+   "path_mae": -0.7462,
+   "position_id": "LTCUSDT:1797362100:LONG",
+   "price_equals_stop": true,
+   "reason": "BREAKEVEN_STOP_HIT",
+   "risk_usdt": 14.4629,
+   "side": "LONG",
+   "stop_pct": 0.012737,
+   "stop_price": 40.01997999999999,
+   "symbol": "LTCUSDT"
+  },
+  {
+   "channel": "main_direct",
+   "cost_over_risk": 0.198,
+   "entry_price": 3.84,
+   "exit_price": 3.83616,
+   "fees": 3.5849,
+   "fill_vs_stop": -0.0,
+   "gross_pnl": 9.7694,
+   "gross_r": 0.5396,
+   "leverage": 4,
+   "net_pnl_full": 6.1845,
+   "net_r": 0.3416,
+   "notional": 1797.33,
+   "path": {
+    "intrabar_status": "UNVERIFIED_INTRABAR",
+    "mae_counterfactual_after_exit": -0.6721,
+    "mae_counterfactual_entry_to_8h": -1.1374,
+    "mae_in_position": -1.1374,
+    "mfe_counterfactual_after_exit": 1.1116,
+    "mfe_counterfactual_entry_to_8h": 1.5769,
+    "mfe_in_position": 1.5769,
+    "path_status": "VERIFIED_15M_CLOSE",
+    "t2h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797381910,
+     "counterfactual": false,
+     "r": 0.517
+    },
+    "t4h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797389110,
+     "counterfactual": true,
+     "r": -0.5687
+    },
+    "t8h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797403510,
+     "counterfactual": true,
+     "r": 1.1116
+    }
+   },
+   "path_mae": -1.1374,
+   "position_id": "UNIUSDT:1797375600:SHORT",
+   "price_equals_stop": true,
+   "reason": "BREAKEVEN_STOP_HIT",
+   "risk_usdt": 18.1063,
+   "side": "SHORT",
+   "stop_pct": 0.010074,
+   "stop_price": 3.83616,
+   "symbol": "UNIUSDT"
+  },
+  {
+   "channel": "q1_trend_launch",
+   "cost_over_risk": 0.2052,
+   "entry_price": 6.944,
+   "exit_price": 6.937056,
+   "fees": 0.1207,
+   "fill_vs_stop": -0.0,
+   "gross_pnl": 0.0604,
+   "gross_r": 0.1026,
+   "leverage": 1,
+   "net_pnl_full": -0.0603,
+   "net_r": -0.1025,
+   "notional": 60.39,
+   "path": {
+    "intrabar_status": "UNVERIFIED_INTRABAR",
+    "mae_counterfactual_after_exit": -1.6259,
+    "mae_counterfactual_entry_to_8h": -1.6259,
+    "mae_in_position": -0.2365,
+    "mfe_counterfactual_after_exit": 0.0296,
+    "mfe_counterfactual_entry_to_8h": 0.0591,
+    "mfe_in_position": 0.0591,
+    "path_status": "VERIFIED_15M_CLOSE",
+    "t2h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797388210,
+     "counterfactual": true,
+     "r": -0.2808
+    },
+    "t4h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797395410,
+     "counterfactual": true,
+     "r": -1.2859
+    },
+    "t8h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797409810,
+     "counterfactual": true,
+     "r": -1.1381
+    }
+   },
+   "path_mae": -0.2365,
+   "position_id": "LINKUSDT:1797381900:SHORT",
+   "price_equals_stop": true,
+   "reason": "INITIAL_STOP_HIT",
+   "risk_usdt": 0.5884,
+   "side": "SHORT",
+   "stop_pct": 0.009743,
+   "stop_price": 6.937056,
+   "symbol": "LINKUSDT"
+  },
+  {
+   "channel": "q1_trend_launch",
+   "cost_over_risk": 0.1848,
+   "entry_price": 2.368,
+   "exit_price": 2.359,
+   "fees": 0.211,
+   "fill_vs_stop": -0.648151,
+   "gross_pnl": -0.4017,
+   "gross_r": -0.3518,
+   "leverage": 1,
+   "net_pnl_full": -0.6127,
+   "net_r": -0.5366,
+   "notional": 105.69,
+   "path": {
+    "intrabar_status": "UNVERIFIED_INTRABAR",
+    "mae_counterfactual_after_exit": -4.5349,
+    "mae_counterfactual_entry_to_8h": -4.5349,
+    "mae_in_position": -0.3909,
+    "mfe_counterfactual_after_exit": -0.6255,
+    "mfe_counterfactual_entry_to_8h": 0.0,
+    "mfe_in_position": 0.0,
+    "path_status": "VERIFIED_15M_CLOSE",
+    "t2h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797396310,
+     "counterfactual": true,
+     "r": -1.6811
+    },
+    "t4h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797403510,
+     "counterfactual": true,
+     "r": -3.2839
+    },
+    "t8h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797417910,
+     "counterfactual": true,
+     "r": -4.144
+    }
+   },
+   "path_mae": -0.3909,
+   "position_id": "NEARUSDT:1797390000:LONG",
+   "price_equals_stop": false,
+   "reason": "Q4_DEFENSIVE_EXIT",
+   "risk_usdt": 1.1416,
+   "side": "LONG",
+   "stop_pct": 0.010802,
+   "stop_price": 2.3424208639999997,
+   "symbol": "NEARUSDT"
+  },
+  {
+   "channel": "main_probe",
+   "cost_over_risk": 0.0498,
+   "entry_price": 3.9009,
+   "exit_price": 3.8717,
+   "fees": 0.722,
+   "fill_vs_stop": -0.812864,
+   "gross_pnl": -2.7122,
+   "gross_r": -0.1871,
+   "leverage": 3,
+   "net_pnl_full": -3.4342,
+   "net_r": -0.2369,
+   "notional": 362.33,
+   "path": {
+    "intrabar_status": "UNVERIFIED_INTRABAR",
+    "mae_counterfactual_after_exit": -3.4236,
+    "mae_counterfactual_entry_to_8h": -3.4236,
+    "mae_in_position": -0.2602,
+    "mfe_counterfactual_after_exit": -0.1974,
+    "mfe_counterfactual_entry_to_8h": 0.2596,
+    "mfe_in_position": 0.2596,
+    "path_status": "VERIFIED_15M_CLOSE",
+    "t2h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797421510,
+     "counterfactual": false,
+     "r": -0.0115
+    },
+    "t4h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797428710,
+     "counterfactual": true,
+     "r": -1.6253
+    },
+    "t8h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797443110,
+     "counterfactual": true,
+     "r": -2.7333
+    }
+   },
+   "path_mae": -0.2602,
+   "position_id": "BTWUSDT:1797415200:LONG",
+   "price_equals_stop": false,
+   "reason": "COST_BREAKEVEN_TIMEOUT",
+   "risk_usdt": 14.4933,
+   "side": "LONG",
+   "stop_pct": 0.04,
+   "stop_price": 3.744864,
+   "symbol": "BTWUSDT"
+  },
+  {
+   "channel": "main_probe",
+   "cost_over_risk": 0.1438,
+   "entry_price": 41.03,
+   "exit_price": 41.05,
+   "fees": 2.0841,
+   "fill_vs_stop": -0.964962,
+   "gross_pnl": -0.5078,
+   "gross_r": -0.035,
+   "leverage": 3,
+   "net_pnl_full": -2.5919,
+   "net_r": -0.1788,
+   "notional": 1041.78,
+   "path": {
+    "intrabar_status": "UNVERIFIED_INTRABAR",
+    "mae_counterfactual_after_exit": -0.1577,
+    "mae_counterfactual_entry_to_8h": -0.7183,
+    "mae_in_position": -0.7183,
+    "mfe_counterfactual_after_exit": 1.6293,
+    "mfe_counterfactual_entry_to_8h": 1.6293,
+    "mfe_in_position": 0.5781,
+    "path_status": "VERIFIED_15M_CLOSE",
+    "t2h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797423310,
+     "counterfactual": false,
+     "r": 0.2978
+    },
+    "t4h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797430510,
+     "counterfactual": true,
+     "r": -0.1577
+    },
+    "t8h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797444910,
+     "counterfactual": true,
+     "r": 1.1387
+    }
+   },
+   "path_mae": -0.7183,
+   "position_id": "LTCUSDT:1797417000:SHORT",
+   "price_equals_stop": false,
+   "reason": "COST_BREAKEVEN_TIMEOUT",
+   "risk_usdt": 14.4933,
+   "side": "SHORT",
+   "stop_pct": 0.013912,
+   "stop_price": 41.60080936,
+   "symbol": "LTCUSDT"
+  },
+  {
+   "channel": "q1_trend_launch",
+   "cost_over_risk": 0.2451,
+   "entry_price": 6.92,
+   "exit_price": 6.91308,
+   "fees": 0.2111,
+   "fill_vs_stop": -0.0,
+   "gross_pnl": 0.1056,
+   "gross_r": 0.1226,
+   "leverage": 1,
+   "net_pnl_full": -0.1055,
+   "net_r": -0.1225,
+   "notional": 105.61,
+   "path": {
+    "intrabar_status": "UNVERIFIED_INTRABAR",
+    "mae_counterfactual_after_exit": 0.5846,
+    "mae_counterfactual_entry_to_8h": -0.6732,
+    "mae_in_position": -0.6732,
+    "mfe_counterfactual_after_exit": 3.3837,
+    "mfe_counterfactual_entry_to_8h": 3.3837,
+    "mfe_in_position": 1.0807,
+    "path_status": "VERIFIED_15M_CLOSE",
+    "t2h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797434110,
+     "counterfactual": true,
+     "r": 1.6653
+    },
+    "t4h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797441310,
+     "counterfactual": true,
+     "r": 3.366
+    },
+    "t8h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797455710,
+     "counterfactual": true,
+     "r": 1.2755
+    }
+   },
+   "path_mae": -0.6732,
+   "position_id": "LINKUSDT:1797427800:SHORT",
+   "price_equals_stop": true,
+   "reason": "INITIAL_STOP_HIT",
+   "risk_usdt": 0.8615,
+   "side": "SHORT",
+   "stop_pct": 0.008157,
+   "stop_price": 6.91308,
+   "symbol": "LINKUSDT"
+  },
+  {
+   "channel": "main_direct",
+   "cost_over_risk": 0.1635,
+   "entry_price": 149.09,
+   "exit_price": 148.94091,
+   "fees": 2.961,
+   "fill_vs_stop": -0.0,
+   "gross_pnl": 9.5818,
+   "gross_r": 0.5292,
+   "leverage": 4,
+   "net_pnl_full": 6.6208,
+   "net_r": 0.3657,
+   "notional": 1485.28,
+   "path": {
+    "intrabar_status": "UNVERIFIED_INTRABAR",
+    "mae_counterfactual_after_exit": -1.183,
+    "mae_counterfactual_entry_to_8h": -1.183,
+    "mae_in_position": -0.6163,
+    "mfe_counterfactual_after_exit": 0.3907,
+    "mfe_counterfactual_entry_to_8h": 1.5627,
+    "mfe_in_position": 1.5627,
+    "path_status": "VERIFIED_15M_CLOSE",
+    "t2h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797435910,
+     "counterfactual": false,
+     "r": 0.7703
+    },
+    "t4h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797443110,
+     "counterfactual": false,
+     "r": 1.2325
+    },
+    "t8h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797457510,
+     "counterfactual": true,
+     "r": 0.2091
+    }
+   },
+   "path_mae": -0.6163,
+   "position_id": "TAOUSDT:1797429600:SHORT",
+   "price_equals_stop": true,
+   "reason": "BREAKEVEN_STOP_HIT",
+   "risk_usdt": 18.1055,
+   "side": "SHORT",
+   "stop_pct": 0.01219,
+   "stop_price": 148.94091,
+   "symbol": "TAOUSDT"
+  },
+  {
+   "channel": "main_direct",
+   "cost_over_risk": 0.156,
+   "entry_price": 40.58,
+   "exit_price": 40.85,
+   "fees": 2.8248,
+   "fill_vs_stop": -0.482619,
+   "gross_pnl": -9.3661,
+   "gross_r": -0.5174,
+   "leverage": 4,
+   "net_pnl_full": -12.1909,
+   "net_r": -0.6734,
+   "notional": 1407.69,
+   "path": {
+    "intrabar_status": "UNVERIFIED_INTRABAR",
+    "mae_counterfactual_after_exit": -0.9964,
+    "mae_counterfactual_entry_to_8h": -0.9964,
+    "mae_in_position": -0.5749,
+    "mfe_counterfactual_after_exit": 0.7282,
+    "mfe_counterfactual_entry_to_8h": 0.9198,
+    "mfe_in_position": 0.9198,
+    "path_status": "VERIFIED_15M_CLOSE",
+    "t2h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797437710,
+     "counterfactual": false,
+     "r": -0.0575
+    },
+    "t4h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797444910,
+     "counterfactual": false,
+     "r": 0.3832
+    },
+    "t8h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797459310,
+     "counterfactual": true,
+     "r": 0.2874
+    }
+   },
+   "path_mae": -0.5749,
+   "position_id": "LTCUSDT:1797431400:SHORT",
+   "price_equals_stop": false,
+   "reason": "COST_BREAKEVEN_TIMEOUT",
+   "risk_usdt": 18.1029,
+   "side": "SHORT",
+   "stop_pct": 0.01286,
+   "stop_price": 41.101858799999995,
+   "symbol": "LTCUSDT"
+  },
+  {
+   "channel": "main_probe",
+   "cost_over_risk": 0.158,
+   "entry_price": 61.772,
+   "exit_price": 62.266,
+   "fees": 1.9384,
+   "fill_vs_stop": -0.370699,
+   "gross_pnl": -7.7198,
+   "gross_r": -0.6293,
+   "leverage": 3,
+   "net_pnl_full": -9.6582,
+   "net_r": -0.7873,
+   "notional": 965.32,
+   "path": {
+    "intrabar_status": "UNVERIFIED_INTRABAR",
+    "mae_counterfactual_after_exit": -2.0612,
+    "mae_counterfactual_entry_to_8h": -2.0612,
+    "mae_in_position": -0.6293,
+    "mfe_counterfactual_after_exit": -0.3287,
+    "mfe_counterfactual_entry_to_8h": 0.9414,
+    "mfe_in_position": 0.9414,
+    "path_status": "VERIFIED_15M_CLOSE",
+    "t2h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797439510,
+     "counterfactual": false,
+     "r": 0.1567
+    },
+    "t4h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797446710,
+     "counterfactual": true,
+     "r": -1.0637
+    },
+    "t8h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797461110,
+     "counterfactual": true,
+     "r": -1.6102
+    }
+   },
+   "path_mae": -0.6293,
+   "position_id": "HYPEUSDT:1797433200:SHORT",
+   "price_equals_stop": false,
+   "reason": "COST_BREAKEVEN_TIMEOUT",
+   "risk_usdt": 12.2673,
+   "side": "SHORT",
+   "stop_pct": 0.012708,
+   "stop_price": 62.556998576,
+   "symbol": "HYPEUSDT"
+  },
+  {
+   "channel": "main_direct",
+   "cost_over_risk": 0.0663,
+   "entry_price": 3.2824,
+   "exit_price": 3.2937,
+   "fees": 1.1978,
+   "fill_vs_stop": -0.886138,
+   "gross_pnl": -2.0582,
+   "gross_r": -0.1139,
+   "leverage": 4,
+   "net_pnl_full": -3.256,
+   "net_r": -0.1801,
+   "notional": 597.86,
+   "path": {
+    "intrabar_status": "UNVERIFIED_INTRABAR",
+    "mae_counterfactual_after_exit": -5.017,
+    "mae_counterfactual_entry_to_8h": -5.017,
+    "mae_in_position": -0.4464,
+    "mfe_counterfactual_after_exit": -0.3083,
+    "mfe_counterfactual_entry_to_8h": 0.3688,
+    "mfe_in_position": 0.3688,
+    "path_status": "VERIFIED_15M_CLOSE",
+    "t2h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797459310,
+     "counterfactual": false,
+     "r": -0.1149
+    },
+    "t4h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797466510,
+     "counterfactual": true,
+     "r": -1.6858
+    },
+    "t8h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797480910,
+     "counterfactual": true,
+     "r": -3.57
+    }
+   },
+   "path_mae": -0.4464,
+   "position_id": "BTWUSDT:1797453000:SHORT",
+   "price_equals_stop": false,
+   "reason": "COST_BREAKEVEN_TIMEOUT",
+   "risk_usdt": 18.0763,
+   "side": "SHORT",
+   "stop_pct": 0.030235,
+   "stop_price": 3.381643364,
+   "symbol": "BTWUSDT"
+  },
+  {
+   "channel": "q1_trend_launch",
+   "cost_over_risk": 0.1968,
+   "entry_price": 3.816,
+   "exit_price": 3.85400048,
+   "fees": 0.1212,
+   "fill_vs_stop": 0.0,
+   "gross_pnl": 0.6792,
+   "gross_r": 1.1031,
+   "leverage": 1,
+   "net_pnl_full": 0.5581,
+   "net_r": 0.9063,
+   "notional": 60.25,
+   "path": {
+    "intrabar_status": "UNVERIFIED_INTRABAR",
+    "mae_counterfactual_after_exit": 1.2051,
+    "mae_counterfactual_entry_to_8h": -0.2308,
+    "mae_in_position": -0.2308,
+    "mfe_counterfactual_after_exit": 3.6924,
+    "mfe_counterfactual_entry_to_8h": 3.6924,
+    "mfe_in_position": 1.3333,
+    "path_status": "VERIFIED_15M_CLOSE",
+    "t2h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797466510,
+     "counterfactual": false,
+     "r": 0.8718
+    },
+    "t4h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797473710,
+     "counterfactual": true,
+     "r": 2.8718
+    },
+    "t8h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797488110,
+     "counterfactual": true,
+     "r": 3.5641
+    }
+   },
+   "path_mae": -0.2308,
+   "position_id": "UNIUSDT:1797460200:LONG",
+   "price_equals_stop": true,
+   "reason": "BREAKEVEN_STOP_HIT",
+   "risk_usdt": 0.6158,
+   "side": "LONG",
+   "stop_pct": 0.01022,
+   "stop_price": 3.85400048,
+   "symbol": "UNIUSDT"
+  },
+  {
+   "channel": "main_probe",
+   "cost_over_risk": 0.1968,
+   "entry_price": 40.01,
+   "exit_price": 40.18,
+   "fees": 2.8457,
+   "fill_vs_stop": -0.582701,
+   "gross_pnl": -6.0328,
+   "gross_r": -0.4173,
+   "leverage": 3,
+   "net_pnl_full": -8.8785,
+   "net_r": -0.6141,
+   "notional": 1419.84,
+   "path": {
+    "intrabar_status": "UNVERIFIED_INTRABAR",
+    "mae_counterfactual_after_exit": -0.6873,
+    "mae_counterfactual_entry_to_8h": -0.7364,
+    "mae_in_position": -0.7364,
+    "mfe_counterfactual_after_exit": 0.761,
+    "mfe_counterfactual_entry_to_8h": 0.761,
+    "mfe_in_position": 0.3928,
+    "path_status": "VERIFIED_15M_CLOSE",
+    "t2h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797471910,
+     "counterfactual": false,
+     "r": -0.7364
+    },
+    "t4h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797479110,
+     "counterfactual": true,
+     "r": -0.5155
+    },
+    "t8h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797493510,
+     "counterfactual": true,
+     "r": -0.4418
+    }
+   },
+   "path_mae": -0.7364,
+   "position_id": "LTCUSDT:1797465600:SHORT",
+   "price_equals_stop": false,
+   "reason": "COST_BREAKEVEN_TIMEOUT",
+   "risk_usdt": 14.4568,
+   "side": "SHORT",
+   "stop_pct": 0.010182,
+   "stop_price": 40.417381819999996,
+   "symbol": "LTCUSDT"
+  },
+  {
+   "channel": "main_probe",
+   "cost_over_risk": 0.1647,
+   "entry_price": 2.252,
+   "exit_price": 2.311,
+   "fees": 2.3809,
+   "fill_vs_stop": -2.053703,
+   "gross_pnl": 24.7727,
+   "gross_r": 1.7138,
+   "leverage": 3,
+   "net_pnl_full": 22.3918,
+   "net_r": 1.5491,
+   "notional": 1178.06,
+   "path": {
+    "intrabar_status": "UNVERIFIED_INTRABAR",
+    "mae_counterfactual_after_exit": null,
+    "mae_counterfactual_entry_to_8h": -0.4705,
+    "mae_in_position": -0.4705,
+    "mfe_counterfactual_after_exit": null,
+    "mfe_counterfactual_entry_to_8h": 2.1352,
+    "mfe_in_position": 2.1352,
+    "path_status": "VERIFIED_15M_CLOSE",
+    "t2h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797473710,
+     "counterfactual": false,
+     "r": 1.339
+    },
+    "t4h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797480910,
+     "counterfactual": false,
+     "r": 1.2666
+    },
+    "t8h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797495310,
+     "counterfactual": false,
+     "r": 1.8457
+    }
+   },
+   "path_mae": -0.4705,
+   "position_id": "NEARUSDT:1797467400:LONG",
+   "price_equals_stop": false,
+   "reason": "MAX_HOLD_EXIT",
+   "risk_usdt": 14.4548,
+   "side": "LONG",
+   "stop_pct": 0.01227,
+   "stop_price": 2.2542519999999997,
+   "symbol": "NEARUSDT"
+  },
+  {
+   "channel": "main_probe",
+   "cost_over_risk": 0.049,
+   "entry_price": 3.7415,
+   "exit_price": 3.59184,
+   "fees": 0.7081,
+   "fill_vs_stop": 0.0,
+   "gross_pnl": -14.4518,
+   "gross_r": -1.0,
+   "leverage": 3,
+   "net_pnl_full": -15.16,
+   "net_r": -1.049,
+   "notional": 361.3,
+   "path": {
+    "intrabar_status": "UNVERIFIED_INTRABAR",
+    "mae_counterfactual_after_exit": -1.8061,
+    "mae_counterfactual_entry_to_8h": -1.8061,
+    "mae_in_position": -0.735,
+    "mfe_counterfactual_after_exit": -0.5011,
+    "mfe_counterfactual_entry_to_8h": 0.2593,
+    "mfe_in_position": 0.2593,
+    "path_status": "VERIFIED_15M_CLOSE",
+    "t2h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797481810,
+     "counterfactual": true,
+     "r": -0.5011
+    },
+    "t4h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797489010,
+     "counterfactual": true,
+     "r": -0.6207
+    },
+    "t8h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797503410,
+     "counterfactual": true,
+     "r": -0.8085
+    }
+   },
+   "path_mae": -0.735,
+   "position_id": "BTWUSDT:1797475500:LONG",
+   "price_equals_stop": true,
+   "reason": "INITIAL_STOP_HIT",
+   "risk_usdt": 14.4518,
+   "side": "LONG",
+   "stop_pct": 0.04,
+   "stop_price": 3.59184,
+   "symbol": "BTWUSDT"
+  },
+  {
+   "channel": "main_direct",
+   "cost_over_risk": 0.0626,
+   "entry_price": 3.4712,
+   "exit_price": 3.5839515184,
+   "fees": 1.1297,
+   "fill_vs_stop": -0.0,
+   "gross_pnl": -18.0544,
+   "gross_r": -1.0,
+   "leverage": 4,
+   "net_pnl_full": -19.1841,
+   "net_r": -1.0626,
+   "notional": 555.83,
+   "path": {
+    "intrabar_status": "UNVERIFIED_INTRABAR",
+    "mae_counterfactual_after_exit": -1.9095,
+    "mae_counterfactual_entry_to_8h": -1.9095,
+    "mae_in_position": -0.9011,
+    "mfe_counterfactual_after_exit": 0.5446,
+    "mfe_counterfactual_entry_to_8h": 0.5446,
+    "mfe_in_position": -0.0,
+    "path_status": "VERIFIED_15M_CLOSE",
+    "t2h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797500710,
+     "counterfactual": true,
+     "r": -0.5862
+    },
+    "t4h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797507910,
+     "counterfactual": true,
+     "r": -0.4408
+    },
+    "t8h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797522310,
+     "counterfactual": true,
+     "r": -1.7596
+    }
+   },
+   "path_mae": -0.9011,
+   "position_id": "BTWUSDT:1797494400:SHORT",
+   "price_equals_stop": true,
+   "reason": "INITIAL_STOP_HIT",
+   "risk_usdt": 18.0544,
+   "side": "SHORT",
+   "stop_pct": 0.032482,
+   "stop_price": 3.5839515184,
+   "symbol": "BTWUSDT"
+  },
+  {
+   "channel": "main_probe",
+   "cost_over_risk": 0.1363,
+   "entry_price": 41.72,
+   "exit_price": 41.65,
+   "fees": 1.9657,
+   "fill_vs_stop": -0.885588,
+   "gross_pnl": -1.6505,
+   "gross_r": -0.1144,
+   "leverage": 3,
+   "net_pnl_full": -3.6161,
+   "net_r": -0.2507,
+   "notional": 983.67,
+   "path": {
+    "intrabar_status": "UNVERIFIED_INTRABAR",
+    "mae_counterfactual_after_exit": -1.3566,
+    "mae_counterfactual_entry_to_8h": -1.3566,
+    "mae_in_position": -0.7192,
+    "mfe_counterfactual_after_exit": 0.2942,
+    "mfe_counterfactual_entry_to_8h": 0.3269,
+    "mfe_in_position": 0.3269,
+    "path_status": "VERIFIED_15M_CLOSE",
+    "t2h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797537610,
+     "counterfactual": false,
+     "r": 0.0
+    },
+    "t4h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797544810,
+     "counterfactual": true,
+     "r": 0.1961
+    },
+    "t8h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797559210,
+     "counterfactual": true,
+     "r": -0.8009
+    }
+   },
+   "path_mae": -0.7192,
+   "position_id": "LTCUSDT:1797531300:LONG",
+   "price_equals_stop": false,
+   "reason": "COST_BREAKEVEN_TIMEOUT",
+   "risk_usdt": 14.4255,
+   "side": "LONG",
+   "stop_pct": 0.014665,
+   "stop_price": 41.108176199999996,
+   "symbol": "LTCUSDT"
+  },
+  {
+   "channel": "main_probe",
+   "cost_over_risk": 0.193,
+   "entry_price": 64.511,
+   "exit_price": 62.525157887,
+   "fees": 1.9037,
+   "fill_vs_stop": -2.902544,
+   "gross_pnl": 19.0387,
+   "gross_r": 1.93,
+   "leverage": 3,
+   "net_pnl_full": 17.135,
+   "net_r": 1.737,
+   "notional": 961.37,
+   "path": {
+    "intrabar_status": "UNVERIFIED_INTRABAR",
+    "mae_counterfactual_after_exit": 2.0999,
+    "mae_counterfactual_entry_to_8h": -0.914,
+    "mae_in_position": -0.914,
+    "mfe_counterfactual_after_exit": 3.4776,
+    "mfe_counterfactual_entry_to_8h": 3.4776,
+    "mfe_in_position": 2.8295,
+    "path_status": "VERIFIED_15M_CLOSE",
+    "t2h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797547510,
+     "counterfactual": false,
+     "r": 0.9215
+    },
+    "t4h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797554710,
+     "counterfactual": true,
+     "r": 2.4458
+    },
+    "t8h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797569110,
+     "counterfactual": true,
+     "r": 2.112
+    }
+   },
+   "path_mae": -0.914,
+   "position_id": "HYPEUSDT:1797541200:SHORT",
+   "price_equals_stop": false,
+   "reason": "TP3_HIT",
+   "risk_usdt": 9.8646,
+   "side": "SHORT",
+   "stop_pct": 0.010261,
+   "stop_price": 64.446489,
+   "symbol": "HYPEUSDT"
+  },
+  {
+   "channel": "main_direct",
+   "cost_over_risk": 0.192,
+   "entry_price": 2.297,
+   "exit_price": 2.225946899,
+   "fees": 3.4629,
+   "fill_vs_stop": -2.903016,
+   "gross_pnl": 34.8021,
+   "gross_r": 1.93,
+   "leverage": 4,
+   "net_pnl_full": 31.3392,
+   "net_r": 1.738,
+   "notional": 1748.83,
+   "path": {
+    "intrabar_status": "UNVERIFIED_INTRABAR",
+    "mae_counterfactual_after_exit": 1.3511,
+    "mae_counterfactual_entry_to_8h": -0.5067,
+    "mae_in_position": -0.5067,
+    "mfe_counterfactual_after_exit": 3.1244,
+    "mfe_counterfactual_entry_to_8h": 3.1244,
+    "mfe_in_position": 2.7444,
+    "path_status": "VERIFIED_15M_CLOSE",
+    "t2h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797549310,
+     "counterfactual": false,
+     "r": 0.2956
+    },
+    "t4h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797556510,
+     "counterfactual": true,
+     "r": 1.6467
+    },
+    "t8h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797570910,
+     "counterfactual": true,
+     "r": 2.2378
+    }
+   },
+   "path_mae": -0.5067,
+   "position_id": "NEARUSDT:1797543000:SHORT",
+   "price_equals_stop": false,
+   "reason": "TP3_HIT",
+   "risk_usdt": 18.0322,
+   "side": "SHORT",
+   "stop_pct": 0.010311,
+   "stop_price": 2.294703,
+   "symbol": "NEARUSDT"
+  },
+  {
+   "channel": "q1_trend_launch",
+   "cost_over_risk": 0.2323,
+   "entry_price": 180.78,
+   "exit_price": 180.59922,
+   "fees": 0.2113,
+   "fill_vs_stop": -0.0,
+   "gross_pnl": 0.1057,
+   "gross_r": 0.1162,
+   "leverage": 1,
+   "net_pnl_full": -0.1056,
+   "net_r": -0.1161,
+   "notional": 105.68,
+   "path": {
+    "intrabar_status": "UNVERIFIED_INTRABAR",
+    "mae_counterfactual_after_exit": -0.527,
+    "mae_counterfactual_entry_to_8h": -0.6363,
+    "mae_in_position": -0.6363,
+    "mfe_counterfactual_after_exit": 2.6286,
+    "mfe_counterfactual_entry_to_8h": 2.6286,
+    "mfe_in_position": -0.0,
+    "path_status": "VERIFIED_15M_CLOSE",
+    "t2h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797560110,
+     "counterfactual": true,
+     "r": 0.4242
+    },
+    "t4h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797567310,
+     "counterfactual": true,
+     "r": 0.4756
+    },
+    "t8h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797581710,
+     "counterfactual": true,
+     "r": 2.4293
+    }
+   },
+   "path_mae": -0.6363,
+   "position_id": "BCHUSDT:1797553800:SHORT",
+   "price_equals_stop": true,
+   "reason": "INITIAL_STOP_HIT",
+   "risk_usdt": 0.9096,
+   "side": "SHORT",
+   "stop_pct": 0.008607,
+   "stop_price": 180.59922,
+   "symbol": "BCHUSDT"
+  },
+  {
+   "channel": "main_direct",
+   "cost_over_risk": 0.1633,
+   "entry_price": 2.251,
+   "exit_price": 2.249,
+   "fees": 2.9588,
+   "fill_vs_stop": -1.072589,
+   "gross_pnl": 1.315,
+   "gross_r": 0.0726,
+   "leverage": 4,
+   "net_pnl_full": -1.6438,
+   "net_r": -0.0907,
+   "notional": 1480.08,
+   "path": {
+    "intrabar_status": "UNVERIFIED_INTRABAR",
+    "mae_counterfactual_after_exit": -1.0888,
+    "mae_counterfactual_entry_to_8h": -1.0888,
+    "mae_in_position": -0.2904,
+    "mfe_counterfactual_after_exit": 0.5444,
+    "mfe_counterfactual_entry_to_8h": 1.0163,
+    "mfe_in_position": 1.0163,
+    "path_status": "VERIFIED_15M_CLOSE",
+    "t2h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797565510,
+     "counterfactual": false,
+     "r": -0.2178
+    },
+    "t4h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797572710,
+     "counterfactual": true,
+     "r": -0.1089
+    },
+    "t8h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797587110,
+     "counterfactual": true,
+     "r": 0.0726
+    }
+   },
+   "path_mae": -0.2904,
+   "position_id": "NEARUSDT:1797559200:SHORT",
+   "price_equals_stop": false,
+   "reason": "COST_BREAKEVEN_TIMEOUT",
+   "risk_usdt": 18.1161,
+   "side": "SHORT",
+   "stop_pct": 0.01224,
+   "stop_price": 2.27855224,
+   "symbol": "NEARUSDT"
+  },
+  {
+   "channel": "q1_trend_launch",
+   "cost_over_risk": 0.1922,
+   "entry_price": 2.244,
+   "exit_price": 2.267447556,
+   "fees": 0.2122,
+   "fill_vs_stop": -0.0,
+   "gross_pnl": -0.8345,
+   "gross_r": -0.7559,
+   "leverage": 1,
+   "net_pnl_full": -1.0467,
+   "net_r": -0.9481,
+   "notional": 105.66,
+   "path": {
+    "intrabar_status": "UNVERIFIED_INTRABAR",
+    "mae_counterfactual_after_exit": -1.578,
+    "mae_counterfactual_entry_to_8h": -1.578,
+    "mae_in_position": -0.9383,
+    "mfe_counterfactual_after_exit": 0.4265,
+    "mfe_counterfactual_entry_to_8h": 0.4265,
+    "mfe_in_position": 0.3412,
+    "path_status": "VERIFIED_15M_CLOSE",
+    "t2h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797576310,
+     "counterfactual": true,
+     "r": -0.8103
+    },
+    "t4h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797583510,
+     "counterfactual": true,
+     "r": -0.1706
+    },
+    "t8h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797597910,
+     "counterfactual": true,
+     "r": -0.8956
+    }
+   },
+   "path_mae": -0.9383,
+   "position_id": "NEARUSDT:1797570000:SHORT",
+   "price_equals_stop": true,
+   "reason": "INITIAL_STOP_HIT",
+   "risk_usdt": 1.1041,
+   "side": "SHORT",
+   "stop_pct": 0.010449,
+   "stop_price": 2.267447556,
+   "symbol": "NEARUSDT"
+  },
+  {
+   "channel": "q1_trend_launch",
+   "cost_over_risk": 0.3988,
+   "entry_price": 3647.9,
+   "exit_price": 3611.4210000000003,
+   "fees": 0.1204,
+   "fill_vs_stop": -0.922092,
+   "gross_pnl": 0.3702,
+   "gross_r": 1.2263,
+   "leverage": 1,
+   "net_pnl_full": 0.2498,
+   "net_r": 0.8276,
+   "notional": 60.37,
+   "path": {
+    "intrabar_status": "UNVERIFIED_INTRABAR",
+    "mae_counterfactual_after_exit": 1.2813,
+    "mae_counterfactual_entry_to_8h": -0.1097,
+    "mae_in_position": -0.1097,
+    "mfe_counterfactual_after_exit": 1.88,
+    "mfe_counterfactual_entry_to_8h": 2.0055,
+    "mfe_in_position": 2.0055,
+    "path_status": "VERIFIED_15M_CLOSE",
+    "t2h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797588910,
+     "counterfactual": false,
+     "r": 1.3707
+    },
+    "t4h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797596110,
+     "counterfactual": false,
+     "r": 0.7391
+    },
+    "t8h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797610510,
+     "counterfactual": true,
+     "r": 1.2813
+    }
+   },
+   "path_mae": -0.1097,
+   "position_id": "PAXGUSDT:1797582600:SHORT",
+   "price_equals_stop": false,
+   "reason": "TP2_HIT",
+   "risk_usdt": 0.3019,
+   "side": "SHORT",
+   "stop_pct": 0.005,
+   "stop_price": 3628.2395,
+   "symbol": "PAXGUSDT"
+  },
+  {
+   "channel": "q1_trend_launch",
+   "cost_over_risk": 0.2302,
+   "entry_price": 2.245,
+   "exit_price": 2.246,
+   "fees": 0.1207,
+   "fill_vs_stop": -0.948718,
+   "gross_pnl": 0.0269,
+   "gross_r": 0.0513,
+   "leverage": 1,
+   "net_pnl_full": -0.0938,
+   "net_r": -0.1789,
+   "notional": 60.37,
+   "path": {
+    "intrabar_status": "UNVERIFIED_INTRABAR",
+    "mae_counterfactual_after_exit": -4.5641,
+    "mae_counterfactual_entry_to_8h": -4.5641,
+    "mae_in_position": -0.2051,
+    "mfe_counterfactual_after_exit": 0.8205,
+    "mfe_counterfactual_entry_to_8h": 0.8205,
+    "mfe_in_position": 0.5641,
+    "path_status": "VERIFIED_15M_CLOSE",
+    "t2h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797593410,
+     "counterfactual": true,
+     "r": 0.2564
+    },
+    "t4h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797600610,
+     "counterfactual": true,
+     "r": 0.2051
+    },
+    "t8h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797615010,
+     "counterfactual": true,
+     "r": -3.4872
+    }
+   },
+   "path_mae": -0.2051,
+   "position_id": "NEARUSDT:1797587100:SHORT",
+   "price_equals_stop": false,
+   "reason": "Q4_DEFENSIVE_EXIT",
+   "risk_usdt": 0.5244,
+   "side": "SHORT",
+   "stop_pct": 0.008686,
+   "stop_price": 2.26450007,
+   "symbol": "NEARUSDT"
+  },
+  {
+   "channel": "main_probe",
+   "cost_over_risk": 0.1651,
+   "entry_price": 178.73,
+   "exit_price": 178.72,
+   "fees": 2.3925,
+   "fill_vs_stop": -0.995381,
+   "gross_pnl": -0.0669,
+   "gross_r": -0.0046,
+   "leverage": 3,
+   "net_pnl_full": -2.4595,
+   "net_r": -0.1697,
+   "notional": 1196.3,
+   "path": {
+    "intrabar_status": "UNVERIFIED_INTRABAR",
+    "mae_counterfactual_after_exit": -0.3742,
+    "mae_counterfactual_entry_to_8h": -0.4712,
+    "mae_in_position": -0.4712,
+    "mfe_counterfactual_after_exit": 1.3489,
+    "mfe_counterfactual_entry_to_8h": 1.3489,
+    "mfe_in_position": 0.4666,
+    "path_status": "VERIFIED_15M_CLOSE",
+    "t2h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797621310,
+     "counterfactual": false,
+     "r": 0.2125
+    },
+    "t4h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797628510,
+     "counterfactual": true,
+     "r": -0.2217
+    },
+    "t8h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797642910,
+     "counterfactual": true,
+     "r": 1.3489
+    }
+   },
+   "path_mae": -0.4712,
+   "position_id": "BCHUSDT:1797615000:LONG",
+   "price_equals_stop": false,
+   "reason": "COST_BREAKEVEN_TIMEOUT",
+   "risk_usdt": 14.4896,
+   "side": "LONG",
+   "stop_pct": 0.012112,
+   "stop_price": 176.56522224,
+   "symbol": "BCHUSDT"
+  },
+  {
+   "channel": "main_direct",
+   "cost_over_risk": 0.0792,
+   "entry_price": 3.4465,
+   "exit_price": 3.5346924884999997,
+   "fees": 1.4333,
+   "fill_vs_stop": -0.0,
+   "gross_pnl": -18.1071,
+   "gross_r": -1.0,
+   "leverage": 4,
+   "net_pnl_full": -19.5404,
+   "net_r": -1.0792,
+   "notional": 707.61,
+   "path": {
+    "intrabar_status": "UNVERIFIED_INTRABAR",
+    "mae_counterfactual_after_exit": -1.88,
+    "mae_counterfactual_entry_to_8h": -1.88,
+    "mae_in_position": -1.0273,
+    "mfe_counterfactual_after_exit": -0.0283,
+    "mfe_counterfactual_entry_to_8h": 0.6452,
+    "mfe_in_position": 0.6452,
+    "path_status": "VERIFIED_15M_CLOSE",
+    "t2h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797671710,
+     "counterfactual": true,
+     "r": -0.7801
+    },
+    "t4h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797678910,
+     "counterfactual": true,
+     "r": -0.9513
+    },
+    "t8h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797693310,
+     "counterfactual": true,
+     "r": -0.2676
+    }
+   },
+   "path_mae": -1.0273,
+   "position_id": "BTWUSDT:1797665400:SHORT",
+   "price_equals_stop": true,
+   "reason": "INITIAL_STOP_HIT",
+   "risk_usdt": 18.1071,
+   "side": "SHORT",
+   "stop_pct": 0.025589,
+   "stop_price": 3.5346924884999997,
+   "symbol": "BTWUSDT"
+  },
+  {
+   "channel": "main_direct",
+   "cost_over_risk": 0.1408,
+   "entry_price": 3.4351,
+   "exit_price": 3.2907021363999998,
+   "fees": 2.0355,
+   "fill_vs_stop": -2.928633,
+   "gross_pnl": 27.8998,
+   "gross_r": 1.93,
+   "leverage": 5,
+   "net_pnl_full": 25.8643,
+   "net_r": 1.7892,
+   "notional": 1031.67,
+   "path": {
+    "intrabar_status": "UNVERIFIED_INTRABAR",
+    "mae_counterfactual_after_exit": 4.9426,
+    "mae_counterfactual_entry_to_8h": -0.295,
+    "mae_in_position": -0.295,
+    "mfe_counterfactual_after_exit": 10.6186,
+    "mfe_counterfactual_entry_to_8h": 10.6186,
+    "mfe_in_position": 5.2064,
+    "path_status": "VERIFIED_15M_CLOSE",
+    "t2h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797705910,
+     "counterfactual": false,
+     "r": 1.365
+    },
+    "t4h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797713110,
+     "counterfactual": true,
+     "r": 9.0895
+    },
+    "t8h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797727510,
+     "counterfactual": true,
+     "r": 7.8512
+    }
+   },
+   "path_mae": -0.295,
+   "position_id": "BTWUSDT:1797699600:SHORT",
+   "price_equals_stop": false,
+   "reason": "TP3_HIT",
+   "risk_usdt": 14.4558,
+   "side": "SHORT",
+   "stop_pct": 0.014012,
+   "stop_price": 3.4316649,
+   "symbol": "BTWUSDT"
+  },
+  {
+   "channel": "q1_trend_launch",
+   "cost_over_risk": 0.3998,
+   "entry_price": 6.066,
+   "exit_price": 6.059934,
+   "fees": 0.1204,
+   "fill_vs_stop": -0.0,
+   "gross_pnl": 0.0602,
+   "gross_r": 0.2,
+   "leverage": 1,
+   "net_pnl_full": -0.0602,
+   "net_r": -0.1998,
+   "notional": 60.23,
+   "path": {
+    "intrabar_status": "UNVERIFIED_INTRABAR",
+    "mae_counterfactual_after_exit": -2.6706,
+    "mae_counterfactual_entry_to_8h": -2.6706,
+    "mae_in_position": -1.5496,
+    "mfe_counterfactual_after_exit": -0.2308,
+    "mfe_counterfactual_entry_to_8h": -0.0,
+    "mfe_in_position": -0.0,
+    "path_status": "VERIFIED_15M_CLOSE",
+    "t2h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797706810,
+     "counterfactual": true,
+     "r": -1.121
+    },
+    "t4h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797714010,
+     "counterfactual": true,
+     "r": -1.5167
+    },
+    "t8h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797728410,
+     "counterfactual": true,
+     "r": -1.2529
+    }
+   },
+   "path_mae": -1.5496,
+   "position_id": "AVAXUSDT:1797700500:SHORT",
+   "price_equals_stop": true,
+   "reason": "INITIAL_STOP_HIT",
+   "risk_usdt": 0.3011,
+   "side": "SHORT",
+   "stop_pct": 0.005,
+   "stop_price": 6.059934,
+   "symbol": "AVAXUSDT"
+  },
+  {
+   "channel": "q1_trend_launch",
+   "cost_over_risk": 0.4004,
+   "entry_price": 7.828,
+   "exit_price": 7.844,
+   "fees": 0.1209,
+   "fill_vs_stop": -0.591211,
+   "gross_pnl": -0.1234,
+   "gross_r": -0.4088,
+   "leverage": 1,
+   "net_pnl_full": -0.2444,
+   "net_r": -0.8092,
+   "notional": 60.4,
+   "path": {
+    "intrabar_status": "UNVERIFIED_INTRABAR",
+    "mae_counterfactual_after_exit": -3.2448,
+    "mae_counterfactual_entry_to_8h": -3.2448,
+    "mae_in_position": -0.5876,
+    "mfe_counterfactual_after_exit": -0.6643,
+    "mfe_counterfactual_entry_to_8h": -0.0,
+    "mfe_in_position": -0.0,
+    "path_status": "VERIFIED_15M_CLOSE",
+    "t2h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797750010,
+     "counterfactual": true,
+     "r": -0.9964
+    },
+    "t4h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797757210,
+     "counterfactual": true,
+     "r": -2.0439
+    },
+    "t8h": {
+     "anchored_at": "entry_time",
+     "bar_ts": 1797771610,
+     "counterfactual": true,
+     "r": -3.2448
+    }
+   },
+   "path_mae": -0.5876,
+   "position_id": "LINKUSDT:1797743700:SHORT",
+   "price_equals_stop": false,
+   "reason": "Q4_DEFENSIVE_EXIT",
+   "risk_usdt": 0.302,
+   "side": "SHORT",
+   "stop_pct": 0.005,
+   "stop_price": 7.86714,
+   "symbol": "LINKUSDT"
+  }
+ ],
+ "run_id": "20261220T151001Z-59576e4f",
+ "status": "PASS",
+ "stop_groups": {
+  "high_leverage_3_4x": {
+   "cost_over_risk": {
+    "max": 0.1915,
+    "mean": 0.1039,
+    "median": 0.0709,
+    "min": 0.049,
+    "n": 6,
+    "p10": 0.049,
+    "p90": 0.1798
+   },
+   "cost_sum": 10.4061,
+   "gross_r_all_within_tol": true,
+   "gross_sum": -101.285,
+   "n": 6,
+   "net_r": {
+    "max": -1.049,
+    "mean": -1.1039,
+    "median": -1.0709,
+    "min": -1.1915,
+    "n": 6,
+    "p10": -1.1915,
+    "p90": -1.0611
+   },
+   "net_sum": -111.6912
+  },
+  "one_x_q1": {
+   "cost_over_risk": {
+    "max": 0.3998,
+    "mean": 0.2746,
+    "median": 0.2384,
+    "min": 0.1922,
+    "n": 10,
+    "p10": 0.1922,
+    "p90": 0.3991
+   },
+   "cost_over_risk_max": 0.3998,
+   "cost_over_risk_min": 0.1922,
+   "cost_sum": 1.4779,
+   "gross_sum": -0.4754,
+   "n": 10,
+   "net_r": {
+    "max": 0.0023,
+    "mean": -0.3155,
+    "median": -0.1193,
+    "min": -1.3279,
+    "n": 10,
+    "p10": -1.3279,
+    "p90": -0.0354
+   },
+   "net_sum": -1.9533,
+   "risk_usdt": {
+    "max": 1.1041,
+    "mean": 0.5976,
+    "median": 0.5518,
+    "min": 0.301,
+    "n": 10,
+    "p10": 0.301,
+    "p90": 0.9096
+   }
+  }
+ },
+ "stop_price_equals_fill_all": true,
+ "stop_price_equals_fill_count": 16
+}

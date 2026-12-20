@@ -1,0 +1,298 @@
+{
+ "all_match": true,
+ "checks": [
+  {
+   "actual": 43,
+   "diff": 0.0,
+   "expected": 43,
+   "field": "n_closed",
+   "match": true,
+   "tolerance": 0
+  },
+  {
+   "actual": 3,
+   "diff": 0.0,
+   "expected": 3,
+   "field": "n_pre_restart_closed",
+   "match": true,
+   "tolerance": 0
+  },
+  {
+   "actual": 60.6547,
+   "diff": 0.0047,
+   "expected": 60.65,
+   "field": "gross",
+   "match": true,
+   "tolerance": 0.01
+  },
+  {
+   "actual": 60.4079,
+   "diff": -0.0021,
+   "expected": 60.41,
+   "field": "cost_two_sided",
+   "match": true,
+   "tolerance": 0.01
+  },
+  {
+   "actual": 0.246784,
+   "diff": -1.6e-05,
+   "expected": 0.2468,
+   "field": "net_raw",
+   "match": true,
+   "tolerance": 0.001
+  },
+  {
+   "actual": 0.25,
+   "diff": 0.0,
+   "expected": 0.25,
+   "field": "net_2dp",
+   "match": true,
+   "tolerance": 0.001
+  },
+  {
+   "actual": 0.0041,
+   "diff": 0.0,
+   "expected": 0.0041,
+   "field": "cost_headroom",
+   "match": true,
+   "tolerance": 0.0002
+  },
+  {
+   "actual": "NO_EDGE_OR_COST_BOUND",
+   "diff": null,
+   "expected": "NO_EDGE_OR_COST_BOUND",
+   "field": "cost_state",
+   "match": true,
+   "tolerance": null
+  },
+  {
+   "actual": false,
+   "diff": null,
+   "expected": false,
+   "field": "cost_passes",
+   "match": true,
+   "tolerance": null
+  },
+  {
+   "actual": -3.45,
+   "diff": 0.0,
+   "expected": -3.45,
+   "field": "ci_low",
+   "match": true,
+   "tolerance": 0.05
+  },
+  {
+   "actual": 4.42,
+   "diff": 0.0,
+   "expected": 4.42,
+   "field": "ci_high",
+   "match": true,
+   "tolerance": 0.05
+  },
+  {
+   "actual": 1.001,
+   "diff": 0.0,
+   "expected": 1.001,
+   "field": "pf_point",
+   "match": true,
+   "tolerance": 0.002
+  },
+  {
+   "actual": 31,
+   "diff": 0.0,
+   "expected": 31,
+   "field": "n_clusters",
+   "match": true,
+   "tolerance": 0
+  },
+  {
+   "actual": 0.3023,
+   "diff": 0.0,
+   "expected": 0.3023,
+   "field": "win_rate",
+   "match": true,
+   "tolerance": 0.001
+  },
+  {
+   "actual": -0.031,
+   "diff": 0.0,
+   "expected": -0.031,
+   "field": "score_rho",
+   "match": true,
+   "tolerance": 0.001
+  },
+  {
+   "actual": 0.846,
+   "diff": 0.004,
+   "expected": 0.842,
+   "field": "score_p_trade_perm",
+   "match": true,
+   "tolerance": 0.01
+  },
+  {
+   "actual": 16,
+   "diff": 0.0,
+   "expected": 16,
+   "field": "stop_n",
+   "match": true,
+   "tolerance": 0
+  },
+  {
+   "actual": -113.64,
+   "diff": 0.0,
+   "expected": -113.64,
+   "field": "stop_net",
+   "match": true,
+   "tolerance": 0.01
+  },
+  {
+   "actual": 10,
+   "diff": 0.0,
+   "expected": 10,
+   "field": "timeout_n",
+   "match": true,
+   "tolerance": 0
+  },
+  {
+   "actual": -51.62,
+   "diff": 0.0,
+   "expected": -51.62,
+   "field": "timeout_net",
+   "match": true,
+   "tolerance": 0.01
+  },
+  {
+   "actual": 5,
+   "diff": 0.0,
+   "expected": 5,
+   "field": "q4_n",
+   "match": true,
+   "tolerance": 0
+  },
+  {
+   "actual": -1.41,
+   "diff": 0.0,
+   "expected": -1.41,
+   "field": "q4_net",
+   "match": true,
+   "tolerance": 0.01
+  },
+  {
+   "actual": 4,
+   "diff": 0.0,
+   "expected": 4,
+   "field": "tp3_n",
+   "match": true,
+   "tolerance": 0
+  },
+  {
+   "actual": 105.95,
+   "diff": 0.0,
+   "expected": 105.95,
+   "field": "tp3_net",
+   "match": true,
+   "tolerance": 0.01
+  },
+  {
+   "actual": 6,
+   "diff": 0.0,
+   "expected": 6,
+   "field": "breakeven_n",
+   "match": true,
+   "tolerance": 0
+  },
+  {
+   "actual": 38.34,
+   "diff": 0.0,
+   "expected": 38.34,
+   "field": "breakeven_net",
+   "match": true,
+   "tolerance": 0.01
+  },
+  {
+   "actual": 37,
+   "diff": 0.0,
+   "expected": 37,
+   "field": "ab_paired_n",
+   "match": true,
+   "tolerance": 0
+  },
+  {
+   "actual": 25,
+   "diff": 0.0,
+   "expected": 25,
+   "field": "ab_identical_n",
+   "match": true,
+   "tolerance": 0
+  },
+  {
+   "actual": 12,
+   "diff": 0.0,
+   "expected": 12,
+   "field": "ab_divergent_n",
+   "match": true,
+   "tolerance": 0
+  },
+  {
+   "actual": 6,
+   "diff": 0.0,
+   "expected": 6,
+   "field": "ab_divergent_neg",
+   "match": true,
+   "tolerance": 0
+  },
+  {
+   "actual": 6,
+   "diff": 0.0,
+   "expected": 6,
+   "field": "ab_divergent_pos",
+   "match": true,
+   "tolerance": 0
+  },
+  {
+   "actual": 20,
+   "diff": 0.0,
+   "expected": 20,
+   "field": "universe_pool_size",
+   "match": true,
+   "tolerance": 0
+  },
+  {
+   "actual": 43,
+   "diff": 0.0,
+   "expected": 43,
+   "field": "universe_in_pool",
+   "match": true,
+   "tolerance": 0
+  },
+  {
+   "actual": 1,
+   "diff": 0.0,
+   "expected": 1,
+   "field": "cooldown_max_count_48h",
+   "match": true,
+   "tolerance": 0
+  },
+  {
+   "actual": 0,
+   "diff": 0.0,
+   "expected": 0,
+   "field": "cooldown_triggered",
+   "match": true,
+   "tolerance": 0
+  },
+  {
+   "actual": 16,
+   "diff": 0.0,
+   "expected": 16,
+   "field": "stop_price_equals_fill",
+   "match": true,
+   "tolerance": 0
+  }
+ ],
+ "mismatches": [],
+ "n_checks": 36,
+ "n_match": 36,
+ "reference": "任务书 §1 事实基线与 2026-12-20 归因报告",
+ "run_id": "20261220T151001Z-59576e4f"
+}

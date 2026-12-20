@@ -1,0 +1,150 @@
+{
+ "artifacts": [
+  {
+   "path": "baseline_manifest.json",
+   "readback_status": "MATCH",
+   "sha256": "a552a45fb916f3c1b9e5b1aa0c09da5d2bd3c60072bacf73cc54c05b23fcb97c",
+   "size": 25413,
+   "written_at": "2026-12-20T15:10:02Z"
+  },
+  {
+   "path": "baseline_replay.json",
+   "readback_status": "MATCH",
+   "sha256": "2f2f6ca1dbac008e4c13f06c9c5d668610fdc550b4c8de020edea7f58e2cad2b",
+   "size": 69913,
+   "written_at": "2026-12-20T15:10:08Z"
+  },
+  {
+   "path": "baseline_diff.json",
+   "readback_status": "MATCH",
+   "sha256": "7d52be204774949a67fe77b84380825b9582093f1324741955cb09e1dc89bc89",
+   "size": 4900,
+   "written_at": "2026-12-20T15:10:08Z"
+  },
+  {
+   "path": "cost_breakdown.json",
+   "readback_status": "MATCH",
+   "sha256": "38ea770b2e3756f4df61041c13a439bf9c65b7a323213d1dd15d321df7fbb9ff",
+   "size": 74493,
+   "written_at": "2026-12-20T15:10:08Z"
+  },
+  {
+   "path": "data_quality.json",
+   "readback_status": "MATCH",
+   "sha256": "21bf39e565592df06903d3e4fe659e3cd776ceb77e611a57f1fa7cbc4a73cb0c",
+   "size": 16638,
+   "written_at": "2026-12-20T15:10:08Z"
+  },
+  {
+   "path": "universe_audit.json",
+   "readback_status": "MATCH",
+   "sha256": "bd03951a7908a5239ee02c487f7336a5fdb4ae0391d766e33e8678144fa95e3e",
+   "size": 9872,
+   "written_at": "2026-12-20T15:10:08Z"
+  },
+  {
+   "path": "risk_stop_audit.json",
+   "readback_status": "MATCH",
+   "sha256": "0d5e2136e53323eb12d90292ec1efce816bc4ac126b9700fde2f255d56bb4223",
+   "size": 57981,
+   "written_at": "2026-12-20T15:10:08Z"
+  },
+  {
+   "path": "cluster_stats.json",
+   "readback_status": "MATCH",
+   "sha256": "faee575b30f3e59b2ed56eeb97cef37613518d0a3415689258ff9ec9d5cf96a1",
+   "size": 5353,
+   "written_at": "2026-12-20T15:10:08Z"
+  },
+  {
+   "path": "exit_ab_replay.json",
+   "readback_status": "MATCH",
+   "sha256": "c04f5bdcdc5be8f2523060ba01e84930b811c1f3dd2c84bb64fd394b27ced593",
+   "size": 12689,
+   "written_at": "2026-12-20T15:10:08Z"
+  },
+  {
+   "path": "cooldown_audit.json",
+   "readback_status": "MATCH",
+   "sha256": "5a50004cc18b033df3b92de2aa90a61dcd081587a1a151028a75551dd7f67d60",
+   "size": 13906,
+   "written_at": "2026-12-20T15:10:08Z"
+  },
+  {
+   "path": "negative_controls.json",
+   "readback_status": "MATCH",
+   "sha256": "cee6d84049a976a5ba8b6cd0202f59dc9ff5380daf2286c7701e51a8cedf5ffb",
+   "size": 20104,
+   "written_at": "2026-12-20T15:10:08Z"
+  },
+  {
+   "path": "execution.log",
+   "readback_status": "MATCH",
+   "sha256": "99fc603b54c42efe167ef3f0283054060cab5e519ffac4ac4492ef1533394b0f",
+   "size": 1150,
+   "written_at": "2026-12-20T15:10:52Z"
+  },
+  {
+   "path": "FINAL_REPORT.md",
+   "readback_status": "MATCH",
+   "sha256": "6480270a22a4d398a562a90648c4120902fb71c35b1e1113f853f4eab37c232b",
+   "size": 5348,
+   "written_at": "2026-12-20T15:10:52Z"
+  }
+ ],
+ "blocking_reasons": [
+  "cost_gate:NO_EDGE_OR_COST_BOUND:COST_HEADROOM_BELOW_ONE",
+  "cluster_ci_crosses_zero",
+  "mde_exceeds_target_effect"
+ ],
+ "ci_lower": -3.45,
+ "ci_upper": 4.42,
+ "cost_caliber": "ai300-cost-caliber-v2-20261220",
+ "cost_caliber_hash": "db59af8274e3b10e6e70395bef4196fbd093bc45e5074dc81e017e6e94f2e33c",
+ "cost_headroom": 0.0041,
+ "cost_state": "NO_EDGE_OR_COST_BOUND",
+ "criterion_hash": "5673d804466b7031ce3c33eb6916e066a71551ab8fec20f3af8a17453fa1af11",
+ "criterion_version": "ai300-criterion-v1-20261220",
+ "data_state": "OK",
+ "engineering_checks": {
+  "ab_replay_computed": true,
+  "baseline_reproduced": true,
+  "cluster_stats_computed": true,
+  "cost_gate_computed": true,
+  "criteria_verified": true,
+  "data_quality_computed": true,
+  "negative_controls_all_red": true,
+  "risk_split_pass": true,
+  "tests_passed": true,
+  "universe_check_pass": true,
+  "write_readback_match": true
+ },
+ "engineering_reason_code": "ALL_CHECKS_PASSED",
+ "engineering_status": "COMPLETED",
+ "finished_at": "2026-12-20T15:10:52Z",
+ "git_branch": "20261212",
+ "git_commit": "59576e4fd9e13fd0b1dd5903fccbce2e9a7ea482",
+ "git_dirty": true,
+ "input_manifest_hash": "286091ef3f15f770edf7f66c90655eaf278dc56768b9580c25774e3cfc81e7ef",
+ "n_closed": 43,
+ "n_clusters": 31,
+ "n_eff": 26.8,
+ "n_open": 0,
+ "n_pre_restart_closed": 3,
+ "n_signals": null,
+ "n_trades": 43,
+ "negative_controls_expected": 52,
+ "negative_controls_observed_red": 52,
+ "output_manifest_hash": "005b1156366945c90d2f133e9b7ba2c8e6795da635ba60c22812fdb91aadfffa",
+ "positive_controls_passed": true,
+ "readback_state": "MATCH",
+ "run_id": "20261220T151001Z-59576e4f",
+ "started_at": "2026-12-20T15:10:01Z",
+ "strategy_reason_code": "COST_HEADROOM_BELOW_ONE",
+ "strategy_verdict": "NO_EDGE_OR_COST_BOUND",
+ "tests_failed": 0,
+ "tests_not_run": 0,
+ "tests_passed": 1353,
+ "tests_skipped": 1,
+ "universe_state": "PASS"
+}

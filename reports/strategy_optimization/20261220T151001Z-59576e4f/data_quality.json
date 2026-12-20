@@ -1,0 +1,529 @@
+{
+ "as_of": 1797779406.2788284,
+ "filepart_files": [],
+ "files": [
+  {
+   "as_of": null,
+   "mtime": 1797085815.0,
+   "observed_at": 1797779406.2788284,
+   "path": "D:\\AIDCA\\AI300-fwdlib\\logs\\2026-12\\2026-12-12\\paper_trades.jsonl",
+   "reason_code": "DATA_OK",
+   "rows": 9,
+   "sha256": "601df7acc910d749add9e87f22777b07e1685f415deca974dcdb7ae0919446b0",
+   "size": 11381,
+   "state": "OK"
+  },
+  {
+   "as_of": null,
+   "mtime": 1797119115.0,
+   "observed_at": 1797779406.2788284,
+   "path": "D:\\AIDCA\\AI300-fwdlib\\logs\\2026-12\\2026-12-12\\decisions.jsonl",
+   "reason_code": "DATA_OK",
+   "rows": 1785,
+   "sha256": "b3a2d33824efdca858e671eaa1e4f5670c8817c3a8f8efa9bf996433aaa5a5bc",
+   "size": 9287472,
+   "state": "OK"
+  },
+  {
+   "as_of": null,
+   "mtime": 1797119115.0,
+   "observed_at": 1797779406.2788284,
+   "path": "D:\\AIDCA\\AI300-fwdlib\\logs\\2026-12\\2026-12-12\\gate_rejections.jsonl",
+   "reason_code": "DATA_OK",
+   "rows": 1781,
+   "sha256": "f7af0a37a6f219aaa0ff7d402e7bf00d413590b3b26be151a83a5b3620a045bb",
+   "size": 513098,
+   "state": "OK"
+  },
+  {
+   "mtime": 1797119115.0,
+   "path": "D:\\AIDCA\\AI300-fwdlib\\logs\\2026-12\\2026-12-12\\health.json",
+   "reason_code": "DATA_OK",
+   "sha256": "c570ab6f5f6c76dfb9314f1287455b78b263938dba81fc57cfeb0adb588bb461",
+   "size": 10319,
+   "state": "OK"
+  },
+  {
+   "mtime": 1797119115.0,
+   "path": "D:\\AIDCA\\AI300-fwdlib\\logs\\2026-12\\2026-12-12\\paper_equity.json",
+   "reason_code": "DATA_OK",
+   "sha256": "e3d96ea25de9eb0a21fb62d96b4bec236b653a80bf2fd827112f3f37c0f0940f",
+   "size": 707,
+   "state": "OK"
+  },
+  {
+   "mtime": 1797119115.0,
+   "path": "D:\\AIDCA\\AI300-fwdlib\\logs\\2026-12\\2026-12-12\\summary.json",
+   "reason_code": "DATA_OK",
+   "sha256": "7062ece5c910d65c20ecd82a47bff8e86fc802c307d05516110df92d2a35397f",
+   "size": 15872,
+   "state": "OK"
+  },
+  {
+   "as_of": null,
+   "mtime": 1797205515.0,
+   "observed_at": 1797779406.2788284,
+   "path": "D:\\AIDCA\\AI300-fwdlib\\logs\\2026-12\\2026-12-13\\paper_trades.jsonl",
+   "reason_code": "DATA_OK",
+   "rows": 9,
+   "sha256": "5b5a93510c3bddb28a163e0d0c57920ad35d9fd0c0eb3cd837e025d65716bf9b",
+   "size": 11174,
+   "state": "OK"
+  },
+  {
+   "as_of": null,
+   "mtime": 1797205515.0,
+   "observed_at": 1797779406.2788284,
+   "path": "D:\\AIDCA\\AI300-fwdlib\\logs\\2026-12\\2026-12-13\\decisions.jsonl",
+   "reason_code": "DATA_OK",
+   "rows": 1920,
+   "sha256": "2f2810081b03ebeb4107a8ba5f33c04902baa1aa4e1055ddd8291968177502f7",
+   "size": 9991980,
+   "state": "OK"
+  },
+  {
+   "as_of": null,
+   "mtime": 1797205515.0,
+   "observed_at": 1797779406.2788284,
+   "path": "D:\\AIDCA\\AI300-fwdlib\\logs\\2026-12\\2026-12-13\\gate_rejections.jsonl",
+   "reason_code": "DATA_OK",
+   "rows": 1915,
+   "sha256": "5a3d984ac5c15433c4766f738063be4147d4e611c28a98c938afe9d2a0685bd7",
+   "size": 543369,
+   "state": "OK"
+  },
+  {
+   "mtime": 1797205515.0,
+   "path": "D:\\AIDCA\\AI300-fwdlib\\logs\\2026-12\\2026-12-13\\health.json",
+   "reason_code": "DATA_OK",
+   "sha256": "cf6b04abc9320da763a7328777277eed536e1f24c2518e97fb5efcc59cecf389",
+   "size": 10319,
+   "state": "OK"
+  },
+  {
+   "mtime": 1797205515.0,
+   "path": "D:\\AIDCA\\AI300-fwdlib\\logs\\2026-12\\2026-12-13\\paper_equity.json",
+   "reason_code": "DATA_OK",
+   "sha256": "940f76af2e4667efa933e59f06ec3efec7b1d1a600630231294c6f6d5c903fad",
+   "size": 709,
+   "state": "OK"
+  },
+  {
+   "mtime": 1797205515.0,
+   "path": "D:\\AIDCA\\AI300-fwdlib\\logs\\2026-12\\2026-12-13\\summary.json",
+   "reason_code": "DATA_OK",
+   "sha256": "2d4a13d108cbf21c2c781712e82cf711aaef108fc9d77444ee05486f6a64bc31",
+   "size": 17332,
+   "state": "OK"
+  },
+  {
+   "as_of": null,
+   "mtime": 1797282915.0,
+   "observed_at": 1797779406.2788284,
+   "path": "D:\\AIDCA\\AI300-fwdlib\\logs\\2026-12\\2026-12-14\\paper_trades.jsonl",
+   "reason_code": "DATA_OK",
+   "rows": 12,
+   "sha256": "fa066f9b61a16efa517e901dbad24ee906edb1c0529f300a28b3ec38635fbc82",
+   "size": 14406,
+   "state": "OK"
+  },
+  {
+   "as_of": null,
+   "mtime": 1797291915.0,
+   "observed_at": 1797779406.2788284,
+   "path": "D:\\AIDCA\\AI300-fwdlib\\logs\\2026-12\\2026-12-14\\decisions.jsonl",
+   "reason_code": "DATA_OK",
+   "rows": 1920,
+   "sha256": "d31ea411a9a26696084791142691d9af900cd2431c8da1fc10a3a001ec9207f4",
+   "size": 10010320,
+   "state": "OK"
+  },
+  {
+   "as_of": null,
+   "mtime": 1797291915.0,
+   "observed_at": 1797779406.2788284,
+   "path": "D:\\AIDCA\\AI300-fwdlib\\logs\\2026-12\\2026-12-14\\gate_rejections.jsonl",
+   "reason_code": "DATA_OK",
+   "rows": 1914,
+   "sha256": "4ff4e5335d642d0acb90c0c272524de8d7d0b006d9094222208286d7cce5cbf8",
+   "size": 529832,
+   "state": "OK"
+  },
+  {
+   "mtime": 1797291915.0,
+   "path": "D:\\AIDCA\\AI300-fwdlib\\logs\\2026-12\\2026-12-14\\health.json",
+   "reason_code": "DATA_OK",
+   "sha256": "25b0994e0e05bc65033663cfab40a623dc0f5874eb283b597078dd659323fa64",
+   "size": 10319,
+   "state": "OK"
+  },
+  {
+   "mtime": 1797291915.0,
+   "path": "D:\\AIDCA\\AI300-fwdlib\\logs\\2026-12\\2026-12-14\\paper_equity.json",
+   "reason_code": "DATA_OK",
+   "sha256": "2cfb6969e82417186ccd4a808d2f887ed881dd0157124cfcb8518f7c9a03965b",
+   "size": 708,
+   "state": "OK"
+  },
+  {
+   "mtime": 1797291915.0,
+   "path": "D:\\AIDCA\\AI300-fwdlib\\logs\\2026-12\\2026-12-14\\summary.json",
+   "reason_code": "DATA_OK",
+   "sha256": "2e482f0cf5441fb5c2563d61af7926df5ec73b3323ae7b914b9151f44300e866",
+   "size": 18228,
+   "state": "OK"
+  },
+  {
+   "as_of": null,
+   "mtime": 1797377415.0,
+   "observed_at": 1797779406.2788284,
+   "path": "D:\\AIDCA\\AI300-fwdlib\\logs\\2026-12\\2026-12-15\\paper_trades.jsonl",
+   "reason_code": "DATA_OK",
+   "rows": 19,
+   "sha256": "3643eec2e6ecdd230270df774604c14959f325daf23a642bcb067fb4b71e854e",
+   "size": 22983,
+   "state": "OK"
+  },
+  {
+   "as_of": null,
+   "mtime": 1797378315.0,
+   "observed_at": 1797779406.2788284,
+   "path": "D:\\AIDCA\\AI300-fwdlib\\logs\\2026-12\\2026-12-15\\decisions.jsonl",
+   "reason_code": "DATA_OK",
+   "rows": 1920,
+   "sha256": "a70e10059148391162ebff48ee677b5bd641a32b5fb24aa3de477c82d3df9c5f",
+   "size": 10000683,
+   "state": "OK"
+  },
+  {
+   "as_of": null,
+   "mtime": 1797378315.0,
+   "observed_at": 1797779406.2788284,
+   "path": "D:\\AIDCA\\AI300-fwdlib\\logs\\2026-12\\2026-12-15\\gate_rejections.jsonl",
+   "reason_code": "DATA_OK",
+   "rows": 1913,
+   "sha256": "a6714adc69fca4387581341308b6d85ac74434d18f8a13d5caf1cfc85bda194f",
+   "size": 536432,
+   "state": "OK"
+  },
+  {
+   "mtime": 1797378315.0,
+   "path": "D:\\AIDCA\\AI300-fwdlib\\logs\\2026-12\\2026-12-15\\health.json",
+   "reason_code": "DATA_OK",
+   "sha256": "a9461f3934f313b6c88954a45d11780273d611526b460aef258f173862d0393e",
+   "size": 10319,
+   "state": "OK"
+  },
+  {
+   "mtime": 1797378315.0,
+   "path": "D:\\AIDCA\\AI300-fwdlib\\logs\\2026-12\\2026-12-15\\paper_equity.json",
+   "reason_code": "DATA_OK",
+   "sha256": "597962baf0d8da69dad321e60d056835add2f0273390f079b78e25c945648c8a",
+   "size": 707,
+   "state": "OK"
+  },
+  {
+   "mtime": 1797378315.0,
+   "path": "D:\\AIDCA\\AI300-fwdlib\\logs\\2026-12\\2026-12-15\\summary.json",
+   "reason_code": "DATA_OK",
+   "sha256": "bb1964465243d4aaca6655cd3b6701f077d8157ac142397a563db2091f886ca5",
+   "size": 18581,
+   "state": "OK"
+  },
+  {
+   "as_of": null,
+   "mtime": 1797462916.0,
+   "observed_at": 1797779406.2788284,
+   "path": "D:\\AIDCA\\AI300-fwdlib\\logs\\2026-12\\2026-12-16\\paper_trades.jsonl",
+   "reason_code": "DATA_OK",
+   "rows": 22,
+   "sha256": "b514807b24f65b4f067f6a225ff7f3a6e404d7a8d1149ef5a2cf8cd3c7aa3273",
+   "size": 26127,
+   "state": "OK"
+  },
+  {
+   "as_of": null,
+   "mtime": 1797464716.0,
+   "observed_at": 1797779406.2788284,
+   "path": "D:\\AIDCA\\AI300-fwdlib\\logs\\2026-12\\2026-12-16\\decisions.jsonl",
+   "reason_code": "DATA_OK",
+   "rows": 1920,
+   "sha256": "04acac210d6392a7586d5c1b91915dc4807091eadf60b52a6390ce58180070b2",
+   "size": 10003604,
+   "state": "OK"
+  },
+  {
+   "as_of": null,
+   "mtime": 1797464716.0,
+   "observed_at": 1797779406.2788284,
+   "path": "D:\\AIDCA\\AI300-fwdlib\\logs\\2026-12\\2026-12-16\\gate_rejections.jsonl",
+   "reason_code": "DATA_OK",
+   "rows": 1909,
+   "sha256": "a47aa9c2ae40de4c96c799ce650b07cf5559d850b6e9c240024ca2137db378b8",
+   "size": 534841,
+   "state": "OK"
+  },
+  {
+   "mtime": 1797464716.0,
+   "path": "D:\\AIDCA\\AI300-fwdlib\\logs\\2026-12\\2026-12-16\\health.json",
+   "reason_code": "DATA_OK",
+   "sha256": "5e24d51f06da4ffe1f013511a67678ff4d48af423646fe9defd83d45158ef1bb",
+   "size": 10319,
+   "state": "OK"
+  },
+  {
+   "mtime": 1797464716.0,
+   "path": "D:\\AIDCA\\AI300-fwdlib\\logs\\2026-12\\2026-12-16\\paper_equity.json",
+   "reason_code": "DATA_OK",
+   "sha256": "f120edcd992dccb6bcbc684a263e18a2b3c7ccdb95d3f2e3195b12a6a7bce6fd",
+   "size": 707,
+   "state": "OK"
+  },
+  {
+   "mtime": 1797464716.0,
+   "path": "D:\\AIDCA\\AI300-fwdlib\\logs\\2026-12\\2026-12-16\\summary.json",
+   "reason_code": "DATA_OK",
+   "sha256": "017454ce101ed6c19814c5374899433c0383a2994dd69ff44149efbb92c7e262",
+   "size": 19204,
+   "state": "OK"
+  },
+  {
+   "as_of": null,
+   "mtime": 1797551116.0,
+   "observed_at": 1797779406.2788284,
+   "path": "D:\\AIDCA\\AI300-fwdlib\\logs\\2026-12\\2026-12-17\\paper_trades.jsonl",
+   "reason_code": "DATA_OK",
+   "rows": 22,
+   "sha256": "d7a5c97405172408017ae17ccc343043f6f18f342f2c3e8712ab6d8d60e31c22",
+   "size": 26159,
+   "state": "OK"
+  },
+  {
+   "as_of": null,
+   "mtime": 1797551116.0,
+   "observed_at": 1797779406.2788284,
+   "path": "D:\\AIDCA\\AI300-fwdlib\\logs\\2026-12\\2026-12-17\\decisions.jsonl",
+   "reason_code": "DATA_OK",
+   "rows": 1920,
+   "sha256": "44d6c31599e8ae1bf0094239691539b4f453d82a28fe9be503d44bb7bbdbdeb6",
+   "size": 9999915,
+   "state": "OK"
+  },
+  {
+   "as_of": null,
+   "mtime": 1797551116.0,
+   "observed_at": 1797779406.2788284,
+   "path": "D:\\AIDCA\\AI300-fwdlib\\logs\\2026-12\\2026-12-17\\gate_rejections.jsonl",
+   "reason_code": "DATA_OK",
+   "rows": 1912,
+   "sha256": "807fe3776b748b78a5833a04f7aefe1f3242367b04b041c62e84fac46ceca898",
+   "size": 572848,
+   "state": "OK"
+  },
+  {
+   "mtime": 1797551116.0,
+   "path": "D:\\AIDCA\\AI300-fwdlib\\logs\\2026-12\\2026-12-17\\health.json",
+   "reason_code": "DATA_OK",
+   "sha256": "5cb85e8523e7101e4318fe29e5eeb9d23d04482469cc98a4475767b5f0d2f306",
+   "size": 10319,
+   "state": "OK"
+  },
+  {
+   "mtime": 1797551116.0,
+   "path": "D:\\AIDCA\\AI300-fwdlib\\logs\\2026-12\\2026-12-17\\paper_equity.json",
+   "reason_code": "DATA_OK",
+   "sha256": "3d0d2164d6c5495f184959055cdf6f6b7be73a7bf2cc9e486ccf900ea12daf06",
+   "size": 705,
+   "state": "OK"
+  },
+  {
+   "mtime": 1797551116.0,
+   "path": "D:\\AIDCA\\AI300-fwdlib\\logs\\2026-12\\2026-12-17\\summary.json",
+   "reason_code": "DATA_OK",
+   "sha256": "76d32d227d5550b4696a16c5f184b748395b317aef921acc03cdd8537918f231",
+   "size": 19159,
+   "state": "OK"
+  },
+  {
+   "as_of": null,
+   "mtime": 1797623115.0,
+   "observed_at": 1797779406.2788284,
+   "path": "D:\\AIDCA\\AI300-fwdlib\\logs\\2026-12\\2026-12-18\\paper_trades.jsonl",
+   "reason_code": "DATA_OK",
+   "rows": 17,
+   "sha256": "1300640094cc7caf69cd4483e311a61e9d33ac0088781f839af53312c96c2cd5",
+   "size": 21005,
+   "state": "OK"
+  },
+  {
+   "as_of": null,
+   "mtime": 1797637516.0,
+   "observed_at": 1797779406.2788284,
+   "path": "D:\\AIDCA\\AI300-fwdlib\\logs\\2026-12\\2026-12-18\\decisions.jsonl",
+   "reason_code": "DATA_OK",
+   "rows": 1920,
+   "sha256": "5af98700e187067dc9535879ab9d7f9a73d99348b3fc283360cd5001a843548e",
+   "size": 9983879,
+   "state": "OK"
+  },
+  {
+   "as_of": null,
+   "mtime": 1797637516.0,
+   "observed_at": 1797779406.2788284,
+   "path": "D:\\AIDCA\\AI300-fwdlib\\logs\\2026-12\\2026-12-18\\gate_rejections.jsonl",
+   "reason_code": "DATA_OK",
+   "rows": 1913,
+   "sha256": "18560b437b791c20a9b2dab868a5dd7eef824d4c3aff2c7770a271cb2b4e8969",
+   "size": 551020,
+   "state": "OK"
+  },
+  {
+   "mtime": 1797637516.0,
+   "path": "D:\\AIDCA\\AI300-fwdlib\\logs\\2026-12\\2026-12-18\\health.json",
+   "reason_code": "DATA_OK",
+   "sha256": "c2582df26ea95bf3e00a2fabc479b2e6f781f8032c717a0e9f4c040495490b0c",
+   "size": 10319,
+   "state": "OK"
+  },
+  {
+   "mtime": 1797637516.0,
+   "path": "D:\\AIDCA\\AI300-fwdlib\\logs\\2026-12\\2026-12-18\\paper_equity.json",
+   "reason_code": "DATA_OK",
+   "sha256": "5060319d1fac9bc6515d6b3ddbe96ea289b27ec0d93ffa43dd0bcb825b1e2240",
+   "size": 708,
+   "state": "OK"
+  },
+  {
+   "mtime": 1797637516.0,
+   "path": "D:\\AIDCA\\AI300-fwdlib\\logs\\2026-12\\2026-12-18\\summary.json",
+   "reason_code": "DATA_OK",
+   "sha256": "cfa3e56f470de9842c1390450112da901f7aaa679c3adeb0163f69e5981766e1",
+   "size": 19743,
+   "state": "OK"
+  },
+  {
+   "as_of": null,
+   "mtime": 1797707715.0,
+   "observed_at": 1797779406.2788284,
+   "path": "D:\\AIDCA\\AI300-fwdlib\\logs\\2026-12\\2026-12-19\\paper_trades.jsonl",
+   "reason_code": "DATA_OK",
+   "rows": 8,
+   "sha256": "7abb8116ae0e3229499ea4febef0bfcc61af3328881e8f297291e321eb1f2255",
+   "size": 9481,
+   "state": "OK"
+  },
+  {
+   "as_of": null,
+   "mtime": 1797723916.0,
+   "observed_at": 1797779406.2788284,
+   "path": "D:\\AIDCA\\AI300-fwdlib\\logs\\2026-12\\2026-12-19\\decisions.jsonl",
+   "reason_code": "DATA_OK",
+   "rows": 1920,
+   "sha256": "673f1f64d73592adda5f06e78ba862d995cec1ae1137768bdf296de7cd7b35d8",
+   "size": 9981483,
+   "state": "OK"
+  },
+  {
+   "as_of": null,
+   "mtime": 1797723916.0,
+   "observed_at": 1797779406.2788284,
+   "path": "D:\\AIDCA\\AI300-fwdlib\\logs\\2026-12\\2026-12-19\\gate_rejections.jsonl",
+   "reason_code": "DATA_OK",
+   "rows": 1917,
+   "sha256": "028471858136c18875daaf02c9016f223a64b9bcb05a34ee2f0f97477e33750d",
+   "size": 547112,
+   "state": "OK"
+  },
+  {
+   "mtime": 1797723916.0,
+   "path": "D:\\AIDCA\\AI300-fwdlib\\logs\\2026-12\\2026-12-19\\health.json",
+   "reason_code": "DATA_OK",
+   "sha256": "9768cebebd0791eccc78b4b56a47cecf034021332c4c7d482c78d186e2cd8f13",
+   "size": 10319,
+   "state": "OK"
+  },
+  {
+   "mtime": 1797723916.0,
+   "path": "D:\\AIDCA\\AI300-fwdlib\\logs\\2026-12\\2026-12-19\\paper_equity.json",
+   "reason_code": "DATA_OK",
+   "sha256": "dd52751c499e2c513108a3c8c055daede1b1c95ee0137c2024af71837b628f19",
+   "size": 704,
+   "state": "OK"
+  },
+  {
+   "mtime": 1797723916.0,
+   "path": "D:\\AIDCA\\AI300-fwdlib\\logs\\2026-12\\2026-12-19\\summary.json",
+   "reason_code": "DATA_OK",
+   "sha256": "6e76285dd0b2fa66acc6bd7d68d65613fad8a74fee7e3520c0f85d8fe29fe2d2",
+   "size": 19931,
+   "state": "OK"
+  },
+  {
+   "as_of": null,
+   "mtime": 1797746416.0,
+   "observed_at": 1797779406.2788284,
+   "path": "D:\\AIDCA\\AI300-fwdlib\\logs\\2026-12\\2026-12-20\\paper_trades.jsonl",
+   "reason_code": "DATA_OK",
+   "rows": 2,
+   "sha256": "dc5fdf09c0da97c609c5372843156b6a40c8ae7bf7bb07c6cf765fb8b521708b",
+   "size": 2489,
+   "state": "OK"
+  },
+  {
+   "as_of": null,
+   "mtime": 1797773416.0,
+   "observed_at": 1797779406.2788284,
+   "path": "D:\\AIDCA\\AI300-fwdlib\\logs\\2026-12\\2026-12-20\\decisions.jsonl",
+   "reason_code": "DATA_OK",
+   "rows": 1100,
+   "sha256": "78fa65a3e3a9b2bf96c502808304743295a8503b7e9cc348f8d4761eebb90c88",
+   "size": 5711545,
+   "state": "OK"
+  },
+  {
+   "as_of": null,
+   "mtime": 1797773416.0,
+   "observed_at": 1797779406.2788284,
+   "path": "D:\\AIDCA\\AI300-fwdlib\\logs\\2026-12\\2026-12-20\\gate_rejections.jsonl",
+   "reason_code": "DATA_OK",
+   "rows": 1099,
+   "sha256": "524947554d698b8e6d419f3bd5a3b3fe2a15a04869ffee382434e34ab1656af9",
+   "size": 302158,
+   "state": "OK"
+  },
+  {
+   "mtime": 1797773416.0,
+   "path": "D:\\AIDCA\\AI300-fwdlib\\logs\\2026-12\\2026-12-20\\health.json",
+   "reason_code": "DATA_OK",
+   "sha256": "0dee86d5a8e5568635a984ef80af6321b26b1668791bcc1e673c55eb67909f4e",
+   "size": 10319,
+   "state": "OK"
+  },
+  {
+   "mtime": 1797773416.0,
+   "path": "D:\\AIDCA\\AI300-fwdlib\\logs\\2026-12\\2026-12-20\\paper_equity.json",
+   "reason_code": "DATA_OK",
+   "sha256": "d1f8239c3d07060ba715a3b69e44ce1488a2a555f014825f320549db45559fd8",
+   "size": 705,
+   "state": "OK"
+  },
+  {
+   "mtime": 1797773416.0,
+   "path": "D:\\AIDCA\\AI300-fwdlib\\logs\\2026-12\\2026-12-20\\summary.json",
+   "reason_code": "DATA_OK",
+   "sha256": "fd5eea835e973bb1575142a992d6fa5b48afc43ac679d43a10505cc12887248f",
+   "size": 19833,
+   "state": "OK"
+  }
+ ],
+ "late_write_record": {
+  "final_state": "OK",
+  "first_scan_reason_code": "DATA_FILEPART_PRESENT",
+  "first_scan_state": "PARTIAL",
+  "note": "12-19 首扫 0 字节 + .filepart；终态写齐后 8 行/3 持仓，首扫不得定稿",
+  "path": "D:\\AIDCA\\AI300-fwdlib\\logs\\2026-12\\2026-12-19\\paper_trades.jsonl"
+ },
+ "observed_at": "2026-12-20T15:10:07Z",
+ "overall_state": "OK",
+ "run_id": "20261220T151001Z-59576e4f"
+}

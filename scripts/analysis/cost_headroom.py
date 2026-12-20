@@ -43,6 +43,7 @@ try:  # 作为包导入（pytest / 从仓库根 import）
     from scripts.analysis.stat_tools import (
         WINDOW_11_29_START_TS,
         WINDOW_12_05_START_TS,
+        WINDOW_12_12_START_TS,
         block_bootstrap,
         ledger_legs_from_logs,
         select_window_legs,
@@ -51,6 +52,7 @@ except ImportError:  # 直接 `python scripts/analysis/cost_headroom.py`（sys.p
     from stat_tools import (  # type: ignore[no-redef]
         WINDOW_11_29_START_TS,
         WINDOW_12_05_START_TS,
+        WINDOW_12_12_START_TS,
         block_bootstrap,
         ledger_legs_from_logs,
         select_window_legs,
@@ -263,8 +265,13 @@ def window_cost_headroom(
     ] + sorted(_glob.glob(os.path.join(root, "logs", "2026-12", "2026-12-*")))
     legs, ledger_stats = ledger_legs_from_logs(dirs)
     if window == "12-05":
-        picked = select_window_legs(legs, entry_start_ts=WINDOW_12_05_START_TS)
-        start_ts, end_ts = WINDOW_12_05_START_TS, None
+        picked = select_window_legs(
+            legs, entry_start_ts=WINDOW_12_05_START_TS, entry_end_ts=WINDOW_12_12_START_TS
+        )
+        start_ts, end_ts = WINDOW_12_05_START_TS, WINDOW_12_12_START_TS
+    elif window == "12-12":
+        picked = select_window_legs(legs, entry_start_ts=WINDOW_12_12_START_TS)
+        start_ts, end_ts = WINDOW_12_12_START_TS, None
     elif window == "11-29":
         picked = select_window_legs(
             legs, entry_start_ts=WINDOW_11_29_START_TS, entry_end_ts=WINDOW_12_05_START_TS
@@ -288,7 +295,7 @@ def window_cost_headroom(
 
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="F2 cost_headroom（单笔期望 ÷ 单笔往返成本）")
-    parser.add_argument("--window", default="12-05", choices=("12-05", "11-29"), help="窗口名")
+    parser.add_argument("--window", default="12-05", choices=("12-05", "12-12", "11-29"), help="窗口名")
     parser.add_argument("--root", default=ROOT, help="仓库根目录")
     parser.add_argument("--n-boot", type=int, default=2000, help="分块自助重抽次数")
     parser.add_argument("--seed", type=int, default=42)

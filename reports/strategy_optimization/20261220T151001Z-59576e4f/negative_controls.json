@@ -1,0 +1,769 @@
+{
+ "all_criteria_verified": true,
+ "cases": [
+  {
+   "actual": "UNKNOWN",
+   "actual_reason": "COST_DENOMINATOR_ZERO",
+   "category": "cost",
+   "expected": "UNKNOWN, passes=false",
+   "expected_reason": "COST_DENOMINATOR_ZERO",
+   "id": "NC-COST-01",
+   "input": "cost_per_trade = 0",
+   "observed_red": true,
+   "passed": true
+  },
+  {
+   "actual": "UNKNOWN",
+   "actual_reason": "COST_FIELD_MISSING",
+   "category": "cost",
+   "expected": "UNKNOWN",
+   "expected_reason": "COST_FIELD_MISSING",
+   "id": "NC-COST-02",
+   "input": "cost fields missing",
+   "observed_red": true,
+   "passed": true
+  },
+  {
+   "actual": "UNKNOWN",
+   "actual_reason": "COST_CLOSE_LEG_MISSING",
+   "category": "cost",
+   "expected": "UNKNOWN",
+   "expected_reason": "COST_CLOSE_LEG_MISSING",
+   "id": "NC-COST-03",
+   "input": "only open leg, no close leg",
+   "observed_red": true,
+   "passed": true
+  },
+  {
+   "actual": "NO_EDGE_OR_COST_BOUND",
+   "actual_reason": "COST_HEADROOM_BELOW_ONE",
+   "category": "cost",
+   "expected": "NO_EDGE_OR_COST_BOUND",
+   "expected_reason": "COST_HEADROOM_BELOW_ONE",
+   "id": "NC-COST-04",
+   "input": "gross 1.0 / cost 1.4 / net -0.4",
+   "observed_red": true,
+   "passed": true
+  },
+  {
+   "actual": {
+    "funding_paid": null,
+    "state": "UNKNOWN"
+   },
+   "actual_reason": "FUNDING_MISSING",
+   "category": "cost",
+   "expected": "UNKNOWN, funding_paid is None (not 0)",
+   "expected_reason": "FUNDING_MISSING",
+   "id": "NC-COST-05",
+   "input": "position crosses 8h funding boundary, funding missing",
+   "observed_red": true,
+   "passed": true
+  },
+  {
+   "actual": "CONFLICT",
+   "actual_reason": "MAKER_TAKER_CONFLICT",
+   "category": "cost",
+   "expected": "CONFLICT",
+   "expected_reason": "MAKER_TAKER_CONFLICT",
+   "id": "NC-COST-06",
+   "input": {
+    "maker_taker_label": "maker",
+    "observed_fill": "taker"
+   },
+   "observed_red": true,
+   "passed": true
+  },
+  {
+   "actual": "COST_DUPLICATE_FEE",
+   "actual_reason": "COST_DUPLICATE_FEE",
+   "category": "cost",
+   "expected": "COST_DUPLICATE_FEE",
+   "expected_reason": "COST_DUPLICATE_FEE",
+   "id": "NC-COST-07",
+   "input": "fee row duplicated",
+   "observed_red": true,
+   "passed": true
+  },
+  {
+   "actual": "CONFLICT",
+   "actual_reason": "COST_SIGN_ERROR",
+   "category": "cost",
+   "expected": "CONFLICT",
+   "expected_reason": "COST_SIGN_ERROR",
+   "id": "NC-COST-08",
+   "input": "negative fee (sign error)",
+   "observed_red": true,
+   "passed": true
+  },
+  {
+   "actual": "SEPARATED",
+   "actual_reason": "SUBGROUPS_SEPARATED",
+   "category": "cost",
+   "expected": "1x cost/risk split from 4x",
+   "expected_reason": "SUBGROUPS_SEPARATED",
+   "id": "NC-COST-09",
+   "input": "1x small R mixed with 4x",
+   "observed_red": true,
+   "passed": true
+  },
+  {
+   "actual": "EXPOSED",
+   "actual_reason": "SENSITIVITY_EXPOSED",
+   "category": "cost",
+   "expected": "sensitivity difference exposed",
+   "expected_reason": "SENSITIVITY_EXPOSED",
+   "id": "NC-COST-10",
+   "input": "optimistic slippage 0 vs high real slippage",
+   "observed_red": true,
+   "passed": true
+  },
+  {
+   "actual": "PARTIAL",
+   "actual_reason": "DATA_FILEPART_PRESENT",
+   "category": "data",
+   "expected": "PARTIAL",
+   "expected_reason": "DATA_FILEPART_PRESENT",
+   "id": "NC-DATA-01",
+   "input": "0-byte + .filepart",
+   "observed_red": true,
+   "passed": true
+  },
+  {
+   "actual": "MISSING_OR_PARTIAL",
+   "actual_reason": "DATA_EMPTY_NO_RECEIPT",
+   "category": "data",
+   "expected": "MISSING_OR_PARTIAL",
+   "expected_reason": "DATA_EMPTY_NO_RECEIPT",
+   "id": "NC-DATA-02",
+   "input": "0-byte, no empty-set receipt",
+   "observed_red": true,
+   "passed": true
+  },
+  {
+   "actual": "EMPTY_VALID",
+   "actual_reason": "DATA_EMPTY_WITH_RECEIPT",
+   "category": "data",
+   "expected": "EMPTY_VALID",
+   "expected_reason": "DATA_EMPTY_WITH_RECEIPT",
+   "id": "NC-DATA-03",
+   "input": "0-byte with upstream empty receipt",
+   "observed_red": true,
+   "passed": true
+  },
+  {
+   "actual": "PARTIAL",
+   "actual_reason": "DATA_LAST_LINE_TRUNCATED",
+   "category": "data",
+   "expected": "PARTIAL",
+   "expected_reason": "DATA_LAST_LINE_TRUNCATED",
+   "id": "NC-DATA-04",
+   "input": "last line truncated",
+   "observed_red": true,
+   "passed": true
+  },
+  {
+   "actual": "CONFLICT",
+   "actual_reason": "READBACK_HASH_MISMATCH",
+   "category": "data",
+   "expected": "CONFLICT",
+   "expected_reason": "READBACK_HASH_MISMATCH",
+   "id": "NC-DATA-05",
+   "input": "content rewritten, path unchanged",
+   "observed_red": true,
+   "passed": true
+  },
+  {
+   "actual": "CONFLICT",
+   "actual_reason": "READBACK_RUN_ID_MISMATCH",
+   "category": "data",
+   "expected": "CONFLICT",
+   "expected_reason": "READBACK_RUN_ID_MISMATCH",
+   "id": "NC-DATA-06",
+   "input": "old run_id artifact read as this round",
+   "observed_red": true,
+   "passed": true
+  },
+  {
+   "actual": "PARTIAL",
+   "actual_reason": "DATA_WRITE_AFTER_SCAN",
+   "category": "data",
+   "expected": "PARTIAL",
+   "expected_reason": "DATA_WRITE_AFTER_SCAN",
+   "id": "NC-DATA-07",
+   "input": "file written after scan time",
+   "observed_red": true,
+   "passed": true
+  },
+  {
+   "actual": "NOT_RUN",
+   "actual_reason": "DATA_DIR_MISSING",
+   "category": "data",
+   "expected": "NOT_RUN",
+   "expected_reason": "DATA_DIR_MISSING",
+   "id": "NC-DATA-08",
+   "input": "upstream dir missing",
+   "observed_red": true,
+   "passed": true
+  },
+  {
+   "actual": "STALE",
+   "actual_reason": "DATA_STALE",
+   "category": "data",
+   "expected": "STALE",
+   "expected_reason": "DATA_STALE",
+   "id": "NC-DATA-09",
+   "input": "data older than max age",
+   "observed_red": true,
+   "passed": true
+  },
+  {
+   "actual": "CONFLICT",
+   "actual_reason": "CONFLICT_KEEP_BOTH",
+   "category": "data",
+   "expected": "CONFLICT keeping both evidences",
+   "expected_reason": "CONFLICT_KEEP_BOTH",
+   "id": "NC-DATA-10",
+   "input": [
+    {
+     "id": "X",
+     "sha256": "aa"
+    },
+    {
+     "id": "X",
+     "sha256": "bb"
+    }
+   ],
+   "observed_red": true,
+   "passed": true
+  },
+  {
+   "actual": "PASS",
+   "actual_reason": "DENOMINATOR_OK",
+   "category": "denominator",
+   "expected": "K+1, N unchanged, PASS",
+   "expected_reason": "DENOMINATOR_OK",
+   "id": "NC-DEN-01",
+   "input": "one sample exits mid-way",
+   "observed_red": true,
+   "passed": true
+  },
+  {
+   "actual": "PASS",
+   "actual_reason": "DENOMINATOR_OK",
+   "category": "denominator",
+   "expected": "J+1 counted separately",
+   "expected_reason": "DENOMINATOR_OK",
+   "id": "NC-DEN-02",
+   "input": "one sample undecided",
+   "observed_red": true,
+   "passed": true
+  },
+  {
+   "actual": "APPEND_ONLY",
+   "actual_reason": "APPEND_ONLY",
+   "category": "denominator",
+   "expected": "append only, frozen hash unchanged",
+   "expected_reason": "APPEND_ONLY",
+   "id": "NC-DEN-03",
+   "input": "relabel old sample",
+   "observed_red": true,
+   "passed": true
+  },
+  {
+   "actual": {
+    "duplicate_events": 1,
+    "unique_n": 1
+   },
+   "actual_reason": "DUPLICATE_RECORDED",
+   "category": "denominator",
+   "expected": "dedupe + record duplicate event",
+   "expected_reason": "DUPLICATE_RECORDED",
+   "id": "NC-DEN-04",
+   "input": "duplicate signal_id",
+   "observed_red": true,
+   "passed": true
+  },
+  {
+   "actual": "TRADE_KEY_COLLISION",
+   "actual_reason": "TRADE_KEY_COLLISION",
+   "category": "denominator",
+   "expected": "reconciliation fails",
+   "expected_reason": "TRADE_KEY_COLLISION",
+   "id": "NC-DEN-05",
+   "input": "same trade assigned two keys",
+   "observed_red": true,
+   "passed": true
+  },
+  {
+   "actual": "FAIL",
+   "actual_reason": "DENOMINATOR_DRIFT_FROM_FROZEN",
+   "category": "denominator",
+   "expected": "NOT_COMPARABLE / drift",
+   "expected_reason": "DENOMINATOR_DRIFT_FROM_FROZEN",
+   "id": "NC-DEN-06",
+   "input": "denominator hash changed",
+   "observed_red": true,
+   "passed": true
+  },
+  {
+   "actual": "FAIL",
+   "actual_reason": "FOUR_CELL_NOT_CLOSED",
+   "category": "denominator",
+   "expected": "denominator delta red",
+   "expected_reason": "FOUR_CELL_NOT_CLOSED",
+   "id": "NC-DEN-07",
+   "input": "UNKNOWN sample removed from report",
+   "observed_red": true,
+   "passed": true
+  },
+  {
+   "actual": 1,
+   "actual_reason": "INDEPENDENT_SOURCE_COUNT_1",
+   "category": "denominator",
+   "expected": "independent source count == 1",
+   "expected_reason": "INDEPENDENT_SOURCE_COUNT_1",
+   "id": "NC-DEN-08",
+   "input": "same source relayed 3 times",
+   "observed_red": true,
+   "passed": true
+  },
+  {
+   "actual": "ORDER_INVARIANT",
+   "actual_reason": "ORDER_INVARIANT",
+   "category": "stat",
+   "expected": "cluster grouping reproducible",
+   "expected_reason": "ORDER_INVARIANT",
+   "id": "NC-STAT-01",
+   "input": "shuffle trade order",
+   "observed_red": true,
+   "passed": true
+  },
+  {
+   "actual": {
+    "n_clusters": 10,
+    "n_eff_growth": -0.692,
+    "n_trades": 22
+   },
+   "actual_reason": "CLUSTER_NOT_INFLATED",
+   "category": "stat",
+   "expected": "n_trades grows, n_clusters not inflated, n_eff grows slower",
+   "expected_reason": "CLUSTER_NOT_INFLATED",
+   "id": "NC-STAT-02",
+   "input": "duplicate samples inside same cluster",
+   "observed_red": true,
+   "passed": true
+  },
+  {
+   "actual": {
+    "ex_top3": -8.4,
+    "full": 171.0
+   },
+   "actual_reason": "TOP3_DOMINATED",
+   "category": "stat",
+   "expected": "ex-top3 clearly worse",
+   "expected_reason": "TOP3_DOMINATED",
+   "id": "NC-STAT-03",
+   "input": "net only from top-3 UTC days",
+   "observed_red": true,
+   "passed": true
+  },
+  {
+   "actual": {
+    "dropped_n": 7,
+    "kept_n": 3
+   },
+   "actual_reason": "SURVIVORSHIP_DETECTED",
+   "category": "stat",
+   "expected": "survivorship detected",
+   "expected_reason": "SURVIVORSHIP_DETECTED",
+   "id": "NC-STAT-04",
+   "input": "keep only profitable days",
+   "observed_red": true,
+   "passed": true
+  },
+  {
+   "actual": "NOT_ESTABLISHED",
+   "actual_reason": "CI_CROSSES_ZERO",
+   "category": "stat",
+   "expected": "NOT_ESTABLISHED",
+   "expected_reason": "CI_CROSSES_ZERO",
+   "id": "NC-STAT-05",
+   "input": "CI crosses zero",
+   "observed_red": true,
+   "passed": true
+  },
+  {
+   "actual": "UNDERPOWERED",
+   "actual_reason": "MDE_EXCEEDS_TARGET_EFFECT",
+   "category": "stat",
+   "expected": "UNDERPOWERED",
+   "expected_reason": "MDE_EXCEEDS_TARGET_EFFECT",
+   "id": "NC-STAT-06",
+   "input": "MDE > target effect",
+   "observed_red": true,
+   "passed": true
+  },
+  {
+   "actual": 0.333,
+   "actual_reason": "CORRELATION_LOST",
+   "category": "stat",
+   "expected": "correlation lost",
+   "expected_reason": "CORRELATION_LOST",
+   "id": "NC-STAT-07",
+   "input": "shuffle scores",
+   "observed_red": true,
+   "passed": true
+  },
+  {
+   "actual": {
+    "after": 0.333,
+    "before": 1.0
+   },
+   "actual_reason": "RESPONDS",
+   "category": "stat",
+   "expected": "ranking criterion responds to input change",
+   "expected_reason": "RESPONDS",
+   "id": "NC-STAT-08",
+   "input": "highest-score trade turned into loss",
+   "observed_red": true,
+   "passed": true
+  },
+  {
+   "actual": {
+    "expected": "cluster_block_shuffle_v1",
+    "used": "trade_level_permutation"
+   },
+   "actual_reason": "METHOD_VERSION_MISMATCH",
+   "category": "stat",
+   "expected": "method version mismatch detected",
+   "expected_reason": "METHOD_VERSION_MISMATCH",
+   "id": "NC-STAT-09",
+   "input": "per-trade permutation used instead of cluster permutation",
+   "observed_red": true,
+   "passed": true
+  },
+  {
+   "actual": "FAIL",
+   "actual_reason": "MULTIPLE_TESTING_UNREGISTERED",
+   "category": "stat",
+   "expected": "multiple-testing registration missing fails",
+   "expected_reason": "MULTIPLE_TESTING_UNREGISTERED",
+   "id": "NC-STAT-10",
+   "input": "scan 20 thresholds with only 1 registered",
+   "observed_red": true,
+   "passed": true
+  },
+  {
+   "actual": {
+    "all_equal": true,
+    "fill_vs_stop": {
+     "max": -0.0,
+     "mean": 0.0,
+     "median": 0.0,
+     "min": 0.0,
+     "n": 16,
+     "p10": -0.0,
+     "p90": -0.0
+    }
+   },
+   "actual_reason": "FILL_VS_STOP_ZERO",
+   "category": "risk",
+   "expected": "fill_vs_stop == 0, no 0.43R slippage",
+   "expected_reason": "FILL_VS_STOP_ZERO",
+   "id": "NC-RISK-01",
+   "input": "16 stops price == stop_price",
+   "observed_red": true,
+   "passed": true
+  },
+  {
+   "actual": {
+    "cost_over_risk_median": 0.0709,
+    "gross_r_within_tol": true
+   },
+   "actual_reason": "COST_OVER_RISK_EXPLAINS",
+   "category": "risk",
+   "expected": "explained by cost_over_risk, not price slippage",
+   "expected_reason": "COST_OVER_RISK_EXPLAINS",
+   "id": "NC-RISK-02",
+   "input": "high leverage stop net R beyond -1R",
+   "observed_red": true,
+   "passed": true
+  },
+  {
+   "actual": {
+    "cost_over_risk": {
+     "max": 0.3998,
+     "mean": 0.2746,
+     "median": 0.2384,
+     "min": 0.1922,
+     "n": 10,
+     "p10": 0.1922,
+     "p90": 0.3991
+    },
+    "n": 10
+   },
+   "actual_reason": "ONE_X_SEPARATE",
+   "category": "risk",
+   "expected": "cost/1R listed separately (19%-40%)",
+   "expected_reason": "ONE_X_SEPARATE",
+   "id": "NC-RISK-03",
+   "input": "1x small 1R denominator",
+   "observed_red": true,
+   "passed": true
+  },
+  {
+   "actual": "STOP_VERSION_MISMATCH",
+   "actual_reason": "STOP_VERSION_MISMATCH",
+   "category": "risk",
+   "expected": "version changed and merge rejected",
+   "expected_reason": "STOP_VERSION_MISMATCH",
+   "id": "NC-RISK-04",
+   "input": "stop param modified without registration",
+   "observed_red": true,
+   "passed": true
+  },
+  {
+   "actual": "FAIL",
+   "actual_reason": "UNIVERSE_MISMATCH",
+   "category": "pool",
+   "expected": "UNIVERSE_MISMATCH",
+   "expected_reason": "UNIVERSE_MISMATCH",
+   "id": "NC-POOL-01",
+   "input": "trade symbol outside window pool",
+   "observed_red": true,
+   "passed": true
+  },
+  {
+   "actual": 2,
+   "actual_reason": "MULTI_POOL_IN_WINDOW",
+   "category": "pool",
+   "expected": "split sample family",
+   "expected_reason": "MULTI_POOL_IN_WINDOW",
+   "id": "NC-POOL-02",
+   "input": "two pool hashes in same window",
+   "observed_red": true,
+   "passed": true
+  },
+  {
+   "actual": 1,
+   "actual_reason": "LEGACY_POSITION_KEPT",
+   "category": "pool",
+   "expected": "listed separately, not silently deleted",
+   "expected_reason": "LEGACY_POSITION_KEPT",
+   "id": "NC-POOL-03",
+   "input": "out-of-pool existing position",
+   "observed_red": true,
+   "passed": true
+  },
+  {
+   "actual": false,
+   "actual_reason": "NO_TRIGGER",
+   "category": "cooldown",
+   "expected": "no trigger",
+   "expected_reason": "NO_TRIGGER",
+   "id": "NC-COOL-01",
+   "input": "0 stops in 48h",
+   "observed_red": true,
+   "passed": true
+  },
+  {
+   "actual": false,
+   "actual_reason": "NO_TRIGGER",
+   "category": "cooldown",
+   "expected": "no trigger (threshold=2)",
+   "expected_reason": "NO_TRIGGER",
+   "id": "NC-COOL-02",
+   "input": "1 stop in 48h",
+   "observed_red": true,
+   "passed": true
+  },
+  {
+   "actual": {
+    "reason": "SYMBOL_ROLLING_INITIAL_STOP_COOLDOWN",
+    "triggered": true
+   },
+   "actual_reason": "SYMBOL_ROLLING_INITIAL_STOP_COOLDOWN",
+   "category": "cooldown",
+   "expected": "reject with correct reason code",
+   "expected_reason": "SYMBOL_ROLLING_INITIAL_STOP_COOLDOWN",
+   "id": "NC-COOL-03",
+   "input": "2 stops in 48h, entry within 24h of latest",
+   "observed_red": true,
+   "passed": true
+  },
+  {
+   "actual": 1,
+   "actual_reason": "NO_TRIGGER",
+   "category": "cooldown",
+   "expected": "not counted",
+   "expected_reason": "NO_TRIGGER",
+   "id": "NC-COOL-04",
+   "input": "second stop just outside 48h window",
+   "observed_red": true,
+   "passed": true
+  },
+  {
+   "actual": false,
+   "actual_reason": "NO_TRIGGER",
+   "category": "cooldown",
+   "expected": "boundary: no trigger",
+   "expected_reason": "NO_TRIGGER",
+   "id": "NC-COOL-05",
+   "input": "entry exactly at latest_stop + 24h",
+   "observed_red": true,
+   "passed": true
+  },
+  {
+   "actual": {
+    "blocked_n": 11,
+    "blocked_net": -2.23,
+    "btw_25_86_blocked": true
+   },
+   "actual_reason": "BLOCKED_PROFIT_REPORTED",
+   "category": "cooldown",
+   "expected": "blocked-profit impact reported",
+   "expected_reason": "BLOCKED_PROFIT_REPORTED",
+   "id": "NC-COOL-06",
+   "input": "tighten cooldown and replay BTW +25.86",
+   "observed_red": true,
+   "passed": true
+  },
+  {
+   "actual": [
+    "exchange_mutation_enabled_not_false",
+    "cost_state_fail_closed:NOT_RUN"
+   ],
+   "actual_reason": "exchange_mutation_enabled_not_false",
+   "category": "safety",
+   "expected": "fail-closed rejection",
+   "expected_reason": "exchange_mutation_enabled_not_false",
+   "id": "NC-SAFE-01",
+   "input": "exchange_mutation_enabled=True in health.json",
+   "observed_red": true,
+   "passed": true
+  }
+ ],
+ "criterion_registry": [
+  {
+   "consecutive_green_count": 0,
+   "expected": "exchange_mutation_enabled == False 且 orders_submitted == 0；否则 fail-closed",
+   "id": "C-SAFE-01",
+   "last_true_red_at": "2026-12-20T15:10:08Z",
+   "must_fail_sample": "NC-SAFE-01",
+   "risk": "P0 安全边界",
+   "status": "VERIFIED"
+  },
+  {
+   "consecutive_green_count": 0,
+   "expected": "headroom>=1 且 95% CI 不跨 0 且 n_blocks>=2 才 PASS；分母缺失/为 0 -> UNKNOWN",
+   "id": "C-COST-01",
+   "last_true_red_at": "2026-12-20T15:10:08Z",
+   "must_fail_sample": "NC-COST-01",
+   "risk": "P1 成本余量与期望",
+   "status": "VERIFIED"
+  },
+  {
+   "consecutive_green_count": 0,
+   "expected": "0 字节且无空集回执 / 存在 .filepart / 末行截断 -> 非 EMPTY_VALID",
+   "id": "C-DATA-01",
+   "last_true_red_at": "2026-12-20T15:10:08Z",
+   "must_fail_sample": "NC-DATA-01",
+   "risk": "P1 数据完整性",
+   "status": "VERIFIED"
+  },
+  {
+   "consecutive_green_count": 0,
+   "expected": "启动 N = 到终点 M + 中途退出 K + 未判 J；冻结分母不可重算",
+   "id": "C-DEN-01",
+   "last_true_red_at": "2026-12-20T15:10:08Z",
+   "must_fail_sample": "NC-DEN-01",
+   "risk": "P1 分母冻结",
+   "status": "VERIFIED"
+  },
+  {
+   "consecutive_green_count": 0,
+   "expected": "区间与置换按 symbol|utc_day 簇级重采样；CI 跨 0 -> NOT_ESTABLISHED；MDE 超目标 -> UNDERPOWERED",
+   "id": "C-STAT-01",
+   "last_true_red_at": "2026-12-20T15:10:08Z",
+   "must_fail_sample": "NC-STAT-05",
+   "risk": "P2 统计口径",
+   "status": "VERIFIED"
+  },
+  {
+   "consecutive_green_count": 0,
+   "expected": "fill_vs_stop 单列；禁止把 cost_over_risk 或 1x 小分母混称 0.43R 滑点",
+   "id": "C-RISK-01",
+   "last_true_red_at": "2026-12-20T15:10:08Z",
+   "must_fail_sample": "NC-RISK-01",
+   "risk": "P1 止损口径",
+   "status": "VERIFIED"
+  },
+  {
+   "consecutive_green_count": 0,
+   "expected": "43/43 笔标的属于当时生效池且入场不早于窗口起点；池外 -> UNIVERSE_MISMATCH",
+   "id": "C-POOL-01",
+   "last_true_red_at": "2026-12-20T15:10:08Z",
+   "must_fail_sample": "NC-POOL-01",
+   "risk": "P1 交易池版本",
+   "status": "VERIFIED"
+  },
+  {
+   "consecutive_green_count": 0,
+   "expected": "48h 内同标的 INITIAL_STOP_HIT >=2 且入场 < 最新止损+24h 才拒绝，原因码 SYMBOL_ROLLING_INITIAL_STOP_COOLDOWN",
+   "id": "C-COOL-01",
+   "last_true_red_at": "2026-12-20T15:10:08Z",
+   "must_fail_sample": "NC-COOL-03",
+   "risk": "P2 冷却规则",
+   "status": "VERIFIED"
+  },
+  {
+   "consecutive_green_count": 0,
+   "expected": "写端与读端 sha256 一致且 run_id 匹配；否则 CONFLICT",
+   "id": "C-READBACK-01",
+   "last_true_red_at": "2026-12-20T15:10:08Z",
+   "must_fail_sample": "NC-DATA-05",
+   "risk": "P1 产物完整性",
+   "status": "VERIFIED"
+  }
+ ],
+ "run_id": "20261220T151001Z-59576e4f",
+ "summary": {
+  "all_passed": true,
+  "by_category": {
+   "cooldown": {
+    "expected": 6,
+    "observed_red": 6
+   },
+   "cost": {
+    "expected": 10,
+    "observed_red": 10
+   },
+   "data": {
+    "expected": 10,
+    "observed_red": 10
+   },
+   "denominator": {
+    "expected": 8,
+    "observed_red": 8
+   },
+   "pool": {
+    "expected": 3,
+    "observed_red": 3
+   },
+   "risk": {
+    "expected": 4,
+    "observed_red": 4
+   },
+   "safety": {
+    "expected": 1,
+    "observed_red": 1
+   },
+   "stat": {
+    "expected": 10,
+    "observed_red": 10
+   }
+  },
+  "expected": 52,
+  "observed_red": 52
+ }
+}

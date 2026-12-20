@@ -1,0 +1,297 @@
+{
+ "aggregate": {
+  "avg": 0.0057,
+  "avg_loss": -5.5559,
+  "avg_win": 12.8403,
+  "breakeven_win_rate": 0.302,
+  "median": -0.2225,
+  "n": 43,
+  "pf": 1.001,
+  "pf_denominator": 166.6769,
+  "pf_numerator": 166.9237,
+  "sum": 0.25,
+  "win_rate": 0.3023
+ },
+ "bootstrap": {
+  "alpha": 0.05,
+  "mean": {
+   "ci_high": 4.42,
+   "ci_low": -3.45,
+   "point": 0.0057
+  },
+  "method": "block_bootstrap",
+  "n_boot": 4000,
+  "pf": {
+   "ci_high": 2.832,
+   "ci_low": 0.299,
+   "point": 1.001
+  },
+  "seed": 42,
+  "skipped_pf": 0
+ },
+ "by_score_bucket": {
+  "70-80": {
+   "avg": 3.6706,
+   "avg_loss": -5.0288,
+   "avg_win": 12.37,
+   "breakeven_win_rate": 0.289,
+   "median": 1.3765,
+   "n": 6,
+   "pf": 2.46,
+   "pf_denominator": 15.0865,
+   "pf_numerator": 37.11,
+   "sum": 22.02,
+   "win_rate": 0.5
+  },
+  "80-90": {
+   "avg": -1.2798,
+   "avg_loss": -5.8984,
+   "avg_win": 11.5499,
+   "breakeven_win_rate": 0.3381,
+   "median": -0.164,
+   "n": 34,
+   "pf": 0.705,
+   "pf_denominator": 147.4609,
+   "pf_numerator": 103.9493,
+   "sum": -43.51,
+   "win_rate": 0.2647
+  },
+  ">=90": {
+   "avg": 7.245,
+   "avg_loss": -2.0647,
+   "avg_win": 25.8643,
+   "breakeven_win_rate": 0.0739,
+   "median": -0.2385,
+   "n": 3,
+   "pf": 6.263,
+   "pf_denominator": 4.1294,
+   "pf_numerator": 25.8643,
+   "sum": 21.73,
+   "win_rate": 0.3333
+  }
+ },
+ "ci_crosses_zero": true,
+ "cluster_size_distribution": {
+  "1": 20,
+  "2": 10,
+  "3": 1
+ },
+ "cluster_unit": "symbol|utc_day",
+ "concentration": {
+  "btw_plus_ltc": {
+   "n": 14,
+   "note": "诊断项；不得据本窗口永久拉黑，也不得把剔除亏损标的后的结果当正式绩效",
+   "share_of_total_loss": 0.606,
+   "sum": -101.07
+  },
+  "by_day_sorted": [
+   {
+    "day": "2026-12-17",
+    "net": 24.03
+   },
+   {
+    "day": "2026-12-15",
+    "net": 9.38
+   },
+   {
+    "day": "2026-12-14",
+    "net": 8.43
+   },
+   {
+    "day": "2026-12-19",
+    "net": 6.26
+   },
+   {
+    "day": "2026-12-12",
+    "net": -0.24
+   },
+   {
+    "day": "2026-12-20",
+    "net": -0.24
+   },
+   {
+    "day": "2026-12-18",
+    "net": -5.1
+   },
+   {
+    "day": "2026-12-13",
+    "net": -17.54
+   },
+   {
+    "day": "2026-12-16",
+    "net": -24.73
+   }
+  ],
+  "by_symbol_sorted": [
+   {
+    "net": -57.78,
+    "symbol": "BTWUSDT"
+   },
+   {
+    "net": -43.29,
+    "symbol": "LTCUSDT"
+   },
+   {
+    "net": -2.56,
+    "symbol": "BCHUSDT"
+   },
+   {
+    "net": -0.15,
+    "symbol": "PAXGUSDT"
+   },
+   {
+    "net": -0.06,
+    "symbol": "AVAXUSDT"
+   },
+   {
+    "net": -0.02,
+    "symbol": "BNBUSDT"
+   },
+   {
+    "net": 5.0,
+    "symbol": "AAVEUSDT"
+   },
+   {
+    "net": 6.4,
+    "symbol": "TAOUSDT"
+   },
+   {
+    "net": 7.37,
+    "symbol": "HYPEUSDT"
+   },
+   {
+    "net": 13.98,
+    "symbol": "LINKUSDT"
+   },
+   {
+    "net": 33.07,
+    "symbol": "NEARUSDT"
+   },
+   {
+    "net": 38.3,
+    "symbol": "UNIUSDT"
+   }
+  ],
+  "leave_one_symbol_out": {
+   "AAVEUSDT": {
+    "excluded_sum": -4.75,
+    "symbol_sum": 5.0
+   },
+   "AVAXUSDT": {
+    "excluded_sum": 0.31,
+    "symbol_sum": -0.06
+   },
+   "BCHUSDT": {
+    "excluded_sum": 2.81,
+    "symbol_sum": -2.56
+   },
+   "BNBUSDT": {
+    "excluded_sum": 0.27,
+    "symbol_sum": -0.02
+   },
+   "BTWUSDT": {
+    "excluded_sum": 58.03,
+    "symbol_sum": -57.78
+   },
+   "HYPEUSDT": {
+    "excluded_sum": -7.13,
+    "symbol_sum": 7.37
+   },
+   "LINKUSDT": {
+    "excluded_sum": -13.73,
+    "symbol_sum": 13.98
+   },
+   "LTCUSDT": {
+    "excluded_sum": 43.54,
+    "symbol_sum": -43.29
+   },
+   "NEARUSDT": {
+    "excluded_sum": -32.82,
+    "symbol_sum": 33.07
+   },
+   "PAXGUSDT": {
+    "excluded_sum": 0.4,
+    "symbol_sum": -0.15
+   },
+   "TAOUSDT": {
+    "excluded_sum": -6.15,
+    "symbol_sum": 6.4
+   },
+   "UNIUSDT": {
+    "excluded_sum": -38.05,
+    "symbol_sum": 38.3
+   }
+  },
+  "top3_days_removed": {
+   "dropped_days": [
+    "2026-12-17",
+    "2026-12-15",
+    "2026-12-14"
+   ],
+   "dropped_sum": 41.84,
+   "k": 3,
+   "remaining_n": 25,
+   "remaining_sum": -41.59
+  },
+  "top3_trades_removed": {
+   "dropped_sum": 88.81,
+   "k": 3,
+   "remaining_n": 40,
+   "remaining_sum": -88.56
+  },
+  "top5_days_removed": {
+   "dropped_days": [
+    "2026-12-17",
+    "2026-12-15",
+    "2026-12-14",
+    "2026-12-19",
+    "2026-12-12"
+   ],
+   "dropped_sum": 47.86,
+   "k": 5,
+   "remaining_n": 21,
+   "remaining_sum": -47.62
+  },
+  "top5_loss_share_of_total_loss": 0.579,
+  "top5_trades_removed": {
+   "dropped_sum": 128.34,
+   "k": 5,
+   "remaining_n": 38,
+   "remaining_sum": -128.09
+  },
+  "top_loss_symbol": "BTWUSDT",
+  "top_profit_symbol": "UNIUSDT",
+  "total_net": 0.25
+ },
+ "max_cluster_share": 0.0698,
+ "mde": {
+  "alpha": 0.05,
+  "mde_usdt_per_trade": 6.6208,
+  "method": "two_sided_normal_approx_with_n_eff",
+  "power": 0.8,
+  "target_effect": 1.4048,
+  "underpowered": true
+ },
+ "method_version": "cluster_stats_v1",
+ "n_clusters": 31,
+ "n_eff": 26.8,
+ "n_trades": 43,
+ "position_overlap_rate": 0.0277,
+ "reason_code": "CI_CROSSES_ZERO",
+ "run_id": "20261220T151001Z-59576e4f",
+ "score_rank_corr": {
+  "method": "cluster_block_shuffle_v1",
+  "n_blocks": 31,
+  "note": "主口径为簇级置换；逐笔置换只作参考，禁止当唯一检验",
+  "p_cluster_perm": 0.8528,
+  "p_t_approx": 0.846,
+  "rho": -0.031
+ },
+ "sd_per_trade": 12.2336,
+ "status": "NOT_ESTABLISHED",
+ "unit_conventions": {
+  "bps": "1/10000",
+  "pnl": "USDT",
+  "r": "risk_unit_notional*stop_pct"
+ }
+}

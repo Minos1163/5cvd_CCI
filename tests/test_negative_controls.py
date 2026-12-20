@@ -62,6 +62,9 @@ from src.signals.entry_chain_scoring import FIB_PA_WEIGHTS  # noqa: E402
 # 同一个 commit、同一份配置、同一个标的池。将来再重启时，这里要跟着更新——
 # 这是有意的手工锚点，因为"单一 run"本身就该显式声明，不该自动滚动。
 WINDOW_START = int(datetime(2026, 12, 5, 12, 45, 38, tzinfo=timezone.utc).timestamp())
+#: 12-12 重启（11:03:22 UTC）后是另一段 run（新池 20 只 + 滞回配置），必须从上界切掉，
+#: 否则负控会跨两个 run 混算——与 WINDOW_START 同理，属于有意的手工锚点。
+WINDOW_END = int(datetime(2026, 12, 12, 11, 3, 22, tzinfo=timezone.utc).timestamp())
 MIN_SAMPLES = 20
 COST_BPS_ROUND_TRIP = 20.0
 
@@ -78,7 +81,8 @@ def ledger() -> dict:
     positions = [
         p
         for p in build_positions(load_events(paper_paths))
-        if p.get("closed") and (p.get("entry_time") or 0) >= WINDOW_START
+        if p.get("closed")
+        and WINDOW_START <= (p.get("entry_time") or 0) < WINDOW_END
     ]
     if len(positions) < MIN_SAMPLES:
         pytest.skip(f"窗口内已平仓样本只有 {len(positions)} 笔（需 ≥ {MIN_SAMPLES}），负控无统计意义")

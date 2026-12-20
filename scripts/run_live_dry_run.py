@@ -261,8 +261,17 @@ def run(args: argparse.Namespace) -> None:
     # P0 Task 1:运行事实落盘。必须在符号解析之后(需要 resolved_symbols),
     # 且只写文件——manifest 不参与任何后续判定。
     manifest_path = write_run_manifest(args, config, symbols, symbol_meta, startup_ts, startup_output_dir)
+    runtime_run_id: str | None = None
+    runtime_manifest_hash: str | None = None
     if manifest_path is not None:
         write_runtime_log(startup_output_dir, [f"run_manifest: {manifest_path}"], timestamp=startup_ts)
+        runtime_run_id = Path(manifest_path).stem.replace("run_manifest-", "", 1)
+        try:
+            from src.observability.run_manifest import sha256_file
+
+            runtime_manifest_hash = sha256_file(manifest_path)
+        except OSError:
+            runtime_manifest_hash = None
     write_runtime_log(
         startup_output_dir,
         [
@@ -416,7 +425,17 @@ def run(args: argparse.Namespace) -> None:
             runtime_lines.append(f"本轮扫描完成: processed={processed}/{len(symbols)}, elapsed={elapsed:.2f}s, orders_submitted={orders_submitted}")
             runtime_lines.append(render_schedule_wait_log(args, now, cycle_finished_ts, elapsed))
             write_runtime_log(output_dir, runtime_lines)
-            write_health(output_dir, symbols, orders_submitted, data_health, symbol_meta, warmup_state, config.dry_run_warmup_15m_bars)
+            write_health(
+                output_dir,
+                symbols,
+                orders_submitted,
+                data_health,
+                symbol_meta,
+                warmup_state,
+                config.dry_run_warmup_15m_bars,
+                run_id=runtime_run_id,
+                manifest_hash=runtime_manifest_hash,
+            )
             summary.record_portfolio_snapshot(portfolio_exposure_snapshot(paper.get_portfolio_state_snapshot(now), config, paper.positions))
             if config.quadrant_pending_state_enabled and quadrant_pending_path is not None:
                 write_quadrant_pending_state(quadrant_pending_path, quadrant_pending_by_symbol)
@@ -4338,6 +4357,13 @@ def primary_reason(decision_payload: Mapping[str, Any]) -> str:
     return str(decision_payload.get("action", "NO_TRADE")).lower()
 
 
+def _sha256_json(payload: Any) -> str:
+    import hashlib
+
+    canonical = json.dumps(payload, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+
+
 def write_health(
     output_dir: Path,
     symbols: list[str],
@@ -4346,8 +4372,25 @@ def write_health(
     symbol_meta: Mapping[str, Any],
     warmup_state: Mapping[str, Mapping[str, Sequence[BacktestBar]]],
     required_15m: int,
+    *,
+    run_id: str | None = None,
+    manifest_hash: str | None = None,
 ) -> None:
-    payload = {
+    """写 `health.json`（schema_version=2）。
+
+    新增的成本/绩效/数据/池/判据/执行字段遵循 fail-closed：运行期算不出来的
+    一律写 `NOT_RUN` / `UNKNOWN` / `None`，**不得**用 0、`OK` 或 `PASS` 占位
+    （任务书 §12.1）。旧 8 个键保持不变，向后兼容。
+    """
+    from src.observability.cost_caliber import cost_caliber_metadata
+    from src.observability.criterion_registry import criterion_metadata
+
+    as_of = int(time.time())
+    members_hash = _sha256_json(sorted(str(s) for s in symbols))
+    cost_meta = cost_caliber_metadata()
+    criterion_meta = criterion_metadata()
+    payload: dict[str, Any] = {
+        # ---- v1 兼容字段（保持原语义） ----
         "mode": "dry_run",
         "symbols": symbols,
         "symbol_universe": dict(symbol_meta),
@@ -4355,10 +4398,51 @@ def write_health(
         "orders_submitted": orders_submitted,
         "exchange_mutation_enabled": False,
         "data_health": data_health,
-        "timestamp": int(time.time()),
+        "timestamp": as_of,
+        # ---- v2 新增：schema / 执行状态 ----
+        "schema_version": 2,
+        "run_id": run_id,
+        "run_status": "running",
+        "result_hash": None,
+        "readback_status": "NOT_RUN",
+        # ---- 成本闸门摘要（运行期未计算 -> NOT_RUN，不是 0） ----
+        "cost_headroom": None,
+        "cost_state": "NOT_RUN",
+        "cost_caliber": cost_meta["cost_caliber"],
+        "cost_caliber_hash": cost_meta["cost_caliber_hash"],
+        # ---- 绩效证据（运行期未计算 -> NOT_RUN） ----
+        "strategy_verdict": "NOT_RUN",
+        "n_trades": None,
+        "n_clusters": None,
+        "n_eff": None,
+        "ci_lower": None,
+        "ci_upper": None,
+        # ---- 数据状态 ----
+        "data_status": "OK" if str(data_health).upper() == "OK" else str(data_health),
+        "as_of": as_of,
+        "snapshot_hash": None,
+        "manifest_hash": manifest_hash,
+        # ---- 池状态 ----
+        "universe_version": universe_version_label(symbol_meta),
+        "universe_members_hash": members_hash,
+        # ---- 判据状态 ----
+        "criterion_version": criterion_meta["criterion_version"],
+        "criterion_hash": criterion_meta["criterion_hash"],
+        "last_true_red_at": None,
+        "consecutive_green_count": 0,
     }
+    payload["result_hash"] = _sha256_json({k: v for k, v in payload.items() if k not in ("result_hash", "readback_status")})
     output_dir.mkdir(parents=True, exist_ok=True)
-    (output_dir / "health.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    health_path = output_dir / "health.json"
+    health_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    # 写后读回：写入成功不等于文件内容就是本轮 payload。
+    try:
+        readback = json.loads(health_path.read_text(encoding="utf-8"))
+        ok = _sha256_json({k: v for k, v in readback.items() if k not in ("result_hash", "readback_status")}) == payload["result_hash"]
+        payload["readback_status"] = "MATCH" if ok else "CONFLICT"
+    except (OSError, ValueError):
+        payload["readback_status"] = "CONFLICT"
+    health_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
 def write_runtime_log(output_dir: Path, lines: Sequence[str], *, timestamp: int | None = None) -> None:

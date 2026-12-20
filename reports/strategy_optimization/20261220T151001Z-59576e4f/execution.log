@@ -1,0 +1,8 @@
+run_id=20261220T151001Z-59576e4f
+started_at=2026-12-20T15:10:01Z
+python=D:\AIDCA\AI300-fwdlib\.venv\Scripts\python.exe version=3.13.14
+git_branch=20261212 git_commit=59576e4fd9e13fd0b1dd5903fccbce2e9a7ea482 git_dirty=True
+window_start_utc=2026-12-12T11:03:22Z
+$ D:\AIDCA\AI300-fwdlib\.venv\Scripts\python.exe scripts/analysis/restart_attribution_20261220.py --json D:\AIDCA\AI300-fwdlib\reports\strategy_optimization\20261220T151001Z-59576e4f\_baseline_attribution.json --brief D:\AIDCA\AI300-fwdlib\reports\strategy_optimization\20261220T151001Z-59576e4f\_baseline_brief.md  # cwd=D:\AIDCA\AI300-fwdlib exit=0 duration=1.44s at=2026-12-20T15:10:02Z
+$ D:\AIDCA\AI300-fwdlib\.venv\Scripts\python.exe scripts/analysis/restart_counterfactual_20261220.py --json D:\AIDCA\AI300-fwdlib\reports\strategy_optimization\20261220T151001Z-59576e4f\_baseline_counterfactual.json  # cwd=D:\AIDCA\AI300-fwdlib exit=0 duration=1.42s at=2026-12-20T15:10:03Z
+$ D:\AIDCA\AI300-fwdlib\.venv\Scripts\python.exe -m pytest tests/ -q --ignore=tests/test_verify_five_factor_orthogonality.py  # cwd=D:\AIDCA\AI300-fwdlib exit=0 duration=44.23s at=2026-12-20T15:10:08Z
