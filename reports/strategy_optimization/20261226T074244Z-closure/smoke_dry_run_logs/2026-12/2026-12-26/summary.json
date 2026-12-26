@@ -1,0 +1,366 @@
+{
+  "target_tier": "aggressive",
+  "decision_counts": {
+    "NO_TRADE": 14
+  },
+  "recent_decisions": [
+    {
+      "timestamp": 1798270984,
+      "symbol": "XMRUSDT",
+      "action": "NO_TRADE",
+      "score": 60.6,
+      "reasons": [
+        "FIB_PA_ARCHITECTURE_WEIGHTS",
+        "SYMBOL_WATCH_ONLY"
+      ]
+    },
+    {
+      "timestamp": 1798270984,
+      "symbol": "LINKUSDT",
+      "action": "NO_TRADE",
+      "score": 60.6,
+      "reasons": [
+        "FIB_PA_ARCHITECTURE_WEIGHTS",
+        "SIDE_THRESHOLD_OFFSET_LONG",
+        "SIDE_THRESHOLD_OFFSET_LONG_10.00"
+      ]
+    },
+    {
+      "timestamp": 1798270984,
+      "symbol": "CCUSDT",
+      "action": "NO_TRADE",
+      "score": 60.6,
+      "reasons": [
+        "FIB_PA_ARCHITECTURE_WEIGHTS",
+        "SIDE_THRESHOLD_OFFSET_LONG",
+        "SIDE_THRESHOLD_OFFSET_LONG_10.00"
+      ]
+    },
+    {
+      "timestamp": 1798270984,
+      "symbol": "LABUSDT",
+      "action": "NO_TRADE",
+      "score": 60.6,
+      "reasons": [
+        "FIB_PA_ARCHITECTURE_WEIGHTS",
+        "SIDE_THRESHOLD_OFFSET_LONG",
+        "SIDE_THRESHOLD_OFFSET_LONG_10.00"
+      ]
+    },
+    {
+      "timestamp": 1798270984,
+      "symbol": "TONUSDT",
+      "action": "NO_TRADE",
+      "score": 60.6,
+      "reasons": [
+        "FIB_PA_ARCHITECTURE_WEIGHTS",
+        "SIDE_THRESHOLD_OFFSET_LONG",
+        "SIDE_THRESHOLD_OFFSET_LONG_10.00"
+      ]
+    }
+  ],
+  "gate_rejections_by_layer": {
+    "direct": 0,
+    "probe": 0,
+    "budget": 0,
+    "symbol_policy": 4,
+    "side_policy": 20,
+    "fib_policy": 0,
+    "portfolio": 0,
+    "other": 0
+  },
+  "gate_rejections_by_layer_reason": {
+    "side_policy": {
+      "SIDE_THRESHOLD_OFFSET_LONG": 10,
+      "SIDE_THRESHOLD_OFFSET_LONG_10.00": 10
+    },
+    "symbol_policy": {
+      "SYMBOL_BLACKLISTED": 2,
+      "SYMBOL_WATCH_ONLY": 2
+    }
+  },
+  "stress_risk": [
+    {
+      "action": "ALLOW",
+      "estimated_loss_pct": 0.0,
+      "max_loss_pct": 0.25,
+      "adverse_move_pct": 0.2,
+      "leverage": 0,
+      "exposure_pct": 0.0,
+      "symbol": "BNBUSDT"
+    },
+    {
+      "action": "ALLOW",
+      "estimated_loss_pct": 0.0,
+      "max_loss_pct": 0.25,
+      "adverse_move_pct": 0.2,
+      "leverage": 0,
+      "exposure_pct": 0.0,
+      "symbol": "XRPUSDT"
+    },
+    {
+      "action": "ALLOW",
+      "estimated_loss_pct": 0.0,
+      "max_loss_pct": 0.25,
+      "adverse_move_pct": 0.2,
+      "leverage": 0,
+      "exposure_pct": 0.0,
+      "symbol": "SOLUSDT"
+    },
+    {
+      "action": "ALLOW",
+      "estimated_loss_pct": 0.0,
+      "max_loss_pct": 0.25,
+      "adverse_move_pct": 0.2,
+      "leverage": 0,
+      "exposure_pct": 0.0,
+      "symbol": "TRXUSDT"
+    },
+    {
+      "action": "ALLOW",
+      "estimated_loss_pct": 0.0,
+      "max_loss_pct": 0.25,
+      "adverse_move_pct": 0.2,
+      "leverage": 0,
+      "exposure_pct": 0.0,
+      "symbol": "HYPEUSDT"
+    },
+    {
+      "action": "ALLOW",
+      "estimated_loss_pct": 0.0,
+      "max_loss_pct": 0.25,
+      "adverse_move_pct": 0.2,
+      "leverage": 0,
+      "exposure_pct": 0.0,
+      "symbol": "DOGEUSDT"
+    },
+    {
+      "action": "ALLOW",
+      "estimated_loss_pct": 0.0,
+      "max_loss_pct": 0.25,
+      "adverse_move_pct": 0.2,
+      "leverage": 0,
+      "exposure_pct": 0.0,
+      "symbol": "ZECUSDT"
+    },
+    {
+      "action": "ALLOW",
+      "estimated_loss_pct": 0.0,
+      "max_loss_pct": 0.25,
+      "adverse_move_pct": 0.2,
+      "leverage": 0,
+      "exposure_pct": 0.0,
+      "symbol": "XLMUSDT"
+    },
+    {
+      "action": "ALLOW",
+      "estimated_loss_pct": 0.0,
+      "max_loss_pct": 0.25,
+      "adverse_move_pct": 0.2,
+      "leverage": 0,
+      "exposure_pct": 0.0,
+      "symbol": "ADAUSDT"
+    },
+    {
+      "action": "ALLOW",
+      "estimated_loss_pct": 0.0,
+      "max_loss_pct": 0.25,
+      "adverse_move_pct": 0.2,
+      "leverage": 0,
+      "exposure_pct": 0.0,
+      "symbol": "XMRUSDT"
+    },
+    {
+      "action": "ALLOW",
+      "estimated_loss_pct": 0.0,
+      "max_loss_pct": 0.25,
+      "adverse_move_pct": 0.2,
+      "leverage": 0,
+      "exposure_pct": 0.0,
+      "symbol": "LINKUSDT"
+    },
+    {
+      "action": "ALLOW",
+      "estimated_loss_pct": 0.0,
+      "max_loss_pct": 0.25,
+      "adverse_move_pct": 0.2,
+      "leverage": 0,
+      "exposure_pct": 0.0,
+      "symbol": "CCUSDT"
+    },
+    {
+      "action": "ALLOW",
+      "estimated_loss_pct": 0.0,
+      "max_loss_pct": 0.25,
+      "adverse_move_pct": 0.2,
+      "leverage": 0,
+      "exposure_pct": 0.0,
+      "symbol": "LABUSDT"
+    },
+    {
+      "action": "ALLOW",
+      "estimated_loss_pct": 0.0,
+      "max_loss_pct": 0.25,
+      "adverse_move_pct": 0.2,
+      "leverage": 0,
+      "exposure_pct": 0.0,
+      "symbol": "TONUSDT"
+    }
+  ],
+  "near_miss_count": 0,
+  "near_miss_by_reason": {},
+  "recent_near_misses": [],
+  "dry_run_assumptions": {
+    "direct_risk_pct": 0.006,
+    "probe_risk_pct": 0.0015,
+    "max_active_symbols": 8,
+    "max_total_exposure_pct": 1.6,
+    "max_same_direction_exposure_pct": 1.1,
+    "max_symbol_trades_per_day": 2,
+    "daily_max_trades_base": 16,
+    "min_daily_trades": 2,
+    "paper_fee_bps": 5.0,
+    "paper_slippage_bps": 5.0,
+    "paper_tp_levels": [
+      1.2,
+      2.0,
+      3.0
+    ],
+    "paper_tp_fractions": [
+      0.4,
+      0.35,
+      0.25
+    ],
+    "pnl_accounting_mode": "notional_primary_margin_reporting",
+    "net_beta_exposure_model": "static_v1_observation_only",
+    "paper_exit_mode": "legacy",
+    "paper_exit_trend_trigger_r": 1.5,
+    "paper_exit_trailing_r_mult": 1.0,
+    "scout_micro_exit_mode": "trend_capture",
+    "scout_micro_exit_trend_trigger_r": 1.5,
+    "scout_micro_exit_trailing_r_mult": 1.0,
+    "quadrant_thresholds": {
+      "trend_ema_min": 15.0,
+      "price_action_min": 10.0,
+      "flow_cvd_min": 14.0,
+      "cci_min": 7.0
+    },
+    "scout_micro_q1_rr_gap_enabled": false,
+    "scout_micro_q1_rr_gap_min_score": 82.0,
+    "scout_micro_q1_rr_gap_min_cvd_score": 16.0,
+    "scout_micro_q3_to_q1_enabled": true,
+    "scout_micro_q3_to_q1_min_score": 85.0,
+    "scout_micro_q3_to_q1_confirm_bars": 3,
+    "scout_micro_q2_pending_enabled": true,
+    "scout_micro_q2_pending_min_score": 70.0,
+    "scout_micro_q2_pending_min_pa_score": 18.0,
+    "scout_micro_q2_pending_confirm_bars": 6,
+    "scout_micro_q2_pending_confirm_cci_score": 9.0,
+    "quadrant_pending_state_enabled": true,
+    "dry_run_q1_trend_launch_enabled": true,
+    "dry_run_q1_trend_launch_min_score": 82.0,
+    "dry_run_q1_trend_launch_min_pa_score": 18.0,
+    "dry_run_q1_trend_launch_min_fib_score": 15.0,
+    "dry_run_q1_trend_launch_min_cvd_score": 16.0,
+    "dry_run_q1_trend_launch_min_rr_score": 0.5,
+    "dry_run_q1_trend_launch_base_exposure_pct": 0.025,
+    "dry_run_q1_trend_launch_exit_mode": "trend_capture",
+    "dry_run_q1_trend_launch_allow_degraded_data": false,
+    "mirror_ab_enabled": true,
+    "mirror_ab_min_score": 82.0,
+    "mirror_ab_notional": 50.0,
+    "mirror_ab_allowed_reasons": [
+      "BELOW_RISK_REWARD_GEOMETRY",
+      "SYMBOL_WATCH_ONLY",
+      "SIDE_THRESHOLD_OFFSET_LONG",
+      "FIB_EXTENSION_EXHAUSTION_BLOCK"
+    ],
+    "mirror_ab_include_q1_watch": true,
+    "paper_ab_auto_report_enabled": true,
+    "paper_ab_report_closed_trade_interval": 20,
+    "paper_ab_auto_switch_enabled": true,
+    "paper_ab_auto_switch_min_reports": 2,
+    "paper_ab_auto_switch_min_closed_trades": 40,
+    "paper_ab_auto_switch_payoff_mult": 1.3,
+    "dry_run_q1_green_channel_enabled": true,
+    "dry_run_q1_green_channel_notional_mult": 1.0,
+    "dry_run_q1_green_channel_min_score": 85.0,
+    "dry_run_q1_green_channel_min_pa_score": 18.0,
+    "dry_run_q1_green_channel_min_cvd_score": 16.0,
+    "dry_run_q1_green_channel_base_exposure_pct": 0.05,
+    "dry_run_q1_green_channel_exit_mode": "trend_capture",
+    "experiment_war_fund_loss_limit": -150.0,
+    "experiment_daily_loss_limit": -200.0,
+    "main_channel_war_fund_loss_limit": 0.0,
+    "net_beta_enforcement": false,
+    "scout_micro_mission_stop_circuit_enabled": true,
+    "scout_micro_mission_stop_circuit_count": 3,
+    "scout_micro_mission_stop_circuit_hours": 12,
+    "scout_micro_allow_degraded_data": true,
+    "scout_micro_reversal_pivot_enabled": false,
+    "scout_micro_reversal_pivot_min_score": 70.0,
+    "scout_micro_reversal_pivot_max_cvd_score": 16.0,
+    "scout_micro_reversal_pivot_max_cci_score": 10.0,
+    "scout_micro_reversal_pivot_notional": 25.0,
+    "min_quote_volume_24h": 0.0,
+    "same_bar_same_side_limit": 0,
+    "effective_paper_exit_mode": "legacy",
+    "main_ledger_exit_mode_guard": "LOCKED_TO_CONFIG",
+    "lifecycle_caliber_version": "exit-reason-v2",
+    "data_gate_version": "market-data-shadow-v1",
+    "reason_schema_version": "reason-schema-v2",
+    "pool_external_position_management": {
+      "enabled": true,
+      "allow_open": false,
+      "interface": "update_position_only",
+      "external_symbols": [],
+      "per_symbol": {}
+    },
+    "market_data_health_shadow_pool_external": {
+      "data_gate_version": "market-data-shadow-v1",
+      "hard_gate_enabled": false,
+      "status_by_symbol": {},
+      "would_reject_symbols": [],
+      "pool_symbols_shadow_location": "decisions payload market_data_health_shadow"
+    },
+    "position_mark_freshness": {
+      "as_of": 1798270984,
+      "n_stale_positions": 0,
+      "total_unrealized_pnl": 0.0,
+      "reliable_unrealized_pnl_for_risk_budget": 0.0
+    },
+    "paper_ab_last_report": null,
+    "paper_ab_switch_state": {},
+    "main_channel_war_fund_circuit": {
+      "enabled": false,
+      "active": false,
+      "limit": 0.0,
+      "cumulative_realized_pnl": 0.0
+    },
+    "net_beta_enforcement_state": {
+      "enabled": false,
+      "cap_pct": 0.5,
+      "model": "static_v1_observation_only"
+    },
+    "universe_liquidity_filter": {}
+  },
+  "latest_portfolio_exposure": {
+    "active_symbols": [],
+    "open_position_count": 0,
+    "total_exposure_pct": 0,
+    "same_direction_long_pct": 0.0,
+    "same_direction_short_pct": 0.0,
+    "net_side_exposure_pct": 0.0,
+    "max_total_exposure_pct": 1.6,
+    "max_same_direction_exposure_pct": 1.1,
+    "portfolio_trades_today": 0,
+    "daily_profit_pct": 0.0,
+    "symbol_exposure_pct": {},
+    "net_beta_exposure_pct": 0.0,
+    "net_beta_exposure_cap_pct": 0.5,
+    "net_beta_exposure_model": "static_v1_observation_only"
+  },
+  "data_health": "OK",
+  "orders_submitted": 0,
+  "updated_at": 1798270985
+}

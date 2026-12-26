@@ -1,0 +1,117 @@
+{
+  "rule_version": "cost-sign-rule-v2-20261226 / health-schema-v2",
+  "cli_results": {
+    "schema_only": {
+      "exit_code": 0,
+      "out": {
+        "mode": "schema-only",
+        "status": "ok",
+        "problems": [],
+        "health_validation": {
+          "path": "C:\\Users\\Huang\\AppData\\Local\\Temp\\tmp14y4ququ\\health.json",
+          "problems": []
+        },
+        "note": "schema-only 只验证结构与闭集枚举，不代表策略 readiness 或 LIVE 晋级资格"
+      }
+    },
+    "liveness": {
+      "exit_code": 0,
+      "out": {
+        "mode": "liveness",
+        "status": "ok",
+        "liveness_status": "PASS",
+        "paper_collection_allowed": true,
+        "liveness": {
+          "liveness_status": "PASS",
+          "problems": []
+        },
+        "problems": [],
+        "readiness_reference": null
+      }
+    },
+    "readiness_w_full": {
+      "exit_code": 1,
+      "out": {
+        "mode": "readiness",
+        "status": "failed",
+        "liveness_status": "PASS",
+        "readiness_status": "FAIL",
+        "paper_collection_allowed": true,
+        "liveness": {
+          "liveness_status": "PASS",
+          "problems": []
+        },
+        "readiness": {
+          "readiness_status": "FAIL",
+          "problems": [
+            "cost_state_not_pass:NOT_RUN",
+            "signed_headroom_below_one:None",
+            "ci_lower_not_positive:None",
+            "strategy_verdict_not_pass:NOT_RUN",
+            "cost_gate_not_pass:NEGATIVE_EXPECTANCY"
+          ]
+        },
+        "cost_gate": {
+          "window": "W_full",
+          "status": "NEGATIVE_EXPECTANCY",
+          "passes": false,
+          "cost_headroom": -2.0463475788042462,
+          "status_reason": "期望 95% 区间上界 ci_high=-0.6590659206267668 <= 0：期望显著为负（signed_headroom=-2.046348）",
+          "n_positions": 26,
+          "n_blocks": 22
+        },
+        "problems": [
+          "readiness:cost_state_not_pass:NOT_RUN",
+          "readiness:signed_headroom_below_one:None",
+          "readiness:ci_lower_not_positive:None",
+          "readiness:strategy_verdict_not_pass:NOT_RUN",
+          "readiness:cost_gate_not_pass:NEGATIVE_EXPECTANCY"
+        ]
+      }
+    },
+    "readiness_missing_window_exit_code": 2
+  },
+  "function_checks": {
+    "validate_health_schema_only_problems": [],
+    "check_liveness": {
+      "liveness_status": "PASS",
+      "problems": []
+    },
+    "check_readiness_not_run": {
+      "readiness_status": "FAIL",
+      "problems": [
+        "cost_state_not_pass:NOT_RUN",
+        "signed_headroom_below_one:None",
+        "ci_lower_not_positive:None",
+        "n_blocks_below_min:None",
+        "strategy_verdict_not_pass:NOT_RUN"
+      ]
+    },
+    "fake_abs_cost_headroom_payload_schema_only_problems_note": "schema-only 对结构合规的 PASS 字段可通过属预期（它只查结构，不查策略真假），readiness 必须独立拦截",
+    "fake_abs_cost_headroom_payload_schema_only_problems": [],
+    "fake_abs_cost_headroom_payload_readiness": {
+      "readiness_status": "FAIL",
+      "problems": [
+        "signed_headroom_below_one:-2.0463",
+        "ci_lower_not_positive:-6.6697",
+        "strategy_verdict_not_pass:NO_GO"
+      ]
+    }
+  },
+  "checks": {
+    "check_readiness_has_no_allow_not_run_cost_param": true,
+    "check_readiness_rejects_allow_not_run_cost_kwarg_with_typeerror": true,
+    "schema_only_on_not_run_passes_structure_only": true,
+    "liveness_on_not_run_cost_is_pass": true,
+    "readiness_on_w_full_fails_with_exit1_but_paper_collection_allowed": true,
+    "readiness_without_window_rejected_exit2": true,
+    "fake_abs_headroom_pass_payload_still_fails_readiness": true
+  },
+  "all_pass": true,
+  "_stage_meta": {
+    "stage_key": "r02",
+    "duration_seconds": 2.01,
+    "computed_at_utc": "2026-12-26T07:42:53Z",
+    "cache_json_sha256": "5acb685d792a804582513ebf534a87419809f81edf9454ab15177fe2b1d8cb05"
+  }
+}

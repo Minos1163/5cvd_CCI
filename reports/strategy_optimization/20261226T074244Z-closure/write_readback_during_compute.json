@@ -1,0 +1,152 @@
+{
+  "records": [
+    {
+      "path": "reports/strategy_optimization/20261226T074244Z-closure/preflight_checks.json",
+      "sha256": "16597d70866e8c52bf10ef928796f2d90f89e7def2e853aee5d37a0457ac35ac",
+      "size_bytes": 2148,
+      "sha256_matches_written_bytes": true,
+      "readback_at_utc": "2026-12-26T07:42:45Z"
+    },
+    {
+      "path": "reports/strategy_optimization/20261226T074244Z-closure/windows_and_external.json",
+      "sha256": "c5075ebf82a8e2f8dd795b1cbce8d33459e98b0d373906dac19527d8354ac948",
+      "size_bytes": 164736,
+      "sha256_matches_written_bytes": true,
+      "readback_at_utc": "2026-12-26T07:42:47Z"
+    },
+    {
+      "path": "reports/strategy_optimization/20261226T074244Z-closure/stages/prefix_controls.json",
+      "sha256": "0632794cef01202bef70a68a8ba09b6de0315ab71423849f58d82b4376848a7d",
+      "size_bytes": 3965,
+      "sha256_matches_written_bytes": true,
+      "readback_at_utc": "2026-12-26T07:42:48Z"
+    },
+    {
+      "path": "reports/strategy_optimization/20261226T074244Z-closure/stages/r01.json",
+      "sha256": "272ae8312f7d03b383dca903262d0d56643fabf94fed4d64bc803abeb7a92494",
+      "size_bytes": 14375,
+      "sha256_matches_written_bytes": true,
+      "readback_at_utc": "2026-12-26T07:42:51Z"
+    },
+    {
+      "path": "reports/strategy_optimization/20261226T074244Z-closure/stages/r02.json",
+      "sha256": "ca9654cfc4c82e4af6d8fbfe114744139d06bb3f1b49124da193d3abcce5f56b",
+      "size_bytes": 3937,
+      "sha256_matches_written_bytes": true,
+      "readback_at_utc": "2026-12-26T07:42:53Z"
+    },
+    {
+      "path": "reports/strategy_optimization/20261226T074244Z-closure/stages/r03_h6.json",
+      "sha256": "3782f87b98c787be58ec1cd306b83b0e21e5182c142c068975395d7b38244d81",
+      "size_bytes": 44600,
+      "sha256_matches_written_bytes": true,
+      "readback_at_utc": "2026-12-26T07:42:55Z"
+    },
+    {
+      "path": "reports/strategy_optimization/20261226T074244Z-closure/stages/r04.json",
+      "sha256": "b25c65741c77d416b9756066fb02c17ee71d52565163dd9d06e5f46af7456457",
+      "size_bytes": 1872,
+      "sha256_matches_written_bytes": true,
+      "readback_at_utc": "2026-12-26T07:42:55Z"
+    },
+    {
+      "path": "reports/strategy_optimization/20261226T074244Z-closure/stages/r04_controls.json",
+      "sha256": "0f47d69319c69c42d0a22ddccb3e527f0971055462a94e53a217ff78048171ae",
+      "size_bytes": 1706,
+      "sha256_matches_written_bytes": true,
+      "readback_at_utc": "2026-12-26T07:42:55Z"
+    },
+    {
+      "path": "reports/strategy_optimization/20261226T074244Z-closure/stages/byte_identity.json",
+      "sha256": "06d350f2fa698c41cd37851edfb2380f7acd8f47fd3acbacaaa26b9b291ebd27",
+      "size_bytes": 2434,
+      "sha256_matches_written_bytes": true,
+      "readback_at_utc": "2026-12-26T07:42:56Z"
+    },
+    {
+      "path": "reports/strategy_optimization/20261226T074244Z-closure/stages/r17_pairing_neg.json",
+      "sha256": "e70c29e0ee18869ed0090dc58b5d0d7f8a1b58abf20fb6ea2339a347d47049f7",
+      "size_bytes": 1601,
+      "sha256_matches_written_bytes": true,
+      "readback_at_utc": "2026-12-26T07:42:56Z"
+    },
+    {
+      "path": "reports/strategy_optimization/20261226T074244Z-closure/stages/qnt.json",
+      "sha256": "bdfdb8fe93fa101256ae129bf8e95441cbc71c2c508fe996fcb335f0e09c5147",
+      "size_bytes": 11795,
+      "sha256_matches_written_bytes": true,
+      "readback_at_utc": "2026-12-26T07:42:56Z"
+    },
+    {
+      "path": "reports/strategy_optimization/20261226T074244Z-closure/stages/r17_ab.json",
+      "sha256": "da86df4c53bb5f29033b9768df0b75223b0db309b0012538caf81a1bef6f83a1",
+      "size_bytes": 28360,
+      "sha256_matches_written_bytes": true,
+      "readback_at_utc": "2026-12-26T07:43:00Z"
+    },
+    {
+      "path": "reports/strategy_optimization/20261226T074244Z-closure/stages/r18_pit.json",
+      "sha256": "cf5a32d651ebcf3af44ba98db9e226c75654f55a8e10f36ad41ec3128e8ccabc",
+      "size_bytes": 7725,
+      "sha256_matches_written_bytes": true,
+      "readback_at_utc": "2026-12-26T07:43:00Z"
+    },
+    {
+      "path": "reports/strategy_optimization/20261226T074244Z-closure/stages/governance.json",
+      "sha256": "974ed9a11299a9ce3ea2187f2c1f152ddf8795d18f1ec6de64f245f9b9b1a778",
+      "size_bytes": 26294,
+      "sha256_matches_written_bytes": true,
+      "readback_at_utc": "2026-12-26T07:43:00Z"
+    },
+    {
+      "path": "reports/strategy_optimization/20261226T074244Z-closure/stages/p2.json",
+      "sha256": "0bbae98deb8ec861b6f11f8ba0038d56b85a17b669d088a67179c6e8f14d5d6e",
+      "size_bytes": 145968,
+      "sha256_matches_written_bytes": true,
+      "readback_at_utc": "2026-12-26T07:43:02Z"
+    },
+    {
+      "path": "reports/strategy_optimization/20261226T074244Z-closure/stages/official_window_cost_headroom.json",
+      "sha256": "989339f01c74362324a5e3b728668bcf4dfaee8615b9d2e4faa7db472a31d12c",
+      "size_bytes": 3500,
+      "sha256_matches_written_bytes": true,
+      "readback_at_utc": "2026-12-26T07:43:03Z"
+    },
+    {
+      "path": "reports/strategy_optimization/20261226T074244Z-closure/stages/r04.json",
+      "sha256": "1450fade9fb6982cea60bdde10af19ef06b155fa82b8d4fe1f046bc38afff8aa",
+      "size_bytes": 1872,
+      "sha256_matches_written_bytes": true,
+      "readback_at_utc": "2026-12-26T07:43:03Z"
+    },
+    {
+      "path": "reports/strategy_optimization/20261226T074244Z-closure/prereg_v2_metric_definitions_lock.json",
+      "sha256": "d6794a15e6b4db5ba193170f3d7bbae57088dbe55f88f01194fbc668bdaffcd5",
+      "size_bytes": 1881,
+      "sha256_matches_written_bytes": true,
+      "readback_at_utc": "2026-12-26T07:43:03Z"
+    },
+    {
+      "path": "reports/strategy_optimization/20261226T074244Z-closure/smoke_and_prereg_cleanliness.json",
+      "sha256": "8b0f46236a163783edfaf921227eb78f968126a991e9cf74ae261328a92a04c6",
+      "size_bytes": 1162,
+      "sha256_matches_written_bytes": true,
+      "readback_at_utc": "2026-12-26T07:43:05Z"
+    },
+    {
+      "path": "reports/strategy_optimization/20261226T074244Z-closure/pytest_node_results.json",
+      "sha256": "47e6fda071ce6ddf9c9c1e7b69b848030a96ce4613eda82e00d30cf79a3a44a7",
+      "size_bytes": 164336,
+      "sha256_matches_written_bytes": true,
+      "readback_at_utc": "2026-12-26T07:44:20Z"
+    },
+    {
+      "path": "reports/strategy_optimization/20261226T074244Z-closure/pytest_summary.json",
+      "sha256": "3c33237580a817c07504ef76f72b263417ef8d1fcc3b9c5bcdf7251cd6fba02d",
+      "size_bytes": 1397,
+      "sha256_matches_written_bytes": true,
+      "readback_at_utc": "2026-12-26T07:44:20Z"
+    }
+  ],
+  "all_readback_match": true
+}

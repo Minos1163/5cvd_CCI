@@ -1,9 +1,10 @@
 from __future__ import annotations
 
 import json
+import math
 import sys
 import time
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any, Mapping
 
@@ -36,6 +37,36 @@ PNL_SCHEMA_VERSION = 2
 # 任一处改错都会让"同一批交易对不上账"变成静默错误。引用此常量后，
 # tests/test_run_manifest.py::test_pnl_accounting_mode_is_single_sourced 会守住它。
 PNL_ACCOUNTING_MODE = "notional_primary_margin_reporting"
+
+# R-04 止损来源（provenance）：区分"真·初始止损"与被保本/移动止损收紧后的保护性出场。
+STOP_PROVENANCE_VALUES = frozenset(
+    {"INITIAL", "Q2_BREAKEVEN", "EARLY_BREAKEVEN", "POST_TP_BE", "POST_TP_TRAIL"}
+)
+EXIT_REASON_SCHEMA_VERSION = "exit-reason-v2"
+STOP_CLASS_TRUE_INITIAL = "TRUE_INITIAL_STOP"
+STOP_CLASS_PROTECTIVE_BE = "PROTECTIVE_BREAKEVEN_STOP"
+STOP_CLASS_NOT_STOP_EXIT = "NOT_STOP_EXIT"
+
+
+def is_true_initial_stop_close(row: Mapping[str, Any]) -> bool:
+    """判断一条账本事件/平仓记录是否为真初始止损平仓。
+
+    优先级：
+      1. 带 `event` 且不是 `PAPER_CLOSE`（例如 PAPER_REDUCE / PAPER_OPEN）→ False；
+      2. 显式 `stop_class_v2` 存在时按 `== "TRUE_INITIAL_STOP"` 判定；
+      3. `stop_provenance` 非空时要求 `provenance == "INITIAL"` 且 reason 为 `INITIAL_STOP_HIT`
+         —— 即便旧 reason 字段误写 INITIAL_STOP_HIT，只要 provenance 是 Q2_BREAKEVEN 等就返回 False；
+      4. 历史 v1 行（无上述新字段）回退按 `reason == "INITIAL_STOP_HIT"` 判定，
+         历史侧车重分类由离线 sidecar 处理，不在原始行篡改。
+    """
+    if "event" in row and row.get("event") != "PAPER_CLOSE":
+        return False
+    if "stop_class_v2" in row:
+        return row.get("stop_class_v2") == STOP_CLASS_TRUE_INITIAL
+    prov = row.get("stop_provenance")
+    if prov is not None and prov != "":
+        return prov == "INITIAL" and row.get("reason") == "INITIAL_STOP_HIT"
+    return row.get("reason") == "INITIAL_STOP_HIT"
 
 
 def _resolve_stop_pct(
@@ -106,6 +137,12 @@ class PaperExitConfig:
     tp_levels: tuple[float, float, float] = CANONICAL_EXIT_SPEC.tp_levels
     tp_fractions: tuple[float, float, float] = CANONICAL_EXIT_SPEC.tp_fractions
     max_hold_bars: int = CANONICAL_EXIT_SPEC.max_hold_bars
+    # R-17/R-00：True 时账本强制使用自身 exit_config.mode，忽略 decision_payload["exit_mode"]
+    # 及仓位打开后的 position.exit_mode 篡改（AB 实验臂传 True 防装置污染）。
+    enforce_ledger_exit_mode: bool = False
+    # R-04：True 时启用止损 provenance 追踪与 INITIAL/BREAKEVEN reason 纠偏并在事件附加 v2 字段；
+    # False 时完全恢复旧行为，paper_trades.jsonl 不新增任何 provenance 键（逐字节兼容 HEAD）。
+    provenance_v2_enabled: bool = True
 
 
 @dataclass
@@ -150,6 +187,11 @@ class PaperPosition:
     # 该仓位专用的成本保本超时 bar 数（P1-4）。0 = 用全局默认 `max_hold_bars // 4`。
     # 在开仓时一次性算好并落盘，避免后续配置漂移让同一仓位中途换规则。
     cost_timeout_bars: int = 0
+    # R-04 止损 provenance：初始止损价、当前止损来源与移动历史。
+    # 默认值保证旧快照 / 直接构造 PaperPosition 的向后兼容。
+    initial_stop_price: float = 0.0
+    stop_provenance: str = "INITIAL"
+    stop_history: list = field(default_factory=list)
 
 
 @dataclass(frozen=True)
@@ -174,6 +216,7 @@ class PaperTradingLedger:
         initial_equity: float = INITIAL_EQUITY,
         exit_config: PaperExitConfig | None = None,
         ledger_id: str = "main",
+        manage_pool_external_positions: bool = False,
     ) -> None:
         # 账本标识（2026-11-14 评审 §14 P0 A6）：主账本 "main"，AB 三臂各自命名，
         # scout_micro 单独一本。只写进 PAPER_* 事件的 `ledger_id` 字段，纯新增，
@@ -186,6 +229,7 @@ class PaperTradingLedger:
         self.state_dir = Path(state_dir) if state_dir is not None else self.output_dir
         self.state_dir.mkdir(parents=True, exist_ok=True)
         self.exit_config = exit_config or PaperExitConfig()
+        self.manage_pool_external_positions = bool(manage_pool_external_positions)
         (self.output_dir / "paper_trades.jsonl").touch(exist_ok=True)
         if self.state_dir != self.output_dir:
             (self.state_dir / "paper_trades.jsonl").touch(exist_ok=True)
@@ -220,6 +264,70 @@ class PaperTradingLedger:
                 events.append(f"PAPER_OPEN:{symbol}:{opened.side}@{opened.entry_price:.8f}")
         self._write_snapshots(timestamp)
         return events
+
+    def update_position_only(
+        self,
+        symbol: str,
+        kline: Mapping[str, Any],
+        timestamp: int,
+        decision_payload: Mapping[str, Any] | None = None,
+    ) -> list[str]:
+        """R-05：只更新已有持仓的出场状态，绝不开新仓。
+
+        池外 symbol 直接返回 []；high/low/close 缺失、非正、NaN/Inf 时不触碰 last_price、
+        直接返回 []。decision_payload 传空时 quadrant 为空，Q2/Q3/Q4 overlay 不触发，
+        也绝不进入任何入场决策链。
+        """
+        if symbol not in self.positions:
+            return []
+        if not isinstance(kline, Mapping):
+            return []
+        high, low, close = kline.get("high"), kline.get("low"), kline.get("close")
+        for value in (high, low, close):
+            if _positive_float(value) is None or not math.isfinite(float(value)):
+                return []
+        events = self._update_position(symbol, kline, timestamp, decision_payload or {})
+        self._write_snapshots(timestamp)
+        return events
+
+    def stale_mark_report(self, timestamp: int, *, max_age_seconds: int = 1800) -> dict[str, Any]:
+        """R-05：仓位标记价新鲜度报告与可用于风险预算的保守未实现盈亏。
+
+        陈旧判定：`timestamp - last_processed_kline_ts > max_age_seconds`。
+        预算口径（保守）：
+          reliable = Σ 新鲜仓位 u + Σ 陈旧仓位 min(0, u)
+        即陈旧仓位的正浮盈一律不计入风险预算，而陈旧仓位的负浮亏保守保留（防止隐藏亏损）。
+        `stale_unrealized_pnl_excluded` 标记该陈旧仓位的浮盈是否因此被排除（stale 且 u > 0）。
+        """
+        positions_info: dict[str, dict[str, Any]] = {}
+        total_u = 0.0
+        reliable_u = 0.0
+        for symbol, position in self.positions.items():
+            last_ts = int(position.last_processed_kline_ts)
+            age = int(timestamp) - last_ts
+            is_stale = age > int(max_age_seconds)
+            u = _position_unrealized_pnl(position)
+            total_u += u
+            if is_stale:
+                reliable_u += min(0.0, u)
+            else:
+                reliable_u += u
+            positions_info[symbol] = {
+                "status": "POSITION_MARK_STALE" if is_stale else "LIVE_MARK",
+                "mark_age_seconds": age,
+                "last_price": position.last_price,
+                "last_processed_kline_ts": last_ts,
+                "stale_unrealized_pnl_excluded": bool(is_stale and u > 0.0),
+                "unrealized_pnl_at_stale_mark": u,
+            }
+        return {
+            "schema": "position-mark-stale-v1",
+            "timestamp": timestamp,
+            "max_age_seconds": max_age_seconds,
+            "positions": positions_info,
+            "total_unrealized_pnl": total_u,
+            "reliable_unrealized_pnl_for_budget": reliable_u,
+        }
 
     def _open_position(
         self,
@@ -277,7 +385,11 @@ class PaperTradingLedger:
             last_processed_kline_ts=timestamp,
             score=float(decision_payload.get("score") or 0.0),
             reasons=[str(item) for item in decision_payload.get("reasons", [])],
-            exit_mode=str(decision_payload.get("exit_mode") or self.exit_config.mode),
+            exit_mode=(
+                self.exit_config.mode
+                if self.exit_config.enforce_ledger_exit_mode
+                else str(decision_payload.get("exit_mode") or self.exit_config.mode)
+            ),
             scout_mission=str(decision_payload.get("scout_mission")) if decision_payload.get("scout_mission") else None,
             experiment_id=str(decision_payload.get("experiment_id")) if decision_payload.get("experiment_id") else None,
             entry_channel=_resolve_entry_channel(decision_payload),
@@ -288,12 +400,14 @@ class PaperTradingLedger:
             position_id=position_id,
             action=action,
             cost_timeout_bars=cost_timeout_bars,
+            initial_stop_price=stop_price,
+            stop_provenance="INITIAL",
+            stop_history=[],
         )
         self.positions[symbol] = position
         self.realized_pnl += position.realized_pnl
         self.realized_margin_pnl += position.realized_margin_pnl
-        self._append_trade_event(
-            {
+        open_event = {
                 "timestamp": timestamp,
                 "event": "PAPER_OPEN",
                 "symbol": symbol,
@@ -328,8 +442,16 @@ class PaperTradingLedger:
                 "fee_bps": FEE_BPS,
                 "slippage_bps": SLIPPAGE_BPS,
                 "cost_source": "constant_assumption",
-            }
-        )
+        }
+        if self.exit_config.provenance_v2_enabled:
+            open_event.update(
+                {
+                    "initial_stop_price": position.initial_stop_price,
+                    "stop_provenance": "INITIAL",
+                    "exit_reason_schema_version": EXIT_REASON_SCHEMA_VERSION,
+                }
+            )
+        self._append_trade_event(open_event)
         return position
 
     def _update_position(self, symbol: str, kline: Mapping[str, Any], timestamp: int, decision_payload: Mapping[str, Any] | None = None) -> list[str]:
@@ -345,29 +467,61 @@ class PaperTradingLedger:
         position.last_price = close
         _update_best_price(position, high, low)
         _update_max_favorable_r_observed(position, self.exit_config.tp_levels[0])
-        _apply_early_breakeven(position, self._position_exit_config(position))
+        eb_move = _apply_early_breakeven(position, self._position_exit_config(position))
+        self._record_stop_move(position, eb_move, timestamp, "early_breakeven_trigger")
         if position.tp_consumed:
-            _apply_post_tp_stop(position, self._position_exit_config(position))
+            tp_move = _apply_post_tp_stop(position, self._position_exit_config(position))
+            self._record_stop_move(position, tp_move, timestamp, _post_tp_rule(tp_move))
         position.hold_bars += 1
         position.last_processed_kline_ts = timestamp
         events: list[str] = []
         if _stop_hit(position.side, high, low, position.stop_price):
-            reason = _stop_exit_reason(position)
-            net = self._close_fraction(position, timestamp, position.stop_price, position.remaining_fraction, reason)
+            prov = position.stop_provenance
+            if self.exit_config.provenance_v2_enabled:
+                reason = "INITIAL_STOP_HIT" if prov == "INITIAL" else "BREAKEVEN_STOP_HIT"
+            else:
+                reason = _stop_exit_reason(position)
+            net = self._close_fraction(
+                position,
+                timestamp,
+                position.stop_price,
+                position.remaining_fraction,
+                reason,
+                extra_fields=self._provenance_extra_fields(
+                    position, reason=reason, is_stop=True, triggered_prov=prov
+                ),
+            )
             events.append(f"PAPER_CLOSE:{symbol}:{reason}:{net:.4f}")
             self.positions.pop(symbol, None)
         else:
             _update_q4_streak(position, decision_payload)
-            _apply_q2_stop_tightening(position, decision_payload)
+            q2_move = _apply_q2_stop_tightening(position, decision_payload)
+            self._record_stop_move(position, q2_move, timestamp, "q2_breakeven_tightening")
             overlay = self._position_exit_config(position).defensive_overlay
             if overlay and _q4_defensive_exit(position, close):
-                net = self._close_fraction(position, timestamp, close, position.remaining_fraction, "Q4_DEFENSIVE_EXIT")
+                reason = "Q4_DEFENSIVE_EXIT"
+                net = self._close_fraction(
+                    position,
+                    timestamp,
+                    close,
+                    position.remaining_fraction,
+                    reason,
+                    extra_fields=self._provenance_extra_fields(position, reason=reason),
+                )
                 events.append(f"PAPER_CLOSE:{symbol}:Q4_DEFENSIVE_EXIT:{net:.4f}")
                 self.positions.pop(symbol, None)
                 return events
             if overlay and _q3_defensive_reduce(position, decision_payload):
                 fraction = min(position.remaining_fraction, 0.5)
-                net = self._close_fraction(position, timestamp, close, fraction, "Q3_DEFENSIVE_REDUCE")
+                reason = "Q3_DEFENSIVE_REDUCE"
+                net = self._close_fraction(
+                    position,
+                    timestamp,
+                    close,
+                    fraction,
+                    reason,
+                    extra_fields=self._provenance_extra_fields(position, reason=reason),
+                )
                 position.q3_reduced = True
                 events.append(f"PAPER_REDUCE:{symbol}:Q3_DEFENSIVE_REDUCE:{net:.4f}")
                 if position.remaining_fraction <= 0:
@@ -382,10 +536,19 @@ class PaperTradingLedger:
                 if _tp_hit(position.side, high, low, tp_price):
                     fraction = min(position.remaining_fraction, position.tp_fractions[index])
                     position.tp_consumed.append(index)
-                    net = self._close_fraction(position, timestamp, tp_price, fraction, f"TP{index + 1}_HIT")
+                    reason = f"TP{index + 1}_HIT"
+                    net = self._close_fraction(
+                        position,
+                        timestamp,
+                        tp_price,
+                        fraction,
+                        reason,
+                        extra_fields=self._provenance_extra_fields(position, reason=reason),
+                    )
                     events.append(f"PAPER_REDUCE:{symbol}:TP{index + 1}_HIT:{net:.4f}")
                     if index == 0:
-                        _apply_post_tp_stop(position, self._position_exit_config(position))
+                        post_move = _apply_post_tp_stop(position, self._position_exit_config(position))
+                        self._record_stop_move(position, post_move, timestamp, _post_tp_rule(post_move))
                     break
             if position.remaining_fraction <= 0:
                 self.positions.pop(symbol, None)
@@ -394,19 +557,82 @@ class PaperTradingLedger:
                 close,
                 check_bars=_position_cost_timeout_bars(position, self.exit_config.max_hold_bars),
             ):
-                net = self._close_fraction(position, timestamp, close, position.remaining_fraction, "COST_BREAKEVEN_TIMEOUT")
+                reason = "COST_BREAKEVEN_TIMEOUT"
+                net = self._close_fraction(
+                    position,
+                    timestamp,
+                    close,
+                    position.remaining_fraction,
+                    reason,
+                    extra_fields=self._provenance_extra_fields(position, reason=reason),
+                )
                 events.append(f"PAPER_CLOSE:{symbol}:COST_BREAKEVEN_TIMEOUT:{net:.4f}")
                 self.positions.pop(symbol, None)
             elif position.hold_bars >= self.exit_config.max_hold_bars:
-                net = self._close_fraction(position, timestamp, close, position.remaining_fraction, "MAX_HOLD_EXIT")
+                reason = "MAX_HOLD_EXIT"
+                net = self._close_fraction(
+                    position,
+                    timestamp,
+                    close,
+                    position.remaining_fraction,
+                    reason,
+                    extra_fields=self._provenance_extra_fields(position, reason=reason),
+                )
                 events.append(f"PAPER_CLOSE:{symbol}:MAX_HOLD_EXIT:{net:.4f}")
                 self.positions.pop(symbol, None)
         return events
 
+    def _record_stop_move(
+        self,
+        position: PaperPosition,
+        move: tuple[float, float, str] | None,
+        timestamp: int,
+        rule: str,
+    ) -> None:
+        """把 helper 已执行的止损收紧写入 provenance / stop_history（不改 stop_price 数值逻辑）。"""
+        if not move:
+            return
+        old_stop, new_stop, provenance = move
+        _append_stop_move_record(position, old_stop, new_stop, provenance, timestamp, rule)
+
+    def _provenance_extra_fields(
+        self,
+        position: PaperPosition,
+        *,
+        reason: str,
+        is_stop: bool = False,
+        triggered_prov: str | None = None,
+    ) -> dict[str, Any] | None:
+        if not self.exit_config.provenance_v2_enabled:
+            return None
+        prov = position.stop_provenance
+        if is_stop:
+            effective_prov = triggered_prov if triggered_prov is not None else prov
+            is_true_initial = effective_prov == "INITIAL"
+            return {
+                "initial_stop_price": position.initial_stop_price,
+                "stop_provenance": effective_prov,
+                "triggered_stop_provenance": effective_prov,
+                "stop_class_v2": STOP_CLASS_TRUE_INITIAL if is_true_initial else STOP_CLASS_PROTECTIVE_BE,
+                "exit_reason_schema_version": EXIT_REASON_SCHEMA_VERSION,
+                "stop_history": [dict(item) for item in position.stop_history],
+            }
+        return {
+            "initial_stop_price": position.initial_stop_price,
+            "stop_provenance": prov,
+            "exit_reason_schema_version": EXIT_REASON_SCHEMA_VERSION,
+            "stop_class_v2": STOP_CLASS_NOT_STOP_EXIT,
+        }
+
     def _position_exit_config(self, position: PaperPosition) -> PaperExitConfig:
         # 必须逐字段透传：漏一个字段就会让"按仓位覆盖"被静默还原成默认值。
+        mode = (
+            self.exit_config.mode
+            if self.exit_config.enforce_ledger_exit_mode
+            else (position.exit_mode or self.exit_config.mode)
+        )
         return PaperExitConfig(
-            mode=position.exit_mode or self.exit_config.mode,
+            mode=mode,
             trend_trigger_r=self.exit_config.trend_trigger_r,
             trailing_r_mult=self.exit_config.trailing_r_mult,
             early_breakeven_enabled=self.exit_config.early_breakeven_enabled,
@@ -417,9 +643,20 @@ class PaperTradingLedger:
             tp_levels=self.exit_config.tp_levels,
             tp_fractions=self.exit_config.tp_fractions,
             max_hold_bars=self.exit_config.max_hold_bars,
+            enforce_ledger_exit_mode=self.exit_config.enforce_ledger_exit_mode,
+            provenance_v2_enabled=self.exit_config.provenance_v2_enabled,
         )
 
-    def _close_fraction(self, position: PaperPosition, timestamp: int, price: float, fraction: float, reason: str) -> float:
+    def _close_fraction(
+        self,
+        position: PaperPosition,
+        timestamp: int,
+        price: float,
+        fraction: float,
+        reason: str,
+        *,
+        extra_fields: Mapping[str, Any] | None = None,
+    ) -> float:
         quantity = position.quantity * fraction
         gross = _gross_pnl(position.side, position.entry_price, price, quantity)
         exit_notional = abs(quantity * price)
@@ -442,8 +679,7 @@ class PaperTradingLedger:
             margin_used_total = _margin_used(position.notional, position.leverage)
             if margin_used_total > 0:
                 self.closed_trade_margin_returns.append(position.realized_pnl / margin_used_total)
-        self._append_trade_event(
-            {
+        close_event = {
                 "timestamp": timestamp,
                 "event": "PAPER_CLOSE" if position.remaining_fraction <= 0 else "PAPER_REDUCE",
                 "symbol": position.symbol,
@@ -486,8 +722,10 @@ class PaperTradingLedger:
                 "fee_bps": FEE_BPS,
                 "slippage_bps": SLIPPAGE_BPS,
                 "cost_source": "constant_assumption",
-            }
-        )
+        }
+        if extra_fields:
+            close_event.update(extra_fields)
+        self._append_trade_event(close_event)
         return net
 
     def _write_snapshots(self, timestamp: int) -> None:
@@ -721,6 +959,25 @@ class PaperTradingLedger:
             values.setdefault("source_quadrant", None)
             values.setdefault("q3_reduced", False)
             values.setdefault("q4_streak", 0)
+            # R-04 旧快照兼容回填：initial_stop_price 优先用 stop_pct 反解，其次 tp_prices[0] 反解，
+            # 最后兜底当前 stop_price。若旧快照 stop_price 已偏离 initial_stop_price 且 tp_consumed
+            # 为空，说明历史曾把止损移到过有利侧，但快照没记录 provenance —— 这里做 best-effort
+            # 推断（止损已越过开仓价进入盈利保护侧则归为 Q2_BREAKEVEN，否则 INITIAL）。
+            if not values.get("initial_stop_price"):
+                values["initial_stop_price"] = _infer_initial_stop_price(values, self.exit_config.tp_levels[0])
+            values.setdefault("stop_history", None)
+            if values.get("stop_history") is None:
+                values["stop_history"] = []
+            if not values.get("stop_provenance"):
+                init_stop = float(values["initial_stop_price"])
+                stop_now = float(values.get("stop_price") or init_stop)
+                entry = float(values.get("entry_price") or 0.0)
+                is_long = str(values.get("side") or "LONG").upper() != "SHORT"
+                favorable_of_entry = stop_now > entry if is_long else stop_now < entry
+                if not values.get("tp_consumed") and stop_now != init_stop and favorable_of_entry:
+                    values["stop_provenance"] = "Q2_BREAKEVEN"
+                else:
+                    values["stop_provenance"] = "INITIAL"
             positions[symbol] = PaperPosition(**values)
         self.derived_margin_backfill_count = derived
         if derived:
@@ -929,14 +1186,20 @@ def _q4_defensive_exit(position: PaperPosition, close: float) -> bool:
     return net < 0.0
 
 
-def _apply_q2_stop_tightening(position: PaperPosition, decision_payload: Mapping[str, Any] | None) -> None:
+def _apply_q2_stop_tightening(
+    position: PaperPosition, decision_payload: Mapping[str, Any] | None
+) -> tuple[float, float, str] | None:
     if not position.experiment_id or _payload_quadrant(decision_payload) != "Q2":
-        return
+        return None
+    old_stop = position.stop_price
     breakeven = _breakeven_stop(position)
     if position.side == "SHORT":
         position.stop_price = min(position.stop_price, breakeven)
     else:
         position.stop_price = max(position.stop_price, breakeven)
+    if position.stop_price != old_stop:
+        return (old_stop, position.stop_price, "Q2_BREAKEVEN")
+    return None
 
 
 def _q3_defensive_reduce(position: PaperPosition, decision_payload: Mapping[str, Any] | None) -> bool:
@@ -955,18 +1218,22 @@ def _payload_quadrant(decision_payload: Mapping[str, Any] | None) -> str:
     return str(decision_payload.get("quadrant") or "").upper()
 
 
-def _apply_early_breakeven(position: PaperPosition, config: PaperExitConfig) -> None:
+def _apply_early_breakeven(
+    position: PaperPosition, config: PaperExitConfig
+) -> tuple[float, float, str] | None:
     """Payoff 试点: 未触发 TP 时, 一旦达到 early_breakeven_trigger_r 即把止损移到成本(带 buffer)。
 
     仅当 config.early_breakeven_enabled=True 时生效(试点仅 trend_capture_mirror 分支)。
     已 TP 的仓位交给 _apply_post_tp_stop; 止损只收紧不放宽(LONG 取 max, SHORT 取 min)。
+    返回 (old_stop, new_stop, provenance)；未移动返回 None。
     """
     if not config.early_breakeven_enabled:
-        return
+        return None
     if position.tp_consumed:
-        return
+        return None
     if position.max_favorable_r_observed < max(0.0, config.early_breakeven_trigger_r):
-        return
+        return None
+    old_stop = position.stop_price
     be = _breakeven_stop(position)
     if position.side == "LONG":
         if position.stop_price < be:
@@ -974,27 +1241,118 @@ def _apply_early_breakeven(position: PaperPosition, config: PaperExitConfig) -> 
     else:
         if position.stop_price > be:
             position.stop_price = be
+    if position.stop_price != old_stop:
+        return (old_stop, position.stop_price, "EARLY_BREAKEVEN")
+    return None
 
 
-def _apply_post_tp_stop(position: PaperPosition, config: PaperExitConfig) -> None:
+def _apply_post_tp_stop(
+    position: PaperPosition, config: PaperExitConfig
+) -> tuple[float, float, str] | None:
+    old_stop = position.stop_price
     if config.mode != "trend_capture":
         position.stop_price = _breakeven_stop(position)
-        return
-    risk_distance = _initial_risk_distance(position, config.tp_levels[0])
-    if risk_distance <= 0:
-        position.stop_price = _breakeven_stop(position)
-        return
-    favorable_r = position.max_favorable_r_observed
-    if favorable_r < max(0.0, config.trend_trigger_r):
-        position.stop_price = _breakeven_stop(position)
-        return
-    trailing_distance = risk_distance * max(0.0, config.trailing_r_mult)
-    if position.side == "SHORT":
-        trailed = position.best_price + trailing_distance
-        position.stop_price = min(position.stop_price, trailed)
+        prov = "POST_TP_BE"
     else:
-        trailed = position.best_price - trailing_distance
-        position.stop_price = max(position.stop_price, trailed)
+        risk_distance = _initial_risk_distance(position, config.tp_levels[0])
+        if risk_distance <= 0:
+            position.stop_price = _breakeven_stop(position)
+            prov = "POST_TP_BE"
+        else:
+            favorable_r = position.max_favorable_r_observed
+            if favorable_r < max(0.0, config.trend_trigger_r):
+                position.stop_price = _breakeven_stop(position)
+                prov = "POST_TP_BE"
+            else:
+                trailing_distance = risk_distance * max(0.0, config.trailing_r_mult)
+                if position.side == "SHORT":
+                    trailed = position.best_price + trailing_distance
+                    position.stop_price = min(position.stop_price, trailed)
+                else:
+                    trailed = position.best_price - trailing_distance
+                    position.stop_price = max(position.stop_price, trailed)
+                be = _breakeven_stop(position)
+                if position.side == "SHORT":
+                    prov = "POST_TP_TRAIL" if position.stop_price < be else "POST_TP_BE"
+                else:
+                    prov = "POST_TP_TRAIL" if position.stop_price > be else "POST_TP_BE"
+    if position.stop_price != old_stop:
+        return (old_stop, position.stop_price, prov)
+    return None
+
+
+def _post_tp_rule(move: tuple[float, float, str] | None) -> str:
+    if move and move[2] == "POST_TP_TRAIL":
+        return "post_tp_trailing"
+    return "post_tp_breakeven"
+
+
+def _append_stop_move_record(
+    position: PaperPosition,
+    old_stop: float,
+    new_stop: float,
+    provenance: str,
+    timestamp: int,
+    rule: str,
+) -> bool:
+    """记录一次止损移动：价位不变不记，provenance 一旦离开 INITIAL 不允许降回 INITIAL。"""
+    if float(new_stop) == float(old_stop):
+        return False
+    from_prov = position.stop_provenance or "INITIAL"
+    target_prov = provenance if provenance in STOP_PROVENANCE_VALUES else from_prov
+    if from_prov != "INITIAL" and target_prov == "INITIAL":
+        target_prov = from_prov
+    position.stop_price = new_stop
+    position.stop_provenance = target_prov
+    if not isinstance(position.stop_history, list):
+        position.stop_history = []
+    position.stop_history.append(
+        {
+            "ts": int(timestamp),
+            "old_stop": float(old_stop),
+            "new_stop": float(new_stop),
+            "provenance": target_prov,
+            "rule": str(rule),
+            "from_provenance": from_prov,
+        }
+    )
+    return True
+
+
+def _move_stop(
+    position: PaperPosition,
+    new_stop: float,
+    provenance: str,
+    timestamp: int,
+    rule: str,
+) -> bool:
+    """内部止损移动原语：更新 stop_price、provenance 并追加 stop_history（同价不重复记）。"""
+    return _append_stop_move_record(
+        position, position.stop_price, new_stop, provenance, timestamp, rule
+    )
+
+
+def _infer_initial_stop_price(values: Mapping[str, Any], tp0_level: float) -> float:
+    entry = float(values.get("entry_price") or 0.0)
+    is_long = str(values.get("side") or "LONG").upper() != "SHORT"
+    stop_pct = float(values.get("stop_pct") or 0.0)
+    if entry > 0.0 and stop_pct > 0.0:
+        return entry * (1.0 - stop_pct) if is_long else entry * (1.0 + stop_pct)
+    tp_prices = values.get("tp_prices") or []
+    level = float(tp0_level or 0.0)
+    if entry > 0.0 and tp_prices and level > 0.0:
+        risk_distance = abs(float(tp_prices[0]) - entry) / level
+        return entry - risk_distance if is_long else entry + risk_distance
+    return float(values.get("stop_price") or 0.0)
+
+
+def _position_unrealized_pnl(position: PaperPosition) -> float:
+    fraction = max(0.0, position.remaining_fraction)
+    quantity = position.quantity * fraction
+    price = position.last_price
+    gross = _gross_pnl(position.side, position.entry_price, price, quantity)
+    exit_notional = abs(quantity * price)
+    return gross - fee(exit_notional, FEE_BPS) - fee(exit_notional, SLIPPAGE_BPS)
 
 
 def _breakeven_stop(position: PaperPosition) -> float:

@@ -1,0 +1,51 @@
+{
+  "config_basis": {
+    "config_path": "configs/entry_chain.dry_run_regime_shadow.json",
+    "portfolio_stop_circuit_count": 2,
+    "portfolio_stop_circuit_hours": 2,
+    "post_initial_stop_cooldown_hours": 4,
+    "rolling_window_h": 48,
+    "rolling_min_stops": 2,
+    "rolling_cooldown_h": 24
+  },
+  "controls": {
+    "positive_two_true_stops_30min_apart": {
+      "circuit_active": true,
+      "post4h_active": true,
+      "rolling_24h_active": true,
+      "other_symbol_rolling_active": false
+    },
+    "negative_two_be_stops_with_stale_initial_reason": {
+      "circuit_active": false,
+      "post4h_active": false,
+      "rolling_active": false,
+      "is_true_initial_flags": [
+        false,
+        false
+      ]
+    },
+    "mixed_one_true_one_be": {
+      "circuit_active": false,
+      "post4h_active_on_last_true_within_4h": true
+    }
+  },
+  "checks": {
+    "positive_30min_two_true_stops_circuit": true,
+    "positive_30min_two_true_stops_post4h": true,
+    "positive_48h_two_true_stops_rolling_24h_same_symbol": true,
+    "rolling_cooldown_symbol_scoped_other_symbol_false": true,
+    "negative_be_mislabelled_initial_excluded_from_circuit": true,
+    "negative_be_mislabelled_initial_excluded_from_post4h": true,
+    "negative_be_mislabelled_initial_excluded_from_rolling": true,
+    "negative_be_predicate_flags_all_false": true,
+    "negative_mixed_1true_1be_circuit_not_triggered": true,
+    "mixed_1true_still_in_post4h_true": true
+  },
+  "all_pass": true,
+  "_stage_meta": {
+    "stage_key": "r04_controls",
+    "duration_seconds": 0.06,
+    "computed_at_utc": "2026-12-26T07:42:55Z",
+    "cache_json_sha256": "5acb685d792a804582513ebf534a87419809f81edf9454ab15177fe2b1d8cb05"
+  }
+}

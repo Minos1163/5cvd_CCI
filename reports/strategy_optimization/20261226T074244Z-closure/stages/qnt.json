@@ -1,0 +1,278 @@
+{
+  "qnt_catchup_status": "SHADOW_DONE",
+  "qnt_catchup_detail_status": "COMPLETED_OFFLINE_SHADOW",
+  "mode": "OFFLINE_TEMP_DIRECTORY_REPLAY_NEVER_WRITTEN_TO_PRODUCTION_LEDGER",
+  "transition_adjustment_label": "LIFECYCLE_CATCHUP_TRANSITION",
+  "transition_not_strategy_alpha_note": "该调整是把池外持仓补齐其在非池期间本应经历的出场生命周期，属于状态追赶过渡项（LIFECYCLE_CATCHUP_TRANSITION），不得包装为当期策略 alpha。",
+  "provenance": {
+    "snapshot_path": "logs/2026-12/2026-12-26/paper_positions.json",
+    "snapshot_file_sha256": "f72ce96a6499013d18e9b29441d23f91e70690eeae9e139c982850cbb3391de2",
+    "snapshot_unchanged_during_replay": true,
+    "equity_file_sha256": "353c9bd3a31cbf6c198eada4e324569606123b740b4ffba6ff1b250ad034d15b",
+    "klines_file_path": "reports/strategy_optimization/20261226_audit/qntusdt_15m_catchup_klines.json",
+    "klines_actual_file_sha256": "3ce66208191a0dbcb085c3babfb1c81157177c0abadafa5fae800efeff069a81",
+    "klines_embedded_sha256_field": "7ae324dab9ce5812fad26f7d269eb304013f8c27c8c988ddaa653f4b5eef2284",
+    "source_url": "https://fapi.binance.com/fapi/v1/klines",
+    "provider": "Binance USD-M Futures public REST GET /fapi/v1/klines",
+    "fetched_at_utc": [
+      "2026-12-26T06:35:30.766235+00:00",
+      "2026-12-26T06:35:32.357780+00:00"
+    ]
+  },
+  "bar_integrity_independent_check": {
+    "expected_bar_count_from_span": 1464,
+    "actual_bar_count": 1464,
+    "declared_expected_bar_count": 1464,
+    "first_open_ts": 1796940000,
+    "last_open_ts": 1798256700,
+    "first_open_utc": "2026-12-10T22:00:00Z",
+    "last_open_utc": "2026-12-26T03:45:00Z",
+    "recomputed_gap_count": 0,
+    "gaps": [],
+    "last_bar_close_time_le_cutoff": true
+  },
+  "snapshot_before": {
+    "entry_price": 117.93,
+    "side": "SHORT",
+    "leverage": 4,
+    "remaining_fraction": 0.6,
+    "stop_price": 117.81207,
+    "initial_stop_price_derived": 119.22557898,
+    "stop_provenance_initial_load": "INITIAL",
+    "last_price": 117.01,
+    "last_processed_kline_ts": 1796939100,
+    "entry_fee": 0.8219361999999999,
+    "entry_slippage": 0.8219361999999999,
+    "experiment_id": null,
+    "tp_consumed": [
+      0
+    ],
+    "realized_pnl_ledger_before": -433.2652581012881
+  },
+  "old_stale_unrealized_at_last_price": 7.694543922666002,
+  "overlay_applicability": {
+    "Q2_Q3_Q4_overlay_applied": false,
+    "reason_code": "EXPERIMENT_ID_NULL_IN_SNAPSHOT_OVERLAY_NOT_APPLIED",
+    "evidence": "快照 experiment_id=None，Q2/Q3/Q4 防御覆盖层按代码条件仅对 experiment_id 非空仓位生效；因此纯 OHLC 回放不丢失 overlay 路径"
+  },
+  "replay_progress": {
+    "bars_applied_to_position": 5,
+    "post_close_noop_updates": 1459,
+    "total_emitted_event_strings": 2
+  },
+  "outcome": {
+    "closed_during_catchup": true,
+    "position_still_open_at_end": false,
+    "first_exit_or_reduce_bar_ts": 1796941800,
+    "first_exit_or_reduce_utc": "2026-12-10T22:30:00Z",
+    "final_close_bar_ts": 1796943600,
+    "final_close_utc": "2026-12-10T23:00:00Z",
+    "final_close_reason": "TP3_HIT",
+    "final_close_stop_provenance": "INITIAL",
+    "final_close_exit_reason_schema_version": "exit-reason-v2",
+    "final_close_price": 114.04326306,
+    "leg_rows_generated_n": 2,
+    "leg_net_pnl_full_sum": 24.239933684450314,
+    "leg_total_cost_sum": 1.9464604858297196,
+    "ledger_realized_pnl_delta": 25.226257124450285,
+    "remaining_if_still_open": null,
+    "leg_details": [
+      {
+        "event": "PAPER_REDUCE",
+        "reason": "TP2_HIT",
+        "timestamp": 1796941800,
+        "price": 115.33884204,
+        "fraction": 0.35,
+        "quantity": 4.878786907487492,
+        "gross_pnl": 12.641707530480017,
+        "fee": 0.28135681623476,
+        "slippage": 0.28135681623476,
+        "entry_cost": 0.5753553399999999,
+        "exit_cost": 0.56271363246952,
+        "net_pnl": 12.078993898010497,
+        "net_pnl_full": 11.503638558010497,
+        "remaining_fraction": 0.25,
+        "stop_provenance": "INITIAL"
+      },
+      {
+        "event": "PAPER_CLOSE",
+        "reason": "TP3_HIT",
+        "timestamp": 1796943600,
+        "price": 114.04326306,
+        "fraction": 0.25,
+        "quantity": 3.4848477910624944,
+        "gross_pnl": 13.54468663980002,
+        "fee": 0.19871170668009996,
+        "slippage": 0.19871170668009996,
+        "entry_cost": 0.41096809999999995,
+        "exit_cost": 0.39742341336019993,
+        "net_pnl": 13.147263226439819,
+        "net_pnl_full": 12.736295126439819,
+        "remaining_fraction": 0.0,
+        "stop_provenance": "INITIAL"
+      }
+    ],
+    "event_timeline": [
+      {
+        "bar_ts": 1796941800,
+        "bar_utc": "2026-12-10T22:30:00Z",
+        "event_str": "PAPER_REDUCE:QNTUSDT:TP2_HIT:12.0790"
+      },
+      {
+        "bar_ts": 1796943600,
+        "bar_utc": "2026-12-10T23:00:00Z",
+        "event_str": "PAPER_REDUCE:QNTUSDT:TP3_HIT:13.1473"
+      }
+    ],
+    "applied_bar_trace": [
+      {
+        "bar_open_ts": 1796940000,
+        "bar_open_utc": "2026-12-10T22:00:00Z",
+        "bar_close_ts": 1796940899,
+        "open": 117.01,
+        "high": 117.2,
+        "low": 116.51,
+        "close": 116.66,
+        "last_price_before": 117.01,
+        "stop_before": 117.81207,
+        "stop_after": 117.81207,
+        "stop_provenance_before": "INITIAL",
+        "stop_provenance_after": "INITIAL",
+        "remaining_fraction_before": 0.6,
+        "remaining_fraction_after": 0.6,
+        "tp_prices": [
+          116.375305224,
+          115.33884204,
+          114.04326306
+        ],
+        "events_returned": [],
+        "decision_basis": "仅按当时已闭合 K 线 OHLC 顺序检查当前 stop_price 与 tp_prices 及持仓出场规则；不使用未来 bar；decision_payload=None（不注入事后 quadrant）"
+      },
+      {
+        "bar_open_ts": 1796940900,
+        "bar_open_utc": "2026-12-10T22:15:00Z",
+        "bar_close_ts": 1796941799,
+        "open": 116.67,
+        "high": 117.02,
+        "low": 116.53,
+        "close": 116.98,
+        "last_price_before": 116.66,
+        "stop_before": 117.81207,
+        "stop_after": 117.81207,
+        "stop_provenance_before": "INITIAL",
+        "stop_provenance_after": "INITIAL",
+        "remaining_fraction_before": 0.6,
+        "remaining_fraction_after": 0.6,
+        "tp_prices": [
+          116.375305224,
+          115.33884204,
+          114.04326306
+        ],
+        "events_returned": [],
+        "decision_basis": "仅按当时已闭合 K 线 OHLC 顺序检查当前 stop_price 与 tp_prices 及持仓出场规则；不使用未来 bar；decision_payload=None（不注入事后 quadrant）"
+      },
+      {
+        "bar_open_ts": 1796941800,
+        "bar_open_utc": "2026-12-10T22:30:00Z",
+        "bar_close_ts": 1796942699,
+        "open": 117.0,
+        "high": 117.13,
+        "low": 115.04,
+        "close": 115.36,
+        "last_price_before": 116.98,
+        "stop_before": 117.81207,
+        "stop_after": 117.81207,
+        "stop_provenance_before": "INITIAL",
+        "stop_provenance_after": "INITIAL",
+        "remaining_fraction_before": 0.6,
+        "remaining_fraction_after": 0.25,
+        "tp_prices": [
+          116.375305224,
+          115.33884204,
+          114.04326306
+        ],
+        "events_returned": [
+          "PAPER_REDUCE:QNTUSDT:TP2_HIT:12.0790"
+        ],
+        "decision_basis": "仅按当时已闭合 K 线 OHLC 顺序检查当前 stop_price 与 tp_prices 及持仓出场规则；不使用未来 bar；decision_payload=None（不注入事后 quadrant）"
+      },
+      {
+        "bar_open_ts": 1796942700,
+        "bar_open_utc": "2026-12-10T22:45:00Z",
+        "bar_close_ts": 1796943599,
+        "open": 115.35,
+        "high": 115.47,
+        "low": 114.77,
+        "close": 115.03,
+        "last_price_before": 115.36,
+        "stop_before": 117.81207,
+        "stop_after": 117.81207,
+        "stop_provenance_before": "INITIAL",
+        "stop_provenance_after": "INITIAL",
+        "remaining_fraction_before": 0.25,
+        "remaining_fraction_after": 0.25,
+        "tp_prices": [
+          116.375305224,
+          115.33884204,
+          114.04326306
+        ],
+        "events_returned": [],
+        "decision_basis": "仅按当时已闭合 K 线 OHLC 顺序检查当前 stop_price 与 tp_prices 及持仓出场规则；不使用未来 bar；decision_payload=None（不注入事后 quadrant）"
+      },
+      {
+        "bar_open_ts": 1796943600,
+        "bar_open_utc": "2026-12-10T23:00:00Z",
+        "bar_close_ts": 1796944499,
+        "open": 115.03,
+        "high": 115.19,
+        "low": 114.01,
+        "close": 115.09,
+        "last_price_before": 115.03,
+        "stop_before": 117.81207,
+        "stop_after": null,
+        "stop_provenance_before": "INITIAL",
+        "stop_provenance_after": "POSITION_CLOSED",
+        "remaining_fraction_before": 0.25,
+        "remaining_fraction_after": 0.0,
+        "tp_prices": [
+          116.375305224,
+          115.33884204,
+          114.04326306
+        ],
+        "events_returned": [
+          "PAPER_REDUCE:QNTUSDT:TP3_HIT:13.1473"
+        ],
+        "decision_basis": "仅按当时已闭合 K 线 OHLC 顺序检查当前 stop_price 与 tp_prices 及持仓出场规则；不使用未来 bar；decision_payload=None（不注入事后 quadrant）"
+      }
+    ],
+    "returned_string_label_note": "paper_trading.py:548 返回的事件字符串对最后一档 TP 也拼 PAPER_REDUCE: 前缀，但持久化账本行 event 字段按 remaining_fraction<=0 正确记为 PAPER_CLOSE（:684）；运行时无代码按 TP 字符串前缀判平仓，统计一律以账本行 event 字段为准"
+  },
+  "bookkeeping_bridge": {
+    "identity_convention": "账本 realized_pnl 在开仓时已扣 100% 建仓成本（paper_trading.py:377,408），平仓腿再 += net_pnl（仅扣出场成本，:674）；全周期恒等式 realized_pnl 增量 = Σ net_pnl_full。对 catch-up 前已开仓的 QNT，建仓成本早已在历史 open 时扣除，因此本次回放权益增量用 Σ net_pnl（close-only），而整笔交易归因指标用 Σ net_pnl_full。",
+    "leg_sum_gross_pnl": 26.18639417028004,
+    "leg_sum_exit_fee_slip": 0.9601370458297199,
+    "leg_sum_entry_cost_share_memo_only": 0.9863234399999998,
+    "leg_sum_net_pnl_close_only": 25.226257124450314,
+    "leg_sum_net_pnl_full_trade_attribution": 24.239933684450314,
+    "ledger_realized_pnl_delta_check_residual": -2.842170943040401e-14,
+    "net_pnl_full_identity_residual": 0.0,
+    "old_stale_gross_unrealized_at_last_price": 7.694543922666002,
+    "old_stale_est_exit_cost_deducted_in_unrealized_field": 0.9786288960773328,
+    "old_paper_equity_json_reported_unrealized_pnl": 6.715915026588669,
+    "old_unrealized_gross_minus_exit_est_residual": 0.0,
+    "old_stale_gross_minus_exit_est_matches_6_715915_note": "gross_u=7.694544 与任务书 291 的账户 unrealized=6.715915 差 0.978629，正是 _unrealized_pnl 扣的估计平仓 fee+slip(10bps)，非数据矛盾",
+    "snapshot_book_equity_before": 9573.4506569253,
+    "replay_book_equity_after_flat": 9591.960999023162,
+    "book_equity_change_from_catchup_vs_stale_book": 18.510342097861212,
+    "book_equity_change_expected_identity": 18.510342097861617,
+    "book_equity_bridge_residual": -4.050093593832571e-13,
+    "per_trade_net_full_minus_old_stale_net_unrealized_memo": 17.524018657861646,
+    "transition_note": "上述 equity 变化属生命周期版本变化的过渡调整（LIFECYCLE_CATCHUP_TRANSITION），非新策略信号 alpha；生产账本未被改写。"
+  },
+  "_stage_meta": {
+    "stage_key": "qnt",
+    "duration_seconds": 0.09,
+    "computed_at_utc": "2026-12-26T07:42:56Z",
+    "cache_json_sha256": "5acb685d792a804582513ebf534a87419809f81edf9454ab15177fe2b1d8cb05"
+  }
+}

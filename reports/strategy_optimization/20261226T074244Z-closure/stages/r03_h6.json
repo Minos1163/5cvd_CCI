@@ -1,0 +1,1320 @@
+{
+  "cost_components_w_full": {
+    "entry_cost_sum": 22.6660716,
+    "exit_fee_sum": 11.342317160977256,
+    "exit_slippage_sum": 11.342317160977256,
+    "sum_of_components": 45.350705921954514,
+    "ledger_fees_field_sum": 45.350705921954514,
+    "component_minus_ledger_fees": 0.0,
+    "closure_note": "common.build_positions fees = Σ(entry_cost + fee + slippage)，其中 entry_cost 为各腿摊分的建仓 fee+slippage 份额"
+  },
+  "cost_over_risk_stratified": {
+    "cost_formula_version": "cost-roundtrip-ratio-v2-0.002-per-initial-notional",
+    "fee_bps_per_side": 5.0,
+    "slippage_bps_per_side": 5.0,
+    "round_trip_bps_assumed": 20.0,
+    "analytic_formula": "cost_over_risk ≈ (0.001*entry_notional + 0.001*sum_exit_leg_notional) / (initial_notional*stop_pct) ≈ 0.002 / stop_pct",
+    "old_report_formula_0_001_status": "CONTRADICTED_BY_CODE_AND_LEDGER（少算一侧 10bps）",
+    "small_notional_causality_note": "比例费率下成本/R 与名义大小无关，主要取决于 stop_pct；小名义约束来自 stepSize/minNotional 可成交性（纸面撮合未模拟，标 MODELLED_NOT_OBSERVED）。",
+    "n": 26,
+    "mismatch_count": 0,
+    "rows": [
+      {
+        "position_id": "BCHUSDT:1797615000:LONG",
+        "symbol": "BCHUSDT",
+        "channel": "main_probe",
+        "leverage": 3,
+        "notional": 1196.2996,
+        "stop_pct": 0.012112,
+        "cost": 2.392532266659207,
+        "net": -2.459465607452522,
+        "initial_risk_usdt": 14.4895807552,
+        "cost_over_risk_empirical": 0.1651208759646533,
+        "cost_over_risk_theoretical": 0.16512549537648613,
+        "cost_over_risk_old_0_001_formula": 0.08256274768824307,
+        "theoretical_stress_2x_cost": 0.33025099075297226,
+        "relative_diff_emp_vs_theo": 2.7975158059613035e-05,
+        "cost_formula_mismatch": false,
+        "reason_code": "OK"
+      },
+      {
+        "position_id": "BTWUSDT:1797665400:SHORT",
+        "symbol": "BTWUSDT",
+        "channel": "main_direct",
+        "leverage": 4,
+        "notional": 707.6127,
+        "stop_pct": 0.025589,
+        "cost": 1.4333325013803,
+        "net": -19.54043388168027,
+        "initial_risk_usdt": 18.1071013803,
+        "cost_over_risk_empirical": 0.07915858376646215,
+        "cost_over_risk_theoretical": 0.07815858376646215,
+        "cost_over_risk_old_0_001_formula": 0.039079291883231074,
+        "theoretical_stress_2x_cost": 0.1563171675329243,
+        "relative_diff_emp_vs_theo": 0.012794500000000012,
+        "cost_formula_mismatch": false,
+        "reason_code": "OK"
+      },
+      {
+        "position_id": "BTWUSDT:1797699600:SHORT",
+        "symbol": "BTWUSDT",
+        "channel": "main_direct",
+        "leverage": 5,
+        "notional": 1031.675,
+        "stop_pct": 0.014012,
+        "cost": 2.035450247907,
+        "net": 25.86430184509299,
+        "initial_risk_usdt": 14.4558301,
+        "cost_over_risk_empirical": 0.14080479874393376,
+        "cost_over_risk_theoretical": 0.14273479874393377,
+        "cost_over_risk_old_0_001_formula": 0.07136739937196689,
+        "theoretical_stress_2x_cost": 0.28546959748786754,
+        "relative_diff_emp_vs_theo": 0.013521580000000106,
+        "cost_formula_mismatch": false,
+        "reason_code": "OK"
+      },
+      {
+        "position_id": "AVAXUSDT:1797700500:SHORT",
+        "symbol": "AVAXUSDT",
+        "channel": "q1_trend_launch",
+        "leverage": 1,
+        "notional": 60.2282,
+        "stop_pct": 0.005,
+        "cost": 0.12039617180000001,
+        "net": -0.06016797180000316,
+        "initial_risk_usdt": 0.301141,
+        "cost_over_risk_empirical": 0.39980000000000004,
+        "cost_over_risk_theoretical": 0.4,
+        "cost_over_risk_old_0_001_formula": 0.2,
+        "theoretical_stress_2x_cost": 0.8,
+        "relative_diff_emp_vs_theo": 0.0004999999999999449,
+        "cost_formula_mismatch": false,
+        "reason_code": "OK"
+      },
+      {
+        "position_id": "LINKUSDT:1797743700:SHORT",
+        "symbol": "LINKUSDT",
+        "channel": "q1_trend_launch",
+        "leverage": 1,
+        "notional": 60.3959,
+        "stop_pct": 0.005,
+        "cost": 0.12091524588656105,
+        "net": -0.244361132447624,
+        "initial_risk_usdt": 0.3019795,
+        "cost_over_risk_empirical": 0.40040878896269794,
+        "cost_over_risk_theoretical": 0.4,
+        "cost_over_risk_old_0_001_formula": 0.2,
+        "theoretical_stress_2x_cost": 0.8,
+        "relative_diff_emp_vs_theo": 0.0010219724067447866,
+        "cost_formula_mismatch": false,
+        "reason_code": "OK"
+      },
+      {
+        "position_id": "TAOUSDT:1797777900:SHORT",
+        "symbol": "TAOUSDT",
+        "channel": "main_direct",
+        "leverage": 4,
+        "notional": 1760.3782,
+        "stop_pct": 0.010292,
+        "cost": 3.5246549005886125,
+        "net": -7.423155489200957,
+        "initial_risk_usdt": 18.1178124344,
+        "cost_over_risk_empirical": 0.19454086487264913,
+        "cost_over_risk_theoretical": 0.19432568985619897,
+        "cost_over_risk_old_0_001_formula": 0.09716284492809948,
+        "theoretical_stress_2x_cost": 0.38865137971239794,
+        "relative_diff_emp_vs_theo": 0.0011072906346525167,
+        "cost_formula_mismatch": false,
+        "reason_code": "OK"
+      },
+      {
+        "position_id": "ENAUSDT:1797802200:SHORT",
+        "symbol": "ENAUSDT",
+        "channel": "main_direct",
+        "leverage": 5,
+        "notional": 1221.722,
+        "stop_pct": 0.011855,
+        "cost": 2.4260480226142,
+        "net": 14.969929363185862,
+        "initial_risk_usdt": 14.483514309999999,
+        "cost_over_risk_empirical": 0.16750409953606074,
+        "cost_over_risk_theoretical": 0.1687051876845213,
+        "cost_over_risk_old_0_001_formula": 0.08435259384226065,
+        "theoretical_stress_2x_cost": 0.3374103753690426,
+        "relative_diff_emp_vs_theo": 0.007119450000000006,
+        "cost_formula_mismatch": false,
+        "reason_code": "OK"
+      },
+      {
+        "position_id": "LTCUSDT:1797810300:SHORT",
+        "symbol": "LTCUSDT",
+        "channel": "q1_trend_launch",
+        "leverage": 1,
+        "notional": 105.7727,
+        "stop_pct": 0.008867,
+        "cost": 0.21071207866580569,
+        "net": 0.6226092555285404,
+        "initial_risk_usdt": 0.9378865309,
+        "cost_over_risk_empirical": 0.22466692048941728,
+        "cost_over_risk_theoretical": 0.2255554302469832,
+        "cost_over_risk_old_0_001_formula": 0.1127777151234916,
+        "theoretical_stress_2x_cost": 0.4511108604939664,
+        "relative_diff_emp_vs_theo": 0.003939208010168578,
+        "cost_formula_mismatch": false,
+        "reason_code": "OK"
+      },
+      {
+        "position_id": "VVVUSDT:1797821100:SHORT",
+        "symbol": "VVVUSDT",
+        "channel": "q1_trend_launch",
+        "leverage": 1,
+        "notional": 105.7775,
+        "stop_pct": 0.015046,
+        "cost": 0.21247213587511954,
+        "net": -1.1296080109946323,
+        "initial_risk_usdt": 1.591528265,
+        "cost_over_risk_empirical": 0.13350195566593945,
+        "cost_over_risk_theoretical": 0.13292569453675396,
+        "cost_over_risk_old_0_001_formula": 0.06646284726837698,
+        "theoretical_stress_2x_cost": 0.2658513890735079,
+        "relative_diff_emp_vs_theo": 0.0043352124748624425,
+        "cost_formula_mismatch": false,
+        "reason_code": "OK"
+      },
+      {
+        "position_id": "VVVUSDT:1797849900:SHORT",
+        "symbol": "VVVUSDT",
+        "channel": "main_direct",
+        "leverage": 4,
+        "notional": 1265.0491,
+        "stop_pct": 0.014333,
+        "cost": 2.5342503022743093,
+        "net": -6.686352576583903,
+        "initial_risk_usdt": 18.1319487503,
+        "cost_over_risk_empirical": 0.13976712250702666,
+        "cost_over_risk_theoretical": 0.13953812879369287,
+        "cost_over_risk_old_0_001_formula": 0.06976906439684644,
+        "theoretical_stress_2x_cost": 0.27907625758738575,
+        "relative_diff_emp_vs_theo": 0.0016410834466066176,
+        "cost_formula_mismatch": false,
+        "reason_code": "OK"
+      },
+      {
+        "position_id": "BCHUSDT:1797921000:SHORT",
+        "symbol": "BCHUSDT",
+        "channel": "main_probe",
+        "leverage": 3,
+        "notional": 1135.892,
+        "stop_pct": 0.012761,
+        "cost": 2.26414480825024,
+        "net": 5.3750469415098445,
+        "initial_risk_usdt": 14.495117812,
+        "cost_over_risk_empirical": 0.15620051093174517,
+        "cost_over_risk_theoretical": 0.1567275291905023,
+        "cost_over_risk_old_0_001_formula": 0.07836376459525116,
+        "theoretical_stress_2x_cost": 0.3134550583810046,
+        "relative_diff_emp_vs_theo": 0.0033626399999999623,
+        "cost_formula_mismatch": false,
+        "reason_code": "OK"
+      },
+      {
+        "position_id": "VVVUSDT:1797945300:SHORT",
+        "symbol": "VVVUSDT",
+        "channel": "main_direct",
+        "leverage": 4,
+        "notional": 1496.3674,
+        "stop_pct": 0.012115,
+        "cost": 3.010863291051,
+        "net": -21.139354342050986,
+        "initial_risk_usdt": 18.128491051,
+        "cost_over_risk_empirical": 0.1660846058605035,
+        "cost_over_risk_theoretical": 0.1650846058605035,
+        "cost_over_risk_old_0_001_formula": 0.08254230293025175,
+        "theoretical_stress_2x_cost": 0.330169211721007,
+        "relative_diff_emp_vs_theo": 0.006057500000000006,
+        "cost_formula_mismatch": false,
+        "reason_code": "OK"
+      },
+      {
+        "position_id": "LTCUSDT:1797988500:SHORT",
+        "symbol": "LTCUSDT",
+        "channel": "main_probe",
+        "leverage": 3,
+        "notional": 1009.6381,
+        "stop_pct": 0.014333,
+        "cost": 2.0190337316762728,
+        "net": -1.7765654079491353,
+        "initial_risk_usdt": 14.471142887300001,
+        "cost_over_risk_empirical": 0.13952137349484636,
+        "cost_over_risk_theoretical": 0.13953812879369287,
+        "cost_over_risk_old_0_001_formula": 0.06976906439684644,
+        "theoretical_stress_2x_cost": 0.27907625758738575,
+        "relative_diff_emp_vs_theo": 0.00012007684918351592,
+        "cost_formula_mismatch": false,
+        "reason_code": "OK"
+      },
+      {
+        "position_id": "NEARUSDT:1797992100:SHORT",
+        "symbol": "NEARUSDT",
+        "channel": "main_probe",
+        "leverage": 3,
+        "notional": 749.9371,
+        "stop_pct": 0.019295,
+        "cost": 1.506869881902985,
+        "net": -8.502551784888066,
+        "initial_risk_usdt": 14.470036344499999,
+        "cost_over_risk_empirical": 0.10413725619118712,
+        "cost_over_risk_theoretical": 0.10365379632029023,
+        "cost_over_risk_old_0_001_formula": 0.051826898160145116,
+        "theoretical_stress_2x_cost": 0.20730759264058046,
+        "relative_diff_emp_vs_theo": 0.004664179104477726,
+        "cost_formula_mismatch": false,
+        "reason_code": "OK"
+      },
+      {
+        "position_id": "HYPEUSDT:1798002000:SHORT",
+        "symbol": "HYPEUSDT",
+        "channel": "main_probe",
+        "leverage": 3,
+        "notional": 963.8175,
+        "stop_pct": 0.010629,
+        "cost": 1.9378794162075001,
+        "net": -12.182295623707548,
+        "initial_risk_usdt": 10.244416207499999,
+        "cost_over_risk_empirical": 0.18916445573431181,
+        "cost_over_risk_theoretical": 0.18816445573431181,
+        "cost_over_risk_old_0_001_formula": 0.09408222786715591,
+        "theoretical_stress_2x_cost": 0.37632891146862363,
+        "relative_diff_emp_vs_theo": 0.005314500000000004,
+        "cost_formula_mismatch": false,
+        "reason_code": "OK"
+      },
+      {
+        "position_id": "VVVUSDT:1798030800:LONG",
+        "symbol": "VVVUSDT",
+        "channel": "main_probe",
+        "leverage": 3,
+        "notional": 1324.0828,
+        "stop_pct": 0.010904,
+        "cost": 2.6337278011488,
+        "net": -17.07152665234875,
+        "initial_risk_usdt": 14.4377988512,
+        "cost_over_risk_empirical": 0.18241892883345562,
+        "cost_over_risk_theoretical": 0.18341892883345562,
+        "cost_over_risk_old_0_001_formula": 0.09170946441672781,
+        "theoretical_stress_2x_cost": 0.36683785766691124,
+        "relative_diff_emp_vs_theo": 0.005452000000000005,
+        "cost_formula_mismatch": false,
+        "reason_code": "OK"
+      },
+      {
+        "position_id": "ENAUSDT:1798084800:SHORT",
+        "symbol": "ENAUSDT",
+        "channel": "main_direct",
+        "leverage": 4,
+        "notional": 1793.2374,
+        "stop_pct": 0.010046,
+        "cost": 3.6044896629204,
+        "net": -21.619352583320527,
+        "initial_risk_usdt": 18.0148629204,
+        "cost_over_risk_empirical": 0.2000842126219391,
+        "cost_over_risk_theoretical": 0.1990842126219391,
+        "cost_over_risk_old_0_001_formula": 0.09954210631096955,
+        "theoretical_stress_2x_cost": 0.3981684252438782,
+        "relative_diff_emp_vs_theo": 0.005023000000000004,
+        "cost_formula_mismatch": false,
+        "reason_code": "OK"
+      },
+      {
+        "position_id": "ENAUSDT:1798136100:SHORT",
+        "symbol": "ENAUSDT",
+        "channel": "main_direct",
+        "leverage": 5,
+        "notional": 773.6624,
+        "stop_pct": 0.018587,
+        "cost": 1.5481652806083652,
+        "net": -2.3886458889733917,
+        "initial_risk_usdt": 14.3800630288,
+        "cost_over_risk_empirical": 0.10766053511085047,
+        "cost_over_risk_theoretical": 0.10760208748049713,
+        "cost_over_risk_old_0_001_formula": 0.053801043740248564,
+        "theoretical_stress_2x_cost": 0.21520417496099425,
+        "relative_diff_emp_vs_theo": 0.0005431830526887848,
+        "cost_formula_mismatch": false,
+        "reason_code": "OK"
+      },
+      {
+        "position_id": "DOGEUSDT:1798137000:SHORT",
+        "symbol": "DOGEUSDT",
+        "channel": "main_direct",
+        "leverage": 5,
+        "notional": 1108.8273,
+        "stop_pct": 0.012967,
+        "cost": 2.2169858259951747,
+        "net": -1.548211821170034,
+        "initial_risk_usdt": 14.378163599099999,
+        "cost_over_risk_empirical": 0.15419116709271183,
+        "cost_over_risk_theoretical": 0.15423768026528883,
+        "cost_over_risk_old_0_001_formula": 0.07711884013264442,
+        "theoretical_stress_2x_cost": 0.30847536053057767,
+        "relative_diff_emp_vs_theo": 0.0003015681544030201,
+        "cost_formula_mismatch": false,
+        "reason_code": "OK"
+      },
+      {
+        "position_id": "LINKUSDT:1798138800:SHORT",
+        "symbol": "LINKUSDT",
+        "channel": "main_direct",
+        "leverage": 4,
+        "notional": 1352.9737,
+        "stop_pct": 0.013283,
+        "cost": 2.7097644583995897,
+        "net": -6.52682285798927,
+        "initial_risk_usdt": 17.9715496571,
+        "cost_over_risk_empirical": 0.15078079019908258,
+        "cost_over_risk_theoretical": 0.1505683956937439,
+        "cost_over_risk_old_0_001_formula": 0.07528419784687194,
+        "theoretical_stress_2x_cost": 0.3011367913874878,
+        "relative_diff_emp_vs_theo": 0.001410618107206924,
+        "cost_formula_mismatch": false,
+        "reason_code": "OK"
+      },
+      {
+        "position_id": "HYPEUSDT:1798141500:SHORT",
+        "symbol": "HYPEUSDT",
+        "channel": "q1_trend_launch",
+        "leverage": 1,
+        "notional": 104.8173,
+        "stop_pct": 0.009778,
+        "cost": 0.2095297827,
+        "net": -0.10471248269999367,
+        "initial_risk_usdt": 1.0249035594,
+        "cost_over_risk_empirical": 0.20443853548782984,
+        "cost_over_risk_theoretical": 0.2045408058907752,
+        "cost_over_risk_old_0_001_formula": 0.1022704029453876,
+        "theoretical_stress_2x_cost": 0.4090816117815504,
+        "relative_diff_emp_vs_theo": 0.000499999999999861,
+        "cost_formula_mismatch": false,
+        "reason_code": "OK"
+      },
+      {
+        "position_id": "VVVUSDT:1798207200:SHORT",
+        "symbol": "VVVUSDT",
+        "channel": "main_probe",
+        "leverage": 3,
+        "notional": 1385.506,
+        "stop_pct": 0.010367,
+        "cost": 2.774529056991611,
+        "net": -6.29158604860233,
+        "initial_risk_usdt": 14.363540702,
+        "cost_over_risk_empirical": 0.19316470183464454,
+        "cost_over_risk_theoretical": 0.19291984180572974,
+        "cost_over_risk_old_0_001_formula": 0.09645992090286487,
+        "theoretical_stress_2x_cost": 0.3858396836114595,
+        "relative_diff_emp_vs_theo": 0.001269231959879869,
+        "cost_formula_mismatch": false,
+        "reason_code": "OK"
+      },
+      {
+        "position_id": "HYPEUSDT:1798208100:SHORT",
+        "symbol": "HYPEUSDT",
+        "channel": "q1_trend_launch",
+        "leverage": 1,
+        "notional": 59.8411,
+        "stop_pct": 0.00755,
+        "cost": 0.11952732223973989,
+        "net": 0.03535043802037419,
+        "initial_risk_usdt": 0.451800305,
+        "cost_over_risk_empirical": 0.2645578608888719,
+        "cost_over_risk_theoretical": 0.26490066225165565,
+        "cost_over_risk_old_0_001_formula": 0.13245033112582782,
+        "theoretical_stress_2x_cost": 0.5298013245033113,
+        "relative_diff_emp_vs_theo": 0.0012940751445086607,
+        "cost_formula_mismatch": false,
+        "reason_code": "OK"
+      },
+      {
+        "position_id": "UNIUSDT:1798210800:SHORT",
+        "symbol": "UNIUSDT",
+        "channel": "main_direct",
+        "leverage": 4,
+        "notional": 1772.9745,
+        "stop_pct": 0.010126,
+        "cost": 3.5451454765465664,
+        "net": -2.7416220231132593,
+        "initial_risk_usdt": 17.953139787,
+        "cost_over_risk_empirical": 0.1974666001940024,
+        "cost_over_risk_theoretical": 0.19751135690302193,
+        "cost_over_risk_old_0_001_formula": 0.09875567845151097,
+        "theoretical_stress_2x_cost": 0.39502271380604387,
+        "relative_diff_emp_vs_theo": 0.00022660321776595343,
+        "cost_formula_mismatch": false,
+        "reason_code": "OK"
+      },
+      {
+        "position_id": "UNIUSDT:1798225200:SHORT",
+        "symbol": "UNIUSDT",
+        "channel": "q1_trend_launch",
+        "leverage": 1,
+        "notional": 59.79359999999999,
+        "stop_pct": 0.007325,
+        "cost": 0.11964145916515424,
+        "net": -0.17390062431941322,
+        "initial_risk_usdt": 0.4379881199999999,
+        "cost_over_risk_empirical": 0.2731614253947214,
+        "cost_over_risk_theoretical": 0.27303754266211605,
+        "cost_over_risk_old_0_001_formula": 0.13651877133105803,
+        "theoretical_stress_2x_cost": 0.5460750853242321,
+        "relative_diff_emp_vs_theo": 0.0004537205081670187,
+        "cost_formula_mismatch": false,
+        "reason_code": "OK"
+      },
+      {
+        "position_id": "BNBUSDT:1798239600:LONG",
+        "symbol": "BNBUSDT",
+        "channel": "q1_trend_launch",
+        "leverage": 1,
+        "notional": 59.7925,
+        "stop_pct": 0.005,
+        "cost": 0.11964479249999999,
+        "net": -0.059852292500007176,
+        "initial_risk_usdt": 0.29896249999999996,
+        "cost_over_risk_empirical": 0.4002,
+        "cost_over_risk_theoretical": 0.4,
+        "cost_over_risk_old_0_001_formula": 0.2,
+        "theoretical_stress_2x_cost": 0.8,
+        "relative_diff_emp_vs_theo": 0.0004999999999999449,
+        "cost_formula_mismatch": false,
+        "reason_code": "OK"
+      }
+    ],
+    "by_channel": {
+      "main_direct": {
+        "n": 11,
+        "cost_over_risk_median": 0.15419116709271183,
+        "cost_over_risk_min": 0.07915858376646215,
+        "cost_over_risk_max": 0.2000842126219391,
+        "stop_pct_median": 0.012967,
+        "notional_median": 1265.0491,
+        "net_sum": -48.779720255803745
+      },
+      "main_probe": {
+        "n": 7,
+        "cost_over_risk_median": 0.1651208759646533,
+        "cost_over_risk_min": 0.10413725619118712,
+        "cost_over_risk_max": 0.19316470183464454,
+        "stop_pct_median": 0.012112,
+        "notional_median": 1135.892,
+        "net_sum": -42.90894418343851
+      },
+      "q1_trend_launch": {
+        "n": 8,
+        "cost_over_risk_median": 0.26885964314179667,
+        "cost_over_risk_min": 0.13350195566593945,
+        "cost_over_risk_max": 0.40040878896269794,
+        "stop_pct_median": 0.0074375,
+        "notional_median": 60.31205,
+        "net_sum": -1.1146428212127588
+      }
+    },
+    "by_stop_pct_bucket": {
+      "0.6-1.2%": {
+        "n": 11,
+        "cost_over_risk_median": 0.1974666001940024,
+        "cost_over_risk_min": 0.16750409953606074,
+        "cost_over_risk_max": 0.2731614253947214,
+        "stop_pct_median": 0.010126,
+        "notional_median": 1221.722,
+        "net_sum": -51.980262470578005
+      },
+      "<=0.6%": {
+        "n": 3,
+        "cost_over_risk_median": 0.4002,
+        "cost_over_risk_min": 0.39980000000000004,
+        "cost_over_risk_max": 0.40040878896269794,
+        "stop_pct_median": 0.005,
+        "notional_median": 60.2282,
+        "net_sum": -0.36438139674763437
+      },
+      ">1.2%": {
+        "n": 12,
+        "cost_over_risk_median": 0.1402859606254802,
+        "cost_over_risk_min": 0.07915858376646215,
+        "cost_over_risk_max": 0.1660846058605035,
+        "stop_pct_median": 0.014172500000000001,
+        "notional_median": 1070.25115,
+        "net_sum": -40.45866339312938
+      }
+    },
+    "by_notional_bucket": {
+      "200-1000U": {
+        "n": 4,
+        "cost_over_risk_median": 0.10589889565101879,
+        "cost_over_risk_min": 0.07915858376646215,
+        "cost_over_risk_max": 0.18916445573431181,
+        "stop_pct_median": 0.018941,
+        "notional_median": 761.79975,
+        "net_sum": -42.61392717924927
+      },
+      "<200U": {
+        "n": 8,
+        "cost_over_risk_median": 0.26885964314179667,
+        "cost_over_risk_min": 0.13350195566593945,
+        "cost_over_risk_max": 0.40040878896269794,
+        "stop_pct_median": 0.0074375,
+        "notional_median": 60.31205,
+        "net_sum": -1.1146428212127588
+      },
+      ">=1000U": {
+        "n": 14,
+        "cost_over_risk_median": 0.1656027409125784,
+        "cost_over_risk_min": 0.13952137349484636,
+        "cost_over_risk_max": 0.2000842126219391,
+        "stop_pct_median": 0.0121135,
+        "notional_median": 1294.56595,
+        "net_sum": -49.07473725999298
+      }
+    },
+    "by_risk_amount_bucket": {
+      "<3U": {
+        "n": 8,
+        "cost_over_risk_median": 0.26885964314179667,
+        "cost_over_risk_min": 0.13350195566593945,
+        "cost_over_risk_max": 0.40040878896269794,
+        "stop_pct_median": 0.0074375,
+        "notional_median": 60.31205,
+        "net_sum": -1.1146428212127588
+      },
+      ">=10U": {
+        "n": 18,
+        "cost_over_risk_median": 0.16066069344819922,
+        "cost_over_risk_min": 0.07915858376646215,
+        "cost_over_risk_max": 0.2000842126219391,
+        "stop_pct_median": 0.012438000000000001,
+        "notional_median": 1209.0108,
+        "net_sum": -91.68866443924225
+      }
+    }
+  },
+  "synthetic_leg_reconciliation": [
+    {
+      "name": "one_full_close_no_reduce",
+      "n_legs": 1,
+      "fraction_sum": 1.0,
+      "leg_net_full_sum": 2.0,
+      "leg_cost_sum": 2.0
+    },
+    {
+      "name": "multiple_reduce_tp1_tp2_then_close",
+      "n_legs": 3,
+      "fraction_sum": 1.0,
+      "leg_net_full_sum": 10.0,
+      "leg_cost_sum": 2.0
+    }
+  ],
+  "paper_ledger_three_tp_reconciliation": [
+    {
+      "leverage": 1,
+      "fixed_quantity": 10.0,
+      "entry_price": 100.0,
+      "leverage_effect_note": "quantity 固定 10 时名义与价格路径相同，杠杆只改变保证金占用，因此 1x 与 4x 净额相同（验证 R 不随杠杆翻倍）",
+      "n_leg_rows": 3,
+      "leg_types": [
+        "PAPER_REDUCE",
+        "PAPER_REDUCE",
+        "PAPER_CLOSE"
+      ],
+      "leg_reasons": [
+        "TP1_HIT",
+        "TP2_HIT",
+        "TP3_HIT"
+      ],
+      "leg_prices": [
+        101.2,
+        102.0,
+        103.0
+      ],
+      "leg_fractions": [
+        0.4,
+        0.35,
+        0.25
+      ],
+      "leg_net_pnl_full_sum": 17.280700000000014,
+      "leg_net_pnl_close_only_sum": 18.28070000000001,
+      "closed": true,
+      "closure_accounting_residual": 0.0
+    },
+    {
+      "leverage": 4,
+      "fixed_quantity": 10.0,
+      "entry_price": 100.0,
+      "leverage_effect_note": "quantity 固定 10 时名义与价格路径相同，杠杆只改变保证金占用，因此 1x 与 4x 净额相同（验证 R 不随杠杆翻倍）",
+      "n_leg_rows": 3,
+      "leg_types": [
+        "PAPER_REDUCE",
+        "PAPER_REDUCE",
+        "PAPER_CLOSE"
+      ],
+      "leg_reasons": [
+        "TP1_HIT",
+        "TP2_HIT",
+        "TP3_HIT"
+      ],
+      "leg_prices": [
+        101.2,
+        102.0,
+        103.0
+      ],
+      "leg_fractions": [
+        0.4,
+        0.35,
+        0.25
+      ],
+      "leg_net_pnl_full_sum": 17.280700000000014,
+      "leg_net_pnl_close_only_sum": 18.28070000000001,
+      "closed": true,
+      "closure_accounting_residual": 0.0
+    }
+  ],
+  "intrabar_and_gap_fill_assumptions": {
+    "paper_stop_exact_legacy_order": {
+      "closed_n": 26,
+      "open_or_unclosed_n": 0,
+      "net_full_sum_over_all": -95.04379270339659,
+      "max_abs_per_position_diff_vs_first_assumption": 0.0,
+      "n_positions_differing_from_first_assumption": 0,
+      "entry_bar_included_sensitivity_net_sum_not_production_semantics": -124.56203226449895,
+      "bar_inclusion_note": "主口径仅用 timestamp > entry_time 的 15m bar（与生产 _update_position 排除 entry bar 一致）；含入场当根 bar 仅作路径敏感性披露",
+      "per_position": [
+        {
+          "pid": "BCHUSDT:1797615000:LONG",
+          "net": -2.459465607452522,
+          "closed": true
+        },
+        {
+          "pid": "BTWUSDT:1797665400:SHORT",
+          "net": -19.54043388168027,
+          "closed": true
+        },
+        {
+          "pid": "BTWUSDT:1797699600:SHORT",
+          "net": 25.86430184509299,
+          "closed": true
+        },
+        {
+          "pid": "AVAXUSDT:1797700500:SHORT",
+          "net": -0.42189854100000185,
+          "closed": true
+        },
+        {
+          "pid": "LINKUSDT:1797743700:SHORT",
+          "net": -0.42307327949999785,
+          "closed": true
+        },
+        {
+          "pid": "TAOUSDT:1797777900:SHORT",
+          "net": -7.423155489200957,
+          "closed": true
+        },
+        {
+          "pid": "ENAUSDT:1797802200:SHORT",
+          "net": 14.969929363185862,
+          "closed": true
+        },
+        {
+          "pid": "LTCUSDT:1797810300:SHORT",
+          "net": 1.4040044841018589,
+          "closed": true
+        },
+        {
+          "pid": "VVVUSDT:1797821100:SHORT",
+          "net": -1.8046747932650016,
+          "closed": true
+        },
+        {
+          "pid": "VVVUSDT:1797849900:SHORT",
+          "net": -6.686352576583903,
+          "closed": true
+        },
+        {
+          "pid": "BCHUSDT:1797921000:SHORT",
+          "net": 5.3750469415098445,
+          "closed": true
+        },
+        {
+          "pid": "VVVUSDT:1797945300:SHORT",
+          "net": -21.139354342050986,
+          "closed": true
+        },
+        {
+          "pid": "LTCUSDT:1797988500:SHORT",
+          "net": -1.7765654079491353,
+          "closed": true
+        },
+        {
+          "pid": "NEARUSDT:1797992100:SHORT",
+          "net": -8.502551784888066,
+          "closed": true
+        },
+        {
+          "pid": "HYPEUSDT:1798002000:SHORT",
+          "net": -12.182295623707548,
+          "closed": true
+        },
+        {
+          "pid": "VVVUSDT:1798030800:LONG",
+          "net": -17.07152665234875,
+          "closed": true
+        },
+        {
+          "pid": "ENAUSDT:1798084800:SHORT",
+          "net": -21.619352583320527,
+          "closed": true
+        },
+        {
+          "pid": "ENAUSDT:1798136100:SHORT",
+          "net": -2.3886458889733917,
+          "closed": true
+        },
+        {
+          "pid": "DOGEUSDT:1798137000:SHORT",
+          "net": -1.548211821170034,
+          "closed": true
+        },
+        {
+          "pid": "LINKUSDT:1798138800:SHORT",
+          "net": -6.52682285798927,
+          "closed": true
+        },
+        {
+          "pid": "HYPEUSDT:1798141500:SHORT",
+          "net": -1.23556306295941,
+          "closed": true
+        },
+        {
+          "pid": "VVVUSDT:1798207200:SHORT",
+          "net": -6.29158604860233,
+          "closed": true
+        },
+        {
+          "pid": "HYPEUSDT:1798208100:SHORT",
+          "net": -0.33608733403179186,
+          "closed": true
+        },
+        {
+          "pid": "UNIUSDT:1798210800:SHORT",
+          "net": -2.7416220231132593,
+          "closed": true
+        },
+        {
+          "pid": "UNIUSDT:1798225200:SHORT",
+          "net": -0.11958719999999999,
+          "closed": true
+        },
+        {
+          "pid": "BNBUSDT:1798239600:LONG",
+          "net": -0.41824853750000024,
+          "closed": true
+        }
+      ]
+    },
+    "tp_first_and_open_gap_stress": {
+      "closed_n": 26,
+      "open_or_unclosed_n": 0,
+      "net_full_sum_over_all": -95.04379270339659,
+      "max_abs_per_position_diff_vs_first_assumption": 0.0,
+      "n_positions_differing_from_first_assumption": 0,
+      "entry_bar_included_sensitivity_net_sum_not_production_semantics": -125.81730158951584,
+      "bar_inclusion_note": "主口径仅用 timestamp > entry_time 的 15m bar（与生产 _update_position 排除 entry bar 一致）；含入场当根 bar 仅作路径敏感性披露",
+      "per_position": [
+        {
+          "pid": "BCHUSDT:1797615000:LONG",
+          "net": -2.459465607452522,
+          "closed": true
+        },
+        {
+          "pid": "BTWUSDT:1797665400:SHORT",
+          "net": -19.54043388168027,
+          "closed": true
+        },
+        {
+          "pid": "BTWUSDT:1797699600:SHORT",
+          "net": 25.86430184509299,
+          "closed": true
+        },
+        {
+          "pid": "AVAXUSDT:1797700500:SHORT",
+          "net": -0.42189854100000185,
+          "closed": true
+        },
+        {
+          "pid": "LINKUSDT:1797743700:SHORT",
+          "net": -0.42307327949999785,
+          "closed": true
+        },
+        {
+          "pid": "TAOUSDT:1797777900:SHORT",
+          "net": -7.423155489200957,
+          "closed": true
+        },
+        {
+          "pid": "ENAUSDT:1797802200:SHORT",
+          "net": 14.969929363185862,
+          "closed": true
+        },
+        {
+          "pid": "LTCUSDT:1797810300:SHORT",
+          "net": 1.4040044841018589,
+          "closed": true
+        },
+        {
+          "pid": "VVVUSDT:1797821100:SHORT",
+          "net": -1.8046747932650016,
+          "closed": true
+        },
+        {
+          "pid": "VVVUSDT:1797849900:SHORT",
+          "net": -6.686352576583903,
+          "closed": true
+        },
+        {
+          "pid": "BCHUSDT:1797921000:SHORT",
+          "net": 5.3750469415098445,
+          "closed": true
+        },
+        {
+          "pid": "VVVUSDT:1797945300:SHORT",
+          "net": -21.139354342050986,
+          "closed": true
+        },
+        {
+          "pid": "LTCUSDT:1797988500:SHORT",
+          "net": -1.7765654079491353,
+          "closed": true
+        },
+        {
+          "pid": "NEARUSDT:1797992100:SHORT",
+          "net": -8.502551784888066,
+          "closed": true
+        },
+        {
+          "pid": "HYPEUSDT:1798002000:SHORT",
+          "net": -12.182295623707548,
+          "closed": true
+        },
+        {
+          "pid": "VVVUSDT:1798030800:LONG",
+          "net": -17.07152665234875,
+          "closed": true
+        },
+        {
+          "pid": "ENAUSDT:1798084800:SHORT",
+          "net": -21.619352583320527,
+          "closed": true
+        },
+        {
+          "pid": "ENAUSDT:1798136100:SHORT",
+          "net": -2.3886458889733917,
+          "closed": true
+        },
+        {
+          "pid": "DOGEUSDT:1798137000:SHORT",
+          "net": -1.548211821170034,
+          "closed": true
+        },
+        {
+          "pid": "LINKUSDT:1798138800:SHORT",
+          "net": -6.52682285798927,
+          "closed": true
+        },
+        {
+          "pid": "HYPEUSDT:1798141500:SHORT",
+          "net": -1.23556306295941,
+          "closed": true
+        },
+        {
+          "pid": "VVVUSDT:1798207200:SHORT",
+          "net": -6.29158604860233,
+          "closed": true
+        },
+        {
+          "pid": "HYPEUSDT:1798208100:SHORT",
+          "net": -0.33608733403179186,
+          "closed": true
+        },
+        {
+          "pid": "UNIUSDT:1798210800:SHORT",
+          "net": -2.7416220231132593,
+          "closed": true
+        },
+        {
+          "pid": "UNIUSDT:1798225200:SHORT",
+          "net": -0.11958719999999999,
+          "closed": true
+        },
+        {
+          "pid": "BNBUSDT:1798239600:LONG",
+          "net": -0.41824853750000024,
+          "closed": true
+        }
+      ]
+    }
+  },
+  "sim_legacy_vs_real_paper_ledger_parity": {
+    "n": 26,
+    "ledger_net_sum": -95.04379270339659,
+    "sim_net_sum": -95.04379270339659,
+    "max_abs_position_diff": 0.0,
+    "mean_abs_position_diff": 0.0,
+    "note": "模拟器为纯 OHLC 规则近似（decision_payload=None 不触发 Q2/Q4 上下文层）；差额逐笔披露，用于量化离线模拟与生产账本机制的近似误差",
+    "rows": [
+      {
+        "position_id": "BCHUSDT:1797615000:LONG",
+        "ledger_net_full": -2.459465607452522,
+        "sim_legacy_net_full": -2.459465607452522,
+        "ledger_minus_sim": 0.0,
+        "ledger_closed": true,
+        "sim_closed": true
+      },
+      {
+        "position_id": "BTWUSDT:1797665400:SHORT",
+        "ledger_net_full": -19.54043388168027,
+        "sim_legacy_net_full": -19.54043388168027,
+        "ledger_minus_sim": 0.0,
+        "ledger_closed": true,
+        "sim_closed": true
+      },
+      {
+        "position_id": "BTWUSDT:1797699600:SHORT",
+        "ledger_net_full": 25.86430184509299,
+        "sim_legacy_net_full": 25.86430184509299,
+        "ledger_minus_sim": 0.0,
+        "ledger_closed": true,
+        "sim_closed": true
+      },
+      {
+        "position_id": "AVAXUSDT:1797700500:SHORT",
+        "ledger_net_full": -0.42189854100000185,
+        "sim_legacy_net_full": -0.42189854100000185,
+        "ledger_minus_sim": 0.0,
+        "ledger_closed": true,
+        "sim_closed": true
+      },
+      {
+        "position_id": "LINKUSDT:1797743700:SHORT",
+        "ledger_net_full": -0.42307327949999785,
+        "sim_legacy_net_full": -0.42307327949999785,
+        "ledger_minus_sim": 0.0,
+        "ledger_closed": true,
+        "sim_closed": true
+      },
+      {
+        "position_id": "TAOUSDT:1797777900:SHORT",
+        "ledger_net_full": -7.423155489200957,
+        "sim_legacy_net_full": -7.423155489200957,
+        "ledger_minus_sim": 0.0,
+        "ledger_closed": true,
+        "sim_closed": true
+      },
+      {
+        "position_id": "ENAUSDT:1797802200:SHORT",
+        "ledger_net_full": 14.969929363185862,
+        "sim_legacy_net_full": 14.969929363185862,
+        "ledger_minus_sim": 0.0,
+        "ledger_closed": true,
+        "sim_closed": true
+      },
+      {
+        "position_id": "LTCUSDT:1797810300:SHORT",
+        "ledger_net_full": 1.4040044841018589,
+        "sim_legacy_net_full": 1.4040044841018589,
+        "ledger_minus_sim": 0.0,
+        "ledger_closed": true,
+        "sim_closed": true
+      },
+      {
+        "position_id": "VVVUSDT:1797821100:SHORT",
+        "ledger_net_full": -1.8046747932650016,
+        "sim_legacy_net_full": -1.8046747932650016,
+        "ledger_minus_sim": 0.0,
+        "ledger_closed": true,
+        "sim_closed": true
+      },
+      {
+        "position_id": "VVVUSDT:1797849900:SHORT",
+        "ledger_net_full": -6.686352576583903,
+        "sim_legacy_net_full": -6.686352576583903,
+        "ledger_minus_sim": 0.0,
+        "ledger_closed": true,
+        "sim_closed": true
+      },
+      {
+        "position_id": "BCHUSDT:1797921000:SHORT",
+        "ledger_net_full": 5.3750469415098445,
+        "sim_legacy_net_full": 5.3750469415098445,
+        "ledger_minus_sim": 0.0,
+        "ledger_closed": true,
+        "sim_closed": true
+      },
+      {
+        "position_id": "VVVUSDT:1797945300:SHORT",
+        "ledger_net_full": -21.139354342050986,
+        "sim_legacy_net_full": -21.139354342050986,
+        "ledger_minus_sim": 0.0,
+        "ledger_closed": true,
+        "sim_closed": true
+      },
+      {
+        "position_id": "LTCUSDT:1797988500:SHORT",
+        "ledger_net_full": -1.7765654079491353,
+        "sim_legacy_net_full": -1.7765654079491353,
+        "ledger_minus_sim": 0.0,
+        "ledger_closed": true,
+        "sim_closed": true
+      },
+      {
+        "position_id": "NEARUSDT:1797992100:SHORT",
+        "ledger_net_full": -8.502551784888066,
+        "sim_legacy_net_full": -8.502551784888066,
+        "ledger_minus_sim": 0.0,
+        "ledger_closed": true,
+        "sim_closed": true
+      },
+      {
+        "position_id": "HYPEUSDT:1798002000:SHORT",
+        "ledger_net_full": -12.182295623707548,
+        "sim_legacy_net_full": -12.182295623707548,
+        "ledger_minus_sim": 0.0,
+        "ledger_closed": true,
+        "sim_closed": true
+      },
+      {
+        "position_id": "VVVUSDT:1798030800:LONG",
+        "ledger_net_full": -17.07152665234875,
+        "sim_legacy_net_full": -17.07152665234875,
+        "ledger_minus_sim": 0.0,
+        "ledger_closed": true,
+        "sim_closed": true
+      },
+      {
+        "position_id": "ENAUSDT:1798084800:SHORT",
+        "ledger_net_full": -21.619352583320527,
+        "sim_legacy_net_full": -21.619352583320527,
+        "ledger_minus_sim": 0.0,
+        "ledger_closed": true,
+        "sim_closed": true
+      },
+      {
+        "position_id": "ENAUSDT:1798136100:SHORT",
+        "ledger_net_full": -2.3886458889733917,
+        "sim_legacy_net_full": -2.3886458889733917,
+        "ledger_minus_sim": 0.0,
+        "ledger_closed": true,
+        "sim_closed": true
+      },
+      {
+        "position_id": "DOGEUSDT:1798137000:SHORT",
+        "ledger_net_full": -1.548211821170034,
+        "sim_legacy_net_full": -1.548211821170034,
+        "ledger_minus_sim": 0.0,
+        "ledger_closed": true,
+        "sim_closed": true
+      },
+      {
+        "position_id": "LINKUSDT:1798138800:SHORT",
+        "ledger_net_full": -6.52682285798927,
+        "sim_legacy_net_full": -6.52682285798927,
+        "ledger_minus_sim": 0.0,
+        "ledger_closed": true,
+        "sim_closed": true
+      },
+      {
+        "position_id": "HYPEUSDT:1798141500:SHORT",
+        "ledger_net_full": -1.23556306295941,
+        "sim_legacy_net_full": -1.23556306295941,
+        "ledger_minus_sim": 0.0,
+        "ledger_closed": true,
+        "sim_closed": true
+      },
+      {
+        "position_id": "VVVUSDT:1798207200:SHORT",
+        "ledger_net_full": -6.29158604860233,
+        "sim_legacy_net_full": -6.29158604860233,
+        "ledger_minus_sim": 0.0,
+        "ledger_closed": true,
+        "sim_closed": true
+      },
+      {
+        "position_id": "HYPEUSDT:1798208100:SHORT",
+        "ledger_net_full": -0.33608733403179186,
+        "sim_legacy_net_full": -0.33608733403179186,
+        "ledger_minus_sim": 0.0,
+        "ledger_closed": true,
+        "sim_closed": true
+      },
+      {
+        "position_id": "UNIUSDT:1798210800:SHORT",
+        "ledger_net_full": -2.7416220231132593,
+        "sim_legacy_net_full": -2.7416220231132593,
+        "ledger_minus_sim": 0.0,
+        "ledger_closed": true,
+        "sim_closed": true
+      },
+      {
+        "position_id": "UNIUSDT:1798225200:SHORT",
+        "ledger_net_full": -0.11958719999999999,
+        "sim_legacy_net_full": -0.11958719999999999,
+        "ledger_minus_sim": 0.0,
+        "ledger_closed": true,
+        "sim_closed": true
+      },
+      {
+        "position_id": "BNBUSDT:1798239600:LONG",
+        "ledger_net_full": -0.41824853750000024,
+        "sim_legacy_net_full": -0.41824853750000024,
+        "ledger_minus_sim": 0.0,
+        "ledger_closed": true,
+        "sim_closed": true
+      }
+    ]
+  },
+  "h6_execution_precision_three_arms_observed_filters": {
+    "step_source": "BINANCE_PUBLIC_EXCHANGE_INFO_OBSERVED",
+    "exchange_info_provenance": {
+      "url": "https://fapi.binance.com/fapi/v1/exchangeInfo",
+      "raw_response_sha256": "20c0eac5e1cd270d616037db44b186c2c3972b952ab8fd7ae70f5035835722b9",
+      "fetched_at_utc": "2026-12-26T06:54:40Z"
+    },
+    "signal_denominator_n": 26,
+    "ideal_arm_net_sum": -92.80330726045501,
+    "step_constrained_arm_net_sum": -92.74568212467024,
+    "step_arm_delta_vs_ideal": 0.05762513578477524,
+    "unfilled_count_in_denominator": 0,
+    "unfilled_ideal_net_sum": 0.0,
+    "unfilled_positive_ideal_net_sum": 0.0,
+    "per_signal_detail_count": 26,
+    "per_signal_examples_first5": [
+      {
+        "symbol": "BCHUSDT",
+        "step_size": 0.001,
+        "min_notional": 20.0,
+        "step_source": "BINANCE_PUBLIC_EXCHANGE_INFO_OBSERVED",
+        "modelled_not_observed": false,
+        "signal_denominator_n": 1,
+        "ideal_arm": {
+          "n_filled": 1,
+          "net_pnl_sum": -2.459465607452522
+        },
+        "step_constrained_arm": {
+          "n_filled": 1,
+          "n_unfilled": 0,
+          "net_pnl_sum": -2.4593428499999397
+        },
+        "unfilled_opportunity": {
+          "unfilled_count_in_denominator": 0,
+          "unfilled_ideal_net_sum": 0.0,
+          "unfilled_positive_ideal_net_sum": 0.0,
+          "note": "未成交样本保留在信号/可成交分母披露中，未静默删除。"
+        }
+      },
+      {
+        "symbol": "BTWUSDT",
+        "step_size": 1.0,
+        "min_notional": 5.0,
+        "step_source": "BINANCE_PUBLIC_EXCHANGE_INFO_OBSERVED",
+        "modelled_not_observed": false,
+        "signal_denominator_n": 1,
+        "ideal_arm": {
+          "n_filled": 1,
+          "net_pnl_sum": -19.54043388168027
+        },
+        "step_constrained_arm": {
+          "n_filled": 1,
+          "n_unfilled": 0,
+          "net_pnl_sum": -19.510604602642466
+        },
+        "unfilled_opportunity": {
+          "unfilled_count_in_denominator": 0,
+          "unfilled_ideal_net_sum": 0.0,
+          "unfilled_positive_ideal_net_sum": 0.0,
+          "note": "未成交样本保留在信号/可成交分母披露中，未静默删除。"
+        }
+      },
+      {
+        "symbol": "BTWUSDT",
+        "step_size": 1.0,
+        "min_notional": 5.0,
+        "step_source": "BINANCE_PUBLIC_EXCHANGE_INFO_OBSERVED",
+        "modelled_not_observed": false,
+        "signal_denominator_n": 1,
+        "ideal_arm": {
+          "n_filled": 1,
+          "net_pnl_sum": 25.86430184509299
+        },
+        "step_constrained_arm": {
+          "n_filled": 1,
+          "n_unfilled": 0,
+          "net_pnl_sum": 25.83559646247479
+        },
+        "unfilled_opportunity": {
+          "unfilled_count_in_denominator": 0,
+          "unfilled_ideal_net_sum": 0.0,
+          "unfilled_positive_ideal_net_sum": 0.0,
+          "note": "未成交样本保留在信号/可成交分母披露中，未静默删除。"
+        }
+      },
+      {
+        "symbol": "AVAXUSDT",
+        "step_size": 1.0,
+        "min_notional": 5.0,
+        "step_source": "BINANCE_PUBLIC_EXCHANGE_INFO_OBSERVED",
+        "modelled_not_observed": false,
+        "signal_denominator_n": 1,
+        "ideal_arm": {
+          "n_filled": 1,
+          "net_pnl_sum": -0.06016797180000316
+        },
+        "step_constrained_arm": {
+          "n_filled": 1,
+          "n_unfilled": 0,
+          "net_pnl_sum": -0.05453940600000286
+        },
+        "unfilled_opportunity": {
+          "unfilled_count_in_denominator": 0,
+          "unfilled_ideal_net_sum": 0.0,
+          "unfilled_positive_ideal_net_sum": 0.0,
+          "note": "未成交样本保留在信号/可成交分母披露中，未静默删除。"
+        }
+      },
+      {
+        "symbol": "LINKUSDT",
+        "step_size": 0.01,
+        "min_notional": 20.0,
+        "step_source": "BINANCE_PUBLIC_EXCHANGE_INFO_OBSERVED",
+        "modelled_not_observed": false,
+        "signal_denominator_n": 1,
+        "ideal_arm": {
+          "n_filled": 1,
+          "net_pnl_sum": -0.244361132447624
+        },
+        "step_constrained_arm": {
+          "n_filled": 1,
+          "n_unfilled": 0,
+          "net_pnl_sum": -0.24419112000000012
+        },
+        "unfilled_opportunity": {
+          "unfilled_count_in_denominator": 0,
+          "unfilled_ideal_net_sum": 0.0,
+          "unfilled_positive_ideal_net_sum": 0.0,
+          "note": "未成交样本保留在信号/可成交分母披露中，未静默删除。"
+        }
+      }
+    ]
+  },
+  "_stage_meta": {
+    "stage_key": "r03_h6",
+    "duration_seconds": 1.87,
+    "computed_at_utc": "2026-12-26T07:42:55Z",
+    "cache_json_sha256": "5acb685d792a804582513ebf534a87419809f81edf9454ab15177fe2b1d8cb05"
+  }
+}

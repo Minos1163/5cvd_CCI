@@ -1,0 +1,247 @@
+{
+  "data_gate_version": "market-data-shadow-v1",
+  "r19_hard_data_gate_enabled": false,
+  "shadow_only_contract": "would_reject 仅记录；绝不包裹 _update_position 出场路径；STALE/GAP 历史样本不删除",
+  "closed_set_five_states_covered": [
+    "LIVE",
+    "DEGRADED_CACHE",
+    "GAP",
+    "STALE",
+    "INSUFFICIENT_HISTORY"
+  ],
+  "closed_set_ok": true,
+  "samples": {
+    "real_btc_15m_at_cutoff": {
+      "data_gate_version": "market-data-shadow-v1",
+      "status": "LIVE",
+      "reason_codes": [
+        "LIVE"
+      ],
+      "would_reject": false,
+      "hard_gate_applied": false,
+      "last_bar_open_ts": 1798256700,
+      "expected_latest_open_ts": 1798256700,
+      "bar_age_seconds": 922,
+      "stale_tolerance_seconds": 1000.0,
+      "n_bars": 744,
+      "duplicate_timestamps": 0,
+      "out_of_order": false,
+      "quote_volume_status": "OBSERVED",
+      "volume_quote_consistent": true,
+      "volume_quote_check": {
+        "checked_n": 744,
+        "mismatch_n": 0,
+        "quote_volume_status": "OBSERVED"
+      }
+    },
+    "degraded_cache_fallback": {
+      "data_gate_version": "market-data-shadow-v1",
+      "status": "DEGRADED_CACHE",
+      "reason_codes": [
+        "DEGRADED_CACHE"
+      ],
+      "would_reject": true,
+      "hard_gate_applied": false,
+      "last_bar_open_ts": 1798256700,
+      "expected_latest_open_ts": 1798256700,
+      "bar_age_seconds": 922,
+      "stale_tolerance_seconds": 1000.0,
+      "n_bars": 744,
+      "duplicate_timestamps": 0,
+      "out_of_order": false,
+      "quote_volume_status": "OBSERVED",
+      "volume_quote_consistent": true,
+      "volume_quote_check": {
+        "checked_n": 744,
+        "mismatch_n": 0,
+        "quote_volume_status": "OBSERVED"
+      }
+    },
+    "injected_gap": {
+      "data_gate_version": "market-data-shadow-v1",
+      "status": "GAP",
+      "reason_codes": [
+        "GAP",
+        "NON_CONTIGUOUS_BARS"
+      ],
+      "would_reject": true,
+      "hard_gate_applied": false,
+      "last_bar_open_ts": 1798256700,
+      "expected_latest_open_ts": 1798256700,
+      "bar_age_seconds": 922,
+      "stale_tolerance_seconds": 1000.0,
+      "n_bars": 743,
+      "duplicate_timestamps": 0,
+      "out_of_order": false,
+      "quote_volume_status": "OBSERVED",
+      "volume_quote_consistent": true,
+      "volume_quote_check": {
+        "checked_n": 743,
+        "mismatch_n": 0,
+        "quote_volume_status": "OBSERVED"
+      }
+    },
+    "stale_last_two_bars_removed": {
+      "data_gate_version": "market-data-shadow-v1",
+      "status": "STALE",
+      "reason_codes": [
+        "STALE"
+      ],
+      "would_reject": true,
+      "hard_gate_applied": false,
+      "last_bar_open_ts": 1798254900,
+      "expected_latest_open_ts": 1798256700,
+      "bar_age_seconds": 2722,
+      "stale_tolerance_seconds": 1000.0,
+      "n_bars": 742,
+      "duplicate_timestamps": 0,
+      "out_of_order": false,
+      "quote_volume_status": "OBSERVED",
+      "volume_quote_consistent": true,
+      "volume_quote_check": {
+        "checked_n": 742,
+        "mismatch_n": 0,
+        "quote_volume_status": "OBSERVED"
+      }
+    },
+    "insufficient_history_80_of_240": {
+      "data_gate_version": "market-data-shadow-v1",
+      "status": "INSUFFICIENT_HISTORY",
+      "reason_codes": [
+        "INSUFFICIENT_HISTORY",
+        "WARMUP_BARS_INSUFFICIENT"
+      ],
+      "would_reject": true,
+      "hard_gate_applied": false,
+      "last_bar_open_ts": 1798256700,
+      "expected_latest_open_ts": 1798256700,
+      "bar_age_seconds": 922,
+      "stale_tolerance_seconds": 1000.0,
+      "n_bars": 80,
+      "duplicate_timestamps": 0,
+      "out_of_order": false,
+      "quote_volume_status": "OBSERVED",
+      "volume_quote_consistent": true,
+      "volume_quote_check": {
+        "checked_n": 80,
+        "mismatch_n": 0,
+        "quote_volume_status": "OBSERVED"
+      }
+    },
+    "volume_quote_mismatch_injected": {
+      "data_gate_version": "market-data-shadow-v1",
+      "status": "LIVE",
+      "reason_codes": [
+        "LIVE",
+        "VOLUME_QUOTE_MISMATCH"
+      ],
+      "would_reject": true,
+      "hard_gate_applied": false,
+      "last_bar_open_ts": 1798256700,
+      "expected_latest_open_ts": 1798256700,
+      "bar_age_seconds": 922,
+      "stale_tolerance_seconds": 1000.0,
+      "n_bars": 744,
+      "duplicate_timestamps": 0,
+      "out_of_order": false,
+      "quote_volume_status": "OBSERVED",
+      "volume_quote_consistent": false,
+      "volume_quote_check": {
+        "checked_n": 744,
+        "mismatch_n": 1,
+        "quote_volume_status": "OBSERVED"
+      }
+    }
+  },
+  "pit_audit": {
+    "raw_feature_without_internal_filter": {
+      "as_of_ts": 1798256722,
+      "pipeline_pit_ok": true,
+      "raw_caller_filters_pit": false,
+      "exact_equal": false,
+      "baseline_result": {
+        "15m": 49802.59,
+        "1h": 49795.805,
+        "4h": 48119.23
+      },
+      "polluted_pipeline_result": {
+        "15m": 49802.59,
+        "1h": 49795.805,
+        "4h": 48119.23
+      },
+      "raw_input_result": {
+        "15m": 49756.895,
+        "1h": 49755.42,
+        "4h": 48346.21
+      }
+    },
+    "feature_wrapped_with_filter_closed_bars": {
+      "as_of_ts": 1798256722,
+      "pipeline_pit_ok": true,
+      "raw_caller_filters_pit": true,
+      "exact_equal": true,
+      "baseline_result": {
+        "15m": 49802.59,
+        "1h": 49795.805,
+        "4h": 48119.23
+      },
+      "polluted_pipeline_result": {
+        "15m": 49802.59,
+        "1h": 49795.805,
+        "4h": 48119.23
+      },
+      "raw_input_result": {
+        "15m": 49802.59,
+        "1h": 49795.805,
+        "4h": 48119.23
+      }
+    },
+    "unclosed_1h_bar_excluded_by_filter_closed_bars": true,
+    "code_fact_live_path": "scripts/run_live_dry_run.py 的 fetch_public_klines 以拉取时刻 wall-clock time.time() 丢弃 close_time_ms>=now_ms 的未闭合 bar；public_market_context 本身不调用 filter_closed_bars（依赖调用方已截断）",
+    "rolling_quantile_vs_static_threshold_note": "t-1 及以前滚动分位非 lookahead，但分位值随窗口漂移，不能与冻结静态阈值混称；替换静态阈值需独立预注册。"
+  },
+  "unit_audit": {
+    "unit_contract": {
+      "price": "USDT_per_base_asset",
+      "quantity": "base_asset",
+      "quote_volume": "USDT",
+      "notional": "USDT",
+      "fee_rate_bps": "bps_of_notional",
+      "return_pct": "fraction_not_percent_number",
+      "contract_unit_note": "Binance USDT-margined perpetual quantity is measured in base asset units (币/base 数量); exchange contracts (张) and base coins must not be mixed without explicit contract-size conversion."
+    },
+    "positive_sample_result": {
+      "ok": true,
+      "problems": []
+    },
+    "negative_sample_result": {
+      "ok": false,
+      "problems": [
+        "MISSING_UNIT_LABEL:price",
+        "INVALID_PRICE_SOURCE:entry_fill_price"
+      ]
+    },
+    "unit_audit_checks_pass": true,
+    "fee_key_semantics_note": "audit_units 规定裸键 fee 必须显式声明 fee_unit 为 bps 才放行（防止把 USDT 手续费金额当费率）；USDT 金额应使用 fee_usdt_amount 等明确命名"
+  },
+  "warmup_metadata_sample": {
+    "insufficient_200_of_240": {
+      "warmup_bars": 240,
+      "actual_bars": 200,
+      "first_valid_ts": null,
+      "status": "INSUFFICIENT_HISTORY"
+    },
+    "sufficient_250_of_240": {
+      "warmup_bars": 240,
+      "actual_bars": 200,
+      "first_valid_ts": null,
+      "status": "INSUFFICIENT_HISTORY"
+    }
+  },
+  "_stage_meta": {
+    "stage_key": "r18_pit",
+    "duration_seconds": 0.02,
+    "computed_at_utc": "2026-12-26T07:43:00Z",
+    "cache_json_sha256": "5acb685d792a804582513ebf534a87419809f81edf9454ab15177fe2b1d8cb05"
+  }
+}

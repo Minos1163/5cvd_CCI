@@ -1,0 +1,28 @@
+{
+  "command": "D:\\AIDCA\\AI300-fwdlib\\.venv\\Scripts\\python.exe -m pytest tests/ -q --ignore=tests/test_verify_five_factor_orthogonality.py --junitxml=D:\\AIDCA\\AI300-fwdlib\\reports\\strategy_optimization\\20261226T074244Z-closure\\pytest_junit.xml --tb=short",
+  "returncode": 0,
+  "duration_seconds": 74.78,
+  "summary_line_raw": "1434 passed in 72.24s (0:01:12)",
+  "pytest_passed": 1434,
+  "pytest_failed": 0,
+  "pytest_skipped": 0,
+  "pytest_xfailed": 0,
+  "pytest_xpassed": 0,
+  "pytest_errors": 0,
+  "junit_xml_crosscheck": {
+    "xml_counts": {
+      "passed": 1434,
+      "failed": 0,
+      "skipped": 0,
+      "error": 0
+    },
+    "n_testcase_elements": 1434,
+    "matches_stdout_counts": true
+  },
+  "skip_xfail_policy": "0 skipped / 0 xfailed / 0 xpassed 凑绿；唯一 --ignore 的 tests/test_verify_five_factor_orthogonality.py 为仓库既有基线忽略（顶部 import numpy 而 requirements.txt 与 .venv 均无 numpy），该文件本轮 0 修改。",
+  "stdout_log_path": "reports/strategy_optimization/20261226T074244Z-closure/pytest_stdout.txt",
+  "stdout_log_sha256": "7b4d93adab804aab3ec0c24807b6a31b77d59b0564580c5e249f4f2668246fc9",
+  "junit_xml_path": "reports/strategy_optimization/20261226T074244Z-closure/pytest_junit.xml",
+  "junit_xml_sha256": "26682ba3061ad779cae97d485901443216e35b7ce86063b3134948dc75062157",
+  "computed_at_utc": "2026-12-26T07:44:20Z"
+}

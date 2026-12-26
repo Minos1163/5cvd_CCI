@@ -1,0 +1,123 @@
+{
+  "generated_at_utc": "2026-12-26T07:44:24Z",
+  "out_dir": "reports/strategy_optimization/20261226T074244Z-closure",
+  "branch": "20261226",
+  "head_before_commit": "ce494bc3bea9343df5f476f60074daf9571cb9a9",
+  "config_sha256_regime_shadow": "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea",
+  "config_sha256_unchanged": true,
+  "tracked_configs_unchanged": true,
+  "main_ledger_exit_mode_guard": "LOCKED_TO_CONFIG",
+  "lifecycle_caliber_version": "exit-reason-v2",
+  "data_gate_version": "market-data-shadow-v1",
+  "reason_schema_version": "reason-schema-v2",
+  "exit_reason_schema_version": "exit-reason-v2",
+  "criterion_version": "ai300-criterion-v2-20261226",
+  "criterion_hash": "9b3a17eff99c445b9669cd01b24603ba883ee286e2d39d1b3c6c9a97f4fa97c4",
+  "cost_criterion_rule_version": "cost-sign-rule-v2-20261226",
+  "cost_caliber_version": "ai300-cost-caliber-v2-20261220",
+  "cost_caliber_hash": "db59af8274e3b10e6e70395bef4196fbd093bc45e5074dc81e017e6e94f2e33c",
+  "r19_hard_data_gate_enabled": false,
+  "market_data_health_shadow_pool_external": true,
+  "source_files_vs_stage0": {
+    "configs/entry_chain.dry_run_regime_shadow.json": {
+      "baseline_sha256": "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea",
+      "current_sha256": "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea",
+      "changed_since_stage0": false
+    },
+    "docs/plans/ai300_oos_prereg_v1.json": {
+      "baseline_sha256": "bf166b10a871176bd8d1b98033515aba66e22d962039ad0c151eccc844c61603",
+      "current_sha256": "bf166b10a871176bd8d1b98033515aba66e22d962039ad0c151eccc844c61603",
+      "changed_since_stage0": false
+    },
+    "docs/plans/ai300_oos_prereg_v1.md": {
+      "baseline_sha256": "4eb43688e175a7fd416f042ea807dcbb3d9cf99c2caedec5af33ac1b82a02761",
+      "current_sha256": "4eb43688e175a7fd416f042ea807dcbb3d9cf99c2caedec5af33ac1b82a02761",
+      "changed_since_stage0": false
+    },
+    "reports/analysis/weekly_20261226/attribution_20261219_20261226.json": {
+      "baseline_sha256": "5c705c927f2ab9b31d10fe26d7c97e2303f690dd211f061840599f6dccf8323d",
+      "current_sha256": "5c705c927f2ab9b31d10fe26d7c97e2303f690dd211f061840599f6dccf8323d",
+      "changed_since_stage0": false
+    },
+    "reports/analysis/weekly_20261226/counterfactual_20261219_20261226.json": {
+      "baseline_sha256": "4e9cb3fda22cf7a33e007072baf1c0295d0783b8d17695746f46ca50ec59d57a",
+      "current_sha256": "4e9cb3fda22cf7a33e007072baf1c0295d0783b8d17695746f46ca50ec59d57a",
+      "changed_since_stage0": false
+    },
+    "requirements.txt": {
+      "baseline_sha256": "ab34e17bffa8ee6e982f097b1ab139733e249f4fd1b7c6ca65d1aeb10e99482d",
+      "current_sha256": "ab34e17bffa8ee6e982f097b1ab139733e249f4fd1b7c6ca65d1aeb10e99482d",
+      "changed_since_stage0": false
+    },
+    "scripts/analysis/cost_headroom.py": {
+      "baseline_sha256": "36e1025d1161384489b290ba13dc45e5de1e755c93e6061a1e148231ddfd7631",
+      "current_sha256": "40d86e574861ed13831e30893d7d725f385252db0a4260f4dbf5d1baf25a904c",
+      "changed_since_stage0": true
+    },
+    "scripts/analysis/opt20261220/cost_caliber_audit.py": {
+      "baseline_sha256": "d746197ae73a28aae9fc8c0ae0f5e8ac162a043f1cef4143e93fad005baf2c66",
+      "current_sha256": "b2f20b0a70d52c6faa0c86cfaee8c8bcee1b752afe98e5318c29fbacaaff75e5",
+      "changed_since_stage0": true
+    },
+    "scripts/analysis/stat_tools.py": {
+      "baseline_sha256": "0062498aea8000c6b0aa05b582eee353e0e95cc1b3d7e82cf1a36ec292fbad92",
+      "current_sha256": "0062498aea8000c6b0aa05b582eee353e0e95cc1b3d7e82cf1a36ec292fbad92",
+      "changed_since_stage0": false
+    },
+    "scripts/analysis/weekly_attribution_20261226.py": {
+      "baseline_sha256": "a3ecfc950e9780d70b76fe23c3156540859ec7e2b165d9cd8c257158918deb06",
+      "current_sha256": "a3ecfc950e9780d70b76fe23c3156540859ec7e2b165d9cd8c257158918deb06",
+      "changed_since_stage0": false
+    },
+    "scripts/analysis/weekly_counterfactual_20261226.py": {
+      "baseline_sha256": "2a853c40d3ea262cf1c7fe53487df9a5e76c68d9fec8c13f3bfe0f606f1b4f25",
+      "current_sha256": "2a853c40d3ea262cf1c7fe53487df9a5e76c68d9fec8c13f3bfe0f606f1b4f25",
+      "changed_since_stage0": false
+    },
+    "scripts/run_live_dry_run.py": {
+      "baseline_sha256": "f890544cf7d3b4facda1be7e3daecb6ada09e53239c16ff658992025ae8775c7",
+      "current_sha256": "bcf4d32b278059d61572ce9c7e86dc8095b12e40685c75001f34229cceddaa1c",
+      "changed_since_stage0": true
+    },
+    "scripts/vps_dry_run_healthcheck.py": {
+      "baseline_sha256": "0d2a1b1469b8c70c0a5ba1aca778c5b18f8ec0179da301782be2333c96d5da06",
+      "current_sha256": "d6663ebe1951360045229e06fd1a00b4209f32303516d5da4e3ef86501e2bd87",
+      "changed_since_stage0": true
+    },
+    "src/observability/cost_caliber.py": {
+      "baseline_sha256": "ac1e73eaf6572db2ca73f59f74d286b7e631e2dd30fc053aa35d2244d9adf405",
+      "current_sha256": "ac1e73eaf6572db2ca73f59f74d286b7e631e2dd30fc053aa35d2244d9adf405",
+      "changed_since_stage0": false
+    },
+    "src/observability/criterion_registry.py": {
+      "baseline_sha256": "fe9ada25b8e39e8caf094535313f7ee822bb445d76bd1306769fe99bb5e459a8",
+      "current_sha256": "7dec4967b10cadf47b1d16272034ba7cc83dc77cbac02461455580ac1dfb6518",
+      "changed_since_stage0": true
+    },
+    "src/observability/paper_trading.py": {
+      "baseline_sha256": "4d333d09b14d4fd437d158e1d13313f115ee8bc1adafcafeae2fce981eabbff6",
+      "current_sha256": "28ef4163016b305658395176cdac4daaad447491e9532cfed3da82d14d5cf9ff",
+      "changed_since_stage0": true
+    },
+    "src/signals/entry_chain.py": {
+      "baseline_sha256": "86383d4a0daf812fb39713b454c1699320d1e97a747050d455a4344a762e2c63",
+      "current_sha256": "7d53deed5474ed609a331b8812859176cbf62af52e4e2069387a44e0a71e382f",
+      "changed_since_stage0": true
+    }
+  },
+  "safety": {
+    "live_permission": false,
+    "orders_submitted": 0,
+    "exchange_mutation_enabled": false,
+    "production_strategy_parameters_changed": false
+  },
+  "oos_prereg_version": "v2",
+  "oos_prereg_version_full": "ai300-oos-prereg-v2-20261226",
+  "oos_prereg_hash": "82e6d96503391426df2c15ca571d16c101e58f77b734fd2663888ca502644730",
+  "oos_prereg_json_sha256": "caf7f71bb9736341ef96c394137fdd6f209ef26f817cf026f67d1f5c569d7560",
+  "report_path": "reports/strategy_optimization/20261226T074244Z-closure/report_20261226_closure.md",
+  "report_sha256": "0db10602e281690e6c6ba281ffda5b1d4884cdb3a0afeedb584889c0691f99c9",
+  "vps_commands_path": "reports/strategy_optimization/20261226T074244Z-closure/vps_pull_and_restart_commands.md",
+  "vps_commands_sha256": "224b33fa6ca0052d4c82e34bfe4a9eaff165e4228c18516b4606f7f7919c0118",
+  "note_on_restart": "本次未重启 VPS；上述 guard/version 字段由分支 20261226 代码 attach_manifest_extra_fields 在部署重启后自动写入每份新 manifest，不修改 config_sha256。"
+}

@@ -16,6 +16,11 @@ LOG_DIRS = [
     if os.path.basename(d) >= "2026-12-12"
 ]
 RESTART_TS = 1797073402  # 2026-12-12 11:03:22 UTC
+#: 12-12 窗口封口上界（左闭右开 [RESTART_TS, WINDOW_12_12_END_TS)）：2026-12-20 07:00:00 UTC。
+#: 12-20 基线报告生成于 2026-12-20T15:10:01Z，当时最后一笔已平仓窗口内开仓为第 43 笔
+#: （entry_time=1797743700，2026-12-20T05:15:00Z）；下一笔开仓 entry_time=1797777900（14:45 UTC）。
+#: 该封口保证历史基线 43 笔、net_full=+0.246784、31 个 symbol|utc_day 簇不随后续日志追加而漂移。
+WINDOW_12_12_END_TS = 1797750000
 UTC = dt.timezone.utc
 BJT = dt.timezone(dt.timedelta(hours=8))
 
@@ -225,16 +230,25 @@ def window_positions(root: str | None = None) -> tuple[list[dict[str, Any]], dic
         raw.extend(load_jsonl(os.path.join(d, "paper_trades.jsonl")))
     trades = dedupe(raw, trade_key)
     allpos = build_positions(trades)
-    win = [p for p in allpos if p["closed"] and p["entry_time"] and p["entry_time"] >= RESTART_TS]
+    win = [
+        p for p in allpos
+        if p["closed"] and p["entry_time"] and RESTART_TS <= p["entry_time"] < WINDOW_12_12_END_TS
+    ]
     pre = [p for p in allpos if p["closed"] and p["entry_time"] and p["entry_time"] < RESTART_TS]
+    post_window = [
+        p for p in allpos if p["closed"] and p["entry_time"] and p["entry_time"] >= WINDOW_12_12_END_TS
+    ]
     opened = [p for p in allpos if not p["closed"]]
     stats = {
         "rows_raw": len(raw),
         "rows_deduped": len(trades),
         "duplicates_removed": len(raw) - len(trades),
         "positions_total": len(allpos),
+        "window_start_ts": RESTART_TS,
+        "window_end_ts": WINDOW_12_12_END_TS,
         "window_closed": len(win),
         "pre_restart_closed": len(pre),
+        "post_window_closed": len(post_window),
         "open": len(opened),
         "pre_restart_detail": [
             {"position_id": p["position_id"], "symbol": p["symbol"], "entry_bjt": p["entry_bjt"],

@@ -1,0 +1,74 @@
+{
+  "baseline": {
+    "n_pairs": 3,
+    "four_cell": {
+      "cand": {
+        "N_start": 3,
+        "N_paired": 3,
+        "N_unpaired": 0,
+        "N_unreadable": 0,
+        "closure_ok": true
+      },
+      "legacy": {
+        "N_start": 3,
+        "N_paired": 3,
+        "N_unpaired": 0,
+        "N_unreadable": 0,
+        "closure_ok": true
+      }
+    }
+  },
+  "delete_one_negative_control": {
+    "n_pairs": 2,
+    "four_cell": {
+      "cand": {
+        "N_start": 2,
+        "N_paired": 2,
+        "N_unpaired": 0,
+        "N_unreadable": 0,
+        "closure_ok": true
+      },
+      "legacy": {
+        "N_start": 3,
+        "N_paired": 2,
+        "N_unpaired": 1,
+        "N_unreadable": 0,
+        "closure_ok": true
+      }
+    }
+  },
+  "swap_entry_time_negative_control": {
+    "n_pairs": 1,
+    "four_cell": {
+      "cand": {
+        "N_start": 3,
+        "N_paired": 1,
+        "N_unpaired": 2,
+        "N_unreadable": 0,
+        "closure_ok": true
+      },
+      "legacy": {
+        "N_start": 3,
+        "N_paired": 1,
+        "N_unpaired": 2,
+        "N_unreadable": 0,
+        "closure_ok": true
+      }
+    },
+    "unpaired_reason_codes": [
+      "ARM_MISSING"
+    ]
+  },
+  "checks": {
+    "baseline_3_pairs": true,
+    "delete_one_record_gives_unpaired_n_1": true,
+    "swap_two_entry_times_join_fails_no_positional_zip": true
+  },
+  "all_pass": true,
+  "_stage_meta": {
+    "stage_key": "r17_pairing_neg",
+    "duration_seconds": 0.2,
+    "computed_at_utc": "2026-12-26T07:42:56Z",
+    "cache_json_sha256": "5acb685d792a804582513ebf534a87419809f81edf9454ab15177fe2b1d8cb05"
+  }
+}

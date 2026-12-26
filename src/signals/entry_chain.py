@@ -4,6 +4,7 @@ from dataclasses import asdict, dataclass, replace
 from math import floor, isfinite
 from typing import Any, Mapping
 
+from src.observability.reason_codes import REASON_SCHEMA_VERSION, side_threshold_offset_reasons
 from src.signals.entry_chain_config import EntryChainConfig
 from src.signals.entry_chain_gates import (
     HIGH_BETA_SYMBOLS,
@@ -283,7 +284,7 @@ def _daily_budget_detail(context: EntryChainContext, cfg: EntryChainConfig) -> d
 def _score_to_action(score: float, cfg: EntryChainConfig, side: str = "", reasons: list[str] | None = None) -> str:
     offset = _side_threshold_offset(side, cfg)
     if offset and reasons is not None:
-        reasons.append(f"SIDE_THRESHOLD_OFFSET_{side}_{offset:.2f}")
+        reasons.extend(side_threshold_offset_reasons(side, offset))
     probe_offset = _probe_threshold_offset(side, cfg, offset)
     direct_threshold = cfg.direct_threshold + offset
     probe_threshold = cfg.probe_threshold + probe_offset
@@ -851,5 +852,7 @@ def _decision(
             "daily_budget_detail": _daily_budget_detail(context, cfg),
             "symbol": context.symbol.strip().upper(),
             "risk_budget": cap_diagnostics,
+            "side_threshold_offset": float(_side_threshold_offset(context.side, cfg)),
+            "reason_schema_version": REASON_SCHEMA_VERSION,
         },
     )

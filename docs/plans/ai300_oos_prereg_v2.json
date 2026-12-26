@@ -1,0 +1,145 @@
+{
+  "cluster_sensitivity_and_beta": {
+    "beta_residualized_sensitivity": "用每个持仓 entry_ts 之前 30 天（且严格早于 entry_ts 的已闭合 1h bar）估计其对 BTCUSDT 的对数收益 beta_i（仅历史窗口，PIT 安全）；残差收益 r_net_resid_i = net_i - beta_i * btc_ret_over_holding_usdt_i；BTC beta 代理本身标 evidence_label=BETA_PROXY（未做因子归因证明）",
+    "pass_rule_for_sensitivities": "主口径 symbol|utc_day 与 UTC 日全组合簇敏感性方向一致（点估计符号与 CI 方向同时披露）；若主口径 PASS 但 UTC 日全组合簇 ci_low<=0，必须显式标注 CORRELATED_DAY_CLUSTER_FRAGILITY 且不得包装成无条件 LIVE 资格",
+    "primary_cluster": "symbol|utc_day",
+    "sensitivity_clusters": [
+      "utc_day_all_portfolio（同一 UTC 日全部标的归为同一簇，检验跨标的同日共振）",
+      "symbol（同一标的整窗合并为一簇）"
+    ]
+  },
+  "confirmatory_family": {
+    "H1": "主账本入场信号在 regime_shadow 既有参数下的净期望与成本余量（见 h1_cost_gate）；production 策略参数 0 改动",
+    "H4": {
+      "candidate_profile": "early_be_1r（唯一确认性保本变体：early_breakeven_enabled=True, trigger_r=1.0，其余与 legacy 完全一致）",
+      "control_profile": "legacy",
+      "endpoint_primary": "固定行政随访 32 根 15m（8h）的 MTM 净价值（含建仓份额成本与假设平仓成本 10bps）",
+      "endpoint_sensitivity": "自然生命周期闭合全腿 net_pnl_full（并列报告右删失数）",
+      "fill_assumptions_both_reported": [
+        "paper_stop_exact_legacy_order",
+        "tp_first_and_open_gap_stress"
+      ],
+      "fixed_entry_source": "W_v2 内主账本实际开仓信号（冻结 symbol/side/entry_price/quantity/stop_pct/entry_ts/signal_id）",
+      "pass_extra_conditions": "paired mean_diff ci_low>0 且 Holm p_adj<0.05 且 left_tail_5pct_diff >= -5 USDT 且 top5_right_tail_retention >= 0.5 且 mfe_mirage=False（随机时点同持有期安慰剂均值 < 0.5*真实改善）且 n_blocks>=10"
+    },
+    "H5": {
+      "baseline_sizing": "既有配置 sizing（risk_first_sizing_enabled=False：名义先按 equity*channel_risk_pct/stop_pct，再按 equity*max_single_trade_risk_pct/(stop_pct*leverage) 封顶）",
+      "candidate_sizing": "risk_amt = equity * 0.006，qty = risk_amt / |entry_price - initial_stop_price|，stop_dist<=0 记 INVALID_STOP_DISTANCE 拒建并保留分母披露",
+      "endpoint_primary": "固定行政随访 32 根 15m（8h）MTM 净价值（同一路径同一入场时点）",
+      "leverage_max_margin_cap": 4.0,
+      "over_leverage_policy": "scale_down（事前冻结：名义超 equity*4 时等比缩量；绝不中途切换策略）",
+      "r_pct": 0.006,
+      "r_pct_source": "configs/entry_chain.dry_run_regime_shadow.json 的既有 direct_risk_pct=0.006（非本轮收益拟合）"
+    },
+    "alpha": 0.05,
+    "family_size": 3,
+    "hypotheses": [
+      "H1",
+      "H4",
+      "H5"
+    ],
+    "multiple_testing_method": "holm-step-down-v1（标准 step-down 单调校正）",
+    "p_value_rule": "簇级 bootstrap（n_boot=10000, seed 预注册固定 20261226）双侧 p = min(1, 2*min(P_boot(mean<=0), P_boot(mean>=0)))；H1/H4/H5 均要求方向为正且 Holm 校正后 p_adj < 0.05"
+  },
+  "cost_pass_rule_text": "cost-sign-rule-v2-20261226 有符号成本余量规则（signed cost-headroom rule）: PASS 当且仅当以下全部同时成立 (PASS iff ALL hold simultaneously): (1) mean>0 且 ci_low>0 且 ci_high>0（95% CI 不跨 0 且下界严格大于 0; ci_low==0 不 PASS）; (2) signed_headroom = mean/cost >= min_headroom（默认 1.0）; (3) n_blocks >= min_blocks（默认 MIN_BLOCKS=10, symbol|utc_day 簇数; 9 簇必 UNDERPOWERED）; (4) 若提供 mde 则 mde <= target_effect（默认 DEFAULT_TARGET_EFFECT_USDT=1.4048）; (5) 若 funding_required=True 则 funding_status ∈ {MEASURED_OK, STRESS_BOUND_OK, NOT_APPLICABLE_PROVEN} （funding UNKNOWN / NOT_RECORDED / None 不放行）。状态优先级 COST_STATUS_PRIORITY（UNDERPOWERED 分块数与 MDE 两段触发，精确判定顺序如下）: 1) INVALID_INPUT（NaN/inf/负 cost/负 n_blocks/负 n_positions 等非法输入） -> 2) UNKNOWN（cost 缺失 COST_INPUT_MISSING / 为 0 COST_DENOMINATOR_ZERO / n_positions<=0 / expectancy 缺失或 NaN） -> 3) UNDERPOWERED（n_blocks<min_blocks, reason=BLOCKS_BELOW_MINIMUM） -> 4) UNKNOWN（块数达标但 CI 缺失, reason=CI_MISSING） -> 5) NEGATIVE_EXPECTANCY（ci_high<=0, reason=NEGATIVE_EXPECTANCY） -> 6) NO_EDGE_OR_COST_BOUND（mean<=0 且 ci_high>0 时 reason=NEGATIVE_EXPECTANCY；或 mean>0 且 signed_headroom<min_headroom 时 reason=COST_HEADROOM_BELOW_ONE；点估计证伪先于 MDE 判定） -> 7) UNDERPOWERED（mde>target_effect, reason=MDE_ABOVE_TARGET） -> 8) NOT_ESTABLISHED（ci_low<0<ci_high reason=CI_CROSSES_ZERO 或 ci_low==0 reason=CI_LOWER_NOT_POSITIVE；或 funding_required 且 funding_status 非预注册允许值 reason=FUNDING_RULE_NOT_SATISFIED） -> 9) UNKNOWN（funding_required 且 funding_status 为 UNKNOWN/NOT_RECORDED/None, reason=FUNDING_MISSING） -> PASS。输出 cost_headroom 与 signed_headroom 均为有符号 mean/cost 全精度浮点；abs_cost_ratio_diagnostic = abs(mean)/cost 仅作诊断，绝不参与 passes 或 readiness/LIVE 判定；所有 UNKNOWN / INVALID_INPUT / 非 PASS 状态 passes=False，passes 严格等于 status==PASS。",
+  "exploratory_and_excluded_items": {
+    "exploratory_only": [
+      "H6 stepSize/minNotional 三臂与成本/R 分层",
+      "H7 新入池成员观察期（<3 次换池或 <15 簇一律 UNDERPOWERED）",
+      "H8 冷却候选（带随机假止损时间戳安慰剂）",
+      "H9 BTC beta 残差化（BETA_PROXY）"
+    ],
+    "prohibited_shortcuts": [
+      "禁止 ENA/VVV 或任何单一标的永久黑名单（除非走独立的正式池规则修订与 OOS 预注册）",
+      "禁止直接收紧线上冷却时间或直接把生产 paper_exit_mode 切到 trend_capture",
+      "禁止修改 v1 预注册文件、weekly_20261226 原始归因/反事实 JSON 或历史账本以美化结果"
+    ]
+  },
+  "h1_cost_gate": {
+    "abs_cost_ratio_usage": "abs_cost_ratio_diagnostic 仅诊断，禁止用于 PASS / readiness / LIVE 判定",
+    "ci_high_gt": 0.0,
+    "ci_low_gt": 0.0,
+    "funding_rule": {
+      "allowed_funding_status_when_funding_required": [
+        "MEASURED_OK",
+        "STRESS_BOUND_OK",
+        "NOT_APPLICABLE_PROVEN"
+      ],
+      "measured_path": "若账本含 funding 实测记录则按实测资金费净额纳入净额与成本复核（funding_status=MEASURED_OK）",
+      "not_applicable_proof": "所有持仓 open_time 与 close_time 落在同一 8h 资金费区间 [00:00,08:00),[08:00,16:00),[16:00,24:00) UTC 内则记 NOT_APPLICABLE_PROVEN 并附时间戳审计",
+      "stress_bound_path": "对每个跨越 8h 资金费时点的持仓，按 |名义价值| * 0.0003（3bps/8h）在最不利方向（永远计为额外成本，正 funding 收益不计）重算压力净额，压力净额下仍满足 mean>0/ci_low>0/signed_headroom>=1 则 funding_status=STRESS_BOUND_OK",
+      "unknown_handling": "funding_required=True 时 funding_status 为 UNKNOWN/NOT_RECORDED/None 或不在白名单 -> 不 PASS"
+    },
+    "mde_formula": "(z_0.975 + z_0.80) * sd(cluster_means) / sqrt(n_eff_kish) = 2.80158521811217 * sd / sqrt(n_eff)",
+    "mde_max": 1.4048,
+    "mean_gt": 0.0,
+    "min_blocks": 10,
+    "primary_cluster_key": "symbol|utc_day（按 entry_time 的 UTC 日期分桶）",
+    "rule_version": "cost-sign-rule-v2-20261226",
+    "signed_headroom_formula": "mean(net_pnl_full) / mean(total_two_sided_cost)",
+    "signed_headroom_min": 1.0
+  },
+  "historical_windows_interpretation_boundaries": {
+    "S1": {
+      "boundary": "历史子段、样本极小（n=6 < 10 簇门槛），仅作分段描述，不作独立确认",
+      "definition": "[12-19 00:00:00, 12-20 23:21:35) BJT（lo=1797609600, hi=1797780095）",
+      "known_facts": "n=6, net=-3.8633 USDT（12-20 重启前第一段）"
+    },
+    "S2": {
+      "boundary": "历史单进程段，但属已观测历史且规则/池已知、非事前锁定，标探索性（EXPLORATORY），不作确认性 OOS",
+      "definition": "[12-20 23:21:35, 12-25 06:02:14) BJT（lo=1797780095, hi=1798149734）",
+      "known_facts": "n=15, net=-79.7084 USDT（最长单一进程段）"
+    },
+    "S3": {
+      "boundary": "n_blocks=4 < 10，统计功效不足 -> UNDERPOWERED，不得包装成证伪也不得记为通过",
+      "definition": "[12-25 06:02:14, 12-26 12:00:22] BJT（lo=1798149734, hi=1798257622）",
+      "known_facts": "n=5（仅 4 个 symbol|utc_day 簇）, net=-9.2316 USDT"
+    },
+    "W_full": {
+      "boundary": "描述性归因基线，跨三个池版本且含装置污染，不得作为确认性 OOS；旧机械判据 abs 给出 PASS(2.0463) 系已修复缺陷",
+      "definition": "2026-12-19 00:00:00 至 2026-12-26 12:00:22 BJT（entry_time，lo=1797609600, hi=1798257622）",
+      "known_facts": "n=26, net=-92.8033 USDT, signed_headroom=-2.0463, n_blocks=22；跨 3 个运行/池版本段（含 12-20 与 12-24 两次 process_start）"
+    }
+  },
+  "issued_before_oos_window_data_read": true,
+  "locked_at": "2026-12-26T06:49:10Z",
+  "locked_at_unix": 1798267750,
+  "oos_data_cutoff_observed_at_issue_unix": 1798257622,
+  "prereg_hash": "82e6d96503391426df2c15ca571d16c101e58f77b734fd2663888ca502644730",
+  "prereg_hash_algorithm": "sha256(canonical_json_without_prereg_hash)",
+  "prereg_version": "ai300-oos-prereg-v2-20261226",
+  "safety_and_runtime_guardrails": {
+    "ab_auto_switch_override_effect": "shadow_recommendation_only",
+    "cost_caliber_hash": "db59af8274e3b10e6e70395bef4196fbd093bc45e5074dc81e017e6e94f2e33c",
+    "cost_caliber_version": "ai300-cost-caliber-v2-20261220",
+    "criterion_hash": "9b3a17eff99c445b9669cd01b24603ba883ee286e2d39d1b3c6c9a97f4fa97c4",
+    "criterion_rule_version": "cost-sign-rule-v2-20261226",
+    "criterion_version": "ai300-criterion-v2-20261226",
+    "data_gate_version": "market-data-shadow-v1",
+    "exchange_mutation_enabled": false,
+    "lifecycle_caliber_version": "exit-reason-v2",
+    "live_permission": false,
+    "main_ledger_exit_mode_guard": "LOCKED_TO_CONFIG",
+    "main_ledger_exit_mode_source": "config.paper_exit_mode",
+    "orders_submitted_must_equal": 0,
+    "paper_only": true,
+    "r19_hard_data_gate_enabled": false,
+    "reason_schema_version": "reason-schema-v2"
+  },
+  "supersedes_note": "并列新增 v2；不修改、不替代 v1 历史文件与 v1 已发布结果，v1 历史结论边界原样保留。",
+  "v1_reference_sha256": {
+    "docs/plans/ai300_oos_prereg_v1.json": "bf166b10a871176bd8d1b98033515aba66e22d962039ad0c151eccc844c61603",
+    "docs/plans/ai300_oos_prereg_v1.md": "4eb43688e175a7fd416f042ea807dcbb3d9cf99c2caedec5af33ac1b82a02761"
+  },
+  "window": {
+    "accrual_days": 14,
+    "end_ts_formula": "end_ts = start_ts + 14 * 86400（entry_time 左闭右开 [start_ts, end_ts)）",
+    "grace_period_hours_after_end": 48,
+    "hard_min_blocks": 10,
+    "readout_ts_formula": "readout_ts = end_ts + 48*3600（最长持仓 max_hold_bars=32 根 15m = 8h，48h 宽限充分闭合；届时仍未闭合者按 end_ts 收盘价 MTM + 10bps 假设平仓成本计入，并单列标记 ADMIN_MTM_FALLBACK）",
+    "restart_identity_rule": "v2_restart_process_start_unix 取分支 20261226 代码在 VPS 重启后第一条 runtime.out process_start 行的时间戳（UTC），写入 run_manifest 并与本预注册 hash 绑定",
+    "start_rule": "start_ts = 首个满足 open_time >= max(locked_at_unix, v2_restart_process_start_unix) 的 15m bar open_time（左闭）",
+    "stop_rule": "固定行政窗口：禁止因显著而提前停读、禁止因不足功效而事后延长窗口；14 天到期 + 48h 宽限后一次性读确认性结果；窗口内只允许 liveness/readiness 非确认性监控（INTERIM_MONITOR_NON_CONFIRMATORY），不得宣布 GO",
+    "underpowered_policy": "读数时若 n_blocks < 10 或 mde > target_effect -> verdict=UNDERPOWERED（既不记 PASS 也不记证伪 FALSIFIED）"
+  }
+}

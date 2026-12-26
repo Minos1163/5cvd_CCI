@@ -1,0 +1,334 @@
+{
+ "audit_version": "stage0-readonly-20261226",
+ "generated_at_utc": "2026-12-26T06:32:07.691459+00:00",
+ "git": {
+  "head": "ce494bc3bea9343df5f476f60074daf9571cb9a9",
+  "branch": "20261226",
+  "status_short": "?? \"configs/entry_chain.dry_run - \\345\\211\\257\\346\\234\\254.json\"\n?? configs/trading_config_fund_flow.json\n?? docs/2026-11-21-deep-research-report.md\n?? docs/2026-11-29-deep-research-report.md\n?? \"docs/2026-12-05-gemini\\345\\273\\272\\350\\256\\256.md\"\n?? \"docs/2026-12-05-gemini\\345\\273\\272\\350\\256\\256.txt\"\n?? \"docs/2026-12-12_AI300_12-05\\347\\252\\227\\345\\217\\243\\347\\233\\210\\344\\272\\217\\345\\275\\222\\345\\233\\240\\344\\270\\216\\345\\244\\226\\351\\203\\250\\345\\273\\272\\350\\256\\256\\347\\273\\274\\345\\220\\210.md\"\n?? docs/AI300_strategy_optimization_recommendations_20261212.md\n?? \"docs/AI300_\\347\\255\\226\\347\\225\\245\\344\\274\\230\\345\\214\\226\\345\\273\\272\\350\\256\\256\\344\\270\\216DeepSeek\\345\\274\\272\\345\\210\\266\\351\\227\\255\\347\\216\\257\\344\\273\\273\\345\\212\\241\\344\\271\\246_20261226.md\"\n?? docs/_facts_brief_20261212.md\n?? docs/analysis/2026-11-21_restart_attribution_and_agent_advice.md\n?? \"docs/analysis/2026-11-29_AI300_11-22\\347\\252\\227\\345\\217\\243\\347\\233\\210\\344\\272\\217\\345\\275\\222\\345\\233\\240\\344\\270\\216\\345\\244\\226\\351\\203\\250\\345\\273\\272\\350\\256\\256\\347\\273\\274\\345\\220\\210.md\"\n?? \"docs/analysis/2026-12-05_AI300_11-29\\347\\252\\227\\345\\217\\243\\347\\233\\210\\344\\272\\217\\345\\275\\222\\345\\233\\240\\344\\270\\216\\345\\244\\226\\351\\203\\250\\345\\273\\272\\350\\256\\256\\347\\273\\274\\345\\220\\210.md\"\n?? \"docs/analysis/2026-12-12_AI300_12-05\\347\\252\\227\\345\\217\\243\\347\\233\\210\\344\\272\\217\\345\\275\\222\\345\\233\\240\\344\\270\\216\\345\\244\\226\\351\\203\\250\\345\\273\\272\\350\\256\\256\\347\\273\\274\\345\\220\\210.md\"\n?? \"docs/analysis/2026-12-26_AI300_12-19\\350\\207\\26312-26\\347\\252\\227\\345\\217\\243\\347\\233\\210\\344\\272\\217\\345\\275\\222\\345\\233\\240\\344\\270\\216\\345\\244\\226\\351\\203\\250\\345\\273\\272\\350\\256\\256\\347\\273\\274\\345\\220\\210.md\"\n?? docs/audit/config-wiring-20261205.json\n?? docs/audit/config-wiring-20261205.md\n?? docs/plans/2026-12-05-liquidity-and-concurrency.md\n?? scripts/analysis/entry_position_probe_20261205.py\n?? scripts/analysis/ledger_audit_20261117.py\n?? scripts/analysis/ledger_audit_20261119.py\n?? scripts/analysis/research_probe_20261129.py\n?? scripts/analysis/restart_attribution_20261121.py\n?? scripts/analysis/restart_attribution_20261122.py\n?? scripts/analysis/restart_attribution_20261205.py\n?? scripts/analysis/restart_attribution_20261212.py\n?? scripts/analysis/restart_counterfactual_20261205.py\n?? scripts/analysis/restart_counterfactual_20261212.py\n?? scripts/analysis/weekly_attribution_20261226.py\n?? scripts/analysis/weekly_counterfactual_20261226.py",
+  "tracked_diff_stat": "",
+  "untracked_files": [
+   "configs/entry_chain.dry_run - \\345\\211\\257\\346\\234\\254.json",
+   "configs/trading_config_fund_flow.json",
+   "docs/2026-11-21-deep-research-report.md",
+   "docs/2026-11-29-deep-research-report.md",
+   "docs/2026-12-05-gemini\\345\\273\\272\\350\\256\\256.md",
+   "docs/2026-12-05-gemini\\345\\273\\272\\350\\256\\256.txt",
+   "docs/2026-12-12_AI300_12-05\\347\\252\\227\\345\\217\\243\\347\\233\\210\\344\\272\\217\\345\\275\\222\\345\\233\\240\\344\\270\\216\\345\\244\\226\\351\\203\\250\\345\\273\\272\\350\\256\\256\\347\\273\\274\\345\\220\\210.md",
+   "docs/AI300_strategy_optimization_recommendations_20261212.md",
+   "docs/AI300_\\347\\255\\226\\347\\225\\245\\344\\274\\230\\345\\214\\226\\345\\273\\272\\350\\256\\256\\344\\270\\216DeepSeek\\345\\274\\272\\345\\210\\266\\351\\227\\255\\347\\216\\257\\344\\273\\273\\345\\212\\241\\344\\271\\246_20261226.md",
+   "docs/_facts_brief_20261212.md",
+   "docs/analysis/2026-11-21_restart_attribution_and_agent_advice.md",
+   "docs/analysis/2026-11-29_AI300_11-22\\347\\252\\227\\345\\217\\243\\347\\233\\210\\344\\272\\217\\345\\275\\222\\345\\233\\240\\344\\270\\216\\345\\244\\226\\351\\203\\250\\345\\273\\272\\350\\256\\256\\347\\273\\274\\345\\220\\210.md",
+   "docs/analysis/2026-12-05_AI300_11-29\\347\\252\\227\\345\\217\\243\\347\\233\\210\\344\\272\\217\\345\\275\\222\\345\\233\\240\\344\\270\\216\\345\\244\\226\\351\\203\\250\\345\\273\\272\\350\\256\\256\\347\\273\\274\\345\\220\\210.md",
+   "docs/analysis/2026-12-12_AI300_12-05\\347\\252\\227\\345\\217\\243\\347\\233\\210\\344\\272\\217\\345\\275\\222\\345\\233\\240\\344\\270\\216\\345\\244\\226\\351\\203\\250\\345\\273\\272\\350\\256\\256\\347\\273\\274\\345\\220\\210.md",
+   "docs/analysis/2026-12-26_AI300_12-19\\350\\207\\26312-26\\347\\252\\227\\345\\217\\243\\347\\233\\210\\344\\272\\217\\345\\275\\222\\345\\233\\240\\344\\270\\216\\345\\244\\226\\351\\203\\250\\345\\273\\272\\350\\256\\256\\347\\273\\274\\345\\220\\210.md",
+   "docs/audit/config-wiring-20261205.json",
+   "docs/audit/config-wiring-20261205.md",
+   "docs/plans/2026-12-05-liquidity-and-concurrency.md",
+   "scripts/analysis/entry_position_probe_20261205.py",
+   "scripts/analysis/ledger_audit_20261117.py",
+   "scripts/analysis/ledger_audit_20261119.py",
+   "scripts/analysis/research_probe_20261129.py",
+   "scripts/analysis/restart_attribution_20261121.py",
+   "scripts/analysis/restart_attribution_20261122.py",
+   "scripts/analysis/restart_attribution_20261205.py",
+   "scripts/analysis/restart_attribution_20261212.py",
+   "scripts/analysis/restart_counterfactual_20261205.py",
+   "scripts/analysis/restart_counterfactual_20261212.py",
+   "scripts/analysis/weekly_attribution_20261226.py",
+   "scripts/analysis/weekly_counterfactual_20261226.py"
+  ]
+ },
+ "python": "3.13.14 (main, Jun 11 2026, 04:04:46) [MSC v.1944 64 bit (AMD64)]",
+ "versions": {
+  "cost_caliber": "ai300-cost-caliber-v2-20261220",
+  "cost_caliber_hash": "db59af8274e3b10e6e70395bef4196fbd093bc45e5074dc81e017e6e94f2e33c",
+  "cost_caliber_spec": {
+   "caliber_version": "ai300-cost-caliber-v2-20261220",
+   "cost_model_version": "const_5bps_plus_5bps_no_funding_v1",
+   "legacy_fields": [
+    "entry_cost",
+    "fee",
+    "slippage"
+   ],
+   "v2_fields": [
+    "fee_open",
+    "fee_close",
+    "slippage_open",
+    "slippage_close",
+    "fee_rate_open",
+    "fee_rate_close",
+    "funding_state",
+    "impact_state",
+    "maker_taker_state",
+    "gross_pnl",
+    "total_cost",
+    "net_pnl_full"
+   ],
+   "components": [
+    "entry_cost",
+    "fee",
+    "slippage"
+   ],
+   "allocation_method": "per_position_two_sided_leg_sum",
+   "open_leg_split": "equal_split_open_leg",
+   "fee_bps_assumed": 5.0,
+   "slippage_bps_assumed": 5.0,
+   "fee_schedule_version": "constant_5bps_assumed_v1",
+   "funding": "UNKNOWN_not_recorded_in_ledger",
+   "funding_rate_version": "NOT_RECORDED_V1",
+   "impact": "MODELLED_NOT_OBSERVED",
+   "maker_taker": "UNKNOWN_constant_assumption",
+   "borrow_financing": "NOT_APPLICABLE",
+   "borrow_financing_reason": "USDT 永续合约不涉及借币/融资利息，仅资金费；资金费本身未记录"
+  },
+  "criterion_version": "ai300-criterion-v1-20261220",
+  "criterion_hash": "5673d804466b7031ce3c33eb6916e066a71551ab8fec20f3af8a17453fa1af11",
+  "pnl_schema_version": 2,
+  "fee_bps": 5.0,
+  "slippage_bps": 5.0
+ },
+ "source_files": {
+  "scripts/run_live_dry_run.py": {
+   "sha256": "f890544cf7d3b4facda1be7e3daecb6ada09e53239c16ff658992025ae8775c7",
+   "size": 214303
+  },
+  "src/observability/paper_trading.py": {
+   "sha256": "4d333d09b14d4fd437d158e1d13313f115ee8bc1adafcafeae2fce981eabbff6",
+   "size": 50457
+  },
+  "scripts/analysis/cost_headroom.py": {
+   "sha256": "36e1025d1161384489b290ba13dc45e5de1e755c93e6061a1e148231ddfd7631",
+   "size": 12914
+  },
+  "scripts/analysis/stat_tools.py": {
+   "sha256": "0062498aea8000c6b0aa05b582eee353e0e95cc1b3d7e82cf1a36ec292fbad92",
+   "size": 27895
+  },
+  "scripts/vps_dry_run_healthcheck.py": {
+   "sha256": "0d2a1b1469b8c70c0a5ba1aca778c5b18f8ec0179da301782be2333c96d5da06",
+   "size": 7979
+  },
+  "src/observability/cost_caliber.py": {
+   "sha256": "ac1e73eaf6572db2ca73f59f74d286b7e631e2dd30fc053aa35d2244d9adf405",
+   "size": 3656
+  },
+  "src/observability/criterion_registry.py": {
+   "sha256": "fe9ada25b8e39e8caf094535313f7ee822bb445d76bd1306769fe99bb5e459a8",
+   "size": 5104
+  },
+  "src/signals/entry_chain.py": {
+   "sha256": "86383d4a0daf812fb39713b454c1699320d1e97a747050d455a4344a762e2c63",
+   "size": 36234
+  },
+  "scripts/analysis/weekly_attribution_20261226.py": {
+   "sha256": "a3ecfc950e9780d70b76fe23c3156540859ec7e2b165d9cd8c257158918deb06",
+   "size": 210095
+  },
+  "scripts/analysis/weekly_counterfactual_20261226.py": {
+   "sha256": "2a853c40d3ea262cf1c7fe53487df9a5e76c68d9fec8c13f3bfe0f606f1b4f25",
+   "size": 36547
+  },
+  "scripts/analysis/opt20261220/cost_caliber_audit.py": {
+   "sha256": "d746197ae73a28aae9fc8c0ae0f5e8ac162a043f1cef4143e93fad005baf2c66",
+   "size": 16654
+  },
+  "configs/entry_chain.dry_run_regime_shadow.json": {
+   "sha256": "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea",
+   "size": 8619
+  },
+  "requirements.txt": {
+   "sha256": "ab34e17bffa8ee6e982f097b1ab139733e249f4fd1b7c6ca65d1aeb10e99482d",
+   "size": 144
+  },
+  "docs/plans/ai300_oos_prereg_v1.json": {
+   "sha256": "bf166b10a871176bd8d1b98033515aba66e22d962039ad0c151eccc844c61603",
+   "size": 7071
+  },
+  "docs/plans/ai300_oos_prereg_v1.md": {
+   "sha256": "4eb43688e175a7fd416f042ea807dcbb3d9cf99c2caedec5af33ac1b82a02761",
+   "size": 6649
+  },
+  "reports/analysis/weekly_20261226/attribution_20261219_20261226.json": {
+   "sha256": "5c705c927f2ab9b31d10fe26d7c97e2303f690dd211f061840599f6dccf8323d",
+   "size": 1150254
+  },
+  "reports/analysis/weekly_20261226/counterfactual_20261219_20261226.json": {
+   "sha256": "4e9cb3fda22cf7a33e007072baf1c0295d0783b8d17695746f46ca50ec59d57a",
+   "size": 280336
+  }
+ },
+ "w_full_manifests": [
+  {
+   "path": "logs/2026-12\\2026-12-05\\run_manifest-20261205T124538Z-2b1ca1ad.json",
+   "run_id": "20261205T124538Z-2b1ca1ad",
+   "config_sha256": null,
+   "n_symbols": 24,
+   "symbols": [
+    "ETHUSDT",
+    "BNBUSDT",
+    "XRPUSDT",
+    "SOLUSDT",
+    "TRXUSDT",
+    "HYPEUSDT",
+    "ZECUSDT",
+    "DOGEUSDT",
+    "LINKUSDT",
+    "XMRUSDT",
+    "ADAUSDT",
+    "XLMUSDT",
+    "NEARUSDT",
+    "BTWUSDT",
+    "BCHUSDT",
+    "XAUTUSDT",
+    "LTCUSDT",
+    "AVAXUSDT",
+    "SUIUSDT",
+    "UNIUSDT",
+    "HBARUSDT",
+    "PAXGUSDT",
+    "TAOUSDT",
+    "QNTUSDT"
+   ],
+   "working_tree_dirty": true,
+   "sha256": "86070a5222c2b2560f6ee691059c808a82d8c93868516d75f67d359ba44709d3"
+  },
+  {
+   "path": "logs/2026-12\\2026-12-10\\run_manifest-20261210T220031Z-2b1ca1ad.json",
+   "run_id": "20261210T220031Z-2b1ca1ad",
+   "config_sha256": null,
+   "n_symbols": 17,
+   "symbols": [
+    "BNBUSDT",
+    "XRPUSDT",
+    "SOLUSDT",
+    "HYPEUSDT",
+    "ZECUSDT",
+    "DOGEUSDT",
+    "LINKUSDT",
+    "ADAUSDT",
+    "NEARUSDT",
+    "XAUTUSDT",
+    "AVAXUSDT",
+    "SUIUSDT",
+    "UNIUSDT",
+    "BTWUSDT",
+    "TAOUSDT",
+    "PAXGUSDT",
+    "AAVEUSDT"
+   ],
+   "working_tree_dirty": true,
+   "sha256": "2afbeae3c87201f3772442f45ce3e93f1c175e7488feced68fd90456a44210ad"
+  },
+  {
+   "path": "logs/2026-12\\2026-12-12\\run_manifest-20261212T110322Z-b637ffb2.json",
+   "run_id": "20261212T110322Z-b637ffb2",
+   "config_sha256": null,
+   "n_symbols": 20,
+   "symbols": [
+    "BNBUSDT",
+    "XRPUSDT",
+    "SOLUSDT",
+    "HYPEUSDT",
+    "ZECUSDT",
+    "DOGEUSDT",
+    "XMRUSDT",
+    "LINKUSDT",
+    "ADAUSDT",
+    "XLMUSDT",
+    "BCHUSDT",
+    "NEARUSDT",
+    "BTWUSDT",
+    "LTCUSDT",
+    "AVAXUSDT",
+    "SUIUSDT",
+    "UNIUSDT",
+    "TAOUSDT",
+    "PAXGUSDT",
+    "AAVEUSDT"
+   ],
+   "working_tree_dirty": true,
+   "sha256": "96b0553d3c4e63764eb134338134e08fb5d1d07082273071dcb811abb7eb8c9e"
+  },
+  {
+   "path": "logs/2026-12\\2026-12-20\\run_manifest-20261220T152135Z-b637ffb2.json",
+   "run_id": "20261220T152135Z-b637ffb2",
+   "config_sha256": null,
+   "n_symbols": 17,
+   "symbols": [
+    "BNBUSDT",
+    "XRPUSDT",
+    "SOLUSDT",
+    "HYPEUSDT",
+    "ZECUSDT",
+    "DOGEUSDT",
+    "LINKUSDT",
+    "ADAUSDT",
+    "BCHUSDT",
+    "LTCUSDT",
+    "NEARUSDT",
+    "UNIUSDT",
+    "AVAXUSDT",
+    "SUIUSDT",
+    "TAOUSDT",
+    "ENAUSDT",
+    "VVVUSDT"
+   ],
+   "working_tree_dirty": true,
+   "sha256": "aff1aa5516b8bd35a1c171031f9d9879d5c8aa2ed57c941a253c43a6fd8b54cd"
+  },
+  {
+   "path": "logs/2026-12\\2026-12-24\\run_manifest-20261224T220214Z-b637ffb2.json",
+   "run_id": "20261224T220214Z-b637ffb2",
+   "config_sha256": null,
+   "n_symbols": 20,
+   "symbols": [
+    "BNBUSDT",
+    "XRPUSDT",
+    "SOLUSDT",
+    "HYPEUSDT",
+    "ZECUSDT",
+    "DOGEUSDT",
+    "XMRUSDT",
+    "LINKUSDT",
+    "ADAUSDT",
+    "XLMUSDT",
+    "BCHUSDT",
+    "LTCUSDT",
+    "NEARUSDT",
+    "UNIUSDT",
+    "AVAXUSDT",
+    "SUIUSDT",
+    "TAOUSDT",
+    "ENAUSDT",
+    "VVVUSDT",
+    "PAXGUSDT"
+   ],
+   "working_tree_dirty": true,
+   "sha256": "ce4d90736c1a919d546901f36dd3ee62f53bccf1d5f0c37413ccd2f5fbcef434"
+  }
+ ],
+ "three_manifests_resolved_config_identical": false,
+ "ab_state_local_search": {
+  "found_files": [],
+  "ab_state_readback_status": "UNKNOWN",
+  "reason_code": "VPS_STATE_NOT_MOUNTED_LOCALLY_AND_NO_SSH_CHANNEL_IN_ENV",
+  "note": "本机 logs/** 下无 ab_switch_state.json / ab_report_state.json；未连接 VPS，不得推断 VPS 上 override 状态。需用户在 VPS 执行只读核查命令。"
+ },
+ "vps_dirty_tree_status": "UNKNOWN",
+ "vps_cron_or_systemd": {
+  "local_unit": "deploy/systemd/ai300-dry-run.service",
+  "local_unit_exec": "/root/anaconda3/bin/python scripts/run_live_dry_run.py --config configs/entry_chain.dry_run_regime_shadow.json --market-data-source public-binance --log-root /root/AIBOT/logs --align-to-kline-close --post-close-delay-seconds 10",
+  "vps_actual_cmdline_status": "UNKNOWN_NOT_INSPECTED_ON_VPS"
+ },
+ "baseline_json_hashes": {
+  "A-JSON": "5c705c927f2ab9b31d10fe26d7c97e2303f690dd211f061840599f6dccf8323d",
+  "C-JSON": "4e9cb3fda22cf7a33e007072baf1c0295d0783b8d17695746f46ca50ec59d57a",
+  "appendix_b_match": true
+ },
+ "safety": {
+  "orders_submitted": 0,
+  "exchange_mutation_enabled": false,
+  "live_permission": false
+ }
+}

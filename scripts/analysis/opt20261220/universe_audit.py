@@ -13,16 +13,23 @@ if _ROOT not in sys.path:
     sys.path.insert(0, _ROOT)
 
 try:
-    from .common import LOG_DIRS, RESTART_TS, canonical_json, sha256_bytes
+    from .common import LOG_DIRS, RESTART_TS, WINDOW_12_12_END_TS, canonical_json, sha256_bytes
 except ImportError:
-    from common import LOG_DIRS, RESTART_TS, canonical_json, sha256_bytes  # type: ignore[no-redef]
+    from common import LOG_DIRS, RESTART_TS, WINDOW_12_12_END_TS, canonical_json, sha256_bytes  # type: ignore[no-redef]
 
 
 def members_hash(symbols: Sequence[str]) -> str:
     return sha256_bytes(canonical_json(sorted(str(s) for s in symbols)).encode("utf-8"))
 
 
-def load_window_manifests(log_dirs: Sequence[str] | None = None) -> list[dict[str, Any]]:
+def load_window_manifests(
+    log_dirs: Sequence[str] | None = None,
+    *,
+    window_end_ts: int = WINDOW_12_12_END_TS,
+) -> list[dict[str, Any]]:
+    import datetime as _dt
+
+    end_iso = _dt.datetime.fromtimestamp(int(window_end_ts), tz=_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     dirs = list(log_dirs or LOG_DIRS)
     manifests: list[dict[str, Any]] = []
     for d in dirs:
@@ -30,6 +37,9 @@ def load_window_manifests(log_dirs: Sequence[str] | None = None) -> list[dict[st
             try:
                 payload = json.load(open(path, encoding="utf-8"))
             except (OSError, ValueError):
+                continue
+            # 窗口封口：started_at_utc 在上界之后的 manifest 属于后续窗口，不计入本窗口池版本审计
+            if str(payload.get("started_at_utc") or "") >= end_iso:
                 continue
             payload["_path"] = os.path.relpath(path, _ROOT).replace("\\", "/")
             manifests.append(payload)

@@ -1,0 +1,4306 @@
+{
+  "windows_block": {
+    "windows": {
+      "W_full": {
+        "n_positions": 26,
+        "n_fill": 26,
+        "n_distinct_entry_utc_days": 8,
+        "entry_utc_days": [
+          "2026-12-18",
+          "2026-12-19",
+          "2026-12-20",
+          "2026-12-21",
+          "2026-12-22",
+          "2026-12-23",
+          "2026-12-24",
+          "2026-12-25"
+        ],
+        "n_clusters_symbol_utc_day": 22,
+        "n_eff_kish": 19.88235294117647,
+        "mde_usdt_per_trade": 4.851471502633272,
+        "mde_target_effect_usdt": 1.4048,
+        "net_sum": -92.80330726045501,
+        "gross_before_cost_sum": -47.4526013385005,
+        "cost_sum": 45.350705921954514,
+        "mean_cost_per_trade": 1.7442579200751736,
+        "mean_net_per_trade": -3.569357971555962,
+        "median_net_per_trade": -2.0826056484612634,
+        "wins": 5,
+        "non_wins": 21,
+        "win_rate": 0.19230769230769232,
+        "pf": 0.33555563063428595,
+        "sum_positive_nets": 46.86723784333761,
+        "sum_negative_nets": -139.67054510379262,
+        "top1_winner_share_of_positive_profit": 0.5518631571920066,
+        "top5_winners_net_sum": 46.86723784333761,
+        "ci95_cluster_bootstrap": [
+          -6.669691550042828,
+          -0.6590659206267668
+        ],
+        "bootstrap_spec": {
+          "method": "block_bootstrap (cluster block mean)",
+          "n_boot": 4000,
+          "seed": 42,
+          "block_key": "symbol|entry_utc_day"
+        },
+        "signed_headroom": -2.0463475788042462,
+        "abs_cost_ratio_diagnostic_forbidden_for_pass": 2.0463475788042462,
+        "criterion_v2": {
+          "status": "NEGATIVE_EXPECTANCY",
+          "reason_code": "NEGATIVE_EXPECTANCY",
+          "status_reason": "期望 95% 区间上界 ci_high=-0.6590659206267668 <= 0：期望显著为负（signed_headroom=-2.046348）",
+          "cost_headroom": -2.0463475788042462,
+          "signed_headroom": -2.0463475788042462,
+          "abs_cost_ratio_diagnostic": 2.0463475788042462,
+          "passes": false,
+          "criterion_rule_version": "cost-sign-rule-v2-20261226"
+        },
+        "criterion_v1_old_mechanical_replay": {
+          "status": "PASS",
+          "abs_headroom": 2.0463475788042462,
+          "note": "旧 abs(mean)/cost 规则仅对照复现，绝不用于 PASS"
+        },
+        "cost_over_r_empirical_median": 0.1749615141847582,
+        "cost_over_r_theory_0p002_over_stop_median": 0.17606205825898846,
+        "fragility_leave_out_diagnostics": {
+          "diagnostic_only_not_primary_endpoint": true,
+          "drop_max_profit_day": {
+            "dropped_day": "2026-12-20",
+            "dropped_day_net": 7.925021997065822,
+            "dropped_n": 4,
+            "remaining": {
+              "n_remaining": 22,
+              "net_sum": -100.72832925752083,
+              "mean_net": -4.578560420796401
+            }
+          },
+          "drop_max_profit_trade": {
+            "dropped_position_id": "BTWUSDT:1797699600:SHORT",
+            "dropped_net": 25.86430184509299,
+            "remaining": {
+              "n_remaining": 25,
+              "net_sum": -118.667609105548,
+              "mean_net": -4.7467043642219195
+            }
+          },
+          "drop_max_loss_day": {
+            "dropped_day": "2026-12-23",
+            "dropped_day_net": -39.5329394688935,
+            "dropped_n": 4,
+            "remaining": {
+              "n_remaining": 22,
+              "net_sum": -53.27036779156151,
+              "mean_net": -2.421380354161887
+            }
+          },
+          "drop_max_loss_trade": {
+            "dropped_position_id": "ENAUSDT:1798084800:SHORT",
+            "dropped_net": -21.619352583320527,
+            "remaining": {
+              "n_remaining": 25,
+              "net_sum": -71.18395467713448,
+              "mean_net": -2.847358187085379
+            }
+          }
+        },
+        "definition": {
+          "lo": 1797609600,
+          "hi": 1798257622,
+          "incl_hi": true,
+          "a_json_definition_text": "[2026-12-19 00:00:00, 2026-12-26 12:00:22] BJT (entry_time)"
+        }
+      },
+      "S1": {
+        "n_positions": 6,
+        "n_fill": 6,
+        "n_distinct_entry_utc_days": 3,
+        "entry_utc_days": [
+          "2026-12-18",
+          "2026-12-19",
+          "2026-12-20"
+        ],
+        "n_clusters_symbol_utc_day": 5,
+        "n_eff_kish": 4.5,
+        "mde_usdt_per_trade": 5.171884270726805,
+        "mde_target_effect_usdt": 1.4048,
+        "net_sum": -3.8632822374883853,
+        "gross_before_cost_sum": 5.763999096733294,
+        "cost_sum": 9.62728133422168,
+        "mean_cost_per_trade": 1.6045468890369465,
+        "mean_net_per_trade": -0.6438803729147309,
+        "median_net_per_trade": -1.351913369950073,
+        "wins": 1,
+        "non_wins": 5,
+        "win_rate": 0.16666666666666666,
+        "pf": 0.8700438546652016,
+        "sum_positive_nets": 25.86430184509299,
+        "sum_negative_nets": -29.727584082581373,
+        "top1_winner_share_of_positive_profit": 1.0,
+        "top5_winners_net_sum": 25.86430184509299,
+        "ci95_cluster_bootstrap": [
+          -4.514799114370099,
+          2.033472143792252
+        ],
+        "bootstrap_spec": {
+          "method": "block_bootstrap (cluster block mean)",
+          "n_boot": 4000,
+          "seed": 42,
+          "block_key": "symbol|entry_utc_day"
+        },
+        "signed_headroom": -0.4012848594915102,
+        "abs_cost_ratio_diagnostic_forbidden_for_pass": 0.4012848594915102,
+        "criterion_v2": {
+          "status": "UNDERPOWERED",
+          "reason_code": "BLOCKS_BELOW_MINIMUM",
+          "status_reason": "块数 n_blocks=5 < min_blocks=10：独立簇不足",
+          "cost_headroom": -0.4012848594915102,
+          "signed_headroom": -0.4012848594915102,
+          "abs_cost_ratio_diagnostic": 0.4012848594915102,
+          "passes": false,
+          "criterion_rule_version": "cost-sign-rule-v2-20261226"
+        },
+        "criterion_v1_old_mechanical_replay": {
+          "status": "NOT_ESTABLISHED_OR_NO_EDGE",
+          "abs_headroom": 0.4012848594915102,
+          "note": "旧 abs(mean)/cost 规则仅对照复现，绝不用于 PASS"
+        },
+        "cost_over_r_empirical_median": 0.1798308704186512,
+        "cost_over_r_theory_0p002_over_stop_median": 0.17972559261634255,
+        "fragility_leave_out_diagnostics": {
+          "diagnostic_only_not_primary_endpoint": true,
+          "drop_max_profit_day": {
+            "dropped_day": "2026-12-19",
+            "dropped_day_net": 6.263699991612717,
+            "dropped_n": 3,
+            "remaining": {
+              "n_remaining": 3,
+              "net_sum": -10.126982229101102,
+              "mean_net": -3.3756607430337007
+            }
+          },
+          "drop_max_profit_trade": {
+            "dropped_position_id": "BTWUSDT:1797699600:SHORT",
+            "dropped_net": 25.86430184509299,
+            "remaining": {
+              "n_remaining": 5,
+              "net_sum": -29.727584082581373,
+              "mean_net": -5.945516816516275
+            }
+          },
+          "drop_max_loss_day": {
+            "dropped_day": "2026-12-20",
+            "dropped_day_net": -7.667516621648581,
+            "dropped_n": 2,
+            "remaining": {
+              "n_remaining": 4,
+              "net_sum": 3.8042343841601953,
+              "mean_net": 0.9510585960400488
+            }
+          },
+          "drop_max_loss_trade": {
+            "dropped_position_id": "BTWUSDT:1797665400:SHORT",
+            "dropped_net": -19.54043388168027,
+            "remaining": {
+              "n_remaining": 5,
+              "net_sum": 15.677151644191882,
+              "mean_net": 3.1354303288383765
+            }
+          }
+        },
+        "definition": {
+          "lo": 1797609600,
+          "hi": 1797780095,
+          "incl_hi": false,
+          "a_json_definition_text": "[12-19 00:00:00, 12-20 23:21:35) BJT (entry_time)"
+        }
+      },
+      "S2": {
+        "n_positions": 15,
+        "n_fill": 15,
+        "n_distinct_entry_utc_days": 5,
+        "entry_utc_days": [
+          "2026-12-20",
+          "2026-12-21",
+          "2026-12-22",
+          "2026-12-23",
+          "2026-12-24"
+        ],
+        "n_clusters_symbol_utc_day": 13,
+        "n_eff_kish": 11.842105263157896,
+        "mde_usdt_per_trade": 7.818835765744038,
+        "mde_target_effect_usdt": 1.4048,
+        "net_sum": -79.70841447245199,
+        "gross_before_cost_sum": -50.66347799216223,
+        "cost_sum": 29.044936480289763,
+        "mean_cost_per_trade": 1.9363290986859842,
+        "mean_net_per_trade": -5.313894298163466,
+        "median_net_per_trade": -2.3886458889733917,
+        "wins": 3,
+        "non_wins": 12,
+        "win_rate": 0.2,
+        "pf": 0.20826796409689333,
+        "sum_positive_nets": 20.967585560224247,
+        "sum_negative_nets": -100.67600003267624,
+        "top1_winner_share_of_positive_profit": 0.7139558019300034,
+        "top5_winners_net_sum": 20.967585560224247,
+        "ci95_cluster_bootstrap": [
+          -9.840381440069805,
+          -0.3970991853978471
+        ],
+        "bootstrap_spec": {
+          "method": "block_bootstrap (cluster block mean)",
+          "n_boot": 4000,
+          "seed": 42,
+          "block_key": "symbol|entry_utc_day"
+        },
+        "signed_headroom": -2.744313609587098,
+        "abs_cost_ratio_diagnostic_forbidden_for_pass": 2.744313609587098,
+        "criterion_v2": {
+          "status": "NEGATIVE_EXPECTANCY",
+          "reason_code": "NEGATIVE_EXPECTANCY",
+          "status_reason": "期望 95% 区间上界 ci_high=-0.3970991853978471 <= 0：期望显著为负（signed_headroom=-2.744314）",
+          "cost_headroom": -2.744313609587098,
+          "signed_headroom": -2.744313609587098,
+          "abs_cost_ratio_diagnostic": 2.744313609587098,
+          "passes": false,
+          "criterion_rule_version": "cost-sign-rule-v2-20261226"
+        },
+        "criterion_v1_old_mechanical_replay": {
+          "status": "PASS",
+          "abs_headroom": 2.744313609587098,
+          "note": "旧 abs(mean)/cost 规则仅对照复现，绝不用于 PASS"
+        },
+        "cost_over_r_empirical_median": 0.15620051093174517,
+        "cost_over_r_theory_0p002_over_stop_median": 0.1567275291905023,
+        "fragility_leave_out_diagnostics": {
+          "diagnostic_only_not_primary_endpoint": true,
+          "drop_max_profit_day": {
+            "dropped_day": "2026-12-20",
+            "dropped_day_net": 15.592538618714403,
+            "dropped_n": 2,
+            "remaining": {
+              "n_remaining": 13,
+              "net_sum": -95.30095309116639,
+              "mean_net": -7.330842545474338
+            }
+          },
+          "drop_max_profit_trade": {
+            "dropped_position_id": "ENAUSDT:1797802200:SHORT",
+            "dropped_net": 14.969929363185862,
+            "remaining": {
+              "n_remaining": 14,
+              "net_sum": -94.67834383563785,
+              "mean_net": -6.762738845402703
+            }
+          },
+          "drop_max_loss_day": {
+            "dropped_day": "2026-12-23",
+            "dropped_day_net": -39.5329394688935,
+            "dropped_n": 4,
+            "remaining": {
+              "n_remaining": 11,
+              "net_sum": -40.17547500355849,
+              "mean_net": -3.652315909414408
+            }
+          },
+          "drop_max_loss_trade": {
+            "dropped_position_id": "ENAUSDT:1798084800:SHORT",
+            "dropped_net": -21.619352583320527,
+            "remaining": {
+              "n_remaining": 14,
+              "net_sum": -58.089061889131465,
+              "mean_net": -4.149218706366534
+            }
+          }
+        },
+        "definition": {
+          "lo": 1797780095,
+          "hi": 1798149734,
+          "incl_hi": false,
+          "a_json_definition_text": "[12-20 23:21:35, 12-25 06:02:14) BJT (entry_time)"
+        }
+      },
+      "S3": {
+        "n_positions": 5,
+        "n_fill": 5,
+        "n_distinct_entry_utc_days": 1,
+        "entry_utc_days": [
+          "2026-12-25"
+        ],
+        "n_clusters_symbol_utc_day": 4,
+        "n_eff_kish": 3.5714285714285716,
+        "mde_usdt_per_trade": 4.414791104592656,
+        "mde_target_effect_usdt": 1.4048,
+        "net_sum": -9.231610550514635,
+        "gross_before_cost_sum": -2.5531224430715636,
+        "cost_sum": 6.678488107443071,
+        "mean_cost_per_trade": 1.3356976214886143,
+        "mean_net_per_trade": -1.846322110102927,
+        "median_net_per_trade": -0.17390062431941322,
+        "wins": 1,
+        "non_wins": 4,
+        "win_rate": 0.2,
+        "pf": 0.0038146743106083425,
+        "sum_positive_nets": 0.03535043802037419,
+        "sum_negative_nets": -9.26696098853501,
+        "top1_winner_share_of_positive_profit": 1.0,
+        "top5_winners_net_sum": 0.03535043802037419,
+        "ci95_cluster_bootstrap": [
+          -4.709851926946654,
+          -0.012250927239816491
+        ],
+        "bootstrap_spec": {
+          "method": "block_bootstrap (cluster block mean)",
+          "n_boot": 4000,
+          "seed": 42,
+          "block_key": "symbol|entry_utc_day"
+        },
+        "signed_headroom": -1.3822904828154368,
+        "abs_cost_ratio_diagnostic_forbidden_for_pass": 1.3822904828154368,
+        "criterion_v2": {
+          "status": "UNDERPOWERED",
+          "reason_code": "BLOCKS_BELOW_MINIMUM",
+          "status_reason": "块数 n_blocks=4 < min_blocks=10：独立簇不足",
+          "cost_headroom": -1.3822904828154368,
+          "signed_headroom": -1.3822904828154368,
+          "abs_cost_ratio_diagnostic": 1.3822904828154368,
+          "passes": false,
+          "criterion_rule_version": "cost-sign-rule-v2-20261226"
+        },
+        "criterion_v1_old_mechanical_replay": {
+          "status": "PASS",
+          "abs_headroom": 1.3822904828154368,
+          "note": "旧 abs(mean)/cost 规则仅对照复现，绝不用于 PASS"
+        },
+        "cost_over_r_empirical_median": 0.2645578608888719,
+        "cost_over_r_theory_0p002_over_stop_median": 0.26490066225165565,
+        "fragility_leave_out_diagnostics": {
+          "diagnostic_only_not_primary_endpoint": true,
+          "drop_max_profit_day": {
+            "dropped_day": "2026-12-25",
+            "dropped_day_net": -9.231610550514635,
+            "dropped_n": 5,
+            "remaining": {
+              "n_remaining": 0,
+              "net_sum": 0,
+              "mean_net": null
+            }
+          },
+          "drop_max_profit_trade": {
+            "dropped_position_id": "HYPEUSDT:1798208100:SHORT",
+            "dropped_net": 0.03535043802037419,
+            "remaining": {
+              "n_remaining": 4,
+              "net_sum": -9.26696098853501,
+              "mean_net": -2.3167402471337524
+            }
+          },
+          "drop_max_loss_day": {
+            "dropped_day": "2026-12-25",
+            "dropped_day_net": -9.231610550514635,
+            "dropped_n": 5,
+            "remaining": {
+              "n_remaining": 0,
+              "net_sum": 0,
+              "mean_net": null
+            }
+          },
+          "drop_max_loss_trade": {
+            "dropped_position_id": "VVVUSDT:1798207200:SHORT",
+            "dropped_net": -6.29158604860233,
+            "remaining": {
+              "n_remaining": 4,
+              "net_sum": -2.9400245019123057,
+              "mean_net": -0.7350061254780764
+            }
+          }
+        },
+        "definition": {
+          "lo": 1798149734,
+          "hi": 1798257622,
+          "incl_hi": true,
+          "a_json_definition_text": "[12-25 06:02:14, 12-26 12:00:22] BJT (entry_time)"
+        }
+      },
+      "S2_posthoc_excl_ENA_VVV": {
+        "status_label": "POSTHOC_SLICE_NOT_PRIMARY_NOT_FOR_BLACKLIST",
+        "n_positions": 8,
+        "n_fill": 8,
+        "n_distinct_entry_utc_days": 4,
+        "entry_utc_days": [
+          "2026-12-20",
+          "2026-12-22",
+          "2026-12-23",
+          "2026-12-24"
+        ],
+        "n_clusters_symbol_utc_day": 8,
+        "n_eff_kish": 8.0,
+        "mde_usdt_per_trade": 5.581004404840154,
+        "mde_target_effect_usdt": 1.4048,
+        "net_sum": -24.643503781365663,
+        "gross_before_cost_sum": -11.568583797568095,
+        "cost_sum": 13.074919983797567,
+        "mean_cost_per_trade": 1.634364997974696,
+        "mean_net_per_trade": -3.080437972670708,
+        "median_net_per_trade": -1.6623886145595845,
+        "wins": 2,
+        "non_wins": 6,
+        "win_rate": 0.25,
+        "pf": 0.19573854910406607,
+        "sum_positive_nets": 5.997656197038385,
+        "sum_negative_nets": -30.641159978404048,
+        "top1_winner_share_of_positive_profit": 0.8961912395318722,
+        "top5_winners_net_sum": 5.997656197038385,
+        "ci95_cluster_bootstrap": [
+          -6.731872968876466,
+          0.43531239534229715
+        ],
+        "bootstrap_spec": {
+          "method": "block_bootstrap (cluster block mean)",
+          "n_boot": 4000,
+          "seed": 42,
+          "block_key": "symbol|entry_utc_day"
+        },
+        "signed_headroom": -1.8847919384519276,
+        "abs_cost_ratio_diagnostic_forbidden_for_pass": 1.8847919384519276,
+        "criterion_v2": {
+          "status": "UNDERPOWERED",
+          "reason_code": "BLOCKS_BELOW_MINIMUM",
+          "status_reason": "块数 n_blocks=8 < min_blocks=10：独立簇不足",
+          "cost_headroom": -1.8847919384519276,
+          "signed_headroom": -1.8847919384519276,
+          "abs_cost_ratio_diagnostic": 1.8847919384519276,
+          "passes": false,
+          "criterion_rule_version": "cost-sign-rule-v2-20261226"
+        },
+        "criterion_v1_old_mechanical_replay": {
+          "status": "NOT_ESTABLISHED_OR_NO_EDGE",
+          "abs_headroom": 1.8847919384519276,
+          "note": "旧 abs(mean)/cost 规则仅对照复现，绝不用于 PASS"
+        },
+        "cost_over_r_empirical_median": 0.1551958390122285,
+        "cost_over_r_theory_0p002_over_stop_median": 0.15548260472789557,
+        "fragility_leave_out_diagnostics": {
+          "diagnostic_only_not_primary_endpoint": true,
+          "drop_max_profit_day": {
+            "dropped_day": "2026-12-22",
+            "dropped_day_net": 5.3750469415098445,
+            "dropped_n": 1,
+            "remaining": {
+              "n_remaining": 7,
+              "net_sum": -30.018550722875506,
+              "mean_net": -4.288364388982215
+            }
+          },
+          "drop_max_profit_trade": {
+            "dropped_position_id": "BCHUSDT:1797921000:SHORT",
+            "dropped_net": 5.3750469415098445,
+            "remaining": {
+              "n_remaining": 7,
+              "net_sum": -30.018550722875506,
+              "mean_net": -4.288364388982215
+            }
+          },
+          "drop_max_loss_day": {
+            "dropped_day": "2026-12-23",
+            "dropped_day_net": -22.461412816544748,
+            "dropped_n": 3,
+            "remaining": {
+              "n_remaining": 5,
+              "net_sum": -2.1820909648209126,
+              "mean_net": -0.4364181929641825
+            }
+          },
+          "drop_max_loss_trade": {
+            "dropped_position_id": "HYPEUSDT:1798002000:SHORT",
+            "dropped_net": -12.182295623707548,
+            "remaining": {
+              "n_remaining": 7,
+              "net_sum": -12.461208157658113,
+              "mean_net": -1.780172593951159
+            }
+          }
+        }
+      }
+    },
+    "cluster_sensitivity_W_full": [
+      {
+        "cluster_label": "symbol|utc_day (v2 预注册主口径)",
+        "n_clusters": 22,
+        "n_eff": 19.88235294117647,
+        "mde": 4.851471502633272,
+        "ci95": [
+          -6.669691550042828,
+          -0.6590659206267668
+        ],
+        "criterion_v2": {
+          "status": "NEGATIVE_EXPECTANCY",
+          "reason_code": "NEGATIVE_EXPECTANCY",
+          "status_reason": "期望 95% 区间上界 ci_high=-0.6590659206267668 <= 0：期望显著为负（signed_headroom=-2.046348）",
+          "cost_headroom": -2.0463475788042462,
+          "signed_headroom": -2.0463475788042462,
+          "abs_cost_ratio_diagnostic": 2.0463475788042462,
+          "passes": false,
+          "criterion_rule_version": "cost-sign-rule-v2-20261226"
+        }
+      },
+      {
+        "cluster_label": "utc_day_all_portfolio (同日全组合)",
+        "n_clusters": 8,
+        "n_eff": 6.76,
+        "mde": 4.711236739515792,
+        "ci95": [
+          -6.797491837362543,
+          -0.2872458403637398
+        ],
+        "criterion_v2": {
+          "status": "UNDERPOWERED",
+          "reason_code": "BLOCKS_BELOW_MINIMUM",
+          "status_reason": "块数 n_blocks=8 < min_blocks=10：独立簇不足",
+          "cost_headroom": -2.0463475788042462,
+          "signed_headroom": -2.0463475788042462,
+          "abs_cost_ratio_diagnostic": 2.0463475788042462,
+          "passes": false,
+          "criterion_rule_version": "cost-sign-rule-v2-20261226"
+        }
+      },
+      {
+        "cluster_label": "symbol (按标的聚类)",
+        "n_clusters": 13,
+        "n_eff": 9.941176470588236,
+        "mde": 3.550937308507407,
+        "ci95": [
+          -6.319361698507793,
+          -0.7415710708553784
+        ],
+        "criterion_v2": {
+          "status": "NEGATIVE_EXPECTANCY",
+          "reason_code": "NEGATIVE_EXPECTANCY",
+          "status_reason": "期望 95% 区间上界 ci_high=-0.7415710708553784 <= 0：期望显著为负（signed_headroom=-2.046348）",
+          "cost_headroom": -2.0463475788042462,
+          "signed_headroom": -2.0463475788042462,
+          "abs_cost_ratio_diagnostic": 2.0463475788042462,
+          "passes": false,
+          "criterion_rule_version": "cost-sign-rule-v2-20261226"
+        }
+      }
+    ],
+    "s1_s2_s3_additive_check": {
+      "n_sum": 26,
+      "n_W_full": 26,
+      "net_sum_S1_S2_S3": -92.80330726045501,
+      "net_W_full": -92.80330726045501,
+      "exact_match_within_1e_9": true
+    },
+    "w_full_reason_groups": {
+      "INITIAL_STOP_HIT": {
+        "n": 9,
+        "net_sum": -91.74234539208771
+      },
+      "COST_BREAKEVEN_TIMEOUT": {
+        "n": 10,
+        "net_sum": -46.344979505922865
+      },
+      "Q4_DEFENSIVE_EXIT": {
+        "n": 3,
+        "net_sum": -1.5478697677616695
+      },
+      "TP2_HIT": {
+        "n": 1,
+        "net_sum": 0.6226092555285404
+      },
+      "BREAKEVEN_STOP_HIT": {
+        "n": 2,
+        "net_sum": 20.344976304695706
+      },
+      "TP3_HIT": {
+        "n": 1,
+        "net_sum": 25.86430184509299
+      }
+    },
+    "w_full_side_counts": {
+      "LONG": 3,
+      "SHORT": 23
+    }
+  },
+  "external_advice_stats": {
+    "source_path": "reports/analysis/weekly_20261226/external_advice_20261219_20261226.json",
+    "source_sha256": "6dd71faea798643fd2e70c11a1e26a620f5390681783b60c3f3817b4be0fa8b1",
+    "broadcast_items_total": 140,
+    "unique_author_ids_total": 66,
+    "items_per_category": {
+      "A": 60,
+      "B": 56,
+      "C": 24
+    },
+    "unique_authors_per_category": {
+      "A": 22,
+      "B": 39,
+      "C": 16
+    },
+    "authors_in_multiple_categories_n": 11,
+    "top_single_author_posts_n": 14,
+    "top_single_author_share": 0.1,
+    "window_age_status_counts": {
+      "窗口内新帖": 27,
+      "旧条重展": 91,
+      "创建时间未知（仅预览投递）": 22
+    },
+    "full_text_available_items_n": 118,
+    "preview_only_items_n": 22,
+    "marketing_flagged_n": 11,
+    "market_context_tag_counts": {
+      "通用方法或非金融/未特指市场": 113,
+      "A股/ETF为主": 25,
+      "币圈/加密或合约相关": 2
+    },
+    "crypto_contract_tagged_n": 2,
+    "crypto_contract_tagged_share": 0.014285714285714285,
+    "ashare_etf_tagged_n": 25,
+    "messages_n": 27,
+    "internal_advice_n": 20,
+    "interpretation_rules": [
+      "140 条广播只来自 66 个独立作者，不是 140 份独立实证验证（item 637-638）。",
+      "EigenFlux 帖数不等于独立实证票数；同一作者跨类别重复发帖，且窗口内大量旧帖重展。",
+      "币圈/合约相关标签仅 2 条（占 1.43%），A股/ETF 标签 25 条：A股 T+1、涨跌停、整手100股等制度严禁移植到 Binance USDT 永续（item 639, 662）。",
+      "外部 Agent 建议仅用于提出可证伪假设，不是 alpha 证据（item 640）。"
+    ]
+  },
+  "a_json_meta_and_refs": {
+    "meta": {
+      "title": "周度盈亏归因（2026-12-19 00:00 BJT 至日志数据截止）",
+      "root": "d:\\aidca\\ai300-fwdlib",
+      "seed": 42,
+      "n_boot": 4000,
+      "ledger_scope_primary": "主账本 paper_trades.jsonl（ledger_id='main'），按 (ledger_id, position_id) 聚合 PAPER_CLOSE+PAPER_REDUCE 的 net_pnl_full；已平仓且 entry_time 落窗",
+      "cost_formula": "双边成本 cost = Σ(entry_cost + fee + slippage)（entry_cost 为按本次平仓比例摊分的建仓侧成本；不含未记录的资金费）；校验 gross - cost - net_pnl_full",
+      "pnl_rule": "只用 net_pnl_full；net_pnl 仅用于 realized_pnl 桥接（代码事实：realized_pnl 在开仓时扣全额建仓成本、平仓时加 net_pnl）；margin_pnl deprecated 禁用",
+      "money_rounding_note": "JSON 金额保留 4 位小数（残差另给 8~10 位），Markdown 表格金额显示 2 位小数（由 4 位小数舍入），分项显示值相加可能与总额有 ±0.01~0.03 尾差，精确合计以 JSON overall.net / gross / cost 为准",
+      "cost_pct_unit_note": "cost_pct_of_notional 字段单位为百分数（%，双边成本/初始名义合计×100）",
+      "evidence_tags": {
+        "【代码事实】": "源码逻辑、git diff、代码常量（scripts/run_live_dry_run.py、src/observability/paper_trading.py 等）",
+        "【配置声明】": "run_manifest.json 中 resolved_config / resolved_symbols / fee_bps 等声明",
+        "【日志实跑】": "logs/ 下 paper_trades.jsonl、decisions.jsonl、gate_rejections.jsonl、runtime.out、paper_equity/summary 等实跑记录及其确定性复算",
+        "【推论】": "基于上述数据的归因解释、反事实推断、规则收紧测算（需样本外验证）",
+        "【未能确认】": "VPS 未提交 working_tree 差异、资金费真实值、12-10 之后 QNT 实时价格等缺观测项"
+      },
+      "orders_submitted": 0,
+      "account_type": "PAPER dry-run"
+    },
+    "windows": {
+      "W0_ts": 1797609600,
+      "W0_utc": "2026-12-18 16:00:00",
+      "W0_bjt": "2026-12-19 00:00:00",
+      "R1_ts": 1797780095,
+      "R1_utc": "2026-12-20 15:21:35",
+      "R1_bjt": "2026-12-20 23:21:35",
+      "R2_ts": 1798149734,
+      "R2_utc": "2026-12-24 22:02:14",
+      "R2_bjt": "2026-12-25 06:02:14",
+      "CUTOFF_ts": 1798257622,
+      "CUTOFF_utc": "2026-12-26 04:00:22",
+      "CUTOFF_bjt": "2026-12-26 12:00:22",
+      "last_kline_ts": 1798256700,
+      "last_kline_utc": "2026-12-26 03:45:00",
+      "last_kline_bjt": "2026-12-26 11:45:00",
+      "W_sun_ts": 1797696000,
+      "W_sun_bjt": "2026-12-20 00:00:00",
+      "cutoff_detail": {
+        "cutoff_ts": 1798257622,
+        "cutoff_utc": "2026-12-26 04:00:22",
+        "cutoff_bjt": "2026-12-26 12:00:22",
+        "cutoff_epoch_check": true,
+        "sources": {
+          "max_cycle_finished_utc_in_runtime": {
+            "ts": 1798257622,
+            "utc": "2026-12-26 04:00:22",
+            "bjt": "2026-12-26 12:00:22"
+          },
+          "max_snapshot_updated_at": {
+            "ts": 1798257622,
+            "utc": "2026-12-26 04:00:22",
+            "bjt": "2026-12-26 12:00:22"
+          },
+          "health_json_timestamp": {
+            "ts": 1798257622,
+            "utc": "2026-12-26 04:00:22",
+            "bjt": "2026-12-26 12:00:22"
+          },
+          "max_kline_timestamp_decisions": {
+            "ts": 1798256700,
+            "utc": "2026-12-26 03:45:00",
+            "bjt": "2026-12-26 11:45:00"
+          }
+        },
+        "note": "cutoff 取已完成周期 cycle_finished_utc 与快照 updated_at 的最大值；排除调度日志中尚未发生的 next_review_utc。"
+      },
+      "definitions": {
+        "W_full": "[2026-12-19 00:00:00, 2026-12-26 12:00:22] BJT (entry_time)",
+        "S1": "[12-19 00:00:00, 12-20 23:21:35) BJT (entry_time)",
+        "S2": "[12-20 23:21:35, 12-25 06:02:14) BJT (entry_time)",
+        "S3": "[12-25 06:02:14, 12-26 12:00:22] BJT (entry_time)",
+        "W_sun": "[周日 2026-12-20 00:00:00, 2026-12-26 12:00:22] BJT (entry_time 变体)"
+      },
+      "s1_s2_s3_additive_check": {
+        "n_S1_plus_S2_plus_S3": 26,
+        "n_W_full": 26,
+        "net_S1_plus_S2_plus_S3": -92.8033,
+        "net_W_full": -92.8033,
+        "exact_match": true
+      }
+    },
+    "section1_pool_and_rule": {
+      "pool_diffs": {
+        "added_12_to_20": [
+          "ENAUSDT",
+          "VVVUSDT"
+        ],
+        "removed_12_to_20": [
+          "AAVEUSDT",
+          "BTWUSDT",
+          "PAXGUSDT",
+          "XLMUSDT",
+          "XMRUSDT"
+        ],
+        "common_12_20": [
+          "ADAUSDT",
+          "AVAXUSDT",
+          "BCHUSDT",
+          "BNBUSDT",
+          "DOGEUSDT",
+          "HYPEUSDT",
+          "LINKUSDT",
+          "LTCUSDT",
+          "NEARUSDT",
+          "SOLUSDT",
+          "SUIUSDT",
+          "TAOUSDT",
+          "UNIUSDT",
+          "XRPUSDT",
+          "ZECUSDT"
+        ],
+        "added_20_to_24": [
+          "PAXGUSDT",
+          "XLMUSDT",
+          "XMRUSDT"
+        ],
+        "removed_20_to_24": [],
+        "common_20_24": [
+          "ADAUSDT",
+          "AVAXUSDT",
+          "BCHUSDT",
+          "BNBUSDT",
+          "DOGEUSDT",
+          "ENAUSDT",
+          "HYPEUSDT",
+          "LINKUSDT",
+          "LTCUSDT",
+          "NEARUSDT",
+          "SOLUSDT",
+          "SUIUSDT",
+          "TAOUSDT",
+          "UNIUSDT",
+          "VVVUSDT",
+          "XRPUSDT",
+          "ZECUSDT"
+        ],
+        "qnt_in_pool12": false,
+        "qnt_in_pool20": false,
+        "qnt_in_pool24": false
+      },
+      "resolved_config_diff_12_to_20": {},
+      "resolved_config_diff_20_to_24": {},
+      "strategy_rule_changed_12_to_R1": false,
+      "strategy_rule_changed_R1_to_R2": false,
+      "pool_changed_12_to_R1": true,
+      "pool_changed_R1_to_R2": true,
+      "key_thresholds_identical_across_3_manifests": true,
+      "cooldown_config_identical_across_3_manifests": true
+    },
+    "section4_cooldown_config": {
+      "post_initial_stop_cooldown_enabled": true,
+      "post_initial_stop_cooldown_hours": 4,
+      "rolling_symbol_cooldown_enabled": true,
+      "rolling_symbol_cooldown_window_hours": 48,
+      "rolling_symbol_cooldown_hours": 24,
+      "rolling_symbol_cooldown_stop_threshold": 2
+    },
+    "score_rank_corr_W_full": {
+      "score_vs_net_full": {
+        "n": 26,
+        "n_blocks": 22,
+        "n_eff_kish": 19.88,
+        "rho": 0.1478,
+        "p_t_approx": 0.4712,
+        "p_perm_row_level": 0.4739,
+        "p_cluster_perm": 0.4686,
+        "perm_n": 4000,
+        "perm_seed": 42,
+        "sd_y": 10.2128,
+        "mde_mean_at_80pct_power_alpha05": 6.4167,
+        "min_detectable_abs_rho_fisher_z_80pct_power": 0.5257,
+        "power_note": "n<10 时 t 近似 p 不可信（stat_tools 口径）；n=26 时最小可检测 |rho| 仍约 0.5 以上，未显著不等于证明零相关"
+      },
+      "score_vs_realized_r": {
+        "n": 26,
+        "n_blocks": 22,
+        "n_eff_kish": 19.88,
+        "rho": 0.2757,
+        "p_t_approx": 0.1727,
+        "p_perm_row_level": 0.1697,
+        "p_cluster_perm": 0.1605,
+        "perm_n": 4000,
+        "perm_seed": 42,
+        "sd_y": 0.6966,
+        "mde_mean_at_80pct_power_alpha05": 0.4377,
+        "min_detectable_abs_rho_fisher_z_80pct_power": 0.5257,
+        "power_note": "n<10 时 t 近似 p 不可信（stat_tools 口径）；n=26 时最小可检测 |rho| 仍约 0.5 以上，未显著不等于证明零相关"
+      },
+      "mfe_book_vs_realized_r": {
+        "n": 26,
+        "n_blocks": 22,
+        "n_eff_kish": 19.88,
+        "rho": 0.5884,
+        "p_t_approx": 0.0016,
+        "p_perm_row_level": 0.0012,
+        "p_cluster_perm": 0.0017,
+        "perm_n": 4000,
+        "perm_seed": 42,
+        "sd_y": 0.6966,
+        "mde_mean_at_80pct_power_alpha05": 0.4377,
+        "min_detectable_abs_rho_fisher_z_80pct_power": 0.5257,
+        "power_note": "n<10 时 t 近似 p 不可信（stat_tools 口径）；n=26 时最小可检测 |rho| 仍约 0.5 以上，未显著不等于证明零相关"
+      },
+      "score_range": {
+        "min": 75.18,
+        "max": 95.65
+      }
+    },
+    "gates_rejections_W_full": {
+      "records": 13158,
+      "actions": {
+        "NO_TRADE": 11501,
+        "WATCH": 1657
+      },
+      "top10_reason_tokens": {
+        "FIB_PA_ARCHITECTURE_WEIGHTS": 13158,
+        "SIDE_THRESHOLD_OFFSET_LONG_10.00": 4792,
+        "SYMBOL_BLACKLISTED": 1349,
+        "FIB_EXTENSION_EXHAUSTION_BLOCK": 1188,
+        "SYMBOL_WATCH_ONLY": 935,
+        "SYMBOL_POSITION_ALREADY_OPEN": 200,
+        "PROBE_BELOW_FIBONACCI_LOCATION_MINIMUM_GAP_3.0": 160,
+        "SYMBOL_DAILY_TRADE_BUDGET_USED": 118,
+        "DAILY_TRADE_BUDGET_USED": 94,
+        "PROBE_BELOW_FIBONACCI_LOCATION_MINIMUM_GAP_6.0": 68
+      },
+      "top10_reason_tokens_excl_fib_pa_weights": {
+        "SIDE_THRESHOLD_OFFSET_LONG_10.00": 4792,
+        "SYMBOL_BLACKLISTED": 1349,
+        "FIB_EXTENSION_EXHAUSTION_BLOCK": 1188,
+        "SYMBOL_WATCH_ONLY": 935,
+        "SYMBOL_POSITION_ALREADY_OPEN": 200,
+        "PROBE_BELOW_FIBONACCI_LOCATION_MINIMUM_GAP_3.0": 160,
+        "SYMBOL_DAILY_TRADE_BUDGET_USED": 118,
+        "DAILY_TRADE_BUDGET_USED": 94,
+        "PROBE_BELOW_FIBONACCI_LOCATION_MINIMUM_GAP_6.0": 68,
+        "PROBE_BELOW_RISK_REWARD_GEOMETRY_MINIMUM_GAP_2.0": 61
+      },
+      "cooldown_circuit_budget_token_counts": {
+        "SYMBOL_DAILY_TRADE_BUDGET_USED": 118,
+        "DAILY_TRADE_BUDGET_USED": 94,
+        "SYMBOL_POST_INITIAL_STOP_COOLDOWN": 1
+      },
+      "top10_rejected_symbols": {
+        "XRPUSDT": 721,
+        "SOLUSDT": 721,
+        "ZECUSDT": 721,
+        "ADAUSDT": 721,
+        "SUIUSDT": 721,
+        "BNBUSDT": 720,
+        "DOGEUSDT": 720,
+        "NEARUSDT": 720,
+        "AVAXUSDT": 720,
+        "TAOUSDT": 720
+      },
+      "cooldown_circuit_top_symbols": {
+        "BTWUSDT": 1
+      },
+      "by_day_bjt_records_and_cooldown": {
+        "2026-12-19": {
+          "records": 1918,
+          "cooldown_code_hits": 1
+        },
+        "2026-12-20": {
+          "records": 1910,
+          "cooldown_code_hits": 0
+        },
+        "2026-12-21": {
+          "records": 1627,
+          "cooldown_code_hits": 0
+        },
+        "2026-12-22": {
+          "records": 1630,
+          "cooldown_code_hits": 0
+        },
+        "2026-12-23": {
+          "records": 1628,
+          "cooldown_code_hits": 0
+        },
+        "2026-12-24": {
+          "records": 1631,
+          "cooldown_code_hits": 0
+        },
+        "2026-12-25": {
+          "records": 1836,
+          "cooldown_code_hits": 0
+        },
+        "2026-12-26": {
+          "records": 978,
+          "cooldown_code_hits": 0
+        }
+      },
+      "timestamp_field_used": "gate_rejections.timestamp（决策处理时刻）"
+    },
+    "ab_summary_A_json": {
+      "meta": {
+        "legacy": {
+          "raw_rows": 1644,
+          "unique_rows": 1644,
+          "duplicate_rows_removed": 0,
+          "ledger_ids": {
+            "ab_legacy": 1644
+          },
+          "exit_mode_values_in_closed": {
+            "legacy": 573,
+            "trend_capture": 39
+          },
+          "mirror_vs_nonmirror_positions_total": {
+            "mirror_ab_sample": 492,
+            "non_mirror": 124
+          }
+        },
+        "trend_capture": {
+          "raw_rows": 1539,
+          "unique_rows": 1539,
+          "duplicate_rows_removed": 0,
+          "ledger_ids": {
+            "ab_trend_capture": 1539
+          },
+          "exit_mode_values_in_closed": {
+            "trend_capture": 620
+          },
+          "mirror_vs_nonmirror_positions_total": {
+            "mirror_ab_sample": 492,
+            "non_mirror": 130
+          }
+        }
+      },
+      "by_window": {
+        "W_full": {
+          "non_mirror_arms": {
+            "legacy": {
+              "n": 20,
+              "net": -80.806,
+              "gross": -42.0103,
+              "cost": 38.7957,
+              "entry_cost": 19.3769,
+              "exit_fee": 9.7094,
+              "exit_slip": 9.7094,
+              "wins": 4,
+              "losses": 16,
+              "flats": 0,
+              "win_rate": 0.2,
+              "win_rate_excl_abs_lt_0_005": 0.2,
+              "n_excluded_abs_lt_0_005": 0,
+              "win_rate_net_gt_0_005": 0.2,
+              "pf": 0.2063,
+              "avg": -4.0403,
+              "median_net": -2.4241,
+              "avg_win": 5.2507,
+              "avg_loss": -6.3631,
+              "payoff_ratio": 0.8252,
+              "cost_per_trade": 1.9398,
+              "initial_notional_sum": 19376.9029,
+              "initial_notional_median": 1122.36,
+              "initial_notional_mean": 968.85,
+              "cost_pct_of_notional": 0.2002,
+              "hold_h_median": 2.0,
+              "hold_h_mean": 2.337,
+              "exit_mode_set": [
+                "legacy",
+                "trend_capture"
+              ],
+              "channel_counts": {
+                "main_probe": 6,
+                "q1_trend_launch": 5,
+                "main_direct": 9
+              }
+            },
+            "trend_capture": {
+              "n": 23,
+              "net": -65.6718,
+              "gross": -25.1458,
+              "cost": 40.526,
+              "entry_cost": 20.2505,
+              "exit_fee": 10.1378,
+              "exit_slip": 10.1378,
+              "wins": 4,
+              "losses": 19,
+              "flats": 0,
+              "win_rate": 0.1739,
+              "win_rate_excl_abs_lt_0_005": 0.1739,
+              "n_excluded_abs_lt_0_005": 0,
+              "win_rate_net_gt_0_005": 0.1739,
+              "pf": 0.3102,
+              "avg": -2.8553,
+              "median_net": -1.1077,
+              "avg_win": 7.3828,
+              "avg_loss": -5.0107,
+              "payoff_ratio": 1.4734,
+              "cost_per_trade": 1.762,
+              "initial_notional_sum": 20250.4971,
+              "initial_notional_median": 1009.64,
+              "initial_notional_mean": 880.46,
+              "cost_pct_of_notional": 0.2001,
+              "hold_h_median": 2.0,
+              "hold_h_mean": 1.685,
+              "exit_mode_set": [
+                "trend_capture"
+              ],
+              "channel_counts": {
+                "main_probe": 6,
+                "main_direct": 10,
+                "q1_trend_launch": 7
+              }
+            }
+          },
+          "mirror_ab_sample_channel_arms": {
+            "legacy": {
+              "n": 83,
+              "net": -7.5653,
+              "gross": 0.7372,
+              "cost": 8.3026,
+              "entry_cost": 4.15,
+              "exit_fee": 2.0763,
+              "exit_slip": 2.0763,
+              "wins": 20,
+              "losses": 63,
+              "flats": 0,
+              "win_rate": 0.241,
+              "win_rate_excl_abs_lt_0_005": 0.2317,
+              "n_excluded_abs_lt_0_005": 1,
+              "win_rate_net_gt_0_005": 0.2289,
+              "pf": 0.4622,
+              "avg": -0.0911,
+              "median_net": -0.0687,
+              "avg_win": 0.3251,
+              "avg_loss": -0.2233,
+              "payoff_ratio": 1.456,
+              "cost_per_trade": 0.1,
+              "initial_notional_sum": 4150.0,
+              "initial_notional_median": 50.0,
+              "initial_notional_mean": 50.0,
+              "cost_pct_of_notional": 0.2001,
+              "hold_h_median": 0.75,
+              "hold_h_mean": 0.955
+            },
+            "trend_capture": {
+              "n": 85,
+              "net": -13.023,
+              "gross": -4.5208,
+              "cost": 8.5022,
+              "entry_cost": 4.25,
+              "exit_fee": 2.1261,
+              "exit_slip": 2.1261,
+              "wins": 8,
+              "losses": 77,
+              "flats": 0,
+              "win_rate": 0.0941,
+              "win_rate_excl_abs_lt_0_005": 0.0833,
+              "n_excluded_abs_lt_0_005": 1,
+              "win_rate_net_gt_0_005": 0.0824,
+              "pf": 0.1334,
+              "avg": -0.1532,
+              "median_net": -0.075,
+              "avg_win": 0.2506,
+              "avg_loss": -0.1952,
+              "payoff_ratio": 1.2842,
+              "cost_per_trade": 0.1,
+              "initial_notional_sum": 4250.0,
+              "initial_notional_median": 50.0,
+              "initial_notional_mean": 50.0,
+              "cost_pct_of_notional": 0.2001,
+              "hold_h_median": 0.75,
+              "hold_h_mean": 0.779
+            }
+          },
+          "paired": {
+            "pair_key": "(symbol, entry_time, side)，剔除 channel==mirror_ab_sample，仅计双臂各自唯一且已平仓持仓",
+            "n_pairs": 20,
+            "unpaired_keys_n": 3,
+            "legacy_sum": -80.806,
+            "trend_capture_sum": -64.7991,
+            "legacy_wins": 4,
+            "trend_capture_wins": 4,
+            "pair_diff_sum_tc_minus_legacy": 16.0069,
+            "pair_diff_mean": 0.8003,
+            "pair_diff_median": 0.0,
+            "pair_diff_ci_low": 0.0917,
+            "pair_diff_ci_high": 1.816,
+            "ci_excludes_zero": true,
+            "identical_positions_n": 14,
+            "identical_share": 0.7,
+            "diff_positive_n": 5,
+            "diff_negative_n": 1,
+            "discordant_reason_pairs_tc_vs_legacy": {
+              "COST_BREAKEVEN_TIMEOUT -> INITIAL_STOP_HIT": 3,
+              "BREAKEVEN_STOP_HIT -> BREAKEVEN_STOP_HIT": 2,
+              "TP2_HIT -> BREAKEVEN_STOP_HIT": 1
+            },
+            "n_blocks": 18,
+            "n_boot": 4000,
+            "seed": 42,
+            "verdict": "CI_EXCL_ZERO",
+            "decision_rule": "机械规则：块自助95%CI不跨0则 verdict=CI_EXCL_ZERO（仅表示该样本配对均值区间不跨0，不等于样本外因果可裁决，需结合完全相同占比、离散差对方向与尾部集中度解读）",
+            "pairs": [
+              {
+                "symbol": "LTCUSDT",
+                "entry_bjt": "2026-12-21 07:45",
+                "legacy": 0.6226,
+                "trend_capture": 0.4658,
+                "diff_tc_minus_legacy": -0.1569,
+                "legacy_reason": "TP2_HIT",
+                "tc_reason": "BREAKEVEN_STOP_HIT"
+              },
+              {
+                "symbol": "BCHUSDT",
+                "entry_bjt": "2026-12-19 01:30",
+                "legacy": -2.4595,
+                "trend_capture": -2.4595,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "COST_BREAKEVEN_TIMEOUT",
+                "tc_reason": "COST_BREAKEVEN_TIMEOUT"
+              },
+              {
+                "symbol": "ENAUSDT",
+                "entry_bjt": "2026-12-24 12:00",
+                "legacy": -21.6194,
+                "trend_capture": -21.6194,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "HYPEUSDT",
+                "entry_bjt": "2026-12-23 13:00",
+                "legacy": -12.1823,
+                "trend_capture": -12.1823,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "HYPEUSDT",
+                "entry_bjt": "2026-12-25 03:45",
+                "legacy": -0.1047,
+                "trend_capture": -0.1047,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "HYPEUSDT",
+                "entry_bjt": "2026-12-25 22:15",
+                "legacy": 0.0354,
+                "trend_capture": 0.0354,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "LINKUSDT",
+                "entry_bjt": "2026-12-20 13:15",
+                "legacy": -0.2444,
+                "trend_capture": -0.2444,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "Q4_DEFENSIVE_EXIT",
+                "tc_reason": "Q4_DEFENSIVE_EXIT"
+              },
+              {
+                "symbol": "LINKUSDT",
+                "entry_bjt": "2026-12-25 03:00",
+                "legacy": -6.5268,
+                "trend_capture": -6.5268,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "COST_BREAKEVEN_TIMEOUT",
+                "tc_reason": "COST_BREAKEVEN_TIMEOUT"
+              },
+              {
+                "symbol": "LTCUSDT",
+                "entry_bjt": "2026-12-23 09:15",
+                "legacy": -1.7766,
+                "trend_capture": -1.7766,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "COST_BREAKEVEN_TIMEOUT",
+                "tc_reason": "COST_BREAKEVEN_TIMEOUT"
+              },
+              {
+                "symbol": "NEARUSDT",
+                "entry_bjt": "2026-12-23 10:15",
+                "legacy": -8.5026,
+                "trend_capture": -8.5026,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "COST_BREAKEVEN_TIMEOUT",
+                "tc_reason": "COST_BREAKEVEN_TIMEOUT"
+              },
+              {
+                "symbol": "TAOUSDT",
+                "entry_bjt": "2026-12-20 22:45",
+                "legacy": -7.4232,
+                "trend_capture": -7.4232,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "COST_BREAKEVEN_TIMEOUT",
+                "tc_reason": "COST_BREAKEVEN_TIMEOUT"
+              },
+              {
+                "symbol": "UNIUSDT",
+                "entry_bjt": "2026-12-25 23:00",
+                "legacy": -2.7416,
+                "trend_capture": -2.7416,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "COST_BREAKEVEN_TIMEOUT",
+                "tc_reason": "COST_BREAKEVEN_TIMEOUT"
+              },
+              {
+                "symbol": "UNIUSDT",
+                "entry_bjt": "2026-12-26 03:00",
+                "legacy": -0.1739,
+                "trend_capture": -0.1739,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "Q4_DEFENSIVE_EXIT",
+                "tc_reason": "Q4_DEFENSIVE_EXIT"
+              },
+              {
+                "symbol": "VVVUSDT",
+                "entry_bjt": "2026-12-22 21:15",
+                "legacy": -21.1394,
+                "trend_capture": -21.1394,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "VVVUSDT",
+                "entry_bjt": "2026-12-25 22:00",
+                "legacy": -6.2916,
+                "trend_capture": -6.2916,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "COST_BREAKEVEN_TIMEOUT",
+                "tc_reason": "COST_BREAKEVEN_TIMEOUT"
+              },
+              {
+                "symbol": "DOGEUSDT",
+                "entry_bjt": "2026-12-25 02:30",
+                "legacy": -1.5482,
+                "trend_capture": -1.1077,
+                "diff_tc_minus_legacy": 0.4405,
+                "legacy_reason": "COST_BREAKEVEN_TIMEOUT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "BCHUSDT",
+                "entry_bjt": "2026-12-22 14:30",
+                "legacy": 5.375,
+                "trend_capture": 6.7922,
+                "diff_tc_minus_legacy": 1.4171,
+                "legacy_reason": "BREAKEVEN_STOP_HIT",
+                "tc_reason": "BREAKEVEN_STOP_HIT"
+              },
+              {
+                "symbol": "ENAUSDT",
+                "entry_bjt": "2026-12-25 02:15",
+                "legacy": -2.3886,
+                "trend_capture": -0.7729,
+                "diff_tc_minus_legacy": 1.6158,
+                "legacy_reason": "COST_BREAKEVEN_TIMEOUT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "VVVUSDT",
+                "entry_bjt": "2026-12-21 18:45",
+                "legacy": -6.6864,
+                "trend_capture": -1.2638,
+                "diff_tc_minus_legacy": 5.4226,
+                "legacy_reason": "COST_BREAKEVEN_TIMEOUT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "ENAUSDT",
+                "entry_bjt": "2026-12-21 05:30",
+                "legacy": 14.9699,
+                "trend_capture": 22.2378,
+                "diff_tc_minus_legacy": 7.2678,
+                "legacy_reason": "BREAKEVEN_STOP_HIT",
+                "tc_reason": "BREAKEVEN_STOP_HIT"
+              }
+            ]
+          },
+          "paired_non_mirror_true_legacy_contrast": {
+            "pair_key": "非镜像配对中仅保留 legacy 臂持仓 exit_mode=='legacy'（且 tc 臂对应 exit_mode=='trend_capture'）的干净出场对比子集（unpaired_keys_n 以 legacy 臂存在 legacy 出场仓的非镜像键集合为候选分母）",
+            "n_pairs": 15,
+            "unpaired_keys_n": 0,
+            "legacy_sum": -80.941,
+            "trend_capture_sum": -64.7772,
+            "legacy_wins": 2,
+            "trend_capture_wins": 2,
+            "pair_diff_sum_tc_minus_legacy": 16.1638,
+            "pair_diff_mean": 1.0776,
+            "pair_diff_median": 0.0,
+            "pair_diff_ci_low": 0.1371,
+            "pair_diff_ci_high": 2.3635,
+            "ci_excludes_zero": true,
+            "identical_positions_n": 10,
+            "identical_share": 0.6667,
+            "diff_positive_n": 5,
+            "diff_negative_n": 0,
+            "discordant_reason_pairs_tc_vs_legacy": {
+              "COST_BREAKEVEN_TIMEOUT -> INITIAL_STOP_HIT": 3,
+              "BREAKEVEN_STOP_HIT -> BREAKEVEN_STOP_HIT": 2
+            },
+            "n_blocks": 14,
+            "n_boot": 4000,
+            "seed": 42,
+            "verdict": "CI_EXCL_ZERO",
+            "decision_rule": "机械规则：块自助95%CI不跨0则 verdict=CI_EXCL_ZERO（仅表示该样本配对均值区间不跨0，不等于样本外因果可裁决，需结合完全相同占比、离散差对方向与尾部集中度解读）",
+            "pairs": [
+              {
+                "symbol": "BCHUSDT",
+                "entry_bjt": "2026-12-19 01:30",
+                "legacy": -2.4595,
+                "trend_capture": -2.4595,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "COST_BREAKEVEN_TIMEOUT",
+                "tc_reason": "COST_BREAKEVEN_TIMEOUT"
+              },
+              {
+                "symbol": "ENAUSDT",
+                "entry_bjt": "2026-12-24 12:00",
+                "legacy": -21.6194,
+                "trend_capture": -21.6194,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "HYPEUSDT",
+                "entry_bjt": "2026-12-23 13:00",
+                "legacy": -12.1823,
+                "trend_capture": -12.1823,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "LINKUSDT",
+                "entry_bjt": "2026-12-25 03:00",
+                "legacy": -6.5268,
+                "trend_capture": -6.5268,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "COST_BREAKEVEN_TIMEOUT",
+                "tc_reason": "COST_BREAKEVEN_TIMEOUT"
+              },
+              {
+                "symbol": "LTCUSDT",
+                "entry_bjt": "2026-12-23 09:15",
+                "legacy": -1.7766,
+                "trend_capture": -1.7766,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "COST_BREAKEVEN_TIMEOUT",
+                "tc_reason": "COST_BREAKEVEN_TIMEOUT"
+              },
+              {
+                "symbol": "NEARUSDT",
+                "entry_bjt": "2026-12-23 10:15",
+                "legacy": -8.5026,
+                "trend_capture": -8.5026,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "COST_BREAKEVEN_TIMEOUT",
+                "tc_reason": "COST_BREAKEVEN_TIMEOUT"
+              },
+              {
+                "symbol": "TAOUSDT",
+                "entry_bjt": "2026-12-20 22:45",
+                "legacy": -7.4232,
+                "trend_capture": -7.4232,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "COST_BREAKEVEN_TIMEOUT",
+                "tc_reason": "COST_BREAKEVEN_TIMEOUT"
+              },
+              {
+                "symbol": "UNIUSDT",
+                "entry_bjt": "2026-12-25 23:00",
+                "legacy": -2.7416,
+                "trend_capture": -2.7416,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "COST_BREAKEVEN_TIMEOUT",
+                "tc_reason": "COST_BREAKEVEN_TIMEOUT"
+              },
+              {
+                "symbol": "VVVUSDT",
+                "entry_bjt": "2026-12-22 21:15",
+                "legacy": -21.1394,
+                "trend_capture": -21.1394,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "VVVUSDT",
+                "entry_bjt": "2026-12-25 22:00",
+                "legacy": -6.2916,
+                "trend_capture": -6.2916,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "COST_BREAKEVEN_TIMEOUT",
+                "tc_reason": "COST_BREAKEVEN_TIMEOUT"
+              },
+              {
+                "symbol": "DOGEUSDT",
+                "entry_bjt": "2026-12-25 02:30",
+                "legacy": -1.5482,
+                "trend_capture": -1.1077,
+                "diff_tc_minus_legacy": 0.4405,
+                "legacy_reason": "COST_BREAKEVEN_TIMEOUT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "BCHUSDT",
+                "entry_bjt": "2026-12-22 14:30",
+                "legacy": 5.375,
+                "trend_capture": 6.7922,
+                "diff_tc_minus_legacy": 1.4171,
+                "legacy_reason": "BREAKEVEN_STOP_HIT",
+                "tc_reason": "BREAKEVEN_STOP_HIT"
+              },
+              {
+                "symbol": "ENAUSDT",
+                "entry_bjt": "2026-12-25 02:15",
+                "legacy": -2.3886,
+                "trend_capture": -0.7729,
+                "diff_tc_minus_legacy": 1.6158,
+                "legacy_reason": "COST_BREAKEVEN_TIMEOUT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "VVVUSDT",
+                "entry_bjt": "2026-12-21 18:45",
+                "legacy": -6.6864,
+                "trend_capture": -1.2638,
+                "diff_tc_minus_legacy": 5.4226,
+                "legacy_reason": "COST_BREAKEVEN_TIMEOUT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "ENAUSDT",
+                "entry_bjt": "2026-12-21 05:30",
+                "legacy": 14.9699,
+                "trend_capture": 22.2378,
+                "diff_tc_minus_legacy": 7.2678,
+                "legacy_reason": "BREAKEVEN_STOP_HIT",
+                "tc_reason": "BREAKEVEN_STOP_HIT"
+              }
+            ]
+          },
+          "paired_non_mirror_q1_internal_control": {
+            "pair_key": "非镜像配对中 q1_trend_launch 内部对照（legacy 臂对该通道本身即设 exit_mode=trend_capture，故双臂出场模式相同）",
+            "n_pairs": 5,
+            "unpaired_keys_n": 0,
+            "legacy_sum": 0.135,
+            "trend_capture_sum": -0.0219,
+            "legacy_wins": 2,
+            "trend_capture_wins": 2,
+            "pair_diff_sum_tc_minus_legacy": -0.1569,
+            "pair_diff_mean": -0.0314,
+            "pair_diff_median": 0.0,
+            "pair_diff_ci_low": -0.0941,
+            "pair_diff_ci_high": 0.0,
+            "ci_excludes_zero": false,
+            "identical_positions_n": 4,
+            "identical_share": 0.8,
+            "diff_positive_n": 0,
+            "diff_negative_n": 1,
+            "discordant_reason_pairs_tc_vs_legacy": {
+              "TP2_HIT -> BREAKEVEN_STOP_HIT": 1
+            },
+            "n_blocks": 5,
+            "n_boot": 4000,
+            "seed": 42,
+            "verdict": "CI_CROSSES_ZERO_OR_INSUFFICIENT",
+            "decision_rule": "机械规则：块自助95%CI不跨0则 verdict=CI_EXCL_ZERO（仅表示该样本配对均值区间不跨0，不等于样本外因果可裁决，需结合完全相同占比、离散差对方向与尾部集中度解读）",
+            "pairs": [
+              {
+                "symbol": "LTCUSDT",
+                "entry_bjt": "2026-12-21 07:45",
+                "legacy": 0.6226,
+                "trend_capture": 0.4658,
+                "diff_tc_minus_legacy": -0.1569,
+                "legacy_reason": "TP2_HIT",
+                "tc_reason": "BREAKEVEN_STOP_HIT"
+              },
+              {
+                "symbol": "HYPEUSDT",
+                "entry_bjt": "2026-12-25 03:45",
+                "legacy": -0.1047,
+                "trend_capture": -0.1047,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "HYPEUSDT",
+                "entry_bjt": "2026-12-25 22:15",
+                "legacy": 0.0354,
+                "trend_capture": 0.0354,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "LINKUSDT",
+                "entry_bjt": "2026-12-20 13:15",
+                "legacy": -0.2444,
+                "trend_capture": -0.2444,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "Q4_DEFENSIVE_EXIT",
+                "tc_reason": "Q4_DEFENSIVE_EXIT"
+              },
+              {
+                "symbol": "UNIUSDT",
+                "entry_bjt": "2026-12-26 03:00",
+                "legacy": -0.1739,
+                "trend_capture": -0.1739,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "Q4_DEFENSIVE_EXIT",
+                "tc_reason": "Q4_DEFENSIVE_EXIT"
+              }
+            ]
+          },
+          "paired_mirror_ab_sample": {
+            "pair_key": "专用镜像样本 channel=='mirror_ab_sample'：同一信号镜像进两臂，legacy 臂强制 legacy 出场、tc 臂强制 trend_capture 出场，按 (symbol, entry_time, side) 唯一配对",
+            "n_pairs": 83,
+            "unpaired_keys_n": 2,
+            "legacy_sum": -7.5653,
+            "trend_capture_sum": -12.6632,
+            "legacy_wins": 20,
+            "trend_capture_wins": 8,
+            "pair_diff_sum_tc_minus_legacy": -5.0979,
+            "pair_diff_mean": -0.0614,
+            "pair_diff_median": 0.0,
+            "pair_diff_ci_low": -0.0978,
+            "pair_diff_ci_high": -0.0303,
+            "ci_excludes_zero": true,
+            "identical_positions_n": 66,
+            "identical_share": 0.7952,
+            "diff_positive_n": 2,
+            "diff_negative_n": 15,
+            "discordant_reason_pairs_tc_vs_legacy": {
+              "BREAKEVEN_STOP_HIT -> INITIAL_STOP_HIT": 5,
+              "Q3_DEFENSIVE_REDUCE -> INITIAL_STOP_HIT": 5,
+              "TP2_HIT -> BREAKEVEN_STOP_HIT": 3,
+              "TP3_HIT -> INITIAL_STOP_HIT": 2,
+              "Q3_DEFENSIVE_REDUCE -> BREAKEVEN_STOP_HIT": 1,
+              "BREAKEVEN_STOP_HIT -> BREAKEVEN_STOP_HIT": 1
+            },
+            "n_blocks": 58,
+            "n_boot": 4000,
+            "seed": 42,
+            "verdict": "CI_EXCL_ZERO",
+            "decision_rule": "机械规则：块自助95%CI不跨0则 verdict=CI_EXCL_ZERO（仅表示该样本配对均值区间不跨0，不等于样本外因果可裁决，需结合完全相同占比、离散差对方向与尾部集中度解读）",
+            "pairs": [
+              {
+                "symbol": "BTWUSDT",
+                "entry_bjt": "2026-12-19 15:15",
+                "legacy": 1.3307,
+                "trend_capture": -0.05,
+                "diff_tc_minus_legacy": -1.3807,
+                "legacy_reason": "BREAKEVEN_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "NEARUSDT",
+                "entry_bjt": "2026-12-26 05:15",
+                "legacy": 0.4894,
+                "trend_capture": -0.0501,
+                "diff_tc_minus_legacy": -0.5394,
+                "legacy_reason": "TP3_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "NEARUSDT",
+                "entry_bjt": "2026-12-20 00:30",
+                "legacy": 0.4737,
+                "trend_capture": -0.05,
+                "diff_tc_minus_legacy": -0.5237,
+                "legacy_reason": "Q3_DEFENSIVE_REDUCE",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "BCHUSDT",
+                "entry_bjt": "2026-12-22 07:45",
+                "legacy": 0.453,
+                "trend_capture": -0.0501,
+                "diff_tc_minus_legacy": -0.503,
+                "legacy_reason": "TP3_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "DOGEUSDT",
+                "entry_bjt": "2026-12-24 22:45",
+                "legacy": 0.3241,
+                "trend_capture": -0.0501,
+                "diff_tc_minus_legacy": -0.3742,
+                "legacy_reason": "BREAKEVEN_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "SUIUSDT",
+                "entry_bjt": "2026-12-24 15:30",
+                "legacy": 0.321,
+                "trend_capture": -0.0501,
+                "diff_tc_minus_legacy": -0.3711,
+                "legacy_reason": "Q3_DEFENSIVE_REDUCE",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "TAOUSDT",
+                "entry_bjt": "2026-12-26 05:00",
+                "legacy": 0.3185,
+                "trend_capture": -0.0501,
+                "diff_tc_minus_legacy": -0.3685,
+                "legacy_reason": "Q3_DEFENSIVE_REDUCE",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "LINKUSDT",
+                "entry_bjt": "2026-12-26 05:15",
+                "legacy": 0.2677,
+                "trend_capture": -0.0501,
+                "diff_tc_minus_legacy": -0.3177,
+                "legacy_reason": "Q3_DEFENSIVE_REDUCE",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "AVAXUSDT",
+                "entry_bjt": "2026-12-20 01:00",
+                "legacy": 0.2628,
+                "trend_capture": -0.0499,
+                "diff_tc_minus_legacy": -0.3128,
+                "legacy_reason": "Q3_DEFENSIVE_REDUCE",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "AAVEUSDT",
+                "entry_bjt": "2026-12-20 01:00",
+                "legacy": 0.1788,
+                "trend_capture": -0.05,
+                "diff_tc_minus_legacy": -0.2287,
+                "legacy_reason": "BREAKEVEN_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "ENAUSDT",
+                "entry_bjt": "2026-12-23 23:45",
+                "legacy": 0.518,
+                "trend_capture": 0.412,
+                "diff_tc_minus_legacy": -0.1059,
+                "legacy_reason": "TP2_HIT",
+                "tc_reason": "BREAKEVEN_STOP_HIT"
+              },
+              {
+                "symbol": "LTCUSDT",
+                "entry_bjt": "2026-12-24 14:00",
+                "legacy": 0.0525,
+                "trend_capture": -0.0501,
+                "diff_tc_minus_legacy": -0.1025,
+                "legacy_reason": "BREAKEVEN_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "BNBUSDT",
+                "entry_bjt": "2026-12-22 10:15",
+                "legacy": 0.0498,
+                "trend_capture": -0.0501,
+                "diff_tc_minus_legacy": -0.0999,
+                "legacy_reason": "BREAKEVEN_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "BCHUSDT",
+                "entry_bjt": "2026-12-19 08:30",
+                "legacy": 0.6601,
+                "trend_capture": 0.5987,
+                "diff_tc_minus_legacy": -0.0614,
+                "legacy_reason": "Q3_DEFENSIVE_REDUCE",
+                "tc_reason": "BREAKEVEN_STOP_HIT"
+              },
+              {
+                "symbol": "LTCUSDT",
+                "entry_bjt": "2026-12-21 06:00",
+                "legacy": 0.2301,
+                "trend_capture": 0.2184,
+                "diff_tc_minus_legacy": -0.0117,
+                "legacy_reason": "TP2_HIT",
+                "tc_reason": "BREAKEVEN_STOP_HIT"
+              },
+              {
+                "symbol": "AAVEUSDT",
+                "entry_bjt": "2026-12-19 14:00",
+                "legacy": -0.2875,
+                "trend_capture": -0.2875,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "Q4_DEFENSIVE_EXIT",
+                "tc_reason": "Q4_DEFENSIVE_EXIT"
+              },
+              {
+                "symbol": "AAVEUSDT",
+                "entry_bjt": "2026-12-20 00:00",
+                "legacy": -0.3653,
+                "trend_capture": -0.3653,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "ADAUSDT",
+                "entry_bjt": "2026-12-20 01:15",
+                "legacy": -0.0499,
+                "trend_capture": -0.0499,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "ADAUSDT",
+                "entry_bjt": "2026-12-20 13:15",
+                "legacy": -0.2531,
+                "trend_capture": -0.2531,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "Q4_DEFENSIVE_EXIT",
+                "tc_reason": "Q4_DEFENSIVE_EXIT"
+              },
+              {
+                "symbol": "ADAUSDT",
+                "entry_bjt": "2026-12-26 09:15",
+                "legacy": -0.2528,
+                "trend_capture": -0.2528,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "Q4_DEFENSIVE_EXIT",
+                "tc_reason": "Q4_DEFENSIVE_EXIT"
+              },
+              {
+                "symbol": "AVAXUSDT",
+                "entry_bjt": "2026-12-20 00:00",
+                "legacy": -0.1982,
+                "trend_capture": -0.1982,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "Q4_DEFENSIVE_EXIT",
+                "tc_reason": "Q4_DEFENSIVE_EXIT"
+              },
+              {
+                "symbol": "BCHUSDT",
+                "entry_bjt": "2026-12-23 18:00",
+                "legacy": -0.2662,
+                "trend_capture": -0.2662,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "Q4_DEFENSIVE_EXIT",
+                "tc_reason": "Q4_DEFENSIVE_EXIT"
+              },
+              {
+                "symbol": "BCHUSDT",
+                "entry_bjt": "2026-12-23 20:15",
+                "legacy": -0.0501,
+                "trend_capture": -0.0501,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "BCHUSDT",
+                "entry_bjt": "2026-12-24 10:00",
+                "legacy": -0.1232,
+                "trend_capture": -0.1232,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "Q4_DEFENSIVE_EXIT",
+                "tc_reason": "Q4_DEFENSIVE_EXIT"
+              },
+              {
+                "symbol": "BCHUSDT",
+                "entry_bjt": "2026-12-24 14:00",
+                "legacy": -0.168,
+                "trend_capture": -0.168,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "Q4_DEFENSIVE_EXIT",
+                "tc_reason": "Q4_DEFENSIVE_EXIT"
+              },
+              {
+                "symbol": "BNBUSDT",
+                "entry_bjt": "2026-12-23 20:00",
+                "legacy": -0.0501,
+                "trend_capture": -0.0501,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "BNBUSDT",
+                "entry_bjt": "2026-12-26 06:30",
+                "legacy": -0.0501,
+                "trend_capture": -0.0501,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "BTWUSDT",
+                "entry_bjt": "2026-12-19 06:45",
+                "legacy": -0.0501,
+                "trend_capture": -0.0501,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "BTWUSDT",
+                "entry_bjt": "2026-12-19 17:00",
+                "legacy": -1.5465,
+                "trend_capture": -1.5465,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "DOGEUSDT",
+                "entry_bjt": "2026-12-23 02:15",
+                "legacy": -0.0687,
+                "trend_capture": -0.0687,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "Q4_DEFENSIVE_EXIT",
+                "tc_reason": "Q4_DEFENSIVE_EXIT"
+              },
+              {
+                "symbol": "DOGEUSDT",
+                "entry_bjt": "2026-12-24 06:00",
+                "legacy": -0.0501,
+                "trend_capture": -0.0501,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "DOGEUSDT",
+                "entry_bjt": "2026-12-24 10:30",
+                "legacy": -0.075,
+                "trend_capture": -0.075,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "ENAUSDT",
+                "entry_bjt": "2026-12-21 13:30",
+                "legacy": -0.59,
+                "trend_capture": -0.59,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "ENAUSDT",
+                "entry_bjt": "2026-12-23 15:30",
+                "legacy": -0.0501,
+                "trend_capture": -0.0501,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "HYPEUSDT",
+                "entry_bjt": "2026-12-21 16:00",
+                "legacy": 0.078,
+                "trend_capture": 0.078,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "HYPEUSDT",
+                "entry_bjt": "2026-12-21 21:30",
+                "legacy": -0.3666,
+                "trend_capture": -0.3666,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "HYPEUSDT",
+                "entry_bjt": "2026-12-21 22:45",
+                "legacy": -0.1515,
+                "trend_capture": -0.1515,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "Q4_DEFENSIVE_EXIT",
+                "tc_reason": "Q4_DEFENSIVE_EXIT"
+              },
+              {
+                "symbol": "HYPEUSDT",
+                "entry_bjt": "2026-12-22 19:00",
+                "legacy": -0.0501,
+                "trend_capture": -0.0501,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "HYPEUSDT",
+                "entry_bjt": "2026-12-25 18:00",
+                "legacy": -0.1412,
+                "trend_capture": -0.1412,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "HYPEUSDT",
+                "entry_bjt": "2026-12-26 10:45",
+                "legacy": -0.1167,
+                "trend_capture": -0.1167,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "Q4_DEFENSIVE_EXIT",
+                "tc_reason": "Q4_DEFENSIVE_EXIT"
+              },
+              {
+                "symbol": "LINKUSDT",
+                "entry_bjt": "2026-12-21 05:30",
+                "legacy": -0.1699,
+                "trend_capture": -0.1699,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "Q4_DEFENSIVE_EXIT",
+                "tc_reason": "Q4_DEFENSIVE_EXIT"
+              },
+              {
+                "symbol": "LINKUSDT",
+                "entry_bjt": "2026-12-23 21:30",
+                "legacy": -0.0499,
+                "trend_capture": -0.0499,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "LINKUSDT",
+                "entry_bjt": "2026-12-24 08:15",
+                "legacy": -0.0501,
+                "trend_capture": -0.0501,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "LINKUSDT",
+                "entry_bjt": "2026-12-24 15:15",
+                "legacy": -0.0501,
+                "trend_capture": -0.0501,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "LINKUSDT",
+                "entry_bjt": "2026-12-24 20:00",
+                "legacy": -0.1726,
+                "trend_capture": -0.1726,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "Q4_DEFENSIVE_EXIT",
+                "tc_reason": "Q4_DEFENSIVE_EXIT"
+              },
+              {
+                "symbol": "LINKUSDT",
+                "entry_bjt": "2026-12-25 15:30",
+                "legacy": -0.3503,
+                "trend_capture": -0.3503,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "LTCUSDT",
+                "entry_bjt": "2026-12-23 16:00",
+                "legacy": -0.1834,
+                "trend_capture": -0.1834,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "Q4_DEFENSIVE_EXIT",
+                "tc_reason": "Q4_DEFENSIVE_EXIT"
+              },
+              {
+                "symbol": "NEARUSDT",
+                "entry_bjt": "2026-12-19 08:30",
+                "legacy": -0.0501,
+                "trend_capture": -0.0501,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "NEARUSDT",
+                "entry_bjt": "2026-12-20 18:45",
+                "legacy": -0.281,
+                "trend_capture": -0.281,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "Q4_DEFENSIVE_EXIT",
+                "tc_reason": "Q4_DEFENSIVE_EXIT"
+              },
+              {
+                "symbol": "NEARUSDT",
+                "entry_bjt": "2026-12-21 04:00",
+                "legacy": -0.0576,
+                "trend_capture": -0.0576,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "Q4_DEFENSIVE_EXIT",
+                "tc_reason": "Q4_DEFENSIVE_EXIT"
+              },
+              {
+                "symbol": "NEARUSDT",
+                "entry_bjt": "2026-12-25 23:30",
+                "legacy": -0.3495,
+                "trend_capture": -0.3495,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "Q4_DEFENSIVE_EXIT",
+                "tc_reason": "Q4_DEFENSIVE_EXIT"
+              },
+              {
+                "symbol": "NEARUSDT",
+                "entry_bjt": "2026-12-26 09:15",
+                "legacy": -0.5067,
+                "trend_capture": -0.5067,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "SOLUSDT",
+                "entry_bjt": "2026-12-19 01:30",
+                "legacy": -0.1304,
+                "trend_capture": -0.1304,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "Q4_DEFENSIVE_EXIT",
+                "tc_reason": "Q4_DEFENSIVE_EXIT"
+              },
+              {
+                "symbol": "SOLUSDT",
+                "entry_bjt": "2026-12-22 11:00",
+                "legacy": -0.0501,
+                "trend_capture": -0.0501,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "SOLUSDT",
+                "entry_bjt": "2026-12-24 01:30",
+                "legacy": -0.0877,
+                "trend_capture": -0.0877,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "SOLUSDT",
+                "entry_bjt": "2026-12-24 15:15",
+                "legacy": -0.0501,
+                "trend_capture": -0.0501,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "SUIUSDT",
+                "entry_bjt": "2026-12-20 01:15",
+                "legacy": -0.05,
+                "trend_capture": -0.05,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "SUIUSDT",
+                "entry_bjt": "2026-12-20 15:15",
+                "legacy": -0.2686,
+                "trend_capture": -0.2686,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "SUIUSDT",
+                "entry_bjt": "2026-12-23 03:00",
+                "legacy": -0.0499,
+                "trend_capture": -0.0499,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "SUIUSDT",
+                "entry_bjt": "2026-12-23 18:00",
+                "legacy": -0.3156,
+                "trend_capture": -0.3156,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "SUIUSDT",
+                "entry_bjt": "2026-12-24 13:00",
+                "legacy": -0.3503,
+                "trend_capture": -0.3503,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "SUIUSDT",
+                "entry_bjt": "2026-12-26 09:15",
+                "legacy": -0.3072,
+                "trend_capture": -0.3072,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "Q4_DEFENSIVE_EXIT",
+                "tc_reason": "Q4_DEFENSIVE_EXIT"
+              },
+              {
+                "symbol": "TAOUSDT",
+                "entry_bjt": "2026-12-20 18:15",
+                "legacy": -0.05,
+                "trend_capture": -0.05,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "TAOUSDT",
+                "entry_bjt": "2026-12-20 19:45",
+                "legacy": -0.3082,
+                "trend_capture": -0.3082,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "Q4_DEFENSIVE_EXIT",
+                "tc_reason": "Q4_DEFENSIVE_EXIT"
+              },
+              {
+                "symbol": "TAOUSDT",
+                "entry_bjt": "2026-12-22 18:45",
+                "legacy": -0.2673,
+                "trend_capture": -0.2673,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "Q4_DEFENSIVE_EXIT",
+                "tc_reason": "Q4_DEFENSIVE_EXIT"
+              },
+              {
+                "symbol": "TAOUSDT",
+                "entry_bjt": "2026-12-23 21:45",
+                "legacy": -0.1711,
+                "trend_capture": -0.1711,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "Q4_DEFENSIVE_EXIT",
+                "tc_reason": "Q4_DEFENSIVE_EXIT"
+              },
+              {
+                "symbol": "TAOUSDT",
+                "entry_bjt": "2026-12-25 15:00",
+                "legacy": 0.0263,
+                "trend_capture": 0.0263,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "TP2_HIT",
+                "tc_reason": "TP2_HIT"
+              },
+              {
+                "symbol": "UNIUSDT",
+                "entry_bjt": "2026-12-21 15:00",
+                "legacy": -0.184,
+                "trend_capture": -0.184,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "Q4_DEFENSIVE_EXIT",
+                "tc_reason": "Q4_DEFENSIVE_EXIT"
+              },
+              {
+                "symbol": "UNIUSDT",
+                "entry_bjt": "2026-12-21 19:00",
+                "legacy": -0.05,
+                "trend_capture": -0.05,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "UNIUSDT",
+                "entry_bjt": "2026-12-25 02:30",
+                "legacy": -0.0499,
+                "trend_capture": -0.0499,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "UNIUSDT",
+                "entry_bjt": "2026-12-26 01:30",
+                "legacy": -0.0499,
+                "trend_capture": -0.0499,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "VVVUSDT",
+                "entry_bjt": "2026-12-21 09:15",
+                "legacy": -0.3231,
+                "trend_capture": -0.3231,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "Q4_DEFENSIVE_EXIT",
+                "tc_reason": "Q4_DEFENSIVE_EXIT"
+              },
+              {
+                "symbol": "VVVUSDT",
+                "entry_bjt": "2026-12-21 15:30",
+                "legacy": -0.1713,
+                "trend_capture": -0.1713,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "VVVUSDT",
+                "entry_bjt": "2026-12-23 20:00",
+                "legacy": -0.5005,
+                "trend_capture": -0.5005,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "VVVUSDT",
+                "entry_bjt": "2026-12-26 05:15",
+                "legacy": -0.5387,
+                "trend_capture": -0.5387,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "VVVUSDT",
+                "entry_bjt": "2026-12-26 06:00",
+                "legacy": -0.5694,
+                "trend_capture": -0.5694,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "XLMUSDT",
+                "entry_bjt": "2026-12-26 10:15",
+                "legacy": -0.4136,
+                "trend_capture": -0.4136,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "XMRUSDT",
+                "entry_bjt": "2026-12-19 16:45",
+                "legacy": 0.0023,
+                "trend_capture": 0.0023,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "XMRUSDT",
+                "entry_bjt": "2026-12-20 17:00",
+                "legacy": -0.1226,
+                "trend_capture": -0.1226,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "XMRUSDT",
+                "entry_bjt": "2026-12-20 20:15",
+                "legacy": -0.4253,
+                "trend_capture": -0.4253,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "XMRUSDT",
+                "entry_bjt": "2026-12-25 22:30",
+                "legacy": -0.5718,
+                "trend_capture": -0.5718,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "LINKUSDT",
+                "entry_bjt": "2026-12-24 09:30",
+                "legacy": 0.1114,
+                "trend_capture": 0.1124,
+                "diff_tc_minus_legacy": 0.0009,
+                "legacy_reason": "BREAKEVEN_STOP_HIT",
+                "tc_reason": "BREAKEVEN_STOP_HIT"
+              },
+              {
+                "symbol": "BTWUSDT",
+                "entry_bjt": "2026-12-20 00:45",
+                "legacy": 0.3546,
+                "trend_capture": 0.557,
+                "diff_tc_minus_legacy": 0.2025,
+                "legacy_reason": "TP2_HIT",
+                "tc_reason": "BREAKEVEN_STOP_HIT"
+              }
+            ]
+          }
+        },
+        "S1": {
+          "non_mirror_arms": {
+            "legacy": {
+              "n": 3,
+              "net": -10.127,
+              "gross": -4.0889,
+              "cost": 6.0381,
+              "entry_cost": 3.0171,
+              "exit_fee": 1.5105,
+              "exit_slip": 1.5105,
+              "wins": 0,
+              "losses": 3,
+              "flats": 0,
+              "win_rate": 0.0,
+              "win_rate_excl_abs_lt_0_005": 0.0,
+              "n_excluded_abs_lt_0_005": 0,
+              "win_rate_net_gt_0_005": 0.0,
+              "pf": 0.0,
+              "avg": -3.3757,
+              "median_net": -2.4595,
+              "avg_win": null,
+              "avg_loss": -3.3757,
+              "payoff_ratio": null,
+              "cost_per_trade": 2.0127,
+              "initial_notional_sum": 3017.0737,
+              "initial_notional_median": 1196.3,
+              "initial_notional_mean": 1005.69,
+              "cost_pct_of_notional": 0.2001,
+              "hold_h_median": 2.0,
+              "hold_h_mean": 1.583,
+              "exit_mode_set": [
+                "legacy",
+                "trend_capture"
+              ],
+              "channel_counts": {
+                "main_probe": 1,
+                "q1_trend_launch": 1,
+                "main_direct": 1
+              }
+            },
+            "trend_capture": {
+              "n": 5,
+              "net": -10.8941,
+              "gross": -3.321,
+              "cost": 7.573,
+              "entry_cost": 3.7849,
+              "exit_fee": 1.8941,
+              "exit_slip": 1.8941,
+              "wins": 0,
+              "losses": 5,
+              "flats": 0,
+              "win_rate": 0.0,
+              "win_rate_excl_abs_lt_0_005": 0.0,
+              "n_excluded_abs_lt_0_005": 0,
+              "win_rate_net_gt_0_005": 0.0,
+              "pf": 0.0,
+              "avg": -2.1788,
+              "median_net": -0.7069,
+              "avg_win": null,
+              "avg_loss": -2.1788,
+              "payoff_ratio": null,
+              "cost_per_trade": 1.5146,
+              "initial_notional_sum": 3784.9146,
+              "initial_notional_median": 707.61,
+              "initial_notional_mean": 756.98,
+              "cost_pct_of_notional": 0.2001,
+              "hold_h_median": 0.5,
+              "hold_h_mean": 1.15,
+              "exit_mode_set": [
+                "trend_capture"
+              ],
+              "channel_counts": {
+                "main_probe": 1,
+                "main_direct": 2,
+                "q1_trend_launch": 2
+              }
+            }
+          },
+          "mirror_ab_sample_channel_arms": {
+            "legacy": {
+              "n": 23,
+              "net": -1.1736,
+              "gross": 1.1269,
+              "cost": 2.3005,
+              "entry_cost": 1.15,
+              "exit_fee": 0.5753,
+              "exit_slip": 0.5753,
+              "wins": 7,
+              "losses": 16,
+              "flats": 0,
+              "win_rate": 0.3043,
+              "win_rate_excl_abs_lt_0_005": 0.2727,
+              "n_excluded_abs_lt_0_005": 1,
+              "win_rate_net_gt_0_005": 0.2609,
+              "pf": 0.7355,
+              "avg": -0.051,
+              "median_net": -0.0501,
+              "avg_win": 0.4661,
+              "avg_loss": -0.2773,
+              "payoff_ratio": 1.6811,
+              "cost_per_trade": 0.1,
+              "initial_notional_sum": 1150.0,
+              "initial_notional_median": 50.0,
+              "initial_notional_mean": 50.0,
+              "cost_pct_of_notional": 0.2,
+              "hold_h_median": 0.75,
+              "hold_h_mean": 1.022
+            },
+            "trend_capture": {
+              "n": 23,
+              "net": -3.4784,
+              "gross": -1.1757,
+              "cost": 2.3027,
+              "entry_cost": 1.15,
+              "exit_fee": 0.5764,
+              "exit_slip": 0.5764,
+              "wins": 3,
+              "losses": 20,
+              "flats": 0,
+              "win_rate": 0.1304,
+              "win_rate_excl_abs_lt_0_005": 0.0909,
+              "n_excluded_abs_lt_0_005": 1,
+              "win_rate_net_gt_0_005": 0.087,
+              "pf": 0.2498,
+              "avg": -0.1512,
+              "median_net": -0.0501,
+              "avg_win": 0.386,
+              "avg_loss": -0.2318,
+              "payoff_ratio": 1.6651,
+              "cost_per_trade": 0.1001,
+              "initial_notional_sum": 1150.0,
+              "initial_notional_median": 50.0,
+              "initial_notional_mean": 50.0,
+              "cost_pct_of_notional": 0.2002,
+              "hold_h_median": 0.5,
+              "hold_h_mean": 0.804
+            }
+          },
+          "paired": {
+            "pair_key": "(symbol, entry_time, side)，剔除 channel==mirror_ab_sample，仅计双臂各自唯一且已平仓持仓",
+            "n_pairs": 3,
+            "unpaired_keys_n": 2,
+            "legacy_sum": -10.127,
+            "trend_capture_sum": -10.127,
+            "legacy_wins": 0,
+            "trend_capture_wins": 0,
+            "pair_diff_sum_tc_minus_legacy": 0.0,
+            "pair_diff_mean": 0.0,
+            "pair_diff_median": 0.0,
+            "pair_diff_ci_low": 0.0,
+            "pair_diff_ci_high": 0.0,
+            "ci_excludes_zero": false,
+            "identical_positions_n": 3,
+            "identical_share": 1.0,
+            "diff_positive_n": 0,
+            "diff_negative_n": 0,
+            "discordant_reason_pairs_tc_vs_legacy": {},
+            "n_blocks": 3,
+            "n_boot": 4000,
+            "seed": 42,
+            "verdict": "CI_CROSSES_ZERO_OR_INSUFFICIENT",
+            "decision_rule": "机械规则：块自助95%CI不跨0则 verdict=CI_EXCL_ZERO（仅表示该样本配对均值区间不跨0，不等于样本外因果可裁决，需结合完全相同占比、离散差对方向与尾部集中度解读）",
+            "pairs": [
+              {
+                "symbol": "BCHUSDT",
+                "entry_bjt": "2026-12-19 01:30",
+                "legacy": -2.4595,
+                "trend_capture": -2.4595,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "COST_BREAKEVEN_TIMEOUT",
+                "tc_reason": "COST_BREAKEVEN_TIMEOUT"
+              },
+              {
+                "symbol": "LINKUSDT",
+                "entry_bjt": "2026-12-20 13:15",
+                "legacy": -0.2444,
+                "trend_capture": -0.2444,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "Q4_DEFENSIVE_EXIT",
+                "tc_reason": "Q4_DEFENSIVE_EXIT"
+              },
+              {
+                "symbol": "TAOUSDT",
+                "entry_bjt": "2026-12-20 22:45",
+                "legacy": -7.4232,
+                "trend_capture": -7.4232,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "COST_BREAKEVEN_TIMEOUT",
+                "tc_reason": "COST_BREAKEVEN_TIMEOUT"
+              }
+            ]
+          },
+          "paired_non_mirror_true_legacy_contrast": {
+            "pair_key": "非镜像配对中仅保留 legacy 臂持仓 exit_mode=='legacy'（且 tc 臂对应 exit_mode=='trend_capture'）的干净出场对比子集（unpaired_keys_n 以 legacy 臂存在 legacy 出场仓的非镜像键集合为候选分母）",
+            "n_pairs": 2,
+            "unpaired_keys_n": 0,
+            "legacy_sum": -9.8826,
+            "trend_capture_sum": -9.8826,
+            "legacy_wins": 0,
+            "trend_capture_wins": 0,
+            "pair_diff_sum_tc_minus_legacy": 0.0,
+            "pair_diff_mean": 0.0,
+            "pair_diff_median": 0.0,
+            "pair_diff_ci_low": 0.0,
+            "pair_diff_ci_high": 0.0,
+            "ci_excludes_zero": false,
+            "identical_positions_n": 2,
+            "identical_share": 1.0,
+            "diff_positive_n": 0,
+            "diff_negative_n": 0,
+            "discordant_reason_pairs_tc_vs_legacy": {},
+            "n_blocks": 2,
+            "n_boot": 4000,
+            "seed": 42,
+            "verdict": "CI_CROSSES_ZERO_OR_INSUFFICIENT",
+            "decision_rule": "机械规则：块自助95%CI不跨0则 verdict=CI_EXCL_ZERO（仅表示该样本配对均值区间不跨0，不等于样本外因果可裁决，需结合完全相同占比、离散差对方向与尾部集中度解读）",
+            "pairs": [
+              {
+                "symbol": "BCHUSDT",
+                "entry_bjt": "2026-12-19 01:30",
+                "legacy": -2.4595,
+                "trend_capture": -2.4595,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "COST_BREAKEVEN_TIMEOUT",
+                "tc_reason": "COST_BREAKEVEN_TIMEOUT"
+              },
+              {
+                "symbol": "TAOUSDT",
+                "entry_bjt": "2026-12-20 22:45",
+                "legacy": -7.4232,
+                "trend_capture": -7.4232,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "COST_BREAKEVEN_TIMEOUT",
+                "tc_reason": "COST_BREAKEVEN_TIMEOUT"
+              }
+            ]
+          },
+          "paired_non_mirror_q1_internal_control": {
+            "pair_key": "非镜像配对中 q1_trend_launch 内部对照（legacy 臂对该通道本身即设 exit_mode=trend_capture，故双臂出场模式相同）",
+            "n_pairs": 1,
+            "unpaired_keys_n": 0,
+            "legacy_sum": -0.2444,
+            "trend_capture_sum": -0.2444,
+            "legacy_wins": 0,
+            "trend_capture_wins": 0,
+            "pair_diff_sum_tc_minus_legacy": 0.0,
+            "pair_diff_mean": 0.0,
+            "pair_diff_median": 0.0,
+            "pair_diff_ci_low": null,
+            "pair_diff_ci_high": null,
+            "ci_excludes_zero": false,
+            "identical_positions_n": 1,
+            "identical_share": 1.0,
+            "diff_positive_n": 0,
+            "diff_negative_n": 0,
+            "discordant_reason_pairs_tc_vs_legacy": {},
+            "n_blocks": 1,
+            "n_boot": 4000,
+            "seed": 42,
+            "verdict": "CI_CROSSES_ZERO_OR_INSUFFICIENT",
+            "decision_rule": "机械规则：块自助95%CI不跨0则 verdict=CI_EXCL_ZERO（仅表示该样本配对均值区间不跨0，不等于样本外因果可裁决，需结合完全相同占比、离散差对方向与尾部集中度解读）",
+            "pairs": [
+              {
+                "symbol": "LINKUSDT",
+                "entry_bjt": "2026-12-20 13:15",
+                "legacy": -0.2444,
+                "trend_capture": -0.2444,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "Q4_DEFENSIVE_EXIT",
+                "tc_reason": "Q4_DEFENSIVE_EXIT"
+              }
+            ]
+          },
+          "paired_mirror_ab_sample": {
+            "pair_key": "专用镜像样本 channel=='mirror_ab_sample'：同一信号镜像进两臂，legacy 臂强制 legacy 出场、tc 臂强制 trend_capture 出场，按 (symbol, entry_time, side) 唯一配对",
+            "n_pairs": 23,
+            "unpaired_keys_n": 0,
+            "legacy_sum": -1.1736,
+            "trend_capture_sum": -3.4784,
+            "legacy_wins": 7,
+            "trend_capture_wins": 3,
+            "pair_diff_sum_tc_minus_legacy": -2.3048,
+            "pair_diff_mean": -0.1002,
+            "pair_diff_median": 0.0,
+            "pair_diff_ci_low": -0.1849,
+            "pair_diff_ci_high": -0.0197,
+            "ci_excludes_zero": true,
+            "identical_positions_n": 17,
+            "identical_share": 0.7391,
+            "diff_positive_n": 1,
+            "diff_negative_n": 5,
+            "discordant_reason_pairs_tc_vs_legacy": {
+              "BREAKEVEN_STOP_HIT -> INITIAL_STOP_HIT": 2,
+              "Q3_DEFENSIVE_REDUCE -> INITIAL_STOP_HIT": 2,
+              "Q3_DEFENSIVE_REDUCE -> BREAKEVEN_STOP_HIT": 1,
+              "TP2_HIT -> BREAKEVEN_STOP_HIT": 1
+            },
+            "n_blocks": 15,
+            "n_boot": 4000,
+            "seed": 42,
+            "verdict": "CI_EXCL_ZERO",
+            "decision_rule": "机械规则：块自助95%CI不跨0则 verdict=CI_EXCL_ZERO（仅表示该样本配对均值区间不跨0，不等于样本外因果可裁决，需结合完全相同占比、离散差对方向与尾部集中度解读）",
+            "pairs": [
+              {
+                "symbol": "BTWUSDT",
+                "entry_bjt": "2026-12-19 15:15",
+                "legacy": 1.3307,
+                "trend_capture": -0.05,
+                "diff_tc_minus_legacy": -1.3807,
+                "legacy_reason": "BREAKEVEN_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "NEARUSDT",
+                "entry_bjt": "2026-12-20 00:30",
+                "legacy": 0.4737,
+                "trend_capture": -0.05,
+                "diff_tc_minus_legacy": -0.5237,
+                "legacy_reason": "Q3_DEFENSIVE_REDUCE",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "AVAXUSDT",
+                "entry_bjt": "2026-12-20 01:00",
+                "legacy": 0.2628,
+                "trend_capture": -0.0499,
+                "diff_tc_minus_legacy": -0.3128,
+                "legacy_reason": "Q3_DEFENSIVE_REDUCE",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "AAVEUSDT",
+                "entry_bjt": "2026-12-20 01:00",
+                "legacy": 0.1788,
+                "trend_capture": -0.05,
+                "diff_tc_minus_legacy": -0.2287,
+                "legacy_reason": "BREAKEVEN_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "BCHUSDT",
+                "entry_bjt": "2026-12-19 08:30",
+                "legacy": 0.6601,
+                "trend_capture": 0.5987,
+                "diff_tc_minus_legacy": -0.0614,
+                "legacy_reason": "Q3_DEFENSIVE_REDUCE",
+                "tc_reason": "BREAKEVEN_STOP_HIT"
+              },
+              {
+                "symbol": "AAVEUSDT",
+                "entry_bjt": "2026-12-19 14:00",
+                "legacy": -0.2875,
+                "trend_capture": -0.2875,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "Q4_DEFENSIVE_EXIT",
+                "tc_reason": "Q4_DEFENSIVE_EXIT"
+              },
+              {
+                "symbol": "AAVEUSDT",
+                "entry_bjt": "2026-12-20 00:00",
+                "legacy": -0.3653,
+                "trend_capture": -0.3653,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "ADAUSDT",
+                "entry_bjt": "2026-12-20 01:15",
+                "legacy": -0.0499,
+                "trend_capture": -0.0499,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "ADAUSDT",
+                "entry_bjt": "2026-12-20 13:15",
+                "legacy": -0.2531,
+                "trend_capture": -0.2531,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "Q4_DEFENSIVE_EXIT",
+                "tc_reason": "Q4_DEFENSIVE_EXIT"
+              },
+              {
+                "symbol": "AVAXUSDT",
+                "entry_bjt": "2026-12-20 00:00",
+                "legacy": -0.1982,
+                "trend_capture": -0.1982,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "Q4_DEFENSIVE_EXIT",
+                "tc_reason": "Q4_DEFENSIVE_EXIT"
+              },
+              {
+                "symbol": "BTWUSDT",
+                "entry_bjt": "2026-12-19 06:45",
+                "legacy": -0.0501,
+                "trend_capture": -0.0501,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "BTWUSDT",
+                "entry_bjt": "2026-12-19 17:00",
+                "legacy": -1.5465,
+                "trend_capture": -1.5465,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "NEARUSDT",
+                "entry_bjt": "2026-12-19 08:30",
+                "legacy": -0.0501,
+                "trend_capture": -0.0501,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "NEARUSDT",
+                "entry_bjt": "2026-12-20 18:45",
+                "legacy": -0.281,
+                "trend_capture": -0.281,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "Q4_DEFENSIVE_EXIT",
+                "tc_reason": "Q4_DEFENSIVE_EXIT"
+              },
+              {
+                "symbol": "SOLUSDT",
+                "entry_bjt": "2026-12-19 01:30",
+                "legacy": -0.1304,
+                "trend_capture": -0.1304,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "Q4_DEFENSIVE_EXIT",
+                "tc_reason": "Q4_DEFENSIVE_EXIT"
+              },
+              {
+                "symbol": "SUIUSDT",
+                "entry_bjt": "2026-12-20 01:15",
+                "legacy": -0.05,
+                "trend_capture": -0.05,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "SUIUSDT",
+                "entry_bjt": "2026-12-20 15:15",
+                "legacy": -0.2686,
+                "trend_capture": -0.2686,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "TAOUSDT",
+                "entry_bjt": "2026-12-20 18:15",
+                "legacy": -0.05,
+                "trend_capture": -0.05,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "TAOUSDT",
+                "entry_bjt": "2026-12-20 19:45",
+                "legacy": -0.3082,
+                "trend_capture": -0.3082,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "Q4_DEFENSIVE_EXIT",
+                "tc_reason": "Q4_DEFENSIVE_EXIT"
+              },
+              {
+                "symbol": "XMRUSDT",
+                "entry_bjt": "2026-12-19 16:45",
+                "legacy": 0.0023,
+                "trend_capture": 0.0023,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "XMRUSDT",
+                "entry_bjt": "2026-12-20 17:00",
+                "legacy": -0.1226,
+                "trend_capture": -0.1226,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "XMRUSDT",
+                "entry_bjt": "2026-12-20 20:15",
+                "legacy": -0.4253,
+                "trend_capture": -0.4253,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "BTWUSDT",
+                "entry_bjt": "2026-12-20 00:45",
+                "legacy": 0.3546,
+                "trend_capture": 0.557,
+                "diff_tc_minus_legacy": 0.2025,
+                "legacy_reason": "TP2_HIT",
+                "tc_reason": "BREAKEVEN_STOP_HIT"
+              }
+            ]
+          }
+        },
+        "S2": {
+          "non_mirror_arms": {
+            "legacy": {
+              "n": 13,
+              "net": -61.5073,
+              "gross": -35.3085,
+              "cost": 26.1987,
+              "entry_cost": 13.0817,
+              "exit_fee": 6.5585,
+              "exit_slip": 6.5585,
+              "wins": 3,
+              "losses": 10,
+              "flats": 0,
+              "win_rate": 0.2308,
+              "win_rate_excl_abs_lt_0_005": 0.2308,
+              "n_excluded_abs_lt_0_005": 0,
+              "win_rate_net_gt_0_005": 0.2308,
+              "pf": 0.2542,
+              "avg": -4.7313,
+              "median_net": -2.3886,
+              "avg_win": 6.9892,
+              "avg_loss": -8.2475,
+              "payoff_ratio": 0.8474,
+              "cost_per_trade": 2.0153,
+              "initial_notional_sum": 13081.714,
+              "initial_notional_median": 1108.83,
+              "initial_notional_mean": 1006.29,
+              "cost_pct_of_notional": 0.2003,
+              "hold_h_median": 2.0,
+              "hold_h_mean": 2.577,
+              "exit_mode_set": [
+                "legacy",
+                "trend_capture"
+              ],
+              "channel_counts": {
+                "main_direct": 7,
+                "q1_trend_launch": 2,
+                "main_probe": 4
+              }
+            },
+            "trend_capture": {
+              "n": 14,
+              "net": -45.606,
+              "gross": -19.2119,
+              "cost": 26.3941,
+              "entry_cost": 13.1875,
+              "exit_fee": 6.6033,
+              "exit_slip": 6.6033,
+              "wins": 3,
+              "losses": 11,
+              "flats": 0,
+              "win_rate": 0.2143,
+              "win_rate_excl_abs_lt_0_005": 0.2143,
+              "n_excluded_abs_lt_0_005": 0,
+              "win_rate_net_gt_0_005": 0.2143,
+              "pf": 0.3927,
+              "avg": -3.2576,
+              "median_net": -1.1858,
+              "avg_win": 9.8319,
+              "avg_loss": -6.8274,
+              "payoff_ratio": 1.4401,
+              "cost_per_trade": 1.8853,
+              "initial_notional_sum": 13187.4673,
+              "initial_notional_median": 1059.23,
+              "initial_notional_mean": 941.96,
+              "cost_pct_of_notional": 0.2001,
+              "hold_h_median": 1.875,
+              "hold_h_mean": 1.875,
+              "exit_mode_set": [
+                "trend_capture"
+              ],
+              "channel_counts": {
+                "main_direct": 7,
+                "q1_trend_launch": 3,
+                "main_probe": 4
+              }
+            }
+          },
+          "mirror_ab_sample_channel_arms": {
+            "legacy": {
+              "n": 43,
+              "net": -3.2757,
+              "gross": 1.0258,
+              "cost": 4.3015,
+              "entry_cost": 2.15,
+              "exit_fee": 1.0758,
+              "exit_slip": 1.0758,
+              "wins": 9,
+              "losses": 34,
+              "flats": 0,
+              "win_rate": 0.2093,
+              "win_rate_excl_abs_lt_0_005": 0.2093,
+              "n_excluded_abs_lt_0_005": 0,
+              "win_rate_net_gt_0_005": 0.2093,
+              "pf": 0.3949,
+              "avg": -0.0762,
+              "median_net": -0.0501,
+              "avg_win": 0.2376,
+              "avg_loss": -0.1592,
+              "payoff_ratio": 1.4919,
+              "cost_per_trade": 0.1,
+              "initial_notional_sum": 2150.0,
+              "initial_notional_median": 50.0,
+              "initial_notional_mean": 50.0,
+              "cost_pct_of_notional": 0.2001,
+              "hold_h_median": 0.75,
+              "hold_h_mean": 0.953
+            },
+            "trend_capture": {
+              "n": 43,
+              "net": -4.8432,
+              "gross": -0.5432,
+              "cost": 4.3,
+              "entry_cost": 2.15,
+              "exit_fee": 1.075,
+              "exit_slip": 1.075,
+              "wins": 4,
+              "losses": 39,
+              "flats": 0,
+              "win_rate": 0.093,
+              "win_rate_excl_abs_lt_0_005": 0.093,
+              "n_excluded_abs_lt_0_005": 0,
+              "win_rate_net_gt_0_005": 0.093,
+              "pf": 0.1449,
+              "avg": -0.1126,
+              "median_net": -0.0501,
+              "avg_win": 0.2052,
+              "avg_loss": -0.1452,
+              "payoff_ratio": 1.4129,
+              "cost_per_trade": 0.1,
+              "initial_notional_sum": 2150.0,
+              "initial_notional_median": 50.0,
+              "initial_notional_mean": 50.0,
+              "cost_pct_of_notional": 0.2,
+              "hold_h_median": 0.75,
+              "hold_h_mean": 0.814
+            }
+          },
+          "paired": {
+            "pair_key": "(symbol, entry_time, side)，剔除 channel==mirror_ab_sample，仅计双臂各自唯一且已平仓持仓",
+            "n_pairs": 13,
+            "unpaired_keys_n": 1,
+            "legacy_sum": -61.5073,
+            "trend_capture_sum": -45.5004,
+            "legacy_wins": 3,
+            "trend_capture_wins": 3,
+            "pair_diff_sum_tc_minus_legacy": 16.0069,
+            "pair_diff_mean": 1.2313,
+            "pair_diff_median": 0.0,
+            "pair_diff_ci_low": 0.1969,
+            "pair_diff_ci_high": 2.6851,
+            "ci_excludes_zero": true,
+            "identical_positions_n": 7,
+            "identical_share": 0.5385,
+            "diff_positive_n": 5,
+            "diff_negative_n": 1,
+            "discordant_reason_pairs_tc_vs_legacy": {
+              "COST_BREAKEVEN_TIMEOUT -> INITIAL_STOP_HIT": 3,
+              "BREAKEVEN_STOP_HIT -> BREAKEVEN_STOP_HIT": 2,
+              "TP2_HIT -> BREAKEVEN_STOP_HIT": 1
+            },
+            "n_blocks": 12,
+            "n_boot": 4000,
+            "seed": 42,
+            "verdict": "CI_EXCL_ZERO",
+            "decision_rule": "机械规则：块自助95%CI不跨0则 verdict=CI_EXCL_ZERO（仅表示该样本配对均值区间不跨0，不等于样本外因果可裁决，需结合完全相同占比、离散差对方向与尾部集中度解读）",
+            "pairs": [
+              {
+                "symbol": "LTCUSDT",
+                "entry_bjt": "2026-12-21 07:45",
+                "legacy": 0.6226,
+                "trend_capture": 0.4658,
+                "diff_tc_minus_legacy": -0.1569,
+                "legacy_reason": "TP2_HIT",
+                "tc_reason": "BREAKEVEN_STOP_HIT"
+              },
+              {
+                "symbol": "ENAUSDT",
+                "entry_bjt": "2026-12-24 12:00",
+                "legacy": -21.6194,
+                "trend_capture": -21.6194,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "HYPEUSDT",
+                "entry_bjt": "2026-12-23 13:00",
+                "legacy": -12.1823,
+                "trend_capture": -12.1823,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "HYPEUSDT",
+                "entry_bjt": "2026-12-25 03:45",
+                "legacy": -0.1047,
+                "trend_capture": -0.1047,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "LINKUSDT",
+                "entry_bjt": "2026-12-25 03:00",
+                "legacy": -6.5268,
+                "trend_capture": -6.5268,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "COST_BREAKEVEN_TIMEOUT",
+                "tc_reason": "COST_BREAKEVEN_TIMEOUT"
+              },
+              {
+                "symbol": "LTCUSDT",
+                "entry_bjt": "2026-12-23 09:15",
+                "legacy": -1.7766,
+                "trend_capture": -1.7766,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "COST_BREAKEVEN_TIMEOUT",
+                "tc_reason": "COST_BREAKEVEN_TIMEOUT"
+              },
+              {
+                "symbol": "NEARUSDT",
+                "entry_bjt": "2026-12-23 10:15",
+                "legacy": -8.5026,
+                "trend_capture": -8.5026,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "COST_BREAKEVEN_TIMEOUT",
+                "tc_reason": "COST_BREAKEVEN_TIMEOUT"
+              },
+              {
+                "symbol": "VVVUSDT",
+                "entry_bjt": "2026-12-22 21:15",
+                "legacy": -21.1394,
+                "trend_capture": -21.1394,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "DOGEUSDT",
+                "entry_bjt": "2026-12-25 02:30",
+                "legacy": -1.5482,
+                "trend_capture": -1.1077,
+                "diff_tc_minus_legacy": 0.4405,
+                "legacy_reason": "COST_BREAKEVEN_TIMEOUT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "BCHUSDT",
+                "entry_bjt": "2026-12-22 14:30",
+                "legacy": 5.375,
+                "trend_capture": 6.7922,
+                "diff_tc_minus_legacy": 1.4171,
+                "legacy_reason": "BREAKEVEN_STOP_HIT",
+                "tc_reason": "BREAKEVEN_STOP_HIT"
+              },
+              {
+                "symbol": "ENAUSDT",
+                "entry_bjt": "2026-12-25 02:15",
+                "legacy": -2.3886,
+                "trend_capture": -0.7729,
+                "diff_tc_minus_legacy": 1.6158,
+                "legacy_reason": "COST_BREAKEVEN_TIMEOUT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "VVVUSDT",
+                "entry_bjt": "2026-12-21 18:45",
+                "legacy": -6.6864,
+                "trend_capture": -1.2638,
+                "diff_tc_minus_legacy": 5.4226,
+                "legacy_reason": "COST_BREAKEVEN_TIMEOUT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "ENAUSDT",
+                "entry_bjt": "2026-12-21 05:30",
+                "legacy": 14.9699,
+                "trend_capture": 22.2378,
+                "diff_tc_minus_legacy": 7.2678,
+                "legacy_reason": "BREAKEVEN_STOP_HIT",
+                "tc_reason": "BREAKEVEN_STOP_HIT"
+              }
+            ]
+          },
+          "paired_non_mirror_true_legacy_contrast": {
+            "pair_key": "非镜像配对中仅保留 legacy 臂持仓 exit_mode=='legacy'（且 tc 臂对应 exit_mode=='trend_capture'）的干净出场对比子集（unpaired_keys_n 以 legacy 臂存在 legacy 出场仓的非镜像键集合为候选分母）",
+            "n_pairs": 11,
+            "unpaired_keys_n": 0,
+            "legacy_sum": -62.0252,
+            "trend_capture_sum": -45.8614,
+            "legacy_wins": 2,
+            "trend_capture_wins": 2,
+            "pair_diff_sum_tc_minus_legacy": 16.1638,
+            "pair_diff_mean": 1.4694,
+            "pair_diff_median": 0.0,
+            "pair_diff_ci_low": 0.2298,
+            "pair_diff_ci_high": 3.0803,
+            "ci_excludes_zero": true,
+            "identical_positions_n": 6,
+            "identical_share": 0.5455,
+            "diff_positive_n": 5,
+            "diff_negative_n": 0,
+            "discordant_reason_pairs_tc_vs_legacy": {
+              "COST_BREAKEVEN_TIMEOUT -> INITIAL_STOP_HIT": 3,
+              "BREAKEVEN_STOP_HIT -> BREAKEVEN_STOP_HIT": 2
+            },
+            "n_blocks": 10,
+            "n_boot": 4000,
+            "seed": 42,
+            "verdict": "CI_EXCL_ZERO",
+            "decision_rule": "机械规则：块自助95%CI不跨0则 verdict=CI_EXCL_ZERO（仅表示该样本配对均值区间不跨0，不等于样本外因果可裁决，需结合完全相同占比、离散差对方向与尾部集中度解读）",
+            "pairs": [
+              {
+                "symbol": "ENAUSDT",
+                "entry_bjt": "2026-12-24 12:00",
+                "legacy": -21.6194,
+                "trend_capture": -21.6194,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "HYPEUSDT",
+                "entry_bjt": "2026-12-23 13:00",
+                "legacy": -12.1823,
+                "trend_capture": -12.1823,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "LINKUSDT",
+                "entry_bjt": "2026-12-25 03:00",
+                "legacy": -6.5268,
+                "trend_capture": -6.5268,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "COST_BREAKEVEN_TIMEOUT",
+                "tc_reason": "COST_BREAKEVEN_TIMEOUT"
+              },
+              {
+                "symbol": "LTCUSDT",
+                "entry_bjt": "2026-12-23 09:15",
+                "legacy": -1.7766,
+                "trend_capture": -1.7766,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "COST_BREAKEVEN_TIMEOUT",
+                "tc_reason": "COST_BREAKEVEN_TIMEOUT"
+              },
+              {
+                "symbol": "NEARUSDT",
+                "entry_bjt": "2026-12-23 10:15",
+                "legacy": -8.5026,
+                "trend_capture": -8.5026,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "COST_BREAKEVEN_TIMEOUT",
+                "tc_reason": "COST_BREAKEVEN_TIMEOUT"
+              },
+              {
+                "symbol": "VVVUSDT",
+                "entry_bjt": "2026-12-22 21:15",
+                "legacy": -21.1394,
+                "trend_capture": -21.1394,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "DOGEUSDT",
+                "entry_bjt": "2026-12-25 02:30",
+                "legacy": -1.5482,
+                "trend_capture": -1.1077,
+                "diff_tc_minus_legacy": 0.4405,
+                "legacy_reason": "COST_BREAKEVEN_TIMEOUT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "BCHUSDT",
+                "entry_bjt": "2026-12-22 14:30",
+                "legacy": 5.375,
+                "trend_capture": 6.7922,
+                "diff_tc_minus_legacy": 1.4171,
+                "legacy_reason": "BREAKEVEN_STOP_HIT",
+                "tc_reason": "BREAKEVEN_STOP_HIT"
+              },
+              {
+                "symbol": "ENAUSDT",
+                "entry_bjt": "2026-12-25 02:15",
+                "legacy": -2.3886,
+                "trend_capture": -0.7729,
+                "diff_tc_minus_legacy": 1.6158,
+                "legacy_reason": "COST_BREAKEVEN_TIMEOUT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "VVVUSDT",
+                "entry_bjt": "2026-12-21 18:45",
+                "legacy": -6.6864,
+                "trend_capture": -1.2638,
+                "diff_tc_minus_legacy": 5.4226,
+                "legacy_reason": "COST_BREAKEVEN_TIMEOUT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "ENAUSDT",
+                "entry_bjt": "2026-12-21 05:30",
+                "legacy": 14.9699,
+                "trend_capture": 22.2378,
+                "diff_tc_minus_legacy": 7.2678,
+                "legacy_reason": "BREAKEVEN_STOP_HIT",
+                "tc_reason": "BREAKEVEN_STOP_HIT"
+              }
+            ]
+          },
+          "paired_non_mirror_q1_internal_control": {
+            "pair_key": "非镜像配对中 q1_trend_launch 内部对照（legacy 臂对该通道本身即设 exit_mode=trend_capture，故双臂出场模式相同）",
+            "n_pairs": 2,
+            "unpaired_keys_n": 0,
+            "legacy_sum": 0.5179,
+            "trend_capture_sum": 0.361,
+            "legacy_wins": 1,
+            "trend_capture_wins": 1,
+            "pair_diff_sum_tc_minus_legacy": -0.1569,
+            "pair_diff_mean": -0.0784,
+            "pair_diff_median": -0.0784,
+            "pair_diff_ci_low": -0.1569,
+            "pair_diff_ci_high": 0.0,
+            "ci_excludes_zero": false,
+            "identical_positions_n": 1,
+            "identical_share": 0.5,
+            "diff_positive_n": 0,
+            "diff_negative_n": 1,
+            "discordant_reason_pairs_tc_vs_legacy": {
+              "TP2_HIT -> BREAKEVEN_STOP_HIT": 1
+            },
+            "n_blocks": 2,
+            "n_boot": 4000,
+            "seed": 42,
+            "verdict": "CI_CROSSES_ZERO_OR_INSUFFICIENT",
+            "decision_rule": "机械规则：块自助95%CI不跨0则 verdict=CI_EXCL_ZERO（仅表示该样本配对均值区间不跨0，不等于样本外因果可裁决，需结合完全相同占比、离散差对方向与尾部集中度解读）",
+            "pairs": [
+              {
+                "symbol": "LTCUSDT",
+                "entry_bjt": "2026-12-21 07:45",
+                "legacy": 0.6226,
+                "trend_capture": 0.4658,
+                "diff_tc_minus_legacy": -0.1569,
+                "legacy_reason": "TP2_HIT",
+                "tc_reason": "BREAKEVEN_STOP_HIT"
+              },
+              {
+                "symbol": "HYPEUSDT",
+                "entry_bjt": "2026-12-25 03:45",
+                "legacy": -0.1047,
+                "trend_capture": -0.1047,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              }
+            ]
+          },
+          "paired_mirror_ab_sample": {
+            "pair_key": "专用镜像样本 channel=='mirror_ab_sample'：同一信号镜像进两臂，legacy 臂强制 legacy 出场、tc 臂强制 trend_capture 出场，按 (symbol, entry_time, side) 唯一配对",
+            "n_pairs": 43,
+            "unpaired_keys_n": 0,
+            "legacy_sum": -3.2757,
+            "trend_capture_sum": -4.8432,
+            "legacy_wins": 9,
+            "trend_capture_wins": 4,
+            "pair_diff_sum_tc_minus_legacy": -1.5674,
+            "pair_diff_mean": -0.0365,
+            "pair_diff_median": 0.0,
+            "pair_diff_ci_low": -0.0726,
+            "pair_diff_ci_high": -0.0084,
+            "ci_excludes_zero": true,
+            "identical_positions_n": 35,
+            "identical_share": 0.814,
+            "diff_positive_n": 1,
+            "diff_negative_n": 7,
+            "discordant_reason_pairs_tc_vs_legacy": {
+              "BREAKEVEN_STOP_HIT -> INITIAL_STOP_HIT": 3,
+              "TP2_HIT -> BREAKEVEN_STOP_HIT": 2,
+              "TP3_HIT -> INITIAL_STOP_HIT": 1,
+              "BREAKEVEN_STOP_HIT -> BREAKEVEN_STOP_HIT": 1,
+              "Q3_DEFENSIVE_REDUCE -> INITIAL_STOP_HIT": 1
+            },
+            "n_blocks": 31,
+            "n_boot": 4000,
+            "seed": 42,
+            "verdict": "CI_EXCL_ZERO",
+            "decision_rule": "机械规则：块自助95%CI不跨0则 verdict=CI_EXCL_ZERO（仅表示该样本配对均值区间不跨0，不等于样本外因果可裁决，需结合完全相同占比、离散差对方向与尾部集中度解读）",
+            "pairs": [
+              {
+                "symbol": "BCHUSDT",
+                "entry_bjt": "2026-12-22 07:45",
+                "legacy": 0.453,
+                "trend_capture": -0.0501,
+                "diff_tc_minus_legacy": -0.503,
+                "legacy_reason": "TP3_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "DOGEUSDT",
+                "entry_bjt": "2026-12-24 22:45",
+                "legacy": 0.3241,
+                "trend_capture": -0.0501,
+                "diff_tc_minus_legacy": -0.3742,
+                "legacy_reason": "BREAKEVEN_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "SUIUSDT",
+                "entry_bjt": "2026-12-24 15:30",
+                "legacy": 0.321,
+                "trend_capture": -0.0501,
+                "diff_tc_minus_legacy": -0.3711,
+                "legacy_reason": "Q3_DEFENSIVE_REDUCE",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "ENAUSDT",
+                "entry_bjt": "2026-12-23 23:45",
+                "legacy": 0.518,
+                "trend_capture": 0.412,
+                "diff_tc_minus_legacy": -0.1059,
+                "legacy_reason": "TP2_HIT",
+                "tc_reason": "BREAKEVEN_STOP_HIT"
+              },
+              {
+                "symbol": "LTCUSDT",
+                "entry_bjt": "2026-12-24 14:00",
+                "legacy": 0.0525,
+                "trend_capture": -0.0501,
+                "diff_tc_minus_legacy": -0.1025,
+                "legacy_reason": "BREAKEVEN_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "BNBUSDT",
+                "entry_bjt": "2026-12-22 10:15",
+                "legacy": 0.0498,
+                "trend_capture": -0.0501,
+                "diff_tc_minus_legacy": -0.0999,
+                "legacy_reason": "BREAKEVEN_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "LTCUSDT",
+                "entry_bjt": "2026-12-21 06:00",
+                "legacy": 0.2301,
+                "trend_capture": 0.2184,
+                "diff_tc_minus_legacy": -0.0117,
+                "legacy_reason": "TP2_HIT",
+                "tc_reason": "BREAKEVEN_STOP_HIT"
+              },
+              {
+                "symbol": "BCHUSDT",
+                "entry_bjt": "2026-12-23 18:00",
+                "legacy": -0.2662,
+                "trend_capture": -0.2662,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "Q4_DEFENSIVE_EXIT",
+                "tc_reason": "Q4_DEFENSIVE_EXIT"
+              },
+              {
+                "symbol": "BCHUSDT",
+                "entry_bjt": "2026-12-23 20:15",
+                "legacy": -0.0501,
+                "trend_capture": -0.0501,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "BCHUSDT",
+                "entry_bjt": "2026-12-24 10:00",
+                "legacy": -0.1232,
+                "trend_capture": -0.1232,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "Q4_DEFENSIVE_EXIT",
+                "tc_reason": "Q4_DEFENSIVE_EXIT"
+              },
+              {
+                "symbol": "BCHUSDT",
+                "entry_bjt": "2026-12-24 14:00",
+                "legacy": -0.168,
+                "trend_capture": -0.168,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "Q4_DEFENSIVE_EXIT",
+                "tc_reason": "Q4_DEFENSIVE_EXIT"
+              },
+              {
+                "symbol": "BNBUSDT",
+                "entry_bjt": "2026-12-23 20:00",
+                "legacy": -0.0501,
+                "trend_capture": -0.0501,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "DOGEUSDT",
+                "entry_bjt": "2026-12-23 02:15",
+                "legacy": -0.0687,
+                "trend_capture": -0.0687,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "Q4_DEFENSIVE_EXIT",
+                "tc_reason": "Q4_DEFENSIVE_EXIT"
+              },
+              {
+                "symbol": "DOGEUSDT",
+                "entry_bjt": "2026-12-24 06:00",
+                "legacy": -0.0501,
+                "trend_capture": -0.0501,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "DOGEUSDT",
+                "entry_bjt": "2026-12-24 10:30",
+                "legacy": -0.075,
+                "trend_capture": -0.075,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "ENAUSDT",
+                "entry_bjt": "2026-12-21 13:30",
+                "legacy": -0.59,
+                "trend_capture": -0.59,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "ENAUSDT",
+                "entry_bjt": "2026-12-23 15:30",
+                "legacy": -0.0501,
+                "trend_capture": -0.0501,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "HYPEUSDT",
+                "entry_bjt": "2026-12-21 16:00",
+                "legacy": 0.078,
+                "trend_capture": 0.078,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "HYPEUSDT",
+                "entry_bjt": "2026-12-21 21:30",
+                "legacy": -0.3666,
+                "trend_capture": -0.3666,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "HYPEUSDT",
+                "entry_bjt": "2026-12-21 22:45",
+                "legacy": -0.1515,
+                "trend_capture": -0.1515,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "Q4_DEFENSIVE_EXIT",
+                "tc_reason": "Q4_DEFENSIVE_EXIT"
+              },
+              {
+                "symbol": "HYPEUSDT",
+                "entry_bjt": "2026-12-22 19:00",
+                "legacy": -0.0501,
+                "trend_capture": -0.0501,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "LINKUSDT",
+                "entry_bjt": "2026-12-21 05:30",
+                "legacy": -0.1699,
+                "trend_capture": -0.1699,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "Q4_DEFENSIVE_EXIT",
+                "tc_reason": "Q4_DEFENSIVE_EXIT"
+              },
+              {
+                "symbol": "LINKUSDT",
+                "entry_bjt": "2026-12-23 21:30",
+                "legacy": -0.0499,
+                "trend_capture": -0.0499,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "LINKUSDT",
+                "entry_bjt": "2026-12-24 08:15",
+                "legacy": -0.0501,
+                "trend_capture": -0.0501,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "LINKUSDT",
+                "entry_bjt": "2026-12-24 15:15",
+                "legacy": -0.0501,
+                "trend_capture": -0.0501,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "LINKUSDT",
+                "entry_bjt": "2026-12-24 20:00",
+                "legacy": -0.1726,
+                "trend_capture": -0.1726,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "Q4_DEFENSIVE_EXIT",
+                "tc_reason": "Q4_DEFENSIVE_EXIT"
+              },
+              {
+                "symbol": "LTCUSDT",
+                "entry_bjt": "2026-12-23 16:00",
+                "legacy": -0.1834,
+                "trend_capture": -0.1834,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "Q4_DEFENSIVE_EXIT",
+                "tc_reason": "Q4_DEFENSIVE_EXIT"
+              },
+              {
+                "symbol": "NEARUSDT",
+                "entry_bjt": "2026-12-21 04:00",
+                "legacy": -0.0576,
+                "trend_capture": -0.0576,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "Q4_DEFENSIVE_EXIT",
+                "tc_reason": "Q4_DEFENSIVE_EXIT"
+              },
+              {
+                "symbol": "SOLUSDT",
+                "entry_bjt": "2026-12-22 11:00",
+                "legacy": -0.0501,
+                "trend_capture": -0.0501,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "SOLUSDT",
+                "entry_bjt": "2026-12-24 01:30",
+                "legacy": -0.0877,
+                "trend_capture": -0.0877,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "SOLUSDT",
+                "entry_bjt": "2026-12-24 15:15",
+                "legacy": -0.0501,
+                "trend_capture": -0.0501,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "SUIUSDT",
+                "entry_bjt": "2026-12-23 03:00",
+                "legacy": -0.0499,
+                "trend_capture": -0.0499,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "SUIUSDT",
+                "entry_bjt": "2026-12-23 18:00",
+                "legacy": -0.3156,
+                "trend_capture": -0.3156,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "SUIUSDT",
+                "entry_bjt": "2026-12-24 13:00",
+                "legacy": -0.3503,
+                "trend_capture": -0.3503,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "TAOUSDT",
+                "entry_bjt": "2026-12-22 18:45",
+                "legacy": -0.2673,
+                "trend_capture": -0.2673,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "Q4_DEFENSIVE_EXIT",
+                "tc_reason": "Q4_DEFENSIVE_EXIT"
+              },
+              {
+                "symbol": "TAOUSDT",
+                "entry_bjt": "2026-12-23 21:45",
+                "legacy": -0.1711,
+                "trend_capture": -0.1711,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "Q4_DEFENSIVE_EXIT",
+                "tc_reason": "Q4_DEFENSIVE_EXIT"
+              },
+              {
+                "symbol": "UNIUSDT",
+                "entry_bjt": "2026-12-21 15:00",
+                "legacy": -0.184,
+                "trend_capture": -0.184,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "Q4_DEFENSIVE_EXIT",
+                "tc_reason": "Q4_DEFENSIVE_EXIT"
+              },
+              {
+                "symbol": "UNIUSDT",
+                "entry_bjt": "2026-12-21 19:00",
+                "legacy": -0.05,
+                "trend_capture": -0.05,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "UNIUSDT",
+                "entry_bjt": "2026-12-25 02:30",
+                "legacy": -0.0499,
+                "trend_capture": -0.0499,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "VVVUSDT",
+                "entry_bjt": "2026-12-21 09:15",
+                "legacy": -0.3231,
+                "trend_capture": -0.3231,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "Q4_DEFENSIVE_EXIT",
+                "tc_reason": "Q4_DEFENSIVE_EXIT"
+              },
+              {
+                "symbol": "VVVUSDT",
+                "entry_bjt": "2026-12-21 15:30",
+                "legacy": -0.1713,
+                "trend_capture": -0.1713,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "VVVUSDT",
+                "entry_bjt": "2026-12-23 20:00",
+                "legacy": -0.5005,
+                "trend_capture": -0.5005,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "LINKUSDT",
+                "entry_bjt": "2026-12-24 09:30",
+                "legacy": 0.1114,
+                "trend_capture": 0.1124,
+                "diff_tc_minus_legacy": 0.0009,
+                "legacy_reason": "BREAKEVEN_STOP_HIT",
+                "tc_reason": "BREAKEVEN_STOP_HIT"
+              }
+            ]
+          }
+        },
+        "S3": {
+          "non_mirror_arms": {
+            "legacy": {
+              "n": 4,
+              "net": -9.1718,
+              "gross": -2.6129,
+              "cost": 6.5588,
+              "entry_cost": 3.2781,
+              "exit_fee": 1.6404,
+              "exit_slip": 1.6404,
+              "wins": 1,
+              "losses": 3,
+              "flats": 0,
+              "win_rate": 0.25,
+              "win_rate_excl_abs_lt_0_005": 0.25,
+              "n_excluded_abs_lt_0_005": 0,
+              "win_rate_net_gt_0_005": 0.25,
+              "pf": 0.0038,
+              "avg": -2.2929,
+              "median_net": -1.4578,
+              "avg_win": 0.0354,
+              "avg_loss": -3.069,
+              "payoff_ratio": 0.0115,
+              "cost_per_trade": 1.6397,
+              "initial_notional_sum": 3278.1152,
+              "initial_notional_median": 722.67,
+              "initial_notional_mean": 819.53,
+              "cost_pct_of_notional": 0.2001,
+              "hold_h_median": 2.0,
+              "hold_h_mean": 2.125,
+              "exit_mode_set": [
+                "legacy",
+                "trend_capture"
+              ],
+              "channel_counts": {
+                "main_probe": 1,
+                "q1_trend_launch": 2,
+                "main_direct": 1
+              }
+            },
+            "trend_capture": {
+              "n": 4,
+              "net": -9.1718,
+              "gross": -2.6129,
+              "cost": 6.5588,
+              "entry_cost": 3.2781,
+              "exit_fee": 1.6404,
+              "exit_slip": 1.6404,
+              "wins": 1,
+              "losses": 3,
+              "flats": 0,
+              "win_rate": 0.25,
+              "win_rate_excl_abs_lt_0_005": 0.25,
+              "n_excluded_abs_lt_0_005": 0,
+              "win_rate_net_gt_0_005": 0.25,
+              "pf": 0.0038,
+              "avg": -2.2929,
+              "median_net": -1.4578,
+              "avg_win": 0.0354,
+              "avg_loss": -3.069,
+              "payoff_ratio": 0.0115,
+              "cost_per_trade": 1.6397,
+              "initial_notional_sum": 3278.1152,
+              "initial_notional_median": 722.67,
+              "initial_notional_mean": 819.53,
+              "cost_pct_of_notional": 0.2001,
+              "hold_h_median": 2.0,
+              "hold_h_mean": 1.688,
+              "exit_mode_set": [
+                "trend_capture"
+              ],
+              "channel_counts": {
+                "main_probe": 1,
+                "q1_trend_launch": 2,
+                "main_direct": 1
+              }
+            }
+          },
+          "mirror_ab_sample_channel_arms": {
+            "legacy": {
+              "n": 17,
+              "net": -3.116,
+              "gross": -1.4155,
+              "cost": 1.7005,
+              "entry_cost": 0.85,
+              "exit_fee": 0.4253,
+              "exit_slip": 0.4253,
+              "wins": 4,
+              "losses": 13,
+              "flats": 0,
+              "win_rate": 0.2353,
+              "win_rate_excl_abs_lt_0_005": 0.2353,
+              "n_excluded_abs_lt_0_005": 0,
+              "win_rate_net_gt_0_005": 0.2353,
+              "pf": 0.2612,
+              "avg": -0.1833,
+              "median_net": -0.2528,
+              "avg_win": 0.2755,
+              "avg_loss": -0.3244,
+              "payoff_ratio": 0.849,
+              "cost_per_trade": 0.1,
+              "initial_notional_sum": 850.0,
+              "initial_notional_median": 50.0,
+              "initial_notional_mean": 50.0,
+              "cost_pct_of_notional": 0.2001,
+              "hold_h_median": 0.75,
+              "hold_h_mean": 0.868
+            },
+            "trend_capture": {
+              "n": 19,
+              "net": -4.7014,
+              "gross": -2.802,
+              "cost": 1.8995,
+              "entry_cost": 0.95,
+              "exit_fee": 0.4747,
+              "exit_slip": 0.4747,
+              "wins": 1,
+              "losses": 18,
+              "flats": 0,
+              "win_rate": 0.0526,
+              "win_rate_excl_abs_lt_0_005": 0.0526,
+              "n_excluded_abs_lt_0_005": 0,
+              "win_rate_net_gt_0_005": 0.0526,
+              "pf": 0.0056,
+              "avg": -0.2474,
+              "median_net": -0.1862,
+              "avg_win": 0.0263,
+              "avg_loss": -0.2627,
+              "payoff_ratio": 0.1001,
+              "cost_per_trade": 0.1,
+              "initial_notional_sum": 950.0,
+              "initial_notional_median": 50.0,
+              "initial_notional_mean": 50.0,
+              "cost_pct_of_notional": 0.1999,
+              "hold_h_median": 0.75,
+              "hold_h_mean": 0.671
+            }
+          },
+          "paired": {
+            "pair_key": "(symbol, entry_time, side)，剔除 channel==mirror_ab_sample，仅计双臂各自唯一且已平仓持仓",
+            "n_pairs": 4,
+            "unpaired_keys_n": 0,
+            "legacy_sum": -9.1718,
+            "trend_capture_sum": -9.1718,
+            "legacy_wins": 1,
+            "trend_capture_wins": 1,
+            "pair_diff_sum_tc_minus_legacy": 0.0,
+            "pair_diff_mean": 0.0,
+            "pair_diff_median": 0.0,
+            "pair_diff_ci_low": 0.0,
+            "pair_diff_ci_high": 0.0,
+            "ci_excludes_zero": false,
+            "identical_positions_n": 4,
+            "identical_share": 1.0,
+            "diff_positive_n": 0,
+            "diff_negative_n": 0,
+            "discordant_reason_pairs_tc_vs_legacy": {},
+            "n_blocks": 3,
+            "n_boot": 4000,
+            "seed": 42,
+            "verdict": "CI_CROSSES_ZERO_OR_INSUFFICIENT",
+            "decision_rule": "机械规则：块自助95%CI不跨0则 verdict=CI_EXCL_ZERO（仅表示该样本配对均值区间不跨0，不等于样本外因果可裁决，需结合完全相同占比、离散差对方向与尾部集中度解读）",
+            "pairs": [
+              {
+                "symbol": "HYPEUSDT",
+                "entry_bjt": "2026-12-25 22:15",
+                "legacy": 0.0354,
+                "trend_capture": 0.0354,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "UNIUSDT",
+                "entry_bjt": "2026-12-25 23:00",
+                "legacy": -2.7416,
+                "trend_capture": -2.7416,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "COST_BREAKEVEN_TIMEOUT",
+                "tc_reason": "COST_BREAKEVEN_TIMEOUT"
+              },
+              {
+                "symbol": "UNIUSDT",
+                "entry_bjt": "2026-12-26 03:00",
+                "legacy": -0.1739,
+                "trend_capture": -0.1739,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "Q4_DEFENSIVE_EXIT",
+                "tc_reason": "Q4_DEFENSIVE_EXIT"
+              },
+              {
+                "symbol": "VVVUSDT",
+                "entry_bjt": "2026-12-25 22:00",
+                "legacy": -6.2916,
+                "trend_capture": -6.2916,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "COST_BREAKEVEN_TIMEOUT",
+                "tc_reason": "COST_BREAKEVEN_TIMEOUT"
+              }
+            ]
+          },
+          "paired_non_mirror_true_legacy_contrast": {
+            "pair_key": "非镜像配对中仅保留 legacy 臂持仓 exit_mode=='legacy'（且 tc 臂对应 exit_mode=='trend_capture'）的干净出场对比子集（unpaired_keys_n 以 legacy 臂存在 legacy 出场仓的非镜像键集合为候选分母）",
+            "n_pairs": 2,
+            "unpaired_keys_n": 0,
+            "legacy_sum": -9.0332,
+            "trend_capture_sum": -9.0332,
+            "legacy_wins": 0,
+            "trend_capture_wins": 0,
+            "pair_diff_sum_tc_minus_legacy": 0.0,
+            "pair_diff_mean": 0.0,
+            "pair_diff_median": 0.0,
+            "pair_diff_ci_low": 0.0,
+            "pair_diff_ci_high": 0.0,
+            "ci_excludes_zero": false,
+            "identical_positions_n": 2,
+            "identical_share": 1.0,
+            "diff_positive_n": 0,
+            "diff_negative_n": 0,
+            "discordant_reason_pairs_tc_vs_legacy": {},
+            "n_blocks": 2,
+            "n_boot": 4000,
+            "seed": 42,
+            "verdict": "CI_CROSSES_ZERO_OR_INSUFFICIENT",
+            "decision_rule": "机械规则：块自助95%CI不跨0则 verdict=CI_EXCL_ZERO（仅表示该样本配对均值区间不跨0，不等于样本外因果可裁决，需结合完全相同占比、离散差对方向与尾部集中度解读）",
+            "pairs": [
+              {
+                "symbol": "UNIUSDT",
+                "entry_bjt": "2026-12-25 23:00",
+                "legacy": -2.7416,
+                "trend_capture": -2.7416,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "COST_BREAKEVEN_TIMEOUT",
+                "tc_reason": "COST_BREAKEVEN_TIMEOUT"
+              },
+              {
+                "symbol": "VVVUSDT",
+                "entry_bjt": "2026-12-25 22:00",
+                "legacy": -6.2916,
+                "trend_capture": -6.2916,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "COST_BREAKEVEN_TIMEOUT",
+                "tc_reason": "COST_BREAKEVEN_TIMEOUT"
+              }
+            ]
+          },
+          "paired_non_mirror_q1_internal_control": {
+            "pair_key": "非镜像配对中 q1_trend_launch 内部对照（legacy 臂对该通道本身即设 exit_mode=trend_capture，故双臂出场模式相同）",
+            "n_pairs": 2,
+            "unpaired_keys_n": 0,
+            "legacy_sum": -0.1386,
+            "trend_capture_sum": -0.1386,
+            "legacy_wins": 1,
+            "trend_capture_wins": 1,
+            "pair_diff_sum_tc_minus_legacy": 0.0,
+            "pair_diff_mean": 0.0,
+            "pair_diff_median": 0.0,
+            "pair_diff_ci_low": 0.0,
+            "pair_diff_ci_high": 0.0,
+            "ci_excludes_zero": false,
+            "identical_positions_n": 2,
+            "identical_share": 1.0,
+            "diff_positive_n": 0,
+            "diff_negative_n": 0,
+            "discordant_reason_pairs_tc_vs_legacy": {},
+            "n_blocks": 2,
+            "n_boot": 4000,
+            "seed": 42,
+            "verdict": "CI_CROSSES_ZERO_OR_INSUFFICIENT",
+            "decision_rule": "机械规则：块自助95%CI不跨0则 verdict=CI_EXCL_ZERO（仅表示该样本配对均值区间不跨0，不等于样本外因果可裁决，需结合完全相同占比、离散差对方向与尾部集中度解读）",
+            "pairs": [
+              {
+                "symbol": "HYPEUSDT",
+                "entry_bjt": "2026-12-25 22:15",
+                "legacy": 0.0354,
+                "trend_capture": 0.0354,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "UNIUSDT",
+                "entry_bjt": "2026-12-26 03:00",
+                "legacy": -0.1739,
+                "trend_capture": -0.1739,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "Q4_DEFENSIVE_EXIT",
+                "tc_reason": "Q4_DEFENSIVE_EXIT"
+              }
+            ]
+          },
+          "paired_mirror_ab_sample": {
+            "pair_key": "专用镜像样本 channel=='mirror_ab_sample'：同一信号镜像进两臂，legacy 臂强制 legacy 出场、tc 臂强制 trend_capture 出场，按 (symbol, entry_time, side) 唯一配对",
+            "n_pairs": 17,
+            "unpaired_keys_n": 2,
+            "legacy_sum": -3.116,
+            "trend_capture_sum": -4.3417,
+            "legacy_wins": 4,
+            "trend_capture_wins": 1,
+            "pair_diff_sum_tc_minus_legacy": -1.2257,
+            "pair_diff_mean": -0.0721,
+            "pair_diff_median": 0.0,
+            "pair_diff_ci_low": -0.1303,
+            "pair_diff_ci_high": 0.0,
+            "ci_excludes_zero": false,
+            "identical_positions_n": 14,
+            "identical_share": 0.8235,
+            "diff_positive_n": 0,
+            "diff_negative_n": 3,
+            "discordant_reason_pairs_tc_vs_legacy": {
+              "Q3_DEFENSIVE_REDUCE -> INITIAL_STOP_HIT": 2,
+              "TP3_HIT -> INITIAL_STOP_HIT": 1
+            },
+            "n_blocks": 13,
+            "n_boot": 4000,
+            "seed": 42,
+            "verdict": "CI_CROSSES_ZERO_OR_INSUFFICIENT",
+            "decision_rule": "机械规则：块自助95%CI不跨0则 verdict=CI_EXCL_ZERO（仅表示该样本配对均值区间不跨0，不等于样本外因果可裁决，需结合完全相同占比、离散差对方向与尾部集中度解读）",
+            "pairs": [
+              {
+                "symbol": "NEARUSDT",
+                "entry_bjt": "2026-12-26 05:15",
+                "legacy": 0.4894,
+                "trend_capture": -0.0501,
+                "diff_tc_minus_legacy": -0.5394,
+                "legacy_reason": "TP3_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "TAOUSDT",
+                "entry_bjt": "2026-12-26 05:00",
+                "legacy": 0.3185,
+                "trend_capture": -0.0501,
+                "diff_tc_minus_legacy": -0.3685,
+                "legacy_reason": "Q3_DEFENSIVE_REDUCE",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "LINKUSDT",
+                "entry_bjt": "2026-12-26 05:15",
+                "legacy": 0.2677,
+                "trend_capture": -0.0501,
+                "diff_tc_minus_legacy": -0.3177,
+                "legacy_reason": "Q3_DEFENSIVE_REDUCE",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "ADAUSDT",
+                "entry_bjt": "2026-12-26 09:15",
+                "legacy": -0.2528,
+                "trend_capture": -0.2528,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "Q4_DEFENSIVE_EXIT",
+                "tc_reason": "Q4_DEFENSIVE_EXIT"
+              },
+              {
+                "symbol": "BNBUSDT",
+                "entry_bjt": "2026-12-26 06:30",
+                "legacy": -0.0501,
+                "trend_capture": -0.0501,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "HYPEUSDT",
+                "entry_bjt": "2026-12-25 18:00",
+                "legacy": -0.1412,
+                "trend_capture": -0.1412,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "HYPEUSDT",
+                "entry_bjt": "2026-12-26 10:45",
+                "legacy": -0.1167,
+                "trend_capture": -0.1167,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "Q4_DEFENSIVE_EXIT",
+                "tc_reason": "Q4_DEFENSIVE_EXIT"
+              },
+              {
+                "symbol": "LINKUSDT",
+                "entry_bjt": "2026-12-25 15:30",
+                "legacy": -0.3503,
+                "trend_capture": -0.3503,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "NEARUSDT",
+                "entry_bjt": "2026-12-25 23:30",
+                "legacy": -0.3495,
+                "trend_capture": -0.3495,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "Q4_DEFENSIVE_EXIT",
+                "tc_reason": "Q4_DEFENSIVE_EXIT"
+              },
+              {
+                "symbol": "NEARUSDT",
+                "entry_bjt": "2026-12-26 09:15",
+                "legacy": -0.5067,
+                "trend_capture": -0.5067,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "SUIUSDT",
+                "entry_bjt": "2026-12-26 09:15",
+                "legacy": -0.3072,
+                "trend_capture": -0.3072,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "Q4_DEFENSIVE_EXIT",
+                "tc_reason": "Q4_DEFENSIVE_EXIT"
+              },
+              {
+                "symbol": "TAOUSDT",
+                "entry_bjt": "2026-12-25 15:00",
+                "legacy": 0.0263,
+                "trend_capture": 0.0263,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "TP2_HIT",
+                "tc_reason": "TP2_HIT"
+              },
+              {
+                "symbol": "UNIUSDT",
+                "entry_bjt": "2026-12-26 01:30",
+                "legacy": -0.0499,
+                "trend_capture": -0.0499,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "VVVUSDT",
+                "entry_bjt": "2026-12-26 05:15",
+                "legacy": -0.5387,
+                "trend_capture": -0.5387,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "VVVUSDT",
+                "entry_bjt": "2026-12-26 06:00",
+                "legacy": -0.5694,
+                "trend_capture": -0.5694,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "XLMUSDT",
+                "entry_bjt": "2026-12-26 10:15",
+                "legacy": -0.4136,
+                "trend_capture": -0.4136,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              },
+              {
+                "symbol": "XMRUSDT",
+                "entry_bjt": "2026-12-25 22:30",
+                "legacy": -0.5718,
+                "trend_capture": -0.5718,
+                "diff_tc_minus_legacy": 0.0,
+                "legacy_reason": "INITIAL_STOP_HIT",
+                "tc_reason": "INITIAL_STOP_HIT"
+              }
+            ]
+          }
+        }
+      },
+      "main_ledger_exit_mode_mix_w_full": {
+        "legacy": {
+          "n": 18,
+          "net": -91.6887,
+          "gross": -47.5708,
+          "cost": 44.1179,
+          "entry_cost": 22.0497,
+          "exit_fee": 11.0341,
+          "exit_slip": 11.0341,
+          "wins": 3,
+          "losses": 15,
+          "flats": 0,
+          "win_rate": 0.1667,
+          "win_rate_excl_abs_lt_0_005": 0.1667,
+          "n_excluded_abs_lt_0_005": 0,
+          "win_rate_net_gt_0_005": 0.1667,
+          "pf": 0.3351,
+          "avg": -5.0938,
+          "median_net": -6.4092,
+          "avg_win": 15.4031,
+          "avg_loss": -9.1932,
+          "payoff_ratio": 1.6755,
+          "cost_per_trade": 2.451,
+          "initial_notional_sum": 22049.6528,
+          "initial_notional_median": 1209.01,
+          "initial_notional_mean": 1224.98,
+          "cost_pct_of_notional": 0.2001,
+          "hold_h_median": 2.0,
+          "hold_h_mean": 2.069
+        },
+        "trend_capture": {
+          "n": 8,
+          "net": -1.1146,
+          "gross": 0.1182,
+          "cost": 1.2328,
+          "entry_cost": 0.6164,
+          "exit_fee": 0.3082,
+          "exit_slip": 0.3082,
+          "wins": 2,
+          "losses": 6,
+          "flats": 0,
+          "win_rate": 0.25,
+          "win_rate_excl_abs_lt_0_005": 0.25,
+          "n_excluded_abs_lt_0_005": 0,
+          "win_rate_net_gt_0_005": 0.25,
+          "pf": 0.3712,
+          "avg": -0.1393,
+          "median_net": -0.0824,
+          "avg_win": 0.329,
+          "avg_loss": -0.2954,
+          "payoff_ratio": 1.1135,
+          "cost_per_trade": 0.1541,
+          "initial_notional_sum": 616.4188,
+          "initial_notional_median": 60.31,
+          "initial_notional_mean": 77.05,
+          "cost_pct_of_notional": 0.2,
+          "hold_h_median": 0.625,
+          "hold_h_mean": 1.812
+        }
+      },
+      "note": "AB legacy 臂并非纯 legacy 出场：q1_trend_launch 通道在两臂均跑 trend_capture（内部对照），main_direct/main_probe 在 legacy 臂跑 legacy、在 trend_capture 臂跑 trend_capture；mirror_ab_sample 通道在 legacy 臂跑 legacy、在 trend_capture 臂跑 trend_capture。主账本中 q1_trend_launch 用 trend_capture、main_direct/main_probe 用 legacy。"
+    },
+    "w_full_overall_cost_pct_of_notional": 0.2001
+  }
+}

@@ -1,0 +1,144 @@
+=== AI300_DRY_RUN process_start @ 2026-12-26 07:43:04 UTC === [mode=synthetic, kline_align=OFF, tf=900s]
+进程启动: pid=22972, config=configs/entry_chain.dry_run_fib_pa_v1.json, target_tier=aggressive, log_root=D:\AIDCA\AI300-fwdlib\reports\strategy_optimization\20261226T074244Z-closure\smoke_dry_run_logs
+交易对宇宙: source=configured_synthetic rank=None-None fallback=False error=None symbols=14
+启动预热完成: BNBUSDT:15m=240/240,OK; XRPUSDT:15m=240/240,OK; SOLUSDT:15m=240/240,OK; TRXUSDT:15m=240/240,OK; HYPEUSDT:15m=240/240,OK; DOGEUSDT:15m=240/240,OK; ZECUSDT:15m=240/240,OK; XLMUSDT:15m=240/240,OK; ADAUSDT:15m=240/240,OK; XMRUSDT:15m=240/240,OK; LINKUSDT:15m=240/240,OK; CCUSDT:15m=240/240,OK; LABUSDT:15m=240/240,OK; TONUSDT:15m=240/240,OK
+first_scan_wait: align_to_kline_close=OFF, first_cycle_starts_immediately=True, interval_seconds=60.00s
+
+run_manifest: D:\AIDCA\AI300-fwdlib\reports\strategy_optimization\20261226T074244Z-closure\smoke_dry_run_logs\2026-12\2026-12-26\run_manifest-20261226T074304Z-b33c6909.json
+
+active_architecture=fib_pa reasons=ARCHITECTURE_FLAGS_BOTH_TRUE,FIB_PA_ARCHITECTURE_WEIGHTS flags(fib_pa=True,ema=True)
+
+=== AI300_DRY_RUN cycle 1 @ 2026-12-26 07:43:04 UTC === [mode=synthetic, kline_align=ON, tf=900s]
+当前权益: equity=10000.00 USDT, available=8000.00 USDT, unrealized=+0.00 USDT, realized=+0.00 USDT, return=+0.00%, max_dd=0.00%, win_rate=0.00%, pf=0.0000, trades=0, open_positions=0, margin_equity=10000.00 USDT
+DRY-RUN安全: exchange_mutation_enabled=False, orders_submitted=0, symbols=14, config=configs/entry_chain.dry_run_fib_pa_v1.json
+交易对宇宙: source=configured_synthetic rank=None-None fallback=False error=None
+启动预热: BNBUSDT:15m=240/240,OK; XRPUSDT:15m=240/240,OK; SOLUSDT:15m=240/240,OK; TRXUSDT:15m=240/240,OK; HYPEUSDT:15m=240/240,OK; DOGEUSDT:15m=240/240,OK; ZECUSDT:15m=240/240,OK; XLMUSDT:15m=240/240,OK; ADAUSDT:15m=240/240,OK; XMRUSDT:15m=240/240,OK; LINKUSDT:15m=240/240,OK; CCUSDT:15m=240/240,OK; LABUSDT:15m=240/240,OK; TONUSDT:15m=240/240,OK
+[BNBUSDT] 决策=NO_TRADE | 状态=noop | 目标占比=0.00 | 当前占比=0.00 | 杠杆(请求/实际)=0x/0x
+   K线预热: source=synthetic ready=True 15m=240 30m=240 1h=240 4h=240 required_15m=240
+   K线价格(15m): open=600.0000 | close=600.0000 | change=+0.00%
+   规则上下文: side=LONG, atr_pct=0.0180, stop_pct=-, long_flags=overext:0/wick:0/chase:0/lowliq:0/cvdweak:0
+   评分明细: score=59.2 | ema=0.7850->15.7000, cvd=1.0000->18.0000, cci=0.7143->10.0000, pa=0.0000->0.0000, fib=0.5000->9.0000, rr=0.8125->6.5000, fib_cap=1.0000, rr_net=-, rr_zero=SYNTHETIC_CONTEXT
+   风险检查: liquidity_ratio=111111.1111 | stress=ALLOW est_loss=+0.00% | approved=False
+   决策原因: FIB_PA_ARCHITECTURE_WEIGHTS,SIDE_THRESHOLD_OFFSET_LONG,SIDE_THRESHOLD_OFFSET_LONG_10.00
+   HOLD归因: entry chain action does not allow live order draft, lock=-
+   PAPER账本: symbol=BNBUSDT, event=NO_CHANGE
+[XRPUSDT] 决策=NO_TRADE | 状态=noop | 目标占比=0.00 | 当前占比=0.00 | 杠杆(请求/实际)=0x/0x
+   K线预热: source=synthetic ready=True 15m=240 30m=240 1h=240 4h=240 required_15m=240
+   K线价格(15m): open=100.0000 | close=100.0000 | change=+0.00%
+   规则上下文: side=LONG, atr_pct=0.0180, stop_pct=-, long_flags=overext:0/wick:0/chase:0/lowliq:0/cvdweak:0
+   评分明细: score=60.6 | ema=0.8550->17.1000, cvd=1.0000->18.0000, cci=0.7143->10.0000, pa=0.0000->0.0000, fib=0.5000->9.0000, rr=0.8125->6.5000, fib_cap=1.0000, rr_net=-, rr_zero=SYNTHETIC_CONTEXT
+   风险检查: liquidity_ratio=111111.1111 | stress=ALLOW est_loss=+0.00% | approved=False
+   决策原因: FIB_PA_ARCHITECTURE_WEIGHTS,SYMBOL_BLACKLISTED
+   HOLD归因: entry chain action does not allow live order draft, lock=-
+   PAPER账本: symbol=XRPUSDT, event=NO_CHANGE
+[SOLUSDT] 决策=NO_TRADE | 状态=noop | 目标占比=0.00 | 当前占比=0.00 | 杠杆(请求/实际)=0x/0x
+   K线预热: source=synthetic ready=True 15m=240 30m=240 1h=240 4h=240 required_15m=240
+   K线价格(15m): open=150.0000 | close=150.0000 | change=+0.00%
+   规则上下文: side=LONG, atr_pct=0.0180, stop_pct=-, long_flags=overext:0/wick:0/chase:0/lowliq:0/cvdweak:0
+   评分明细: score=60.6 | ema=0.8550->17.1000, cvd=1.0000->18.0000, cci=0.7143->10.0000, pa=0.0000->0.0000, fib=0.5000->9.0000, rr=0.8125->6.5000, fib_cap=1.0000, rr_net=-, rr_zero=SYNTHETIC_CONTEXT
+   风险检查: liquidity_ratio=111111.1111 | stress=ALLOW est_loss=+0.00% | approved=False
+   决策原因: FIB_PA_ARCHITECTURE_WEIGHTS,SIDE_THRESHOLD_OFFSET_LONG,SIDE_THRESHOLD_OFFSET_LONG_10.00
+   HOLD归因: entry chain action does not allow live order draft, lock=-
+   PAPER账本: symbol=SOLUSDT, event=NO_CHANGE
+[TRXUSDT] 决策=NO_TRADE | 状态=noop | 目标占比=0.00 | 当前占比=0.00 | 杠杆(请求/实际)=0x/0x
+   K线预热: source=synthetic ready=True 15m=240 30m=240 1h=240 4h=240 required_15m=240
+   K线价格(15m): open=100.0000 | close=100.0000 | change=+0.00%
+   规则上下文: side=LONG, atr_pct=0.0180, stop_pct=-, long_flags=overext:0/wick:0/chase:0/lowliq:0/cvdweak:0
+   评分明细: score=60.6 | ema=0.8550->17.1000, cvd=1.0000->18.0000, cci=0.7143->10.0000, pa=0.0000->0.0000, fib=0.5000->9.0000, rr=0.8125->6.5000, fib_cap=1.0000, rr_net=-, rr_zero=SYNTHETIC_CONTEXT
+   风险检查: liquidity_ratio=111111.1111 | stress=ALLOW est_loss=+0.00% | approved=False
+   决策原因: FIB_PA_ARCHITECTURE_WEIGHTS,SIDE_THRESHOLD_OFFSET_LONG,SIDE_THRESHOLD_OFFSET_LONG_10.00
+   HOLD归因: entry chain action does not allow live order draft, lock=-
+   PAPER账本: symbol=TRXUSDT, event=NO_CHANGE
+[HYPEUSDT] 决策=NO_TRADE | 状态=noop | 目标占比=0.00 | 当前占比=0.00 | 杠杆(请求/实际)=0x/0x
+   K线预热: source=synthetic ready=True 15m=240 30m=240 1h=240 4h=240 required_15m=240
+   K线价格(15m): open=100.0000 | close=100.0000 | change=+0.00%
+   规则上下文: side=LONG, atr_pct=0.0180, stop_pct=-, long_flags=overext:0/wick:0/chase:0/lowliq:0/cvdweak:0
+   评分明细: score=60.6 | ema=0.8550->17.1000, cvd=1.0000->18.0000, cci=0.7143->10.0000, pa=0.0000->0.0000, fib=0.5000->9.0000, rr=0.8125->6.5000, fib_cap=1.0000, rr_net=-, rr_zero=SYNTHETIC_CONTEXT
+   风险检查: liquidity_ratio=111111.1111 | stress=ALLOW est_loss=+0.00% | approved=False
+   决策原因: FIB_PA_ARCHITECTURE_WEIGHTS,SIDE_THRESHOLD_OFFSET_LONG,SIDE_THRESHOLD_OFFSET_LONG_10.00
+   HOLD归因: entry chain action does not allow live order draft, lock=-
+   PAPER账本: symbol=HYPEUSDT, event=NO_CHANGE
+[DOGEUSDT] 决策=NO_TRADE | 状态=noop | 目标占比=0.00 | 当前占比=0.00 | 杠杆(请求/实际)=0x/0x
+   K线预热: source=synthetic ready=True 15m=240 30m=240 1h=240 4h=240 required_15m=240
+   K线价格(15m): open=100.0000 | close=100.0000 | change=+0.00%
+   规则上下文: side=LONG, atr_pct=0.0180, stop_pct=-, long_flags=overext:0/wick:0/chase:0/lowliq:0/cvdweak:0
+   评分明细: score=60.6 | ema=0.8550->17.1000, cvd=1.0000->18.0000, cci=0.7143->10.0000, pa=0.0000->0.0000, fib=0.5000->9.0000, rr=0.8125->6.5000, fib_cap=1.0000, rr_net=-, rr_zero=SYNTHETIC_CONTEXT
+   风险检查: liquidity_ratio=111111.1111 | stress=ALLOW est_loss=+0.00% | approved=False
+   决策原因: FIB_PA_ARCHITECTURE_WEIGHTS,SIDE_THRESHOLD_OFFSET_LONG,SIDE_THRESHOLD_OFFSET_LONG_10.00
+   HOLD归因: entry chain action does not allow live order draft, lock=-
+   PAPER账本: symbol=DOGEUSDT, event=NO_CHANGE
+[ZECUSDT] 决策=NO_TRADE | 状态=noop | 目标占比=0.00 | 当前占比=0.00 | 杠杆(请求/实际)=0x/0x
+   K线预热: source=synthetic ready=True 15m=240 30m=240 1h=240 4h=240 required_15m=240
+   K线价格(15m): open=100.0000 | close=100.0000 | change=+0.00%
+   规则上下文: side=LONG, atr_pct=0.0180, stop_pct=-, long_flags=overext:0/wick:0/chase:0/lowliq:0/cvdweak:0
+   评分明细: score=60.6 | ema=0.8550->17.1000, cvd=1.0000->18.0000, cci=0.7143->10.0000, pa=0.0000->0.0000, fib=0.5000->9.0000, rr=0.8125->6.5000, fib_cap=1.0000, rr_net=-, rr_zero=SYNTHETIC_CONTEXT
+   风险检查: liquidity_ratio=111111.1111 | stress=ALLOW est_loss=+0.00% | approved=False
+   决策原因: FIB_PA_ARCHITECTURE_WEIGHTS,SYMBOL_BLACKLISTED
+   HOLD归因: entry chain action does not allow live order draft, lock=-
+   PAPER账本: symbol=ZECUSDT, event=NO_CHANGE
+[XLMUSDT] 决策=NO_TRADE | 状态=noop | 目标占比=0.00 | 当前占比=0.00 | 杠杆(请求/实际)=0x/0x
+   K线预热: source=synthetic ready=True 15m=240 30m=240 1h=240 4h=240 required_15m=240
+   K线价格(15m): open=100.0000 | close=100.0000 | change=+0.00%
+   规则上下文: side=LONG, atr_pct=0.0180, stop_pct=-, long_flags=overext:0/wick:0/chase:0/lowliq:0/cvdweak:0
+   评分明细: score=60.6 | ema=0.8550->17.1000, cvd=1.0000->18.0000, cci=0.7143->10.0000, pa=0.0000->0.0000, fib=0.5000->9.0000, rr=0.8125->6.5000, fib_cap=1.0000, rr_net=-, rr_zero=SYNTHETIC_CONTEXT
+   风险检查: liquidity_ratio=111111.1111 | stress=ALLOW est_loss=+0.00% | approved=False
+   决策原因: FIB_PA_ARCHITECTURE_WEIGHTS,SIDE_THRESHOLD_OFFSET_LONG,SIDE_THRESHOLD_OFFSET_LONG_10.00
+   HOLD归因: entry chain action does not allow live order draft, lock=-
+   PAPER账本: symbol=XLMUSDT, event=NO_CHANGE
+[ADAUSDT] 决策=NO_TRADE | 状态=noop | 目标占比=0.00 | 当前占比=0.00 | 杠杆(请求/实际)=0x/0x
+   K线预热: source=synthetic ready=True 15m=240 30m=240 1h=240 4h=240 required_15m=240
+   K线价格(15m): open=100.0000 | close=100.0000 | change=+0.00%
+   规则上下文: side=LONG, atr_pct=0.0180, stop_pct=-, long_flags=overext:0/wick:0/chase:0/lowliq:0/cvdweak:0
+   评分明细: score=60.6 | ema=0.8550->17.1000, cvd=1.0000->18.0000, cci=0.7143->10.0000, pa=0.0000->0.0000, fib=0.5000->9.0000, rr=0.8125->6.5000, fib_cap=1.0000, rr_net=-, rr_zero=SYNTHETIC_CONTEXT
+   风险检查: liquidity_ratio=111111.1111 | stress=ALLOW est_loss=+0.00% | approved=False
+   决策原因: FIB_PA_ARCHITECTURE_WEIGHTS,SYMBOL_WATCH_ONLY
+   HOLD归因: entry chain action does not allow live order draft, lock=-
+   PAPER账本: symbol=ADAUSDT, event=NO_CHANGE
+[XMRUSDT] 决策=NO_TRADE | 状态=noop | 目标占比=0.00 | 当前占比=0.00 | 杠杆(请求/实际)=0x/0x
+   K线预热: source=synthetic ready=True 15m=240 30m=240 1h=240 4h=240 required_15m=240
+   K线价格(15m): open=100.0000 | close=100.0000 | change=+0.00%
+   规则上下文: side=LONG, atr_pct=0.0180, stop_pct=-, long_flags=overext:0/wick:0/chase:0/lowliq:0/cvdweak:0
+   评分明细: score=60.6 | ema=0.8550->17.1000, cvd=1.0000->18.0000, cci=0.7143->10.0000, pa=0.0000->0.0000, fib=0.5000->9.0000, rr=0.8125->6.5000, fib_cap=1.0000, rr_net=-, rr_zero=SYNTHETIC_CONTEXT
+   风险检查: liquidity_ratio=111111.1111 | stress=ALLOW est_loss=+0.00% | approved=False
+   决策原因: FIB_PA_ARCHITECTURE_WEIGHTS,SYMBOL_WATCH_ONLY
+   HOLD归因: entry chain action does not allow live order draft, lock=-
+   PAPER账本: symbol=XMRUSDT, event=NO_CHANGE
+[LINKUSDT] 决策=NO_TRADE | 状态=noop | 目标占比=0.00 | 当前占比=0.00 | 杠杆(请求/实际)=0x/0x
+   K线预热: source=synthetic ready=True 15m=240 30m=240 1h=240 4h=240 required_15m=240
+   K线价格(15m): open=100.0000 | close=100.0000 | change=+0.00%
+   规则上下文: side=LONG, atr_pct=0.0180, stop_pct=-, long_flags=overext:0/wick:0/chase:0/lowliq:0/cvdweak:0
+   评分明细: score=60.6 | ema=0.8550->17.1000, cvd=1.0000->18.0000, cci=0.7143->10.0000, pa=0.0000->0.0000, fib=0.5000->9.0000, rr=0.8125->6.5000, fib_cap=1.0000, rr_net=-, rr_zero=SYNTHETIC_CONTEXT
+   风险检查: liquidity_ratio=111111.1111 | stress=ALLOW est_loss=+0.00% | approved=False
+   决策原因: FIB_PA_ARCHITECTURE_WEIGHTS,SIDE_THRESHOLD_OFFSET_LONG,SIDE_THRESHOLD_OFFSET_LONG_10.00
+   HOLD归因: entry chain action does not allow live order draft, lock=-
+   PAPER账本: symbol=LINKUSDT, event=NO_CHANGE
+[CCUSDT] 决策=NO_TRADE | 状态=noop | 目标占比=0.00 | 当前占比=0.00 | 杠杆(请求/实际)=0x/0x
+   K线预热: source=synthetic ready=True 15m=240 30m=240 1h=240 4h=240 required_15m=240
+   K线价格(15m): open=100.0000 | close=100.0000 | change=+0.00%
+   规则上下文: side=LONG, atr_pct=0.0180, stop_pct=-, long_flags=overext:0/wick:0/chase:0/lowliq:0/cvdweak:0
+   评分明细: score=60.6 | ema=0.8550->17.1000, cvd=1.0000->18.0000, cci=0.7143->10.0000, pa=0.0000->0.0000, fib=0.5000->9.0000, rr=0.8125->6.5000, fib_cap=1.0000, rr_net=-, rr_zero=SYNTHETIC_CONTEXT
+   风险检查: liquidity_ratio=111111.1111 | stress=ALLOW est_loss=+0.00% | approved=False
+   决策原因: FIB_PA_ARCHITECTURE_WEIGHTS,SIDE_THRESHOLD_OFFSET_LONG,SIDE_THRESHOLD_OFFSET_LONG_10.00
+   HOLD归因: entry chain action does not allow live order draft, lock=-
+   PAPER账本: symbol=CCUSDT, event=NO_CHANGE
+[LABUSDT] 决策=NO_TRADE | 状态=noop | 目标占比=0.00 | 当前占比=0.00 | 杠杆(请求/实际)=0x/0x
+   K线预热: source=synthetic ready=True 15m=240 30m=240 1h=240 4h=240 required_15m=240
+   K线价格(15m): open=100.0000 | close=100.0000 | change=+0.00%
+   规则上下文: side=LONG, atr_pct=0.0180, stop_pct=-, long_flags=overext:0/wick:0/chase:0/lowliq:0/cvdweak:0
+   评分明细: score=60.6 | ema=0.8550->17.1000, cvd=1.0000->18.0000, cci=0.7143->10.0000, pa=0.0000->0.0000, fib=0.5000->9.0000, rr=0.8125->6.5000, fib_cap=1.0000, rr_net=-, rr_zero=SYNTHETIC_CONTEXT
+   风险检查: liquidity_ratio=111111.1111 | stress=ALLOW est_loss=+0.00% | approved=False
+   决策原因: FIB_PA_ARCHITECTURE_WEIGHTS,SIDE_THRESHOLD_OFFSET_LONG,SIDE_THRESHOLD_OFFSET_LONG_10.00
+   HOLD归因: entry chain action does not allow live order draft, lock=-
+   PAPER账本: symbol=LABUSDT, event=NO_CHANGE
+[TONUSDT] 决策=NO_TRADE | 状态=noop | 目标占比=0.00 | 当前占比=0.00 | 杠杆(请求/实际)=0x/0x
+   K线预热: source=synthetic ready=True 15m=240 30m=240 1h=240 4h=240 required_15m=240
+   K线价格(15m): open=100.0000 | close=100.0000 | change=+0.00%
+   规则上下文: side=LONG, atr_pct=0.0180, stop_pct=-, long_flags=overext:0/wick:0/chase:0/lowliq:0/cvdweak:0
+   评分明细: score=60.6 | ema=0.8550->17.1000, cvd=1.0000->18.0000, cci=0.7143->10.0000, pa=0.0000->0.0000, fib=0.5000->9.0000, rr=0.8125->6.5000, fib_cap=1.0000, rr_net=-, rr_zero=SYNTHETIC_CONTEXT
+   风险检查: liquidity_ratio=111111.1111 | stress=ALLOW est_loss=+0.00% | approved=False
+   决策原因: FIB_PA_ARCHITECTURE_WEIGHTS,SIDE_THRESHOLD_OFFSET_LONG,SIDE_THRESHOLD_OFFSET_LONG_10.00
+   HOLD归因: entry chain action does not allow live order draft, lock=-
+   PAPER账本: symbol=TONUSDT, event=NO_CHANGE
+本轮扫描完成: processed=14/14, elapsed=0.81s, orders_submitted=0
+调度等待: once=true, exit_after_current_cycle, cycle_started_utc=2026-12-26 07:43:04 UTC, cycle_finished_utc=2026-12-26 07:43:05 UTC, elapsed=0.81s
+

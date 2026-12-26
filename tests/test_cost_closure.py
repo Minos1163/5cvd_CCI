@@ -246,7 +246,7 @@ def _pos(position_id: str, net: float, cost: float, day: str, cost_missing: bool
 # ---------------------------------------------------------------------------
 
 def test_unknown_when_denominator_missing_or_zero() -> None:
-    for cost in (None, 0.0, -1.0):
+    for cost in (None, 0.0):
         verdict = classify_cost_headroom(
             expectancy_point=5.0, ci_low=1.0, ci_high=9.0,
             cost_per_trade=cost, n_positions=10, n_blocks=5,
@@ -254,6 +254,14 @@ def test_unknown_when_denominator_missing_or_zero() -> None:
         assert verdict["status"] == UNKNOWN, cost
         assert verdict["passes"] is False
         assert verdict["cost_headroom"] is None
+    # 负成本属于非法输入 -> INVALID_INPUT（同样 passes=False）
+    neg_cost = classify_cost_headroom(
+        expectancy_point=5.0, ci_low=1.0, ci_high=9.0,
+        cost_per_trade=-1.0, n_positions=10, n_blocks=5,
+    )
+    assert neg_cost["status"] == "INVALID_INPUT"
+    assert neg_cost["passes"] is False
+    assert neg_cost["cost_headroom"] is None
 
 
 def test_unknown_when_no_positions_or_nan_expectancy() -> None:
@@ -265,11 +273,11 @@ def test_unknown_when_no_positions_or_nan_expectancy() -> None:
     )["status"] == UNKNOWN
 
 
-def test_no_edge_takes_precedence_over_ci_crossing_zero() -> None:
-    """headroom < 1 是更强的否定：即使区间跨 0，也必须报 NO_EDGE_OR_COST_BOUND。
+def test_negative_mean_signed_no_edge_despite_ci_crossing_zero() -> None:
+    """有符号口径：12-05 形态 mean=-0.0085、区间跨 0 → NO_EDGE_OR_COST_BOUND，headroom≈-0.0054。
 
-    12-05 窗口正是这种形态（headroom 0.0054，区间跨 0）。若先判"区间跨 0"，
-    结论会退化成 NOT_ESTABLISHED（"证据不足"），掩盖"点估计也不够付成本"这个事实。
+    v2 起 cost_headroom 不再取 abs：负均值的有符号余量为负值，mean<=0 的 NO_EDGE 分支
+    reason_code 为 NEGATIVE_EXPECTANCY，绝不取绝对值伪装成 0.0054 的正余量。
     """
     verdict = classify_cost_headroom(
         expectancy_point=-0.0085, ci_low=-4.2, ci_high=4.3,
@@ -277,23 +285,30 @@ def test_no_edge_takes_precedence_over_ci_crossing_zero() -> None:
     )
     assert verdict["status"] == NO_EDGE_OR_COST_BOUND
     assert verdict["passes"] is False
-    assert verdict["cost_headroom"] == pytest.approx(0.0054, abs=1e-3)
+    assert verdict["cost_headroom"] == pytest.approx(-0.0054, abs=1e-3)
+    assert verdict["signed_headroom"] == verdict["cost_headroom"]
+    assert verdict["reason_code"] == "NEGATIVE_EXPECTANCY"
 
 
 def test_not_established_when_ci_crosses_zero_or_blocks_too_few() -> None:
     crossing = classify_cost_headroom(
-        expectancy_point=4.0, ci_low=-1.0, ci_high=9.0, cost_per_trade=1.0, n_positions=20, n_blocks=8
+        expectancy_point=4.0, ci_low=-1.0, ci_high=9.0, cost_per_trade=1.0, n_positions=20, n_blocks=12
     )
     assert crossing["status"] == NOT_ESTABLISHED and crossing["passes"] is False
+    # n_blocks < 10 时优先判 UNDERPOWERED
+    few_blocks = classify_cost_headroom(
+        expectancy_point=4.0, ci_low=-1.0, ci_high=9.0, cost_per_trade=1.0, n_positions=20, n_blocks=8
+    )
+    assert few_blocks["status"] == "UNDERPOWERED" and few_blocks["passes"] is False
     single_block = classify_cost_headroom(
         expectancy_point=4.0, ci_low=None, ci_high=None, cost_per_trade=1.0, n_positions=20, n_blocks=1
     )
-    assert single_block["status"] == NOT_ESTABLISHED and single_block["passes"] is False
+    assert single_block["status"] == "UNDERPOWERED" and single_block["passes"] is False
 
 
 def test_pass_only_when_headroom_and_interval_agree() -> None:
     verdict = classify_cost_headroom(
-        expectancy_point=4.0, ci_low=1.0, ci_high=9.0, cost_per_trade=1.0, n_positions=20, n_blocks=8
+        expectancy_point=4.0, ci_low=1.0, ci_high=9.0, cost_per_trade=1.0, n_positions=20, n_blocks=12
     )
     assert verdict["status"] == PASS
     assert verdict["passes"] is True
@@ -302,11 +317,11 @@ def test_pass_only_when_headroom_and_interval_agree() -> None:
 
 def test_headroom_exactly_one_is_pass_boundary() -> None:
     at_one = classify_cost_headroom(
-        expectancy_point=1.0, ci_low=0.5, ci_high=1.5, cost_per_trade=1.0, n_positions=20, n_blocks=8
+        expectancy_point=1.0, ci_low=0.5, ci_high=1.5, cost_per_trade=1.0, n_positions=20, n_blocks=12
     )
     assert at_one["status"] == PASS
     below = classify_cost_headroom(
-        expectancy_point=0.999, ci_low=0.5, ci_high=1.5, cost_per_trade=1.0, n_positions=20, n_blocks=8
+        expectancy_point=0.999, ci_low=0.5, ci_high=1.5, cost_per_trade=1.0, n_positions=20, n_blocks=12
     )
     assert below["status"] == NO_EDGE_OR_COST_BOUND
 
@@ -316,8 +331,10 @@ def test_headroom_exactly_one_is_pass_boundary() -> None:
 # ---------------------------------------------------------------------------
 
 def test_known_answer_headroom_and_interval() -> None:
-    """4 笔各赚 10、各付 2 成本 → 期望 10、单笔成本 2、headroom 5，区间退化成一点。"""
-    positions = [_pos(f"S{i}:1:LONG", net=10.0, cost=2.0, day="2026-12-06") for i in range(4)]
+    """12 簇各 1 笔、每赚 10、付 2 成本 → 期望 10、成本 2、signed_headroom 5，CI 退化一点。"""
+    positions = [
+        _pos(f"S{i}:1:LONG", net=10.0, cost=2.0, day=f"2026-12-{i + 1:02d}") for i in range(12)
+    ]
     report = cost_headroom(positions, n_boot=200)
     assert report["expectancy_per_trade"]["point"] == pytest.approx(10.0)
     assert report["round_trip_cost_per_trade"] == pytest.approx(2.0)
@@ -365,7 +382,8 @@ def test_real_12_05_headroom_is_no_edge_or_cost_bound() -> None:
     report = window_cost_headroom("12-05", root=str(ROOT), n_boot=500)
     assert report["status"] == NO_EDGE_OR_COST_BOUND
     assert report["passes"] is False
-    assert report["cost_headroom"] == pytest.approx(0.0054, abs=5e-4)
+    # 有符号口径：12-05 mean≈-0.00845 < 0 → signed_headroom≈-0.00539（不再取 abs）
+    assert report["cost_headroom"] == pytest.approx(-0.0054, abs=5e-4)
     assert report["cost_headroom"] < 1.0
     assert report["round_trip_cost_per_trade"] == pytest.approx(1.567, abs=1e-3)
     assert report["expectancy_per_trade"]["n_positions"] == 42
@@ -377,18 +395,17 @@ def test_real_12_05_headroom_is_no_edge_or_cost_bound() -> None:
 
 
 def test_real_11_29_headroom_is_not_passable_without_interval() -> None:
-    """11-29 窗口点估计 headroom≈2.58 ≥1，但区间上界贴着 0 → 默认分辨率下 NOT_ESTABLISHED。
+    """11-29 窗口真实均值为负（mean≈-4.18），旧 abs headroom≈+2.58 只是绝对值残影。
 
-    **这个判定的边界很脆**：n_boot=500/1000 时上界落在 −0.08/−0.04（判 PASS），
-    n_boot=2000/4000 时落在 +0.11/+0.09（判 NOT_ESTABLISHED）。所以这里除了断言默认
-    分辨率下的状态，还额外断言"上界与 0 的距离 < 0.2"——把"贴着零点"这个事实写进
-    测试，避免以后有人看到 PASS 就以为有边际。
+    有符号口径下 signed_headroom<0，绝不可 PASS；MDE≈6.11 > target_effect=1.4048 时落
+    UNDERPOWERED（否则落 NO_EDGE_OR_COST_BOUND），同时断言区间上界仍贴 0、abs 仅在诊断字段。
     """
     log_dir = ROOT / "logs" / "2026-11" / "2026-11-29"
     if not log_dir.exists():
         pytest.skip("仓库内没有 11-29 日志")
     report = window_cost_headroom("11-29", root=str(ROOT))  # 默认 n_boot=2000
-    assert report["status"] == NOT_ESTABLISHED
+    assert report["status"] in ("UNDERPOWERED", NO_EDGE_OR_COST_BOUND, NOT_ESTABLISHED)
     assert report["passes"] is False
-    assert report["cost_headroom"] > 1.0
+    assert report["cost_headroom"] < 0.0
+    assert report["abs_cost_ratio_diagnostic"] == pytest.approx(2.579, abs=0.05)
     assert abs(report["expectancy_per_trade"]["ci_high"]) < 0.2, "上界贴着 0：PASS 只是分辨率残影"

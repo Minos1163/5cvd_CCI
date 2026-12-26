@@ -1,0 +1,3984 @@
+{
+  "confirmatory_status_boundary": "全部为历史 W_full 上的离线/影子研究；确认性判定只在未来 OOS v2 预注册窗口进行。此处绝不给出 OOS PASS 或 LIVE 资格。",
+  "equity_proxy_note": "equity 为离线近似：重启时 equity(9669.3286) + 该入场之前已平仓持仓 net_full 累计（非逐快照账本权益，误差仅影响 H5 名义缩放，已显式披露）",
+  "H4_exit_fixed_entry": {
+    "paper_stop_exact_legacy_order": {
+      "hypothesis": "H4",
+      "control_profile": "legacy",
+      "candidate_profile": "early_be_1r",
+      "n_entries": 26,
+      "n_trials": 1,
+      "grid_size": 1,
+      "exploratory_grid_trials_excluded": 0,
+      "paired": {
+        "pair_key_fields": [
+          "symbol",
+          "bar_open_time",
+          "side",
+          "signal_id",
+          "entry_config_hash"
+        ],
+        "admin_followup_seconds": 28800,
+        "admin_price_source": "15m close (shared bars; intrabar UNVERIFIED_INTRABAR)",
+        "hypothetical_close_cost_bps": 10.0,
+        "baseline_arm": "legacy",
+        "treatment_arm": "early_be_1r",
+        "four_cell": {
+          "early_be_1r": {
+            "N_start": 26,
+            "N_paired": 26,
+            "N_unpaired": 0,
+            "N_unreadable": 0,
+            "closure_ok": true
+          },
+          "legacy": {
+            "N_start": 26,
+            "N_paired": 26,
+            "N_unpaired": 0,
+            "N_unreadable": 0,
+            "closure_ok": true
+          }
+        },
+        "four_cell_all_closed": true,
+        "duplicate_key_conflicts": 0,
+        "n_pairs": 26,
+        "pairs": [
+          {
+            "key": [
+              "AVAXUSDT",
+              1797700500,
+              "SHORT",
+              "AVAXUSDT:1797700500:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "AVAXUSDT",
+            "bar_open_time": 1797700500,
+            "side": "SHORT",
+            "signal_id": "AVAXUSDT:1797700500:SHORT",
+            "entry_channel": "q1_trend_launch",
+            "mirror": false,
+            "baseline_net": -0.42189854100000185,
+            "treatment_net": -0.42189854100000185,
+            "diff_treatment_minus_control": 0.0,
+            "baseline_natural_net_full": -0.42189854100000185,
+            "treatment_natural_net_full": -0.42189854100000185,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "AVAXUSDT|1797638400"
+          },
+          {
+            "key": [
+              "BCHUSDT",
+              1797615000,
+              "LONG",
+              "BCHUSDT:1797615000:LONG",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "BCHUSDT",
+            "bar_open_time": 1797615000,
+            "side": "LONG",
+            "signal_id": "BCHUSDT:1797615000:LONG",
+            "entry_channel": "main_probe",
+            "mirror": false,
+            "baseline_net": -2.459465607452522,
+            "treatment_net": -2.459465607452522,
+            "diff_treatment_minus_control": 0.0,
+            "baseline_natural_net_full": -2.459465607452522,
+            "treatment_natural_net_full": -2.459465607452522,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "BCHUSDT|1797552000"
+          },
+          {
+            "key": [
+              "BCHUSDT",
+              1797921000,
+              "SHORT",
+              "BCHUSDT:1797921000:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "BCHUSDT",
+            "bar_open_time": 1797921000,
+            "side": "SHORT",
+            "signal_id": "BCHUSDT:1797921000:SHORT",
+            "entry_channel": "main_probe",
+            "mirror": false,
+            "baseline_net": 5.3750469415098445,
+            "treatment_net": 5.3750469415098445,
+            "diff_treatment_minus_control": 0.0,
+            "baseline_natural_net_full": 5.3750469415098445,
+            "treatment_natural_net_full": 5.3750469415098445,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "BCHUSDT|1797897600"
+          },
+          {
+            "key": [
+              "BNBUSDT",
+              1798239600,
+              "LONG",
+              "BNBUSDT:1798239600:LONG",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "BNBUSDT",
+            "bar_open_time": 1798239600,
+            "side": "LONG",
+            "signal_id": "BNBUSDT:1798239600:LONG",
+            "entry_channel": "q1_trend_launch",
+            "mirror": false,
+            "baseline_net": -0.41824853750000024,
+            "treatment_net": -0.41824853750000024,
+            "diff_treatment_minus_control": 0.0,
+            "baseline_natural_net_full": -0.41824853750000024,
+            "treatment_natural_net_full": -0.41824853750000024,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "BNBUSDT|1798156800"
+          },
+          {
+            "key": [
+              "BTWUSDT",
+              1797665400,
+              "SHORT",
+              "BTWUSDT:1797665400:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "BTWUSDT",
+            "bar_open_time": 1797665400,
+            "side": "SHORT",
+            "signal_id": "BTWUSDT:1797665400:SHORT",
+            "entry_channel": "main_direct",
+            "mirror": false,
+            "baseline_net": -19.54043388168027,
+            "treatment_net": -0.706905087300019,
+            "diff_treatment_minus_control": 18.83352879438025,
+            "baseline_natural_net_full": -19.54043388168027,
+            "treatment_natural_net_full": -0.706905087300019,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "BTWUSDT|1797638400"
+          },
+          {
+            "key": [
+              "BTWUSDT",
+              1797699600,
+              "SHORT",
+              "BTWUSDT:1797699600:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "BTWUSDT",
+            "bar_open_time": 1797699600,
+            "side": "SHORT",
+            "signal_id": "BTWUSDT:1797699600:SHORT",
+            "entry_channel": "main_direct",
+            "mirror": false,
+            "baseline_net": 25.86430184509299,
+            "treatment_net": 25.86430184509299,
+            "diff_treatment_minus_control": 0.0,
+            "baseline_natural_net_full": 25.86430184509299,
+            "treatment_natural_net_full": 25.86430184509299,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "BTWUSDT|1797638400"
+          },
+          {
+            "key": [
+              "DOGEUSDT",
+              1798137000,
+              "SHORT",
+              "DOGEUSDT:1798137000:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "DOGEUSDT",
+            "bar_open_time": 1798137000,
+            "side": "SHORT",
+            "signal_id": "DOGEUSDT:1798137000:SHORT",
+            "entry_channel": "main_direct",
+            "mirror": false,
+            "baseline_net": -1.548211821170034,
+            "treatment_net": -1.1077184727000111,
+            "diff_treatment_minus_control": 0.44049334847002286,
+            "baseline_natural_net_full": -1.548211821170034,
+            "treatment_natural_net_full": -1.1077184727000111,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "DOGEUSDT|1798070400"
+          },
+          {
+            "key": [
+              "ENAUSDT",
+              1797802200,
+              "SHORT",
+              "ENAUSDT:1797802200:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "ENAUSDT",
+            "bar_open_time": 1797802200,
+            "side": "SHORT",
+            "signal_id": "ENAUSDT:1797802200:SHORT",
+            "entry_channel": "main_direct",
+            "mirror": false,
+            "baseline_net": 14.969929363185862,
+            "treatment_net": 14.969929363185862,
+            "diff_treatment_minus_control": 0.0,
+            "baseline_natural_net_full": 14.969929363185862,
+            "treatment_natural_net_full": 14.969929363185862,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "ENAUSDT|1797724800"
+          },
+          {
+            "key": [
+              "ENAUSDT",
+              1798084800,
+              "SHORT",
+              "ENAUSDT:1798084800:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "ENAUSDT",
+            "bar_open_time": 1798084800,
+            "side": "SHORT",
+            "signal_id": "ENAUSDT:1798084800:SHORT",
+            "entry_channel": "main_direct",
+            "mirror": false,
+            "baseline_net": -21.619352583320527,
+            "treatment_net": -21.619352583320527,
+            "diff_treatment_minus_control": 0.0,
+            "baseline_natural_net_full": -21.619352583320527,
+            "treatment_natural_net_full": -21.619352583320527,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "ENAUSDT|1798070400"
+          },
+          {
+            "key": [
+              "ENAUSDT",
+              1798136100,
+              "SHORT",
+              "ENAUSDT:1798136100:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "ENAUSDT",
+            "bar_open_time": 1798136100,
+            "side": "SHORT",
+            "signal_id": "ENAUSDT:1798136100:SHORT",
+            "entry_channel": "main_direct",
+            "mirror": false,
+            "baseline_net": -2.3886458889733917,
+            "treatment_net": -0.7728887375999813,
+            "diff_treatment_minus_control": 1.6157571513734104,
+            "baseline_natural_net_full": -2.3886458889733917,
+            "treatment_natural_net_full": -0.7728887375999813,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "ENAUSDT|1798070400"
+          },
+          {
+            "key": [
+              "HYPEUSDT",
+              1798002000,
+              "SHORT",
+              "HYPEUSDT:1798002000:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "HYPEUSDT",
+            "bar_open_time": 1798002000,
+            "side": "SHORT",
+            "signal_id": "HYPEUSDT:1798002000:SHORT",
+            "entry_channel": "main_probe",
+            "mirror": false,
+            "baseline_net": -12.182295623707548,
+            "treatment_net": -12.182295623707548,
+            "diff_treatment_minus_control": 0.0,
+            "baseline_natural_net_full": -12.182295623707548,
+            "treatment_natural_net_full": -12.182295623707548,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "HYPEUSDT|1797984000"
+          },
+          {
+            "key": [
+              "HYPEUSDT",
+              1798141500,
+              "SHORT",
+              "HYPEUSDT:1798141500:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "HYPEUSDT",
+            "bar_open_time": 1798141500,
+            "side": "SHORT",
+            "signal_id": "HYPEUSDT:1798141500:SHORT",
+            "entry_channel": "q1_trend_launch",
+            "mirror": false,
+            "baseline_net": -1.23556306295941,
+            "treatment_net": -1.23556306295941,
+            "diff_treatment_minus_control": 0.0,
+            "baseline_natural_net_full": -1.23556306295941,
+            "treatment_natural_net_full": -1.23556306295941,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "HYPEUSDT|1798070400"
+          },
+          {
+            "key": [
+              "HYPEUSDT",
+              1798208100,
+              "SHORT",
+              "HYPEUSDT:1798208100:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "HYPEUSDT",
+            "bar_open_time": 1798208100,
+            "side": "SHORT",
+            "signal_id": "HYPEUSDT:1798208100:SHORT",
+            "entry_channel": "q1_trend_launch",
+            "mirror": false,
+            "baseline_net": -0.33608733403179186,
+            "treatment_net": -0.05978125890000428,
+            "diff_treatment_minus_control": 0.27630607513178757,
+            "baseline_natural_net_full": -0.33608733403179186,
+            "treatment_natural_net_full": -0.05978125890000428,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "HYPEUSDT|1798156800"
+          },
+          {
+            "key": [
+              "LINKUSDT",
+              1797743700,
+              "SHORT",
+              "LINKUSDT:1797743700:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "LINKUSDT",
+            "bar_open_time": 1797743700,
+            "side": "SHORT",
+            "signal_id": "LINKUSDT:1797743700:SHORT",
+            "entry_channel": "q1_trend_launch",
+            "mirror": false,
+            "baseline_net": -0.42307327949999785,
+            "treatment_net": -0.42307327949999785,
+            "diff_treatment_minus_control": 0.0,
+            "baseline_natural_net_full": -0.42307327949999785,
+            "treatment_natural_net_full": -0.42307327949999785,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "LINKUSDT|1797724800"
+          },
+          {
+            "key": [
+              "LINKUSDT",
+              1798138800,
+              "SHORT",
+              "LINKUSDT:1798138800:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "LINKUSDT",
+            "bar_open_time": 1798138800,
+            "side": "SHORT",
+            "signal_id": "LINKUSDT:1798138800:SHORT",
+            "entry_channel": "main_direct",
+            "mirror": false,
+            "baseline_net": -6.52682285798927,
+            "treatment_net": -6.52682285798927,
+            "diff_treatment_minus_control": 0.0,
+            "baseline_natural_net_full": -6.52682285798927,
+            "treatment_natural_net_full": -6.52682285798927,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "LINKUSDT|1798070400"
+          },
+          {
+            "key": [
+              "LTCUSDT",
+              1797810300,
+              "SHORT",
+              "LTCUSDT:1797810300:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "LTCUSDT",
+            "bar_open_time": 1797810300,
+            "side": "SHORT",
+            "signal_id": "LTCUSDT:1797810300:SHORT",
+            "entry_channel": "q1_trend_launch",
+            "mirror": false,
+            "baseline_net": 1.4040044841018589,
+            "treatment_net": 1.4040044841018589,
+            "diff_treatment_minus_control": 0.0,
+            "baseline_natural_net_full": 1.4040044841018589,
+            "treatment_natural_net_full": 1.4040044841018589,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "LTCUSDT|1797724800"
+          },
+          {
+            "key": [
+              "LTCUSDT",
+              1797988500,
+              "SHORT",
+              "LTCUSDT:1797988500:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "LTCUSDT",
+            "bar_open_time": 1797988500,
+            "side": "SHORT",
+            "signal_id": "LTCUSDT:1797988500:SHORT",
+            "entry_channel": "main_probe",
+            "mirror": false,
+            "baseline_net": -1.7765654079491353,
+            "treatment_net": -1.7765654079491353,
+            "diff_treatment_minus_control": 0.0,
+            "baseline_natural_net_full": -1.7765654079491353,
+            "treatment_natural_net_full": -1.7765654079491353,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "LTCUSDT|1797984000"
+          },
+          {
+            "key": [
+              "NEARUSDT",
+              1797992100,
+              "SHORT",
+              "NEARUSDT:1797992100:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "NEARUSDT",
+            "bar_open_time": 1797992100,
+            "side": "SHORT",
+            "signal_id": "NEARUSDT:1797992100:SHORT",
+            "entry_channel": "main_probe",
+            "mirror": false,
+            "baseline_net": -8.502551784888066,
+            "treatment_net": -8.502551784888066,
+            "diff_treatment_minus_control": 0.0,
+            "baseline_natural_net_full": -8.502551784888066,
+            "treatment_natural_net_full": -8.502551784888066,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "NEARUSDT|1797984000"
+          },
+          {
+            "key": [
+              "TAOUSDT",
+              1797777900,
+              "SHORT",
+              "TAOUSDT:1797777900:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "TAOUSDT",
+            "bar_open_time": 1797777900,
+            "side": "SHORT",
+            "signal_id": "TAOUSDT:1797777900:SHORT",
+            "entry_channel": "main_direct",
+            "mirror": false,
+            "baseline_net": -7.423155489200957,
+            "treatment_net": -7.423155489200957,
+            "diff_treatment_minus_control": 0.0,
+            "baseline_natural_net_full": -7.423155489200957,
+            "treatment_natural_net_full": -7.423155489200957,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "TAOUSDT|1797724800"
+          },
+          {
+            "key": [
+              "UNIUSDT",
+              1798210800,
+              "SHORT",
+              "UNIUSDT:1798210800:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "UNIUSDT",
+            "bar_open_time": 1798210800,
+            "side": "SHORT",
+            "signal_id": "UNIUSDT:1798210800:SHORT",
+            "entry_channel": "main_direct",
+            "mirror": false,
+            "baseline_net": -2.7416220231132593,
+            "treatment_net": -2.7416220231132593,
+            "diff_treatment_minus_control": 0.0,
+            "baseline_natural_net_full": -2.7416220231132593,
+            "treatment_natural_net_full": -2.7416220231132593,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "UNIUSDT|1798156800"
+          },
+          {
+            "key": [
+              "UNIUSDT",
+              1798225200,
+              "SHORT",
+              "UNIUSDT:1798225200:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "UNIUSDT",
+            "bar_open_time": 1798225200,
+            "side": "SHORT",
+            "signal_id": "UNIUSDT:1798225200:SHORT",
+            "entry_channel": "q1_trend_launch",
+            "mirror": false,
+            "baseline_net": -0.11958719999999999,
+            "treatment_net": -0.11958719999999999,
+            "diff_treatment_minus_control": 0.0,
+            "baseline_natural_net_full": -0.11958719999999999,
+            "treatment_natural_net_full": -0.11958719999999999,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "UNIUSDT|1798156800"
+          },
+          {
+            "key": [
+              "VVVUSDT",
+              1797821100,
+              "SHORT",
+              "VVVUSDT:1797821100:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "VVVUSDT",
+            "bar_open_time": 1797821100,
+            "side": "SHORT",
+            "signal_id": "VVVUSDT:1797821100:SHORT",
+            "entry_channel": "q1_trend_launch",
+            "mirror": false,
+            "baseline_net": -1.8046747932650016,
+            "treatment_net": -1.8046747932650016,
+            "diff_treatment_minus_control": 0.0,
+            "baseline_natural_net_full": -1.8046747932650016,
+            "treatment_natural_net_full": -1.8046747932650016,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "VVVUSDT|1797811200"
+          },
+          {
+            "key": [
+              "VVVUSDT",
+              1797849900,
+              "SHORT",
+              "VVVUSDT:1797849900:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "VVVUSDT",
+            "bar_open_time": 1797849900,
+            "side": "SHORT",
+            "signal_id": "VVVUSDT:1797849900:SHORT",
+            "entry_channel": "main_direct",
+            "mirror": false,
+            "baseline_net": -6.686352576583903,
+            "treatment_net": -1.2637840508999278,
+            "diff_treatment_minus_control": 5.422568525683975,
+            "baseline_natural_net_full": -6.686352576583903,
+            "treatment_natural_net_full": -1.2637840508999278,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "VVVUSDT|1797811200"
+          },
+          {
+            "key": [
+              "VVVUSDT",
+              1797945300,
+              "SHORT",
+              "VVVUSDT:1797945300:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "VVVUSDT",
+            "bar_open_time": 1797945300,
+            "side": "SHORT",
+            "signal_id": "VVVUSDT:1797945300:SHORT",
+            "entry_channel": "main_direct",
+            "mirror": false,
+            "baseline_net": -21.139354342050986,
+            "treatment_net": -21.139354342050986,
+            "diff_treatment_minus_control": 0.0,
+            "baseline_natural_net_full": -21.139354342050986,
+            "treatment_natural_net_full": -21.139354342050986,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "VVVUSDT|1797897600"
+          },
+          {
+            "key": [
+              "VVVUSDT",
+              1798030800,
+              "LONG",
+              "VVVUSDT:1798030800:LONG",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "VVVUSDT",
+            "bar_open_time": 1798030800,
+            "side": "LONG",
+            "signal_id": "VVVUSDT:1798030800:LONG",
+            "entry_channel": "main_probe",
+            "mirror": false,
+            "baseline_net": -17.07152665234875,
+            "treatment_net": -17.07152665234875,
+            "diff_treatment_minus_control": 0.0,
+            "baseline_natural_net_full": -17.07152665234875,
+            "treatment_natural_net_full": -17.07152665234875,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "VVVUSDT|1797984000"
+          },
+          {
+            "key": [
+              "VVVUSDT",
+              1798207200,
+              "SHORT",
+              "VVVUSDT:1798207200:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "VVVUSDT",
+            "bar_open_time": 1798207200,
+            "side": "SHORT",
+            "signal_id": "VVVUSDT:1798207200:SHORT",
+            "entry_channel": "main_probe",
+            "mirror": false,
+            "baseline_net": -6.29158604860233,
+            "treatment_net": -6.29158604860233,
+            "diff_treatment_minus_control": 0.0,
+            "baseline_natural_net_full": -6.29158604860233,
+            "treatment_natural_net_full": -6.29158604860233,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "VVVUSDT|1798156800"
+          }
+        ],
+        "unpaired": [],
+        "unreadable_count": 0,
+        "estimator_primary": "paired_mean_of_admin_mtm_net_diff",
+        "mean_diff": 1.0226405344245941,
+        "median_diff_diagnostic": 0.0,
+        "ci95": [
+          0.04003683411312199,
+          2.4475032570688393
+        ],
+        "n_clusters": 22,
+        "n_eff": 19.88235294117647,
+        "mde": 2.3372852799071926,
+        "left_tail_5pct_diff": 0.0,
+        "max_adverse_diff": 0.0,
+        "top5_right_tail_retention": 1.0,
+        "top5_right_tail_retention_min": 0.5,
+        "top5_right_tail_retention_definition_version": "baseline-top5-net-retention-v1",
+        "top5_right_tail_retention_formula": "sum(treatment_net on top min(5,n_baseline_pos) baseline trades by baseline_net desc) / sum(baseline_net on those same trades)",
+        "baseline_top5_net_sum": 47.613282633890556,
+        "treatment_on_baseline_top5_sum": 47.613282633890556,
+        "baseline_top5_trades_detail": [
+          {
+            "signal_id": "BTWUSDT:1797699600:SHORT",
+            "baseline_net": 25.86430184509299,
+            "treatment_net": 25.86430184509299
+          },
+          {
+            "signal_id": "ENAUSDT:1797802200:SHORT",
+            "baseline_net": 14.969929363185862,
+            "treatment_net": 14.969929363185862
+          },
+          {
+            "signal_id": "BCHUSDT:1797921000:SHORT",
+            "baseline_net": 5.3750469415098445,
+            "treatment_net": 5.3750469415098445
+          },
+          {
+            "signal_id": "LTCUSDT:1797810300:SHORT",
+            "baseline_net": 1.4040044841018589,
+            "treatment_net": 1.4040044841018589
+          }
+        ],
+        "positive_diff_share_excluding_top5_diffs": 0.0,
+        "ci95_bootstrap_spec": {
+          "method": "cluster_block_bootstrap",
+          "n_boot": 4000,
+          "seed": 42,
+          "alpha": 0.05,
+          "block_key": "symbol|utc_day(entry bar open ts)"
+        },
+        "natural_lifecycle_sensitivity": {
+          "n_closed_both": 26,
+          "mean_natural_diff": 1.0226405344245941,
+          "sum_natural_diff": 26.588653895039446,
+          "note": "自然生命周期完全闭合为并列敏感性；右删失样本未纳入该敏感性均值"
+        },
+        "by_stratum": {
+          "non_mirror": {
+            "n_pairs": 26,
+            "mean_diff": 1.0226405344245941,
+            "sum_diff": 26.588653895039446,
+            "ci95": [
+              0.04514115903334536,
+              2.482792764927826
+            ]
+          },
+          "mirror": {
+            "n_pairs": 0,
+            "mean_diff": null,
+            "sum_diff": null,
+            "ci95": [
+              null,
+              null
+            ]
+          },
+          "by_entry_channel": {
+            "main_direct": {
+              "n_pairs": 11,
+              "mean_diff": 2.3920316199916054,
+              "sum_diff": 26.312347819907657,
+              "ci95": [
+                0.16157571513734104,
+                5.196970688107895
+              ]
+            },
+            "main_probe": {
+              "n_pairs": 7,
+              "mean_diff": 0.0,
+              "sum_diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "q1_trend_launch": {
+              "n_pairs": 8,
+              "mean_diff": 0.034538259391473446,
+              "sum_diff": 0.27630607513178757,
+              "ci95": [
+                0.0,
+                0.10361477817442033
+              ]
+            }
+          }
+        },
+        "status": "EXPLORATORY_ADVANTAGE_ONLY",
+        "oos_formal_status": "NOT_ESTABLISHED",
+        "status_note": "历史窗口含镜像 50U 小仓与非重叠 S2 5 对集中贡献，且历史装置曾受 payload.exit_mode 污染，只能作探索性证据；H3 需在新 v2 窗口重新攒样本。"
+      },
+      "arm_summary": {
+        "legacy": {
+          "n": 26,
+          "wins": 4,
+          "win_rate": 0.15384615384615385,
+          "mean_net": -3.6555304885921767,
+          "net_sum": -95.04379270339659,
+          "total_cost": 45.352227375943464,
+          "gross_before_cost": -49.69156532745313,
+          "pf": 0.33376040074645763,
+          "left_tail_5pct_net": -21.139354342050986,
+          "min_net": -21.619352583320527,
+          "mfe_capture_net_over_gross_mfe": -0.3017314988309024,
+          "right_censored_n": 0
+        },
+        "early_be_1r": {
+          "n": 26,
+          "wins": 4,
+          "win_rate": 0.15384615384615385,
+          "mean_net": -2.6328899541675828,
+          "net_sum": -68.45513880835715,
+          "total_cost": 45.32566528414023,
+          "gross_before_cost": -23.12947352421692,
+          "pf": 0.4102173704290581,
+          "left_tail_5pct_net": -21.139354342050986,
+          "min_net": -21.619352583320527,
+          "mfe_capture_net_over_gross_mfe": -0.21732162667141672,
+          "right_censored_n": 0
+        }
+      },
+      "placebo_random_entry_same_horizon": {
+        "n": 25,
+        "mean_diff": -0.09162249490616696,
+        "share_positive": 0.04,
+        "seed": 42
+      },
+      "mfe_mirage": false,
+      "must_fail_early_be_truncation_paths": [
+        {
+          "side": "LONG",
+          "control_net": 32.76520000000001,
+          "candidate_net": -1.0010000000000567,
+          "diff": -33.76620000000006,
+          "early_be_triggers": 1,
+          "control_exit_reason": null,
+          "candidate_exit_reason": "BREAKEVEN_STOP_HIT"
+        },
+        {
+          "side": "SHORT",
+          "control_net": 32.83480000000001,
+          "candidate_net": -0.999000000000057,
+          "diff": -33.83380000000007,
+          "early_be_triggers": 1,
+          "control_exit_reason": null,
+          "candidate_exit_reason": "BREAKEVEN_STOP_HIT"
+        }
+      ],
+      "must_fail_paths_detected": true,
+      "early_be_trigger_total_on_entries": 9,
+      "early_be_entry_hit_count": 9,
+      "not_exercised": false,
+      "cluster_bootstrap_p": {
+        "p_value": 0.0056,
+        "point_mean": 1.0226405344245941,
+        "n_blocks": 22,
+        "n_boot": 10000,
+        "seed": 20261226,
+        "method": "cluster_bootstrap_two_sided",
+        "frac_boot_mean_le_0": 0.0028,
+        "frac_boot_mean_ge_0": 1.0
+      },
+      "holm": {
+        "method": "holm-step-down-v1",
+        "family_id": "EXPLORATORY_FAMILY_M3_ON_HISTORICAL_W_FULL_NOT_OOS",
+        "alpha": 0.05,
+        "m": 3,
+        "items": [
+          {
+            "key": "H1",
+            "p_raw": 0.0196,
+            "p_adjusted": 0.0196,
+            "rejected": true
+          },
+          {
+            "key": "H5",
+            "p_raw": 0.0082,
+            "p_adjusted": 0.0168,
+            "rejected": true
+          },
+          {
+            "key": "H4",
+            "p_raw": 0.0056,
+            "p_adjusted": 0.0168,
+            "rejected": true
+          }
+        ]
+      },
+      "family_size": 3,
+      "selection_bias_note": "W_full 5 笔赢家出场后 T+4h 顺向漂移是先按净盈利筛选的事后切片，不能据此推 trailing 参数。",
+      "passed": true,
+      "status": "CANDIDATE_PASSES_OFFLINE_SHADOW_ONLY"
+    },
+    "tp_first_and_open_gap_stress": {
+      "hypothesis": "H4",
+      "control_profile": "legacy",
+      "candidate_profile": "early_be_1r",
+      "n_entries": 26,
+      "n_trials": 1,
+      "grid_size": 1,
+      "exploratory_grid_trials_excluded": 0,
+      "paired": {
+        "pair_key_fields": [
+          "symbol",
+          "bar_open_time",
+          "side",
+          "signal_id",
+          "entry_config_hash"
+        ],
+        "admin_followup_seconds": 28800,
+        "admin_price_source": "15m close (shared bars; intrabar UNVERIFIED_INTRABAR)",
+        "hypothetical_close_cost_bps": 10.0,
+        "baseline_arm": "legacy",
+        "treatment_arm": "early_be_1r",
+        "four_cell": {
+          "early_be_1r": {
+            "N_start": 26,
+            "N_paired": 26,
+            "N_unpaired": 0,
+            "N_unreadable": 0,
+            "closure_ok": true
+          },
+          "legacy": {
+            "N_start": 26,
+            "N_paired": 26,
+            "N_unpaired": 0,
+            "N_unreadable": 0,
+            "closure_ok": true
+          }
+        },
+        "four_cell_all_closed": true,
+        "duplicate_key_conflicts": 0,
+        "n_pairs": 26,
+        "pairs": [
+          {
+            "key": [
+              "AVAXUSDT",
+              1797700500,
+              "SHORT",
+              "AVAXUSDT:1797700500:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "AVAXUSDT",
+            "bar_open_time": 1797700500,
+            "side": "SHORT",
+            "signal_id": "AVAXUSDT:1797700500:SHORT",
+            "entry_channel": "q1_trend_launch",
+            "mirror": false,
+            "baseline_net": -0.42189854100000185,
+            "treatment_net": -0.42189854100000185,
+            "diff_treatment_minus_control": 0.0,
+            "baseline_natural_net_full": -0.42189854100000185,
+            "treatment_natural_net_full": -0.42189854100000185,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "AVAXUSDT|1797638400"
+          },
+          {
+            "key": [
+              "BCHUSDT",
+              1797615000,
+              "LONG",
+              "BCHUSDT:1797615000:LONG",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "BCHUSDT",
+            "bar_open_time": 1797615000,
+            "side": "LONG",
+            "signal_id": "BCHUSDT:1797615000:LONG",
+            "entry_channel": "main_probe",
+            "mirror": false,
+            "baseline_net": -2.459465607452522,
+            "treatment_net": -2.459465607452522,
+            "diff_treatment_minus_control": 0.0,
+            "baseline_natural_net_full": -2.459465607452522,
+            "treatment_natural_net_full": -2.459465607452522,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "BCHUSDT|1797552000"
+          },
+          {
+            "key": [
+              "BCHUSDT",
+              1797921000,
+              "SHORT",
+              "BCHUSDT:1797921000:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "BCHUSDT",
+            "bar_open_time": 1797921000,
+            "side": "SHORT",
+            "signal_id": "BCHUSDT:1797921000:SHORT",
+            "entry_channel": "main_probe",
+            "mirror": false,
+            "baseline_net": 5.3750469415098445,
+            "treatment_net": 5.3750469415098445,
+            "diff_treatment_minus_control": 0.0,
+            "baseline_natural_net_full": 5.3750469415098445,
+            "treatment_natural_net_full": 5.3750469415098445,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "BCHUSDT|1797897600"
+          },
+          {
+            "key": [
+              "BNBUSDT",
+              1798239600,
+              "LONG",
+              "BNBUSDT:1798239600:LONG",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "BNBUSDT",
+            "bar_open_time": 1798239600,
+            "side": "LONG",
+            "signal_id": "BNBUSDT:1798239600:LONG",
+            "entry_channel": "q1_trend_launch",
+            "mirror": false,
+            "baseline_net": -0.41824853750000024,
+            "treatment_net": -0.41824853750000024,
+            "diff_treatment_minus_control": 0.0,
+            "baseline_natural_net_full": -0.41824853750000024,
+            "treatment_natural_net_full": -0.41824853750000024,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "BNBUSDT|1798156800"
+          },
+          {
+            "key": [
+              "BTWUSDT",
+              1797665400,
+              "SHORT",
+              "BTWUSDT:1797665400:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "BTWUSDT",
+            "bar_open_time": 1797665400,
+            "side": "SHORT",
+            "signal_id": "BTWUSDT:1797665400:SHORT",
+            "entry_channel": "main_direct",
+            "mirror": false,
+            "baseline_net": -19.54043388168027,
+            "treatment_net": -0.706905087300019,
+            "diff_treatment_minus_control": 18.83352879438025,
+            "baseline_natural_net_full": -19.54043388168027,
+            "treatment_natural_net_full": -0.706905087300019,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "BTWUSDT|1797638400"
+          },
+          {
+            "key": [
+              "BTWUSDT",
+              1797699600,
+              "SHORT",
+              "BTWUSDT:1797699600:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "BTWUSDT",
+            "bar_open_time": 1797699600,
+            "side": "SHORT",
+            "signal_id": "BTWUSDT:1797699600:SHORT",
+            "entry_channel": "main_direct",
+            "mirror": false,
+            "baseline_net": 25.86430184509299,
+            "treatment_net": 25.86430184509299,
+            "diff_treatment_minus_control": 0.0,
+            "baseline_natural_net_full": 25.86430184509299,
+            "treatment_natural_net_full": 25.86430184509299,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "BTWUSDT|1797638400"
+          },
+          {
+            "key": [
+              "DOGEUSDT",
+              1798137000,
+              "SHORT",
+              "DOGEUSDT:1798137000:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "DOGEUSDT",
+            "bar_open_time": 1798137000,
+            "side": "SHORT",
+            "signal_id": "DOGEUSDT:1798137000:SHORT",
+            "entry_channel": "main_direct",
+            "mirror": false,
+            "baseline_net": -1.548211821170034,
+            "treatment_net": -1.1077184727000111,
+            "diff_treatment_minus_control": 0.44049334847002286,
+            "baseline_natural_net_full": -1.548211821170034,
+            "treatment_natural_net_full": -1.1077184727000111,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "DOGEUSDT|1798070400"
+          },
+          {
+            "key": [
+              "ENAUSDT",
+              1797802200,
+              "SHORT",
+              "ENAUSDT:1797802200:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "ENAUSDT",
+            "bar_open_time": 1797802200,
+            "side": "SHORT",
+            "signal_id": "ENAUSDT:1797802200:SHORT",
+            "entry_channel": "main_direct",
+            "mirror": false,
+            "baseline_net": 14.969929363185862,
+            "treatment_net": 14.969929363185862,
+            "diff_treatment_minus_control": 0.0,
+            "baseline_natural_net_full": 14.969929363185862,
+            "treatment_natural_net_full": 14.969929363185862,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "ENAUSDT|1797724800"
+          },
+          {
+            "key": [
+              "ENAUSDT",
+              1798084800,
+              "SHORT",
+              "ENAUSDT:1798084800:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "ENAUSDT",
+            "bar_open_time": 1798084800,
+            "side": "SHORT",
+            "signal_id": "ENAUSDT:1798084800:SHORT",
+            "entry_channel": "main_direct",
+            "mirror": false,
+            "baseline_net": -21.619352583320527,
+            "treatment_net": -21.619352583320527,
+            "diff_treatment_minus_control": 0.0,
+            "baseline_natural_net_full": -21.619352583320527,
+            "treatment_natural_net_full": -21.619352583320527,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "ENAUSDT|1798070400"
+          },
+          {
+            "key": [
+              "ENAUSDT",
+              1798136100,
+              "SHORT",
+              "ENAUSDT:1798136100:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "ENAUSDT",
+            "bar_open_time": 1798136100,
+            "side": "SHORT",
+            "signal_id": "ENAUSDT:1798136100:SHORT",
+            "entry_channel": "main_direct",
+            "mirror": false,
+            "baseline_net": -2.3886458889733917,
+            "treatment_net": -0.7728887375999813,
+            "diff_treatment_minus_control": 1.6157571513734104,
+            "baseline_natural_net_full": -2.3886458889733917,
+            "treatment_natural_net_full": -0.7728887375999813,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "ENAUSDT|1798070400"
+          },
+          {
+            "key": [
+              "HYPEUSDT",
+              1798002000,
+              "SHORT",
+              "HYPEUSDT:1798002000:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "HYPEUSDT",
+            "bar_open_time": 1798002000,
+            "side": "SHORT",
+            "signal_id": "HYPEUSDT:1798002000:SHORT",
+            "entry_channel": "main_probe",
+            "mirror": false,
+            "baseline_net": -12.182295623707548,
+            "treatment_net": -12.182295623707548,
+            "diff_treatment_minus_control": 0.0,
+            "baseline_natural_net_full": -12.182295623707548,
+            "treatment_natural_net_full": -12.182295623707548,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "HYPEUSDT|1797984000"
+          },
+          {
+            "key": [
+              "HYPEUSDT",
+              1798141500,
+              "SHORT",
+              "HYPEUSDT:1798141500:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "HYPEUSDT",
+            "bar_open_time": 1798141500,
+            "side": "SHORT",
+            "signal_id": "HYPEUSDT:1798141500:SHORT",
+            "entry_channel": "q1_trend_launch",
+            "mirror": false,
+            "baseline_net": -1.23556306295941,
+            "treatment_net": -1.23556306295941,
+            "diff_treatment_minus_control": 0.0,
+            "baseline_natural_net_full": -1.23556306295941,
+            "treatment_natural_net_full": -1.23556306295941,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "HYPEUSDT|1798070400"
+          },
+          {
+            "key": [
+              "HYPEUSDT",
+              1798208100,
+              "SHORT",
+              "HYPEUSDT:1798208100:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "HYPEUSDT",
+            "bar_open_time": 1798208100,
+            "side": "SHORT",
+            "signal_id": "HYPEUSDT:1798208100:SHORT",
+            "entry_channel": "q1_trend_launch",
+            "mirror": false,
+            "baseline_net": -0.33608733403179186,
+            "treatment_net": -0.05978125890000428,
+            "diff_treatment_minus_control": 0.27630607513178757,
+            "baseline_natural_net_full": -0.33608733403179186,
+            "treatment_natural_net_full": -0.05978125890000428,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "HYPEUSDT|1798156800"
+          },
+          {
+            "key": [
+              "LINKUSDT",
+              1797743700,
+              "SHORT",
+              "LINKUSDT:1797743700:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "LINKUSDT",
+            "bar_open_time": 1797743700,
+            "side": "SHORT",
+            "signal_id": "LINKUSDT:1797743700:SHORT",
+            "entry_channel": "q1_trend_launch",
+            "mirror": false,
+            "baseline_net": -0.42307327949999785,
+            "treatment_net": -0.42307327949999785,
+            "diff_treatment_minus_control": 0.0,
+            "baseline_natural_net_full": -0.42307327949999785,
+            "treatment_natural_net_full": -0.42307327949999785,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "LINKUSDT|1797724800"
+          },
+          {
+            "key": [
+              "LINKUSDT",
+              1798138800,
+              "SHORT",
+              "LINKUSDT:1798138800:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "LINKUSDT",
+            "bar_open_time": 1798138800,
+            "side": "SHORT",
+            "signal_id": "LINKUSDT:1798138800:SHORT",
+            "entry_channel": "main_direct",
+            "mirror": false,
+            "baseline_net": -6.52682285798927,
+            "treatment_net": -6.52682285798927,
+            "diff_treatment_minus_control": 0.0,
+            "baseline_natural_net_full": -6.52682285798927,
+            "treatment_natural_net_full": -6.52682285798927,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "LINKUSDT|1798070400"
+          },
+          {
+            "key": [
+              "LTCUSDT",
+              1797810300,
+              "SHORT",
+              "LTCUSDT:1797810300:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "LTCUSDT",
+            "bar_open_time": 1797810300,
+            "side": "SHORT",
+            "signal_id": "LTCUSDT:1797810300:SHORT",
+            "entry_channel": "q1_trend_launch",
+            "mirror": false,
+            "baseline_net": 1.4040044841018589,
+            "treatment_net": 1.4040044841018589,
+            "diff_treatment_minus_control": 0.0,
+            "baseline_natural_net_full": 1.4040044841018589,
+            "treatment_natural_net_full": 1.4040044841018589,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "LTCUSDT|1797724800"
+          },
+          {
+            "key": [
+              "LTCUSDT",
+              1797988500,
+              "SHORT",
+              "LTCUSDT:1797988500:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "LTCUSDT",
+            "bar_open_time": 1797988500,
+            "side": "SHORT",
+            "signal_id": "LTCUSDT:1797988500:SHORT",
+            "entry_channel": "main_probe",
+            "mirror": false,
+            "baseline_net": -1.7765654079491353,
+            "treatment_net": -1.7765654079491353,
+            "diff_treatment_minus_control": 0.0,
+            "baseline_natural_net_full": -1.7765654079491353,
+            "treatment_natural_net_full": -1.7765654079491353,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "LTCUSDT|1797984000"
+          },
+          {
+            "key": [
+              "NEARUSDT",
+              1797992100,
+              "SHORT",
+              "NEARUSDT:1797992100:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "NEARUSDT",
+            "bar_open_time": 1797992100,
+            "side": "SHORT",
+            "signal_id": "NEARUSDT:1797992100:SHORT",
+            "entry_channel": "main_probe",
+            "mirror": false,
+            "baseline_net": -8.502551784888066,
+            "treatment_net": -8.502551784888066,
+            "diff_treatment_minus_control": 0.0,
+            "baseline_natural_net_full": -8.502551784888066,
+            "treatment_natural_net_full": -8.502551784888066,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "NEARUSDT|1797984000"
+          },
+          {
+            "key": [
+              "TAOUSDT",
+              1797777900,
+              "SHORT",
+              "TAOUSDT:1797777900:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "TAOUSDT",
+            "bar_open_time": 1797777900,
+            "side": "SHORT",
+            "signal_id": "TAOUSDT:1797777900:SHORT",
+            "entry_channel": "main_direct",
+            "mirror": false,
+            "baseline_net": -7.423155489200957,
+            "treatment_net": -7.423155489200957,
+            "diff_treatment_minus_control": 0.0,
+            "baseline_natural_net_full": -7.423155489200957,
+            "treatment_natural_net_full": -7.423155489200957,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "TAOUSDT|1797724800"
+          },
+          {
+            "key": [
+              "UNIUSDT",
+              1798210800,
+              "SHORT",
+              "UNIUSDT:1798210800:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "UNIUSDT",
+            "bar_open_time": 1798210800,
+            "side": "SHORT",
+            "signal_id": "UNIUSDT:1798210800:SHORT",
+            "entry_channel": "main_direct",
+            "mirror": false,
+            "baseline_net": -2.7416220231132593,
+            "treatment_net": -2.7416220231132593,
+            "diff_treatment_minus_control": 0.0,
+            "baseline_natural_net_full": -2.7416220231132593,
+            "treatment_natural_net_full": -2.7416220231132593,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "UNIUSDT|1798156800"
+          },
+          {
+            "key": [
+              "UNIUSDT",
+              1798225200,
+              "SHORT",
+              "UNIUSDT:1798225200:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "UNIUSDT",
+            "bar_open_time": 1798225200,
+            "side": "SHORT",
+            "signal_id": "UNIUSDT:1798225200:SHORT",
+            "entry_channel": "q1_trend_launch",
+            "mirror": false,
+            "baseline_net": -0.11958719999999999,
+            "treatment_net": -0.11958719999999999,
+            "diff_treatment_minus_control": 0.0,
+            "baseline_natural_net_full": -0.11958719999999999,
+            "treatment_natural_net_full": -0.11958719999999999,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "UNIUSDT|1798156800"
+          },
+          {
+            "key": [
+              "VVVUSDT",
+              1797821100,
+              "SHORT",
+              "VVVUSDT:1797821100:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "VVVUSDT",
+            "bar_open_time": 1797821100,
+            "side": "SHORT",
+            "signal_id": "VVVUSDT:1797821100:SHORT",
+            "entry_channel": "q1_trend_launch",
+            "mirror": false,
+            "baseline_net": -1.8046747932650016,
+            "treatment_net": -1.8046747932650016,
+            "diff_treatment_minus_control": 0.0,
+            "baseline_natural_net_full": -1.8046747932650016,
+            "treatment_natural_net_full": -1.8046747932650016,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "VVVUSDT|1797811200"
+          },
+          {
+            "key": [
+              "VVVUSDT",
+              1797849900,
+              "SHORT",
+              "VVVUSDT:1797849900:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "VVVUSDT",
+            "bar_open_time": 1797849900,
+            "side": "SHORT",
+            "signal_id": "VVVUSDT:1797849900:SHORT",
+            "entry_channel": "main_direct",
+            "mirror": false,
+            "baseline_net": -6.686352576583903,
+            "treatment_net": -2.5720805674402927,
+            "diff_treatment_minus_control": 4.11427200914361,
+            "baseline_natural_net_full": -6.686352576583903,
+            "treatment_natural_net_full": -2.5720805674402927,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "VVVUSDT|1797811200"
+          },
+          {
+            "key": [
+              "VVVUSDT",
+              1797945300,
+              "SHORT",
+              "VVVUSDT:1797945300:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "VVVUSDT",
+            "bar_open_time": 1797945300,
+            "side": "SHORT",
+            "signal_id": "VVVUSDT:1797945300:SHORT",
+            "entry_channel": "main_direct",
+            "mirror": false,
+            "baseline_net": -21.139354342050986,
+            "treatment_net": -21.139354342050986,
+            "diff_treatment_minus_control": 0.0,
+            "baseline_natural_net_full": -21.139354342050986,
+            "treatment_natural_net_full": -21.139354342050986,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "VVVUSDT|1797897600"
+          },
+          {
+            "key": [
+              "VVVUSDT",
+              1798030800,
+              "LONG",
+              "VVVUSDT:1798030800:LONG",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "VVVUSDT",
+            "bar_open_time": 1798030800,
+            "side": "LONG",
+            "signal_id": "VVVUSDT:1798030800:LONG",
+            "entry_channel": "main_probe",
+            "mirror": false,
+            "baseline_net": -17.07152665234875,
+            "treatment_net": -17.07152665234875,
+            "diff_treatment_minus_control": 0.0,
+            "baseline_natural_net_full": -17.07152665234875,
+            "treatment_natural_net_full": -17.07152665234875,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "VVVUSDT|1797984000"
+          },
+          {
+            "key": [
+              "VVVUSDT",
+              1798207200,
+              "SHORT",
+              "VVVUSDT:1798207200:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "VVVUSDT",
+            "bar_open_time": 1798207200,
+            "side": "SHORT",
+            "signal_id": "VVVUSDT:1798207200:SHORT",
+            "entry_channel": "main_probe",
+            "mirror": false,
+            "baseline_net": -6.29158604860233,
+            "treatment_net": -6.29158604860233,
+            "diff_treatment_minus_control": 0.0,
+            "baseline_natural_net_full": -6.29158604860233,
+            "treatment_natural_net_full": -6.29158604860233,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "VVVUSDT|1798156800"
+          }
+        ],
+        "unpaired": [],
+        "unreadable_count": 0,
+        "estimator_primary": "paired_mean_of_admin_mtm_net_diff",
+        "mean_diff": 0.97232143763458,
+        "median_diff_diagnostic": 0.0,
+        "ci95": [
+          0.04003683411312199,
+          2.3696448792716462
+        ],
+        "n_clusters": 22,
+        "n_eff": 19.88235294117647,
+        "mde": 2.3050137798098467,
+        "left_tail_5pct_diff": 0.0,
+        "max_adverse_diff": 0.0,
+        "top5_right_tail_retention": 1.0,
+        "top5_right_tail_retention_min": 0.5,
+        "top5_right_tail_retention_definition_version": "baseline-top5-net-retention-v1",
+        "top5_right_tail_retention_formula": "sum(treatment_net on top min(5,n_baseline_pos) baseline trades by baseline_net desc) / sum(baseline_net on those same trades)",
+        "baseline_top5_net_sum": 47.613282633890556,
+        "treatment_on_baseline_top5_sum": 47.613282633890556,
+        "baseline_top5_trades_detail": [
+          {
+            "signal_id": "BTWUSDT:1797699600:SHORT",
+            "baseline_net": 25.86430184509299,
+            "treatment_net": 25.86430184509299
+          },
+          {
+            "signal_id": "ENAUSDT:1797802200:SHORT",
+            "baseline_net": 14.969929363185862,
+            "treatment_net": 14.969929363185862
+          },
+          {
+            "signal_id": "BCHUSDT:1797921000:SHORT",
+            "baseline_net": 5.3750469415098445,
+            "treatment_net": 5.3750469415098445
+          },
+          {
+            "signal_id": "LTCUSDT:1797810300:SHORT",
+            "baseline_net": 1.4040044841018589,
+            "treatment_net": 1.4040044841018589
+          }
+        ],
+        "positive_diff_share_excluding_top5_diffs": 0.0,
+        "ci95_bootstrap_spec": {
+          "method": "cluster_block_bootstrap",
+          "n_boot": 4000,
+          "seed": 42,
+          "alpha": 0.05,
+          "block_key": "symbol|utc_day(entry bar open ts)"
+        },
+        "natural_lifecycle_sensitivity": {
+          "n_closed_both": 26,
+          "mean_natural_diff": 0.97232143763458,
+          "sum_natural_diff": 25.28035737849908,
+          "note": "自然生命周期完全闭合为并列敏感性；右删失样本未纳入该敏感性均值"
+        },
+        "by_stratum": {
+          "non_mirror": {
+            "n_pairs": 26,
+            "mean_diff": 0.97232143763458,
+            "sum_diff": 25.28035737849908,
+            "ci95": [
+              0.04514115903334536,
+              2.3928506754599144
+            ]
+          },
+          "mirror": {
+            "n_pairs": 0,
+            "mean_diff": null,
+            "sum_diff": null,
+            "ci95": [
+              null,
+              null
+            ]
+          },
+          "by_entry_channel": {
+            "main_direct": {
+              "n_pairs": 11,
+              "mean_diff": 2.27309557303339,
+              "sum_diff": 25.004051303367294,
+              "ci95": [
+                0.16157571513734104,
+                5.087945978396198
+              ]
+            },
+            "main_probe": {
+              "n_pairs": 7,
+              "mean_diff": 0.0,
+              "sum_diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "q1_trend_launch": {
+              "n_pairs": 8,
+              "mean_diff": 0.034538259391473446,
+              "sum_diff": 0.27630607513178757,
+              "ci95": [
+                0.0,
+                0.10361477817442033
+              ]
+            }
+          }
+        },
+        "status": "EXPLORATORY_ADVANTAGE_ONLY",
+        "oos_formal_status": "NOT_ESTABLISHED",
+        "status_note": "历史窗口含镜像 50U 小仓与非重叠 S2 5 对集中贡献，且历史装置曾受 payload.exit_mode 污染，只能作探索性证据；H3 需在新 v2 窗口重新攒样本。"
+      },
+      "arm_summary": {
+        "legacy": {
+          "n": 26,
+          "wins": 4,
+          "win_rate": 0.15384615384615385,
+          "mean_net": -3.6555304885921767,
+          "net_sum": -95.04379270339659,
+          "total_cost": 45.352227375943464,
+          "gross_before_cost": -49.69156532745313,
+          "pf": 0.33376040074645763,
+          "left_tail_5pct_net": -21.139354342050986,
+          "min_net": -21.619352583320527,
+          "mfe_capture_net_over_gross_mfe": -0.3017314988309024,
+          "right_censored_n": 0
+        },
+        "early_be_1r": {
+          "n": 26,
+          "wins": 4,
+          "win_rate": 0.15384615384615385,
+          "mean_net": -2.6832090509575965,
+          "net_sum": -69.76343532489751,
+          "total_cost": 45.326972273667245,
+          "gross_before_cost": -24.43646305123027,
+          "pf": 0.40564503303464294,
+          "left_tail_5pct_net": -21.139354342050986,
+          "min_net": -21.619352583320527,
+          "mfe_capture_net_over_gross_mfe": -0.2214750201505983,
+          "right_censored_n": 0
+        }
+      },
+      "placebo_random_entry_same_horizon": {
+        "n": 25,
+        "mean_diff": 0.020065705093833132,
+        "share_positive": 0.04,
+        "seed": 42
+      },
+      "mfe_mirage": false,
+      "must_fail_early_be_truncation_paths": [
+        {
+          "side": "LONG",
+          "control_net": 32.76520000000001,
+          "candidate_net": -1.0010000000000567,
+          "diff": -33.76620000000006,
+          "early_be_triggers": 1,
+          "control_exit_reason": null,
+          "candidate_exit_reason": "BREAKEVEN_STOP_HIT"
+        },
+        {
+          "side": "SHORT",
+          "control_net": 32.83480000000001,
+          "candidate_net": -0.999000000000057,
+          "diff": -33.83380000000007,
+          "early_be_triggers": 1,
+          "control_exit_reason": null,
+          "candidate_exit_reason": "BREAKEVEN_STOP_HIT"
+        }
+      ],
+      "must_fail_paths_detected": true,
+      "early_be_trigger_total_on_entries": 9,
+      "early_be_entry_hit_count": 9,
+      "not_exercised": false,
+      "cluster_bootstrap_p": {
+        "p_value": 0.0056,
+        "point_mean": 0.97232143763458,
+        "n_blocks": 22,
+        "n_boot": 10000,
+        "seed": 20261226,
+        "method": "cluster_bootstrap_two_sided",
+        "frac_boot_mean_le_0": 0.0028,
+        "frac_boot_mean_ge_0": 1.0
+      },
+      "holm": {
+        "method": "holm-step-down-v1",
+        "family_id": "EXPLORATORY_FAMILY_M3_ON_HISTORICAL_W_FULL_NOT_OOS",
+        "alpha": 0.05,
+        "m": 3,
+        "items": [
+          {
+            "key": "H1",
+            "p_raw": 0.0196,
+            "p_adjusted": 0.0196,
+            "rejected": true
+          },
+          {
+            "key": "H5",
+            "p_raw": 0.0082,
+            "p_adjusted": 0.0168,
+            "rejected": true
+          },
+          {
+            "key": "H4",
+            "p_raw": 0.0056,
+            "p_adjusted": 0.0168,
+            "rejected": true
+          }
+        ]
+      },
+      "family_size": 3,
+      "selection_bias_note": "W_full 5 笔赢家出场后 T+4h 顺向漂移是先按净盈利筛选的事后切片，不能据此推 trailing 参数。",
+      "passed": true,
+      "status": "CANDIDATE_PASSES_OFFLINE_SHADOW_ONLY"
+    }
+  },
+  "H5_same_risk_budget_sizing": {
+    "sizing_interpretation_note": "item 433-436：候选臂 risk_amt=equity*r_pct 为跨通道统一的固定风险预算规则，与当前分层 sizing 的平均风险金额不同（本窗基线均值约 11U vs 候选均值约 58U）；总额差异包含风险敞口放大效应，因此附 arm_summary 诊断，确认性 OOS 只按预注册主终点判定。",
+    "primary": {
+      "hypothesis": "H5",
+      "r_pct": 0.006,
+      "leverage_max_margin_cap": 4.0,
+      "over_leverage_policy": "scale_down",
+      "n_entries": 26,
+      "n_rejected_sizing": 0,
+      "rejected_in_denominator": true,
+      "baseline_initial_risk_mean_usdt": 11.016934629169231,
+      "candidate_initial_risk_mean_usdt": 57.79884603089638,
+      "paired": {
+        "pair_key_fields": [
+          "symbol",
+          "bar_open_time",
+          "side",
+          "signal_id",
+          "entry_config_hash"
+        ],
+        "admin_followup_seconds": 28800,
+        "admin_price_source": "15m close (shared bars; intrabar UNVERIFIED_INTRABAR)",
+        "hypothetical_close_cost_bps": 10.0,
+        "baseline_arm": "legacy_baseline",
+        "treatment_arm": "H5_risk_budget",
+        "four_cell": {
+          "H5_risk_budget": {
+            "N_start": 26,
+            "N_paired": 26,
+            "N_unpaired": 0,
+            "N_unreadable": 0,
+            "closure_ok": true
+          },
+          "legacy_baseline": {
+            "N_start": 26,
+            "N_paired": 26,
+            "N_unpaired": 0,
+            "N_unreadable": 0,
+            "closure_ok": true
+          }
+        },
+        "four_cell_all_closed": true,
+        "duplicate_key_conflicts": 0,
+        "n_pairs": 26,
+        "pairs": [
+          {
+            "key": [
+              "AVAXUSDT",
+              1797700500,
+              "SHORT",
+              "AVAXUSDT:1797700500:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "AVAXUSDT",
+            "bar_open_time": 1797700500,
+            "side": "SHORT",
+            "signal_id": "AVAXUSDT:1797700500:SHORT",
+            "entry_channel": "q1_trend_launch",
+            "mirror": false,
+            "baseline_net": -0.42189854100000185,
+            "treatment_net": -81.0675952245766,
+            "diff_treatment_minus_control": -80.6456966835766,
+            "baseline_natural_net_full": -0.42189854100000185,
+            "treatment_natural_net_full": -81.0675952245766,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "AVAXUSDT|1797638400"
+          },
+          {
+            "key": [
+              "BCHUSDT",
+              1797615000,
+              "LONG",
+              "BCHUSDT:1797615000:LONG",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "BCHUSDT",
+            "bar_open_time": 1797615000,
+            "side": "LONG",
+            "signal_id": "BCHUSDT:1797615000:LONG",
+            "entry_channel": "main_probe",
+            "mirror": false,
+            "baseline_net": -2.459465607452522,
+            "treatment_net": -9.844273527451481,
+            "diff_treatment_minus_control": -7.384807919998959,
+            "baseline_natural_net_full": -2.459465607452522,
+            "treatment_natural_net_full": -9.844273527451481,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "BCHUSDT|1797552000"
+          },
+          {
+            "key": [
+              "BCHUSDT",
+              1797921000,
+              "SHORT",
+              "BCHUSDT:1797921000:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "BCHUSDT",
+            "bar_open_time": 1797921000,
+            "side": "SHORT",
+            "signal_id": "BCHUSDT:1797921000:SHORT",
+            "entry_channel": "main_probe",
+            "mirror": false,
+            "baseline_net": 5.3750469415098445,
+            "treatment_net": 21.51468732907214,
+            "diff_treatment_minus_control": 16.139640387562295,
+            "baseline_natural_net_full": 5.3750469415098445,
+            "treatment_natural_net_full": 21.51468732907214,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "BCHUSDT|1797897600"
+          },
+          {
+            "key": [
+              "BNBUSDT",
+              1798239600,
+              "LONG",
+              "BNBUSDT:1798239600:LONG",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "BNBUSDT",
+            "bar_open_time": 1798239600,
+            "side": "LONG",
+            "signal_id": "BNBUSDT:1798239600:LONG",
+            "entry_channel": "q1_trend_launch",
+            "mirror": false,
+            "baseline_net": -0.41824853750000024,
+            "treatment_net": -80.35804563255525,
+            "diff_treatment_minus_control": -79.93979709505524,
+            "baseline_natural_net_full": -0.41824853750000024,
+            "treatment_natural_net_full": -80.35804563255525,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "BNBUSDT|1798156800"
+          },
+          {
+            "key": [
+              "BTWUSDT",
+              1797665400,
+              "SHORT",
+              "BTWUSDT:1797665400:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "BTWUSDT",
+            "bar_open_time": 1797665400,
+            "side": "SHORT",
+            "signal_id": "BTWUSDT:1797665400:SHORT",
+            "entry_channel": "main_direct",
+            "mirror": false,
+            "baseline_net": -19.54043388168027,
+            "treatment_net": -62.57105673210482,
+            "diff_treatment_minus_control": -43.03062285042455,
+            "baseline_natural_net_full": -19.54043388168027,
+            "treatment_natural_net_full": -62.57105673210482,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "BTWUSDT|1797638400"
+          },
+          {
+            "key": [
+              "BTWUSDT",
+              1797699600,
+              "SHORT",
+              "BTWUSDT:1797699600:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "BTWUSDT",
+            "bar_open_time": 1797699600,
+            "side": "SHORT",
+            "signal_id": "BTWUSDT:1797699600:SHORT",
+            "entry_channel": "main_direct",
+            "mirror": false,
+            "baseline_net": 25.86430184509299,
+            "treatment_net": 103.53015871033435,
+            "diff_treatment_minus_control": 77.66585686524135,
+            "baseline_natural_net_full": 25.86430184509299,
+            "treatment_natural_net_full": 103.53015871033435,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "BTWUSDT|1797638400"
+          },
+          {
+            "key": [
+              "DOGEUSDT",
+              1798137000,
+              "SHORT",
+              "DOGEUSDT:1798137000:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "DOGEUSDT",
+            "bar_open_time": 1798137000,
+            "side": "SHORT",
+            "signal_id": "DOGEUSDT:1798137000:SHORT",
+            "entry_channel": "main_direct",
+            "mirror": false,
+            "baseline_net": -1.548211821170034,
+            "treatment_net": -6.197737894663137,
+            "diff_treatment_minus_control": -4.649526073493103,
+            "baseline_natural_net_full": -1.548211821170034,
+            "treatment_natural_net_full": -6.197737894663137,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "DOGEUSDT|1798070400"
+          },
+          {
+            "key": [
+              "ENAUSDT",
+              1797802200,
+              "SHORT",
+              "ENAUSDT:1797802200:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "ENAUSDT",
+            "bar_open_time": 1797802200,
+            "side": "SHORT",
+            "signal_id": "ENAUSDT:1797802200:SHORT",
+            "entry_channel": "main_direct",
+            "mirror": false,
+            "baseline_net": 14.969929363185862,
+            "treatment_net": 59.91987852730729,
+            "diff_treatment_minus_control": 44.94994916412143,
+            "baseline_natural_net_full": 14.969929363185862,
+            "treatment_natural_net_full": 59.91987852730729,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "ENAUSDT|1797724800"
+          },
+          {
+            "key": [
+              "ENAUSDT",
+              1798084800,
+              "SHORT",
+              "ENAUSDT:1798084800:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "ENAUSDT",
+            "bar_open_time": 1798084800,
+            "side": "SHORT",
+            "signal_id": "ENAUSDT:1798084800:SHORT",
+            "entry_channel": "main_direct",
+            "mirror": false,
+            "baseline_net": -21.619352583320527,
+            "treatment_net": -69.23020526649388,
+            "diff_treatment_minus_control": -47.610852683173356,
+            "baseline_natural_net_full": -21.619352583320527,
+            "treatment_natural_net_full": -69.23020526649388,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "ENAUSDT|1798070400"
+          },
+          {
+            "key": [
+              "ENAUSDT",
+              1798136100,
+              "SHORT",
+              "ENAUSDT:1798136100:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "ENAUSDT",
+            "bar_open_time": 1798136100,
+            "side": "SHORT",
+            "signal_id": "ENAUSDT:1798136100:SHORT",
+            "entry_channel": "main_direct",
+            "mirror": false,
+            "baseline_net": -2.3886458889733917,
+            "treatment_net": -9.560865953535897,
+            "diff_treatment_minus_control": -7.172220064562506,
+            "baseline_natural_net_full": -2.3886458889733917,
+            "treatment_natural_net_full": -9.560865953535897,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "ENAUSDT|1798070400"
+          },
+          {
+            "key": [
+              "HYPEUSDT",
+              1798002000,
+              "SHORT",
+              "HYPEUSDT:1798002000:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "HYPEUSDT",
+            "bar_open_time": 1798002000,
+            "side": "SHORT",
+            "signal_id": "HYPEUSDT:1798002000:SHORT",
+            "entry_channel": "main_probe",
+            "mirror": false,
+            "baseline_net": -12.182295623707548,
+            "treatment_net": -68.82167003583696,
+            "diff_treatment_minus_control": -56.63937441212941,
+            "baseline_natural_net_full": -12.182295623707548,
+            "treatment_natural_net_full": -68.82167003583696,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "HYPEUSDT|1797984000"
+          },
+          {
+            "key": [
+              "HYPEUSDT",
+              1798141500,
+              "SHORT",
+              "HYPEUSDT:1798141500:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "HYPEUSDT",
+            "bar_open_time": 1798141500,
+            "side": "SHORT",
+            "signal_id": "HYPEUSDT:1798141500:SHORT",
+            "entry_channel": "q1_trend_launch",
+            "mirror": false,
+            "baseline_net": -1.23556306295941,
+            "treatment_net": -69.38860599916784,
+            "diff_treatment_minus_control": -68.15304293620842,
+            "baseline_natural_net_full": -1.23556306295941,
+            "treatment_natural_net_full": -69.38860599916784,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "HYPEUSDT|1798070400"
+          },
+          {
+            "key": [
+              "HYPEUSDT",
+              1798208100,
+              "SHORT",
+              "HYPEUSDT:1798208100:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "HYPEUSDT",
+            "bar_open_time": 1798208100,
+            "side": "SHORT",
+            "signal_id": "HYPEUSDT:1798208100:SHORT",
+            "entry_channel": "q1_trend_launch",
+            "mirror": false,
+            "baseline_net": -0.33608733403179186,
+            "treatment_net": -42.76940000945166,
+            "diff_treatment_minus_control": -42.43331267541986,
+            "baseline_natural_net_full": -0.33608733403179186,
+            "treatment_natural_net_full": -42.76940000945166,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "HYPEUSDT|1798156800"
+          },
+          {
+            "key": [
+              "LINKUSDT",
+              1797743700,
+              "SHORT",
+              "LINKUSDT:1797743700:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "LINKUSDT",
+            "bar_open_time": 1797743700,
+            "side": "SHORT",
+            "signal_id": "LINKUSDT:1797743700:SHORT",
+            "entry_channel": "q1_trend_launch",
+            "mirror": false,
+            "baseline_net": -0.42307327949999785,
+            "treatment_net": -81.28450477391527,
+            "diff_treatment_minus_control": -80.86143149441527,
+            "baseline_natural_net_full": -0.42307327949999785,
+            "treatment_natural_net_full": -81.28450477391527,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "LINKUSDT|1797724800"
+          },
+          {
+            "key": [
+              "LINKUSDT",
+              1798138800,
+              "SHORT",
+              "LINKUSDT:1798138800:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "LINKUSDT",
+            "bar_open_time": 1798138800,
+            "side": "SHORT",
+            "signal_id": "LINKUSDT:1798138800:SHORT",
+            "entry_channel": "main_direct",
+            "mirror": false,
+            "baseline_net": -6.52682285798927,
+            "treatment_net": -20.90367025949183,
+            "diff_treatment_minus_control": -14.376847401502559,
+            "baseline_natural_net_full": -6.52682285798927,
+            "treatment_natural_net_full": -20.90367025949183,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "LINKUSDT|1798070400"
+          },
+          {
+            "key": [
+              "LTCUSDT",
+              1797810300,
+              "SHORT",
+              "LTCUSDT:1797810300:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "LTCUSDT",
+            "bar_open_time": 1797810300,
+            "side": "SHORT",
+            "signal_id": "LTCUSDT:1797810300:SHORT",
+            "entry_channel": "q1_trend_launch",
+            "mirror": false,
+            "baseline_net": 1.4040044841018589,
+            "treatment_net": 86.91918982484441,
+            "diff_treatment_minus_control": 85.51518534074255,
+            "baseline_natural_net_full": 1.4040044841018589,
+            "treatment_natural_net_full": 86.91918982484441,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "LTCUSDT|1797724800"
+          },
+          {
+            "key": [
+              "LTCUSDT",
+              1797988500,
+              "SHORT",
+              "LTCUSDT:1797988500:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "LTCUSDT",
+            "bar_open_time": 1797988500,
+            "side": "SHORT",
+            "signal_id": "LTCUSDT:1797988500:SHORT",
+            "entry_channel": "main_probe",
+            "mirror": false,
+            "baseline_net": -1.7765654079491353,
+            "treatment_net": -7.111223277092405,
+            "diff_treatment_minus_control": -5.334657869143269,
+            "baseline_natural_net_full": -1.7765654079491353,
+            "treatment_natural_net_full": -7.111223277092405,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "LTCUSDT|1797984000"
+          },
+          {
+            "key": [
+              "NEARUSDT",
+              1797992100,
+              "SHORT",
+              "NEARUSDT:1797992100:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "NEARUSDT",
+            "bar_open_time": 1797992100,
+            "side": "SHORT",
+            "signal_id": "NEARUSDT:1797992100:SHORT",
+            "entry_channel": "main_probe",
+            "mirror": false,
+            "baseline_net": -8.502551784888066,
+            "treatment_net": -34.03655594324703,
+            "diff_treatment_minus_control": -25.534004158358965,
+            "baseline_natural_net_full": -8.502551784888066,
+            "treatment_natural_net_full": -34.03655594324703,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "NEARUSDT|1797984000"
+          },
+          {
+            "key": [
+              "TAOUSDT",
+              1797777900,
+              "SHORT",
+              "TAOUSDT:1797777900:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "TAOUSDT",
+            "bar_open_time": 1797777900,
+            "side": "SHORT",
+            "signal_id": "TAOUSDT:1797777900:SHORT",
+            "entry_channel": "main_direct",
+            "mirror": false,
+            "baseline_net": -7.423155489200957,
+            "treatment_net": -23.770671601762167,
+            "diff_treatment_minus_control": -16.34751611256121,
+            "baseline_natural_net_full": -7.423155489200957,
+            "treatment_natural_net_full": -23.770671601762167,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "TAOUSDT|1797724800"
+          },
+          {
+            "key": [
+              "UNIUSDT",
+              1798210800,
+              "SHORT",
+              "UNIUSDT:1798210800:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "UNIUSDT",
+            "bar_open_time": 1798210800,
+            "side": "SHORT",
+            "signal_id": "UNIUSDT:1798210800:SHORT",
+            "entry_channel": "main_direct",
+            "mirror": false,
+            "baseline_net": -2.7416220231132593,
+            "treatment_net": -8.780003711764984,
+            "diff_treatment_minus_control": -6.038381688651724,
+            "baseline_natural_net_full": -2.7416220231132593,
+            "treatment_natural_net_full": -8.780003711764984,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "UNIUSDT|1798156800"
+          },
+          {
+            "key": [
+              "UNIUSDT",
+              1798225200,
+              "SHORT",
+              "UNIUSDT:1798225200:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "UNIUSDT",
+            "bar_open_time": 1798225200,
+            "side": "SHORT",
+            "signal_id": "UNIUSDT:1798225200:SHORT",
+            "entry_channel": "q1_trend_launch",
+            "mirror": false,
+            "baseline_net": -0.11958719999999999,
+            "treatment_net": -15.683460951756427,
+            "diff_treatment_minus_control": -15.563873751756427,
+            "baseline_natural_net_full": -0.11958719999999999,
+            "treatment_natural_net_full": -15.683460951756427,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "UNIUSDT|1798156800"
+          },
+          {
+            "key": [
+              "VVVUSDT",
+              1797821100,
+              "SHORT",
+              "VVVUSDT:1797821100:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "VVVUSDT",
+            "bar_open_time": 1797821100,
+            "side": "SHORT",
+            "signal_id": "VVVUSDT:1797821100:SHORT",
+            "entry_channel": "q1_trend_launch",
+            "mirror": false,
+            "baseline_net": -1.8046747932650016,
+            "treatment_net": -65.83882478093568,
+            "diff_treatment_minus_control": -64.03414998767067,
+            "baseline_natural_net_full": -1.8046747932650016,
+            "treatment_natural_net_full": -65.83882478093568,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "VVVUSDT|1797811200"
+          },
+          {
+            "key": [
+              "VVVUSDT",
+              1797849900,
+              "SHORT",
+              "VVVUSDT:1797849900:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "VVVUSDT",
+            "bar_open_time": 1797849900,
+            "side": "SHORT",
+            "signal_id": "VVVUSDT:1797849900:SHORT",
+            "entry_channel": "main_direct",
+            "mirror": false,
+            "baseline_net": -6.686352576583903,
+            "treatment_net": -21.410140164154214,
+            "diff_treatment_minus_control": -14.72378758757031,
+            "baseline_natural_net_full": -6.686352576583903,
+            "treatment_natural_net_full": -21.410140164154214,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "VVVUSDT|1797811200"
+          },
+          {
+            "key": [
+              "VVVUSDT",
+              1797945300,
+              "SHORT",
+              "VVVUSDT:1797945300:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "VVVUSDT",
+            "bar_open_time": 1797945300,
+            "side": "SHORT",
+            "signal_id": "VVVUSDT:1797945300:SHORT",
+            "entry_channel": "main_direct",
+            "mirror": false,
+            "baseline_net": -21.139354342050986,
+            "treatment_net": -67.69333728036375,
+            "diff_treatment_minus_control": -46.553982938312764,
+            "baseline_natural_net_full": -21.139354342050986,
+            "treatment_natural_net_full": -67.69333728036375,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "VVVUSDT|1797897600"
+          },
+          {
+            "key": [
+              "VVVUSDT",
+              1798030800,
+              "LONG",
+              "VVVUSDT:1798030800:LONG",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "VVVUSDT",
+            "bar_open_time": 1798030800,
+            "side": "LONG",
+            "signal_id": "VVVUSDT:1798030800:LONG",
+            "entry_channel": "main_probe",
+            "mirror": false,
+            "baseline_net": -17.07152665234875,
+            "treatment_net": -68.3322482739465,
+            "diff_treatment_minus_control": -51.26072162159775,
+            "baseline_natural_net_full": -17.07152665234875,
+            "treatment_natural_net_full": -68.3322482739465,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "VVVUSDT|1797984000"
+          },
+          {
+            "key": [
+              "VVVUSDT",
+              1798207200,
+              "SHORT",
+              "VVVUSDT:1798207200:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "VVVUSDT",
+            "bar_open_time": 1798207200,
+            "side": "SHORT",
+            "signal_id": "VVVUSDT:1798207200:SHORT",
+            "entry_channel": "main_probe",
+            "mirror": false,
+            "baseline_net": -6.29158604860233,
+            "treatment_net": -25.18408422824797,
+            "diff_treatment_minus_control": -18.89249817964564,
+            "baseline_natural_net_full": -6.29158604860233,
+            "treatment_natural_net_full": -25.18408422824797,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "VVVUSDT|1798156800"
+          }
+        ],
+        "unpaired": [],
+        "unreadable_count": 0,
+        "estimator_primary": "paired_mean_of_admin_mtm_net_diff",
+        "mean_diff": -22.035018247213884,
+        "median_diff_diagnostic": -17.620007146103426,
+        "ci95": [
+          -37.435461258017405,
+          -6.229534133513836
+        ],
+        "n_clusters": 22,
+        "n_eff": 19.88235294117647,
+        "mde": 26.780559263164804,
+        "left_tail_5pct_diff": -80.46922178644627,
+        "max_adverse_diff": -80.86143149441527,
+        "top5_right_tail_retention": 5.71025351228429,
+        "top5_right_tail_retention_min": 0.5,
+        "top5_right_tail_retention_definition_version": "baseline-top5-net-retention-v1",
+        "top5_right_tail_retention_formula": "sum(treatment_net on top min(5,n_baseline_pos) baseline trades by baseline_net desc) / sum(baseline_net on those same trades)",
+        "baseline_top5_net_sum": 47.613282633890556,
+        "treatment_on_baseline_top5_sum": 271.88391439155816,
+        "baseline_top5_trades_detail": [
+          {
+            "signal_id": "BTWUSDT:1797699600:SHORT",
+            "baseline_net": 25.86430184509299,
+            "treatment_net": 103.53015871033435
+          },
+          {
+            "signal_id": "ENAUSDT:1797802200:SHORT",
+            "baseline_net": 14.969929363185862,
+            "treatment_net": 59.91987852730729
+          },
+          {
+            "signal_id": "BCHUSDT:1797921000:SHORT",
+            "baseline_net": 5.3750469415098445,
+            "treatment_net": 21.51468732907214
+          },
+          {
+            "signal_id": "LTCUSDT:1797810300:SHORT",
+            "baseline_net": 1.4040044841018589,
+            "treatment_net": 86.91918982484441
+          }
+        ],
+        "positive_diff_share_excluding_top5_diffs": 0.0,
+        "ci95_bootstrap_spec": {
+          "method": "cluster_block_bootstrap",
+          "n_boot": 4000,
+          "seed": 42,
+          "alpha": 0.05,
+          "block_key": "symbol|utc_day(entry bar open ts)"
+        },
+        "natural_lifecycle_sensitivity": {
+          "n_closed_both": 26,
+          "mean_natural_diff": -22.035018247213884,
+          "sum_natural_diff": -572.910474427561,
+          "note": "自然生命周期完全闭合为并列敏感性；右删失样本未纳入该敏感性均值"
+        },
+        "by_stratum": {
+          "non_mirror": {
+            "n_pairs": 26,
+            "mean_diff": -22.035018247213884,
+            "sum_diff": -572.910474427561,
+            "ci95": [
+              -36.463733043454624,
+              -6.648501321477487
+            ]
+          },
+          "mirror": {
+            "n_pairs": 0,
+            "mean_diff": null,
+            "sum_diff": null,
+            "ci95": [
+              null,
+              null
+            ]
+          },
+          "by_entry_channel": {
+            "main_direct": {
+              "n_pairs": 11,
+              "mean_diff": -7.080721033717209,
+              "sum_diff": -77.8879313708893,
+              "ci95": [
+                -22.70910555882059,
+                9.3327859938918
+              ]
+            },
+            "main_probe": {
+              "n_pairs": 7,
+              "mean_diff": -21.272346253330245,
+              "sum_diff": -148.9064237733117,
+              "ci95": [
+                -39.313203467381015,
+                -4.02159931004426
+              ]
+            },
+            "q1_trend_launch": {
+              "n_pairs": 8,
+              "mean_diff": -43.26451491042,
+              "sum_diff": -346.11611928336,
+              "ci95": [
+                -72.59647719993946,
+                -2.20764960340496
+              ]
+            }
+          }
+        },
+        "status": "NOT_ESTABLISHED",
+        "oos_formal_status": "NOT_ESTABLISHED",
+        "status_note": "历史窗口含镜像 50U 小仓与非重叠 S2 5 对集中贡献，且历史装置曾受 payload.exit_mode 污染，只能作探索性证据；H3 需在新 v2 窗口重新攒样本。"
+      },
+      "arm_summary": {
+        "legacy_baseline": {
+          "n": 26,
+          "wins": 4,
+          "win_rate": 0.15384615384615385,
+          "mean_net": -3.6555304885921767,
+          "net_sum": -95.04379270339659,
+          "total_cost": 45.352227375943464,
+          "gross_before_cost": -49.69156532745313,
+          "pf": 0.33376040074645763,
+          "left_tail_5pct_net": -21.139354342050986,
+          "min_net": -21.619352583320527,
+          "mfe_capture_net_over_gross_mfe": -0.3017314988309024,
+          "right_censored_n": 0
+        },
+        "H5_risk_budget": {
+          "n": 26,
+          "wins": 4,
+          "win_rate": 0.15384615384615385,
+          "mean_net": -25.690548735806058,
+          "net_sum": -667.9542671309575,
+          "total_cost": 296.41766602825913,
+          "gross_before_cost": -371.5366011026984,
+          "pf": 0.28928800695361473,
+          "left_tail_5pct_net": -81.0675952245766,
+          "min_net": -81.28450477391527,
+          "mfe_capture_net_over_gross_mfe": -0.4411563225001597,
+          "right_censored_n": 0
+        }
+      },
+      "fill_assumption": "paper_stop_exact_legacy_order",
+      "candidate_n_trials": 1,
+      "baseline_n_trials": 1,
+      "cluster_bootstrap_p": {
+        "p_value": 0.0082,
+        "point_mean": -22.035018247213884,
+        "n_blocks": 22,
+        "n_boot": 10000,
+        "seed": 20261226,
+        "method": "cluster_bootstrap_two_sided",
+        "frac_boot_mean_le_0": 0.9959,
+        "frac_boot_mean_ge_0": 0.0041
+      },
+      "holm": {
+        "method": "holm-step-down-v1",
+        "family_id": "standalone_non_familywise",
+        "alpha": 0.05,
+        "m": 1,
+        "items": [
+          {
+            "key": "H5",
+            "p_raw": 0.0082,
+            "p_adjusted": 0.0082,
+            "rejected": true
+          }
+        ]
+      },
+      "negative_control_zero_stop_distance": {
+        "ok": false,
+        "reason_code": "INVALID_STOP_DISTANCE",
+        "quantity": 0.0
+      },
+      "passed": false,
+      "status": "NOT_ESTABLISHED_OR_REJECTED_OFFLINE"
+    },
+    "second_fill_assumption": {
+      "hypothesis": "H5",
+      "r_pct": 0.006,
+      "leverage_max_margin_cap": 4.0,
+      "over_leverage_policy": "scale_down",
+      "n_entries": 26,
+      "n_rejected_sizing": 0,
+      "rejected_in_denominator": true,
+      "baseline_initial_risk_mean_usdt": 11.016934629169231,
+      "candidate_initial_risk_mean_usdt": 57.79884603089638,
+      "paired": {
+        "pair_key_fields": [
+          "symbol",
+          "bar_open_time",
+          "side",
+          "signal_id",
+          "entry_config_hash"
+        ],
+        "admin_followup_seconds": 28800,
+        "admin_price_source": "15m close (shared bars; intrabar UNVERIFIED_INTRABAR)",
+        "hypothetical_close_cost_bps": 10.0,
+        "baseline_arm": "legacy_baseline",
+        "treatment_arm": "H5_risk_budget",
+        "four_cell": {
+          "H5_risk_budget": {
+            "N_start": 26,
+            "N_paired": 26,
+            "N_unpaired": 0,
+            "N_unreadable": 0,
+            "closure_ok": true
+          },
+          "legacy_baseline": {
+            "N_start": 26,
+            "N_paired": 26,
+            "N_unpaired": 0,
+            "N_unreadable": 0,
+            "closure_ok": true
+          }
+        },
+        "four_cell_all_closed": true,
+        "duplicate_key_conflicts": 0,
+        "n_pairs": 26,
+        "pairs": [
+          {
+            "key": [
+              "AVAXUSDT",
+              1797700500,
+              "SHORT",
+              "AVAXUSDT:1797700500:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "AVAXUSDT",
+            "bar_open_time": 1797700500,
+            "side": "SHORT",
+            "signal_id": "AVAXUSDT:1797700500:SHORT",
+            "entry_channel": "q1_trend_launch",
+            "mirror": false,
+            "baseline_net": -0.42189854100000185,
+            "treatment_net": -81.0675952245766,
+            "diff_treatment_minus_control": -80.6456966835766,
+            "baseline_natural_net_full": -0.42189854100000185,
+            "treatment_natural_net_full": -81.0675952245766,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "AVAXUSDT|1797638400"
+          },
+          {
+            "key": [
+              "BCHUSDT",
+              1797615000,
+              "LONG",
+              "BCHUSDT:1797615000:LONG",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "BCHUSDT",
+            "bar_open_time": 1797615000,
+            "side": "LONG",
+            "signal_id": "BCHUSDT:1797615000:LONG",
+            "entry_channel": "main_probe",
+            "mirror": false,
+            "baseline_net": -2.459465607452522,
+            "treatment_net": -9.844273527451481,
+            "diff_treatment_minus_control": -7.384807919998959,
+            "baseline_natural_net_full": -2.459465607452522,
+            "treatment_natural_net_full": -9.844273527451481,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "BCHUSDT|1797552000"
+          },
+          {
+            "key": [
+              "BCHUSDT",
+              1797921000,
+              "SHORT",
+              "BCHUSDT:1797921000:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "BCHUSDT",
+            "bar_open_time": 1797921000,
+            "side": "SHORT",
+            "signal_id": "BCHUSDT:1797921000:SHORT",
+            "entry_channel": "main_probe",
+            "mirror": false,
+            "baseline_net": 5.3750469415098445,
+            "treatment_net": 21.51468732907214,
+            "diff_treatment_minus_control": 16.139640387562295,
+            "baseline_natural_net_full": 5.3750469415098445,
+            "treatment_natural_net_full": 21.51468732907214,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "BCHUSDT|1797897600"
+          },
+          {
+            "key": [
+              "BNBUSDT",
+              1798239600,
+              "LONG",
+              "BNBUSDT:1798239600:LONG",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "BNBUSDT",
+            "bar_open_time": 1798239600,
+            "side": "LONG",
+            "signal_id": "BNBUSDT:1798239600:LONG",
+            "entry_channel": "q1_trend_launch",
+            "mirror": false,
+            "baseline_net": -0.41824853750000024,
+            "treatment_net": -80.35804563255525,
+            "diff_treatment_minus_control": -79.93979709505524,
+            "baseline_natural_net_full": -0.41824853750000024,
+            "treatment_natural_net_full": -80.35804563255525,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "BNBUSDT|1798156800"
+          },
+          {
+            "key": [
+              "BTWUSDT",
+              1797665400,
+              "SHORT",
+              "BTWUSDT:1797665400:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "BTWUSDT",
+            "bar_open_time": 1797665400,
+            "side": "SHORT",
+            "signal_id": "BTWUSDT:1797665400:SHORT",
+            "entry_channel": "main_direct",
+            "mirror": false,
+            "baseline_net": -19.54043388168027,
+            "treatment_net": -62.57105673210482,
+            "diff_treatment_minus_control": -43.03062285042455,
+            "baseline_natural_net_full": -19.54043388168027,
+            "treatment_natural_net_full": -62.57105673210482,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "BTWUSDT|1797638400"
+          },
+          {
+            "key": [
+              "BTWUSDT",
+              1797699600,
+              "SHORT",
+              "BTWUSDT:1797699600:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "BTWUSDT",
+            "bar_open_time": 1797699600,
+            "side": "SHORT",
+            "signal_id": "BTWUSDT:1797699600:SHORT",
+            "entry_channel": "main_direct",
+            "mirror": false,
+            "baseline_net": 25.86430184509299,
+            "treatment_net": 103.53015871033435,
+            "diff_treatment_minus_control": 77.66585686524135,
+            "baseline_natural_net_full": 25.86430184509299,
+            "treatment_natural_net_full": 103.53015871033435,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "BTWUSDT|1797638400"
+          },
+          {
+            "key": [
+              "DOGEUSDT",
+              1798137000,
+              "SHORT",
+              "DOGEUSDT:1798137000:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "DOGEUSDT",
+            "bar_open_time": 1798137000,
+            "side": "SHORT",
+            "signal_id": "DOGEUSDT:1798137000:SHORT",
+            "entry_channel": "main_direct",
+            "mirror": false,
+            "baseline_net": -1.548211821170034,
+            "treatment_net": -6.197737894663137,
+            "diff_treatment_minus_control": -4.649526073493103,
+            "baseline_natural_net_full": -1.548211821170034,
+            "treatment_natural_net_full": -6.197737894663137,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "DOGEUSDT|1798070400"
+          },
+          {
+            "key": [
+              "ENAUSDT",
+              1797802200,
+              "SHORT",
+              "ENAUSDT:1797802200:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "ENAUSDT",
+            "bar_open_time": 1797802200,
+            "side": "SHORT",
+            "signal_id": "ENAUSDT:1797802200:SHORT",
+            "entry_channel": "main_direct",
+            "mirror": false,
+            "baseline_net": 14.969929363185862,
+            "treatment_net": 59.91987852730729,
+            "diff_treatment_minus_control": 44.94994916412143,
+            "baseline_natural_net_full": 14.969929363185862,
+            "treatment_natural_net_full": 59.91987852730729,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "ENAUSDT|1797724800"
+          },
+          {
+            "key": [
+              "ENAUSDT",
+              1798084800,
+              "SHORT",
+              "ENAUSDT:1798084800:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "ENAUSDT",
+            "bar_open_time": 1798084800,
+            "side": "SHORT",
+            "signal_id": "ENAUSDT:1798084800:SHORT",
+            "entry_channel": "main_direct",
+            "mirror": false,
+            "baseline_net": -21.619352583320527,
+            "treatment_net": -69.23020526649388,
+            "diff_treatment_minus_control": -47.610852683173356,
+            "baseline_natural_net_full": -21.619352583320527,
+            "treatment_natural_net_full": -69.23020526649388,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "ENAUSDT|1798070400"
+          },
+          {
+            "key": [
+              "ENAUSDT",
+              1798136100,
+              "SHORT",
+              "ENAUSDT:1798136100:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "ENAUSDT",
+            "bar_open_time": 1798136100,
+            "side": "SHORT",
+            "signal_id": "ENAUSDT:1798136100:SHORT",
+            "entry_channel": "main_direct",
+            "mirror": false,
+            "baseline_net": -2.3886458889733917,
+            "treatment_net": -9.560865953535897,
+            "diff_treatment_minus_control": -7.172220064562506,
+            "baseline_natural_net_full": -2.3886458889733917,
+            "treatment_natural_net_full": -9.560865953535897,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "ENAUSDT|1798070400"
+          },
+          {
+            "key": [
+              "HYPEUSDT",
+              1798002000,
+              "SHORT",
+              "HYPEUSDT:1798002000:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "HYPEUSDT",
+            "bar_open_time": 1798002000,
+            "side": "SHORT",
+            "signal_id": "HYPEUSDT:1798002000:SHORT",
+            "entry_channel": "main_probe",
+            "mirror": false,
+            "baseline_net": -12.182295623707548,
+            "treatment_net": -68.82167003583696,
+            "diff_treatment_minus_control": -56.63937441212941,
+            "baseline_natural_net_full": -12.182295623707548,
+            "treatment_natural_net_full": -68.82167003583696,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "HYPEUSDT|1797984000"
+          },
+          {
+            "key": [
+              "HYPEUSDT",
+              1798141500,
+              "SHORT",
+              "HYPEUSDT:1798141500:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "HYPEUSDT",
+            "bar_open_time": 1798141500,
+            "side": "SHORT",
+            "signal_id": "HYPEUSDT:1798141500:SHORT",
+            "entry_channel": "q1_trend_launch",
+            "mirror": false,
+            "baseline_net": -1.23556306295941,
+            "treatment_net": -69.38860599916784,
+            "diff_treatment_minus_control": -68.15304293620842,
+            "baseline_natural_net_full": -1.23556306295941,
+            "treatment_natural_net_full": -69.38860599916784,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "HYPEUSDT|1798070400"
+          },
+          {
+            "key": [
+              "HYPEUSDT",
+              1798208100,
+              "SHORT",
+              "HYPEUSDT:1798208100:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "HYPEUSDT",
+            "bar_open_time": 1798208100,
+            "side": "SHORT",
+            "signal_id": "HYPEUSDT:1798208100:SHORT",
+            "entry_channel": "q1_trend_launch",
+            "mirror": false,
+            "baseline_net": -0.33608733403179186,
+            "treatment_net": -42.76940000945166,
+            "diff_treatment_minus_control": -42.43331267541986,
+            "baseline_natural_net_full": -0.33608733403179186,
+            "treatment_natural_net_full": -42.76940000945166,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "HYPEUSDT|1798156800"
+          },
+          {
+            "key": [
+              "LINKUSDT",
+              1797743700,
+              "SHORT",
+              "LINKUSDT:1797743700:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "LINKUSDT",
+            "bar_open_time": 1797743700,
+            "side": "SHORT",
+            "signal_id": "LINKUSDT:1797743700:SHORT",
+            "entry_channel": "q1_trend_launch",
+            "mirror": false,
+            "baseline_net": -0.42307327949999785,
+            "treatment_net": -81.28450477391527,
+            "diff_treatment_minus_control": -80.86143149441527,
+            "baseline_natural_net_full": -0.42307327949999785,
+            "treatment_natural_net_full": -81.28450477391527,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "LINKUSDT|1797724800"
+          },
+          {
+            "key": [
+              "LINKUSDT",
+              1798138800,
+              "SHORT",
+              "LINKUSDT:1798138800:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "LINKUSDT",
+            "bar_open_time": 1798138800,
+            "side": "SHORT",
+            "signal_id": "LINKUSDT:1798138800:SHORT",
+            "entry_channel": "main_direct",
+            "mirror": false,
+            "baseline_net": -6.52682285798927,
+            "treatment_net": -20.90367025949183,
+            "diff_treatment_minus_control": -14.376847401502559,
+            "baseline_natural_net_full": -6.52682285798927,
+            "treatment_natural_net_full": -20.90367025949183,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "LINKUSDT|1798070400"
+          },
+          {
+            "key": [
+              "LTCUSDT",
+              1797810300,
+              "SHORT",
+              "LTCUSDT:1797810300:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "LTCUSDT",
+            "bar_open_time": 1797810300,
+            "side": "SHORT",
+            "signal_id": "LTCUSDT:1797810300:SHORT",
+            "entry_channel": "q1_trend_launch",
+            "mirror": false,
+            "baseline_net": 1.4040044841018589,
+            "treatment_net": 86.91918982484441,
+            "diff_treatment_minus_control": 85.51518534074255,
+            "baseline_natural_net_full": 1.4040044841018589,
+            "treatment_natural_net_full": 86.91918982484441,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "LTCUSDT|1797724800"
+          },
+          {
+            "key": [
+              "LTCUSDT",
+              1797988500,
+              "SHORT",
+              "LTCUSDT:1797988500:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "LTCUSDT",
+            "bar_open_time": 1797988500,
+            "side": "SHORT",
+            "signal_id": "LTCUSDT:1797988500:SHORT",
+            "entry_channel": "main_probe",
+            "mirror": false,
+            "baseline_net": -1.7765654079491353,
+            "treatment_net": -7.111223277092405,
+            "diff_treatment_minus_control": -5.334657869143269,
+            "baseline_natural_net_full": -1.7765654079491353,
+            "treatment_natural_net_full": -7.111223277092405,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "LTCUSDT|1797984000"
+          },
+          {
+            "key": [
+              "NEARUSDT",
+              1797992100,
+              "SHORT",
+              "NEARUSDT:1797992100:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "NEARUSDT",
+            "bar_open_time": 1797992100,
+            "side": "SHORT",
+            "signal_id": "NEARUSDT:1797992100:SHORT",
+            "entry_channel": "main_probe",
+            "mirror": false,
+            "baseline_net": -8.502551784888066,
+            "treatment_net": -34.03655594324703,
+            "diff_treatment_minus_control": -25.534004158358965,
+            "baseline_natural_net_full": -8.502551784888066,
+            "treatment_natural_net_full": -34.03655594324703,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "NEARUSDT|1797984000"
+          },
+          {
+            "key": [
+              "TAOUSDT",
+              1797777900,
+              "SHORT",
+              "TAOUSDT:1797777900:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "TAOUSDT",
+            "bar_open_time": 1797777900,
+            "side": "SHORT",
+            "signal_id": "TAOUSDT:1797777900:SHORT",
+            "entry_channel": "main_direct",
+            "mirror": false,
+            "baseline_net": -7.423155489200957,
+            "treatment_net": -23.770671601762167,
+            "diff_treatment_minus_control": -16.34751611256121,
+            "baseline_natural_net_full": -7.423155489200957,
+            "treatment_natural_net_full": -23.770671601762167,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "TAOUSDT|1797724800"
+          },
+          {
+            "key": [
+              "UNIUSDT",
+              1798210800,
+              "SHORT",
+              "UNIUSDT:1798210800:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "UNIUSDT",
+            "bar_open_time": 1798210800,
+            "side": "SHORT",
+            "signal_id": "UNIUSDT:1798210800:SHORT",
+            "entry_channel": "main_direct",
+            "mirror": false,
+            "baseline_net": -2.7416220231132593,
+            "treatment_net": -8.780003711764984,
+            "diff_treatment_minus_control": -6.038381688651724,
+            "baseline_natural_net_full": -2.7416220231132593,
+            "treatment_natural_net_full": -8.780003711764984,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "UNIUSDT|1798156800"
+          },
+          {
+            "key": [
+              "UNIUSDT",
+              1798225200,
+              "SHORT",
+              "UNIUSDT:1798225200:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "UNIUSDT",
+            "bar_open_time": 1798225200,
+            "side": "SHORT",
+            "signal_id": "UNIUSDT:1798225200:SHORT",
+            "entry_channel": "q1_trend_launch",
+            "mirror": false,
+            "baseline_net": -0.11958719999999999,
+            "treatment_net": -15.683460951756427,
+            "diff_treatment_minus_control": -15.563873751756427,
+            "baseline_natural_net_full": -0.11958719999999999,
+            "treatment_natural_net_full": -15.683460951756427,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "UNIUSDT|1798156800"
+          },
+          {
+            "key": [
+              "VVVUSDT",
+              1797821100,
+              "SHORT",
+              "VVVUSDT:1797821100:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "VVVUSDT",
+            "bar_open_time": 1797821100,
+            "side": "SHORT",
+            "signal_id": "VVVUSDT:1797821100:SHORT",
+            "entry_channel": "q1_trend_launch",
+            "mirror": false,
+            "baseline_net": -1.8046747932650016,
+            "treatment_net": -65.83882478093568,
+            "diff_treatment_minus_control": -64.03414998767067,
+            "baseline_natural_net_full": -1.8046747932650016,
+            "treatment_natural_net_full": -65.83882478093568,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "VVVUSDT|1797811200"
+          },
+          {
+            "key": [
+              "VVVUSDT",
+              1797849900,
+              "SHORT",
+              "VVVUSDT:1797849900:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "VVVUSDT",
+            "bar_open_time": 1797849900,
+            "side": "SHORT",
+            "signal_id": "VVVUSDT:1797849900:SHORT",
+            "entry_channel": "main_direct",
+            "mirror": false,
+            "baseline_net": -6.686352576583903,
+            "treatment_net": -21.410140164154214,
+            "diff_treatment_minus_control": -14.72378758757031,
+            "baseline_natural_net_full": -6.686352576583903,
+            "treatment_natural_net_full": -21.410140164154214,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "VVVUSDT|1797811200"
+          },
+          {
+            "key": [
+              "VVVUSDT",
+              1797945300,
+              "SHORT",
+              "VVVUSDT:1797945300:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "VVVUSDT",
+            "bar_open_time": 1797945300,
+            "side": "SHORT",
+            "signal_id": "VVVUSDT:1797945300:SHORT",
+            "entry_channel": "main_direct",
+            "mirror": false,
+            "baseline_net": -21.139354342050986,
+            "treatment_net": -67.69333728036375,
+            "diff_treatment_minus_control": -46.553982938312764,
+            "baseline_natural_net_full": -21.139354342050986,
+            "treatment_natural_net_full": -67.69333728036375,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "VVVUSDT|1797897600"
+          },
+          {
+            "key": [
+              "VVVUSDT",
+              1798030800,
+              "LONG",
+              "VVVUSDT:1798030800:LONG",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "VVVUSDT",
+            "bar_open_time": 1798030800,
+            "side": "LONG",
+            "signal_id": "VVVUSDT:1798030800:LONG",
+            "entry_channel": "main_probe",
+            "mirror": false,
+            "baseline_net": -17.07152665234875,
+            "treatment_net": -68.3322482739465,
+            "diff_treatment_minus_control": -51.26072162159775,
+            "baseline_natural_net_full": -17.07152665234875,
+            "treatment_natural_net_full": -68.3322482739465,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "VVVUSDT|1797984000"
+          },
+          {
+            "key": [
+              "VVVUSDT",
+              1798207200,
+              "SHORT",
+              "VVVUSDT:1798207200:SHORT",
+              "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+            ],
+            "symbol": "VVVUSDT",
+            "bar_open_time": 1798207200,
+            "side": "SHORT",
+            "signal_id": "VVVUSDT:1798207200:SHORT",
+            "entry_channel": "main_probe",
+            "mirror": false,
+            "baseline_net": -6.29158604860233,
+            "treatment_net": -25.18408422824797,
+            "diff_treatment_minus_control": -18.89249817964564,
+            "baseline_natural_net_full": -6.29158604860233,
+            "treatment_natural_net_full": -25.18408422824797,
+            "natural_closed_both": true,
+            "right_censored_any": false,
+            "block_id": "VVVUSDT|1798156800"
+          }
+        ],
+        "unpaired": [],
+        "unreadable_count": 0,
+        "estimator_primary": "paired_mean_of_admin_mtm_net_diff",
+        "mean_diff": -22.035018247213884,
+        "median_diff_diagnostic": -17.620007146103426,
+        "ci95": [
+          -37.435461258017405,
+          -6.229534133513836
+        ],
+        "n_clusters": 22,
+        "n_eff": 19.88235294117647,
+        "mde": 26.780559263164804,
+        "left_tail_5pct_diff": -80.46922178644627,
+        "max_adverse_diff": -80.86143149441527,
+        "top5_right_tail_retention": 5.71025351228429,
+        "top5_right_tail_retention_min": 0.5,
+        "top5_right_tail_retention_definition_version": "baseline-top5-net-retention-v1",
+        "top5_right_tail_retention_formula": "sum(treatment_net on top min(5,n_baseline_pos) baseline trades by baseline_net desc) / sum(baseline_net on those same trades)",
+        "baseline_top5_net_sum": 47.613282633890556,
+        "treatment_on_baseline_top5_sum": 271.88391439155816,
+        "baseline_top5_trades_detail": [
+          {
+            "signal_id": "BTWUSDT:1797699600:SHORT",
+            "baseline_net": 25.86430184509299,
+            "treatment_net": 103.53015871033435
+          },
+          {
+            "signal_id": "ENAUSDT:1797802200:SHORT",
+            "baseline_net": 14.969929363185862,
+            "treatment_net": 59.91987852730729
+          },
+          {
+            "signal_id": "BCHUSDT:1797921000:SHORT",
+            "baseline_net": 5.3750469415098445,
+            "treatment_net": 21.51468732907214
+          },
+          {
+            "signal_id": "LTCUSDT:1797810300:SHORT",
+            "baseline_net": 1.4040044841018589,
+            "treatment_net": 86.91918982484441
+          }
+        ],
+        "positive_diff_share_excluding_top5_diffs": 0.0,
+        "ci95_bootstrap_spec": {
+          "method": "cluster_block_bootstrap",
+          "n_boot": 4000,
+          "seed": 42,
+          "alpha": 0.05,
+          "block_key": "symbol|utc_day(entry bar open ts)"
+        },
+        "natural_lifecycle_sensitivity": {
+          "n_closed_both": 26,
+          "mean_natural_diff": -22.035018247213884,
+          "sum_natural_diff": -572.910474427561,
+          "note": "自然生命周期完全闭合为并列敏感性；右删失样本未纳入该敏感性均值"
+        },
+        "by_stratum": {
+          "non_mirror": {
+            "n_pairs": 26,
+            "mean_diff": -22.035018247213884,
+            "sum_diff": -572.910474427561,
+            "ci95": [
+              -36.463733043454624,
+              -6.648501321477487
+            ]
+          },
+          "mirror": {
+            "n_pairs": 0,
+            "mean_diff": null,
+            "sum_diff": null,
+            "ci95": [
+              null,
+              null
+            ]
+          },
+          "by_entry_channel": {
+            "main_direct": {
+              "n_pairs": 11,
+              "mean_diff": -7.080721033717209,
+              "sum_diff": -77.8879313708893,
+              "ci95": [
+                -22.70910555882059,
+                9.3327859938918
+              ]
+            },
+            "main_probe": {
+              "n_pairs": 7,
+              "mean_diff": -21.272346253330245,
+              "sum_diff": -148.9064237733117,
+              "ci95": [
+                -39.313203467381015,
+                -4.02159931004426
+              ]
+            },
+            "q1_trend_launch": {
+              "n_pairs": 8,
+              "mean_diff": -43.26451491042,
+              "sum_diff": -346.11611928336,
+              "ci95": [
+                -72.59647719993946,
+                -2.20764960340496
+              ]
+            }
+          }
+        },
+        "status": "NOT_ESTABLISHED",
+        "oos_formal_status": "NOT_ESTABLISHED",
+        "status_note": "历史窗口含镜像 50U 小仓与非重叠 S2 5 对集中贡献，且历史装置曾受 payload.exit_mode 污染，只能作探索性证据；H3 需在新 v2 窗口重新攒样本。"
+      },
+      "arm_summary": {
+        "legacy_baseline": {
+          "n": 26,
+          "wins": 4,
+          "win_rate": 0.15384615384615385,
+          "mean_net": -3.6555304885921767,
+          "net_sum": -95.04379270339659,
+          "total_cost": 45.352227375943464,
+          "gross_before_cost": -49.69156532745313,
+          "pf": 0.33376040074645763,
+          "left_tail_5pct_net": -21.139354342050986,
+          "min_net": -21.619352583320527,
+          "mfe_capture_net_over_gross_mfe": -0.3017314988309024,
+          "right_censored_n": 0
+        },
+        "H5_risk_budget": {
+          "n": 26,
+          "wins": 4,
+          "win_rate": 0.15384615384615385,
+          "mean_net": -25.690548735806058,
+          "net_sum": -667.9542671309575,
+          "total_cost": 296.41766602825913,
+          "gross_before_cost": -371.5366011026984,
+          "pf": 0.28928800695361473,
+          "left_tail_5pct_net": -81.0675952245766,
+          "min_net": -81.28450477391527,
+          "mfe_capture_net_over_gross_mfe": -0.4411563225001597,
+          "right_censored_n": 0
+        }
+      },
+      "fill_assumption": "tp_first_and_open_gap_stress",
+      "candidate_n_trials": 1,
+      "baseline_n_trials": 1,
+      "cluster_bootstrap_p": {
+        "p_value": 0.0082,
+        "point_mean": -22.035018247213884,
+        "n_blocks": 22,
+        "n_boot": 10000,
+        "seed": 20261226,
+        "method": "cluster_bootstrap_two_sided",
+        "frac_boot_mean_le_0": 0.9959,
+        "frac_boot_mean_ge_0": 0.0041
+      },
+      "holm": {
+        "method": "holm-step-down-v1",
+        "family_id": "standalone_non_familywise",
+        "alpha": 0.05,
+        "m": 1,
+        "items": [
+          {
+            "key": "H5",
+            "p_raw": 0.0082,
+            "p_adjusted": 0.0082,
+            "rejected": true
+          }
+        ]
+      },
+      "negative_control_zero_stop_distance": {
+        "ok": false,
+        "reason_code": "INVALID_STOP_DISTANCE",
+        "quantity": 0.0
+      },
+      "passed": false,
+      "status": "NOT_ESTABLISHED_OR_REJECTED_OFFLINE"
+    },
+    "extra_policy_negatives": {
+      "scale_down_tiny_stop": {
+        "ok": true,
+        "reason_code": "SIZED_OK_SCALED_BY_MARGIN_CAP",
+        "risk_amt_usdt": 60.0,
+        "r_pct": 0.006,
+        "initial_stop_distance": 0.010000000000005116,
+        "stop_pct": 0.00010000000000005117,
+        "raw_quantity": 5999.9999999969305,
+        "quantity": 400.0,
+        "notional": 40000.0,
+        "effective_margin_leverage": 4.0,
+        "actual_initial_risk_usdt": 4.000000000002046,
+        "over_leverage_policy": "scale_down",
+        "leverage_max": 4,
+        "margin_required": 40000.0,
+        "scaled_down": true
+      },
+      "reject_tiny_stop": {
+        "ok": false,
+        "reason_code": "EXCEEDS_MAX_LEVERAGE_REJECTED",
+        "risk_amt_usdt": 60.0,
+        "raw_quantity": 5999.9999999969305,
+        "quantity": 0.0,
+        "over_leverage_policy": "reject",
+        "leverage_max": 4
+      },
+      "stop_dist_halving_quantity_check": {
+        "base_1pct": {
+          "ok": true,
+          "reason_code": "SIZED_OK",
+          "risk_amt_usdt": 60.0,
+          "r_pct": 0.006,
+          "initial_stop_distance": 1.0,
+          "stop_pct": 0.01,
+          "raw_quantity": 60.0,
+          "quantity": 60.0,
+          "notional": 6000.0,
+          "effective_margin_leverage": 0.6,
+          "actual_initial_risk_usdt": 60.0,
+          "over_leverage_policy": "scale_down",
+          "leverage_max": 4,
+          "margin_required": 6000.0,
+          "scaled_down": false
+        },
+        "half_0_5pct": {
+          "ok": true,
+          "reason_code": "SIZED_OK",
+          "risk_amt_usdt": 60.0,
+          "r_pct": 0.006,
+          "initial_stop_distance": 0.5,
+          "stop_pct": 0.005,
+          "raw_quantity": 120.0,
+          "quantity": 120.0,
+          "notional": 12000.0,
+          "effective_margin_leverage": 1.2,
+          "actual_initial_risk_usdt": 60.0,
+          "over_leverage_policy": "scale_down",
+          "leverage_max": 4,
+          "margin_required": 12000.0,
+          "scaled_down": false
+        },
+        "expected_quantity_ratio": 2.0,
+        "actual_quantity_ratio": 2.0
+      }
+    }
+  },
+  "exploratory_joint_holm_on_historical_w_full_not_oos": {
+    "holm": {
+      "method": "holm-step-down-v1",
+      "family_id": "EXPLORATORY_JOINT_ON_HISTORICAL_W_FULL_NOT_OOS",
+      "alpha": 0.05,
+      "m": 3,
+      "items": [
+        {
+          "key": "H1",
+          "p_raw": 0.0196,
+          "p_adjusted": 0.0196,
+          "rejected": true
+        },
+        {
+          "key": "H4",
+          "p_raw": 0.0056,
+          "p_adjusted": 0.0168,
+          "rejected": true
+        },
+        {
+          "key": "H5",
+          "p_raw": 0.0082,
+          "p_adjusted": 0.0168,
+          "rejected": true
+        }
+      ]
+    },
+    "h1_cluster_bootstrap_p": {
+      "p_value": 0.0196,
+      "point_mean": -3.569357971555962,
+      "n_blocks": 22,
+      "n_boot": 10000,
+      "seed": 20261226,
+      "method": "cluster_bootstrap_two_sided",
+      "frac_boot_mean_le_0": 0.9902,
+      "frac_boot_mean_ge_0": 0.0098
+    },
+    "interpretation": "W_full 上 H1/H4/H5 联合 Holm 仅为统计装置自检与历史探索；不进入预注册 v2 的确认性结论"
+  },
+  "H6_step_unknown_negative_control": {
+    "step_source": "MODELLED_NOT_OBSERVED",
+    "step_size": null,
+    "min_notional": null,
+    "modelled_not_observed": true,
+    "signal_denominator_n": 2,
+    "ideal_arm": {
+      "n_filled": 2,
+      "net_pnl_sum": 1.0
+    },
+    "step_constrained_arm": {
+      "n_filled": 0,
+      "n_unfilled": 2,
+      "net_pnl_sum": 0.0
+    },
+    "unfilled_opportunity": {
+      "unfilled_count_in_denominator": 2,
+      "unfilled_ideal_net_sum": 1.0,
+      "unfilled_positive_ideal_net_sum": 2.0,
+      "note": "未成交样本保留在信号/可成交分母披露中，未静默删除。"
+    }
+  },
+  "H7_new_pool_member_observation": {
+    "hypothesis": "H7",
+    "observation_days_frozen": 7,
+    "n_rebalances_with_new_members": 2,
+    "min_rebalances_required": 3,
+    "n_new_member_trades": 8,
+    "n_new_member_clusters": 6,
+    "min_new_member_clusters_required": 15,
+    "new_member_net_mean": -7.669562092461082,
+    "new_member_net_sum": -61.35649673968866,
+    "placebo_old_symbols_net_mean": 2.6575973245049185,
+    "status": "UNDERPOWERED",
+    "posthoc_blacklist_prohibited": true,
+    "rebalance_collection_meta": {
+      "manifests_unique_n": 3,
+      "rebalance_events_n": 2,
+      "span_first_manifest_utc": "2026-12-12T11:03:22Z",
+      "span_last_manifest_utc": "2026-12-24T22:02:14Z"
+    },
+    "rebalance_events_detail": [
+      {
+        "ts": 1797780095,
+        "run_id": "20261220T152135Z-b637ffb2",
+        "added_symbols": [
+          "ENAUSDT",
+          "VVVUSDT"
+        ],
+        "dropped_symbols": [
+          "AAVEUSDT",
+          "BTWUSDT",
+          "PAXGUSDT",
+          "XLMUSDT",
+          "XMRUSDT"
+        ],
+        "previous_symbols": [
+          "AAVEUSDT",
+          "ADAUSDT",
+          "AVAXUSDT",
+          "BCHUSDT",
+          "BNBUSDT",
+          "BTWUSDT",
+          "DOGEUSDT",
+          "HYPEUSDT",
+          "LINKUSDT",
+          "LTCUSDT",
+          "NEARUSDT",
+          "PAXGUSDT",
+          "SOLUSDT",
+          "SUIUSDT",
+          "TAOUSDT",
+          "UNIUSDT",
+          "XLMUSDT",
+          "XMRUSDT",
+          "XRPUSDT",
+          "ZECUSDT"
+        ],
+        "previous_run_id": "20261212T110322Z-b637ffb2",
+        "previous_started_ts": 1797073402
+      },
+      {
+        "ts": 1798149734,
+        "run_id": "20261224T220214Z-b637ffb2",
+        "added_symbols": [
+          "PAXGUSDT",
+          "XLMUSDT",
+          "XMRUSDT"
+        ],
+        "dropped_symbols": [],
+        "previous_symbols": [
+          "ADAUSDT",
+          "AVAXUSDT",
+          "BCHUSDT",
+          "BNBUSDT",
+          "DOGEUSDT",
+          "ENAUSDT",
+          "HYPEUSDT",
+          "LINKUSDT",
+          "LTCUSDT",
+          "NEARUSDT",
+          "SOLUSDT",
+          "SUIUSDT",
+          "TAOUSDT",
+          "UNIUSDT",
+          "VVVUSDT",
+          "XRPUSDT",
+          "ZECUSDT"
+        ],
+        "previous_run_id": "20261220T152135Z-b637ffb2",
+        "previous_started_ts": 1797780095
+      }
+    ]
+  },
+  "H8_cooldown_with_placebo": {
+    "hypothesis": "H8",
+    "cooldown_grid_trials": 3,
+    "n_trials_counted": 3,
+    "structured_symbol_scoped": true,
+    "placebo_common_random_numbers": true,
+    "note": "候选全部留在探索层；防止二连亏不是唯一终点，主看总净期望与机会成本。冷却仅匹配同标的真初始止损，避免跨标的伪相关。",
+    "candidates": [
+      {
+        "candidate": {
+          "name": "one_true_stop_4h_cooldown_existing_post4h",
+          "window_h": 48,
+          "min_stops": 1,
+          "cooldown_h": 4
+        },
+        "real": {
+          "blocked_n": 0,
+          "avoided_loss_usdt": 0.0,
+          "missed_profit_usdt": 0.0,
+          "net_effect_usdt": 0.0
+        },
+        "random_fake_stop_placebo": {
+          "blocked_n": 0,
+          "avoided_loss_usdt": 0.0,
+          "missed_profit_usdt": 0.0,
+          "net_effect_usdt": 0.0
+        },
+        "likely_regime_proxy": false,
+        "candidate_status": "NOT_EXERCISED"
+      },
+      {
+        "candidate": {
+          "name": "two_true_stops_48h_24h_existing_rolling",
+          "window_h": 48,
+          "min_stops": 2,
+          "cooldown_h": 24
+        },
+        "real": {
+          "blocked_n": 0,
+          "avoided_loss_usdt": 0.0,
+          "missed_profit_usdt": 0.0,
+          "net_effect_usdt": 0.0
+        },
+        "random_fake_stop_placebo": {
+          "blocked_n": 0,
+          "avoided_loss_usdt": 0.0,
+          "missed_profit_usdt": 0.0,
+          "net_effect_usdt": 0.0
+        },
+        "likely_regime_proxy": false,
+        "candidate_status": "NOT_EXERCISED"
+      },
+      {
+        "candidate": {
+          "name": "one_true_stop_48h_24h_tightened_diagnostic_only",
+          "window_h": 48,
+          "min_stops": 1,
+          "cooldown_h": 24
+        },
+        "real": {
+          "blocked_n": 3,
+          "avoided_loss_usdt": 19.460172541322144,
+          "missed_profit_usdt": 25.86430184509299,
+          "net_effect_usdt": -6.404129303770844
+        },
+        "random_fake_stop_placebo": {
+          "blocked_n": 3,
+          "avoided_loss_usdt": 38.69087923566928,
+          "missed_profit_usdt": 0.03535043802037419,
+          "net_effect_usdt": 38.655528797648905
+        },
+        "likely_regime_proxy": true,
+        "candidate_status": "EXPLORATORY_REGIME_PROXY_SUSPECT"
+      }
+    ],
+    "n_candidates": 3,
+    "n_exercised": 1,
+    "n_not_exercised": 2,
+    "baseline_n_trials": 1,
+    "status": "EXPLORATORY_ONLY",
+    "clean_true_stop_event_count": 12
+  },
+  "H9_beta_residualization": {
+    "hypothesis": "H9",
+    "evidence_label": "BETA_PROXY",
+    "pit_rule": "beta 仅用 entry_time 前 30 天且 close_ts<=entry_time 的已闭合 1h bar；持仓期 BTC 价格亦取 close_ts<=entry/final_ts 的闭合 bar",
+    "n_trades": 26,
+    "n_ok": 26,
+    "raw_net_sum": -92.80330726045501,
+    "raw_net_mean_on_ok": -3.569357971555962,
+    "residual_net_sum": -185.994925642387,
+    "residual_net_mean": -7.153650986245653,
+    "beta_median": 0.8482545868570364,
+    "rows": [
+      {
+        "position_id": "BCHUSDT:1797615000:LONG",
+        "symbol": "BCHUSDT",
+        "net_full": -2.459465607452522,
+        "status": "OK",
+        "n_obs": 720,
+        "beta": 0.7984425536023698,
+        "btc_holding_ret": 0.007428073541448699,
+        "expected_market_pnl_usdt": 7.095121342755507,
+        "residual_net": -9.55458695020803
+      },
+      {
+        "position_id": "BTWUSDT:1797665400:SHORT",
+        "symbol": "BTWUSDT",
+        "net_full": -19.54043388168027,
+        "status": "OK",
+        "n_obs": 720,
+        "beta": -0.4410796856337747,
+        "btc_holding_ret": 0.004006929756501965,
+        "expected_market_pnl_usdt": 1.2506172202265775,
+        "residual_net": -20.791051101906845
+      },
+      {
+        "position_id": "BTWUSDT:1797699600:SHORT",
+        "symbol": "BTWUSDT",
+        "net_full": 25.86430184509299,
+        "status": "OK",
+        "n_obs": 721,
+        "beta": -0.447046263223523,
+        "btc_holding_ret": -0.006771626165529621,
+        "expected_market_pnl_usdt": -3.123117688984238,
+        "residual_net": 28.987419534077226
+      },
+      {
+        "position_id": "AVAXUSDT:1797700500:SHORT",
+        "symbol": "AVAXUSDT",
+        "net_full": -0.06016797180000316,
+        "status": "OK",
+        "n_obs": 720,
+        "beta": 0.8439762553391816,
+        "btc_holding_ret": -0.0073037733688946505,
+        "expected_market_pnl_usdt": 0.3712593508816858,
+        "residual_net": -0.431427322681689
+      },
+      {
+        "position_id": "LINKUSDT:1797743700:SHORT",
+        "symbol": "LINKUSDT",
+        "net_full": -0.244361132447624,
+        "status": "OK",
+        "n_obs": 720,
+        "beta": 0.8525329183748911,
+        "btc_holding_ret": 0.0013992798775361859,
+        "expected_market_pnl_usdt": -0.07204821129835251,
+        "residual_net": -0.1723129211492715
+      },
+      {
+        "position_id": "TAOUSDT:1797777900:SHORT",
+        "symbol": "TAOUSDT",
+        "net_full": -7.423155489200957,
+        "status": "OK",
+        "n_obs": 720,
+        "beta": 0.9500104932711887,
+        "btc_holding_ret": -0.006908598665881893,
+        "expected_market_pnl_usdt": 11.553786776273174,
+        "residual_net": -18.97694226547413
+      },
+      {
+        "position_id": "ENAUSDT:1797802200:SHORT",
+        "symbol": "ENAUSDT",
+        "net_full": 14.969929363185862,
+        "status": "OK",
+        "n_obs": 720,
+        "beta": 1.0492274122615382,
+        "btc_holding_ret": -0.013107657156600339,
+        "expected_market_pnl_usdt": 16.802236619591145,
+        "residual_net": -1.832307256405283
+      },
+      {
+        "position_id": "LTCUSDT:1797810300:SHORT",
+        "symbol": "LTCUSDT",
+        "net_full": 0.6226092555285404,
+        "status": "OK",
+        "n_obs": 720,
+        "beta": 0.6892811779314916,
+        "btc_holding_ret": -0.0025175269486356067,
+        "expected_market_pnl_usdt": 0.18354566766705624,
+        "residual_net": 0.43906358786148414
+      },
+      {
+        "position_id": "VVVUSDT:1797821100:SHORT",
+        "symbol": "VVVUSDT",
+        "net_full": -1.1296080109946323,
+        "status": "OK",
+        "n_obs": 720,
+        "beta": 0.9073276483631695,
+        "btc_holding_ret": -0.00957107100914123,
+        "expected_market_pnl_usdt": 0.9185821075497415,
+        "residual_net": -2.048190118544374
+      },
+      {
+        "position_id": "VVVUSDT:1797849900:SHORT",
+        "symbol": "VVVUSDT",
+        "net_full": -6.686352576583903,
+        "status": "OK",
+        "n_obs": 720,
+        "beta": 0.8627000363583729,
+        "btc_holding_ret": -0.00621330432614553,
+        "expected_market_pnl_usdt": 6.780938789807623,
+        "residual_net": -13.467291366391525
+      },
+      {
+        "position_id": "BCHUSDT:1797921000:SHORT",
+        "symbol": "BCHUSDT",
+        "net_full": 5.3750469415098445,
+        "status": "OK",
+        "n_obs": 720,
+        "beta": 0.7620109755411966,
+        "btc_holding_ret": 0.0033472448311975267,
+        "expected_market_pnl_usdt": -2.897248503058406,
+        "residual_net": 8.27229544456825
+      },
+      {
+        "position_id": "VVVUSDT:1797945300:SHORT",
+        "symbol": "VVVUSDT",
+        "net_full": -21.139354342050986,
+        "status": "OK",
+        "n_obs": 720,
+        "beta": 0.8628119877903674,
+        "btc_holding_ret": -0.0015351672757195622,
+        "expected_market_pnl_usdt": 1.9820294938282048,
+        "residual_net": -23.12138383587919
+      },
+      {
+        "position_id": "LTCUSDT:1797988500:SHORT",
+        "symbol": "LTCUSDT",
+        "net_full": -1.7765654079491353,
+        "status": "OK",
+        "n_obs": 720,
+        "beta": 0.6791360585746099,
+        "btc_holding_ret": -0.008293215063409964,
+        "expected_market_pnl_usdt": 5.686505304065155,
+        "residual_net": -7.46307071201429
+      },
+      {
+        "position_id": "NEARUSDT:1797992100:SHORT",
+        "symbol": "NEARUSDT",
+        "net_full": -8.502551784888066,
+        "status": "OK",
+        "n_obs": 720,
+        "beta": 1.0159749375633573,
+        "btc_holding_ret": -0.003956361418275045,
+        "expected_market_pnl_usdt": 3.0144202031041236,
+        "residual_net": -11.51697198799219
+      },
+      {
+        "position_id": "HYPEUSDT:1798002000:SHORT",
+        "symbol": "HYPEUSDT",
+        "net_full": -12.182295623707548,
+        "status": "OK",
+        "n_obs": 721,
+        "beta": 0.8299644973151806,
+        "btc_holding_ret": 0.0008408825666192943,
+        "expected_market_pnl_usdt": -0.6726508131053927,
+        "residual_net": -11.509644810602156
+      },
+      {
+        "position_id": "VVVUSDT:1798030800:LONG",
+        "symbol": "VVVUSDT",
+        "net_full": -17.07152665234875,
+        "status": "OK",
+        "n_obs": 721,
+        "beta": 0.8621782645696695,
+        "btc_holding_ret": 0.0,
+        "expected_market_pnl_usdt": 0.0,
+        "residual_net": -17.07152665234875
+      },
+      {
+        "position_id": "ENAUSDT:1798084800:SHORT",
+        "symbol": "ENAUSDT",
+        "net_full": -21.619352583320527,
+        "status": "OK",
+        "n_obs": 721,
+        "beta": 1.0187855269748016,
+        "btc_holding_ret": 0.0006044859218410359,
+        "expected_market_pnl_usdt": -1.1043500253920833,
+        "residual_net": -20.515002557928444
+      },
+      {
+        "position_id": "ENAUSDT:1798136100:SHORT",
+        "symbol": "ENAUSDT",
+        "net_full": -2.3886458889733917,
+        "status": "OK",
+        "n_obs": 720,
+        "beta": 1.014898323058317,
+        "btc_holding_ret": -0.020378319066022166,
+        "expected_market_pnl_usdt": 16.0008252926489,
+        "residual_net": -18.389471181622294
+      },
+      {
+        "position_id": "DOGEUSDT:1798137000:SHORT",
+        "symbol": "DOGEUSDT",
+        "net_full": -1.548211821170034,
+        "status": "OK",
+        "n_obs": 720,
+        "beta": 0.9182152027318827,
+        "btc_holding_ret": -0.020378319066022166,
+        "expected_market_pnl_usdt": 20.74802424360393,
+        "residual_net": -22.296236064773964
+      },
+      {
+        "position_id": "LINKUSDT:1798138800:SHORT",
+        "symbol": "LINKUSDT",
+        "net_full": -6.52682285798927,
+        "status": "OK",
+        "n_obs": 721,
+        "beta": 0.8189334422350031,
+        "btc_holding_ret": -0.002054886005198875,
+        "expected_market_pnl_usdt": 2.2768042605892087,
+        "residual_net": -8.80362711857848
+      },
+      {
+        "position_id": "HYPEUSDT:1798141500:SHORT",
+        "symbol": "HYPEUSDT",
+        "net_full": -0.10471248269999367,
+        "status": "OK",
+        "n_obs": 720,
+        "beta": 0.8183247239377771,
+        "btc_holding_ret": -0.006795508019192598,
+        "expected_market_pnl_usdt": 0.5828819011840946,
+        "residual_net": -0.6875943838840882
+      },
+      {
+        "position_id": "VVVUSDT:1798207200:SHORT",
+        "symbol": "VVVUSDT",
+        "net_full": -6.29158604860233,
+        "status": "OK",
+        "n_obs": 721,
+        "beta": 0.8412585940153167,
+        "btc_holding_ret": -0.0061957843738377205,
+        "expected_market_pnl_usdt": 7.22161314081884,
+        "residual_net": -13.513199189421169
+      },
+      {
+        "position_id": "HYPEUSDT:1798208100:SHORT",
+        "symbol": "HYPEUSDT",
+        "net_full": 0.03535043802037419,
+        "status": "OK",
+        "n_obs": 720,
+        "beta": 0.8125247209540722,
+        "btc_holding_ret": -0.007365786484666348,
+        "expected_market_pnl_usdt": 0.3581420184783272,
+        "residual_net": -0.32279158045795303
+      },
+      {
+        "position_id": "UNIUSDT:1798210800:SHORT",
+        "symbol": "UNIUSDT",
+        "net_full": -2.7416220231132593,
+        "status": "OK",
+        "n_obs": 721,
+        "beta": 0.9446602372765118,
+        "btc_holding_ret": 0.0010351799433885311,
+        "expected_market_pnl_usdt": -1.7337799394860707,
+        "residual_net": -1.0078420836271886
+      },
+      {
+        "position_id": "UNIUSDT:1798225200:SHORT",
+        "symbol": "UNIUSDT",
+        "net_full": -0.17390062431941322,
+        "status": "OK",
+        "n_obs": 721,
+        "beta": 0.9382165758411556,
+        "btc_holding_ret": 0.0,
+        "expected_market_pnl_usdt": -0.0,
+        "residual_net": -0.17390062431941322
+      },
+      {
+        "position_id": "BNBUSDT:1798239600:LONG",
+        "symbol": "BNBUSDT",
+        "net_full": -0.059852292500007176,
+        "status": "OK",
+        "n_obs": 721,
+        "beta": 0.7868799909921259,
+        "btc_holding_ret": -0.0006911902295753114,
+        "expected_market_pnl_usdt": -0.0325201698167874,
+        "residual_net": -0.027332122683219773
+      }
+    ],
+    "status": "EXPLORATORY_BETA_PROXY_ONLY",
+    "note": "BTC 单一市场代理不能解释全部因子暴露；残差化结果只作敏感性，不构成 alpha 证明。"
+  },
+  "grid_trial_accounting": {
+    "h4_confirmatory_grid_size": 1,
+    "h5_confirmatory_grid_size": 1,
+    "h8_exploratory_cooldown_trials_counted_by_code": 3,
+    "n_trials_per_arm_ledger": [
+      {
+        "candidate_id": "H4_early_be_1r",
+        "layer": "预注册确认性候选（OOS 未读）",
+        "candidate_n_trials": 1,
+        "baseline_arm": "legacy",
+        "baseline_n_trials": 1,
+        "source": "prereg v2 confirmatory_family 唯一冻结配置"
+      },
+      {
+        "candidate_id": "H5_risk_budget_r_pct_0.006",
+        "layer": "预注册确认性候选（OOS 未读）",
+        "candidate_n_trials": 1,
+        "baseline_arm": "existing_config_sizing",
+        "baseline_n_trials": 1,
+        "source": "r_pct=0.006 唯一事前冻结，非收益网格搜索"
+      },
+      {
+        "candidate_id": "H8_cooldown_exploratory_grid",
+        "layer": "探索层（不计入确认性 Holm m=3）",
+        "candidate_n_trials": 3,
+        "baseline_arm": "existing_cooldown_no_change",
+        "baseline_n_trials": 1,
+        "source": "count_trials_from_grid 代码自动计数"
+      }
+    ],
+    "asymmetry_warning": "H8 为 3 候选探索网格（代码自动计数 n_trials），已排除在确认性 Holm 家族之外，禁止把探索最优候选直接称为已确认。"
+  },
+  "_stage_meta": {
+    "stage_key": "p2",
+    "duration_seconds": 2.27,
+    "computed_at_utc": "2026-12-26T07:43:02Z",
+    "cache_json_sha256": "5acb685d792a804582513ebf534a87419809f81edf9454ab15177fe2b1d8cb05"
+  }
+}

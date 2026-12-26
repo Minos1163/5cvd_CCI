@@ -1,0 +1,874 @@
+{
+  "pair_key_fields": [
+    "symbol",
+    "bar_open_time",
+    "side",
+    "signal_id",
+    "entry_config_hash"
+  ],
+  "signal_id_derivation_note": "历史日志无独立 signal_id 字段，派生为 f'{symbol}:{entry_time(bar open ts)}:{side}'（与 position_id 的三元组同源，跨两臂一致）",
+  "pairing_method": "FULL_OUTER_JOIN（禁 zip / inner join；重复键歧义单列）",
+  "config_hash_label": "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea",
+  "paper_ab_closed_stats_old_vs_new_on_ab_ledgers": {
+    "legacy": {
+      "all_log_closed_positions": 273,
+      "old_close_only_row_sum_net": -230.77129082818522,
+      "new_position_all_leg_sum_net": -96.74347943761849,
+      "omitted_reduce_leg_net_sum": 134.02781139056674
+    },
+    "trend_capture": {
+      "all_log_closed_positions": 279,
+      "old_close_only_row_sum_net": -192.87883375295584,
+      "new_position_all_leg_sum_net": -146.15084366081055,
+      "omitted_reduce_leg_net_sum": 46.72799009214529
+    }
+  },
+  "historical_exit_mode_pollution_audit": {
+    "legacy": {
+      "positions_n": 106,
+      "positions_with_exit_mode_mismatch_events": 5,
+      "positions_with_reduce_legs": 50,
+      "ledger_not_closed_at_cutoff_n": 3
+    },
+    "trend_capture": {
+      "positions_n": 109,
+      "positions_with_exit_mode_mismatch_events": 0,
+      "positions_with_reduce_legs": 38,
+      "ledger_not_closed_at_cutoff_n": 1
+    }
+  },
+  "primary_admin_mtm_8h_simulated_fixed_entry": {
+    "four_cell": {
+      "legacy": {
+        "N_start": 106,
+        "N_paired": 106,
+        "N_unpaired": 0,
+        "N_unreadable": 0,
+        "closure_ok": true
+      },
+      "trend_capture": {
+        "N_start": 109,
+        "N_paired": 106,
+        "N_unpaired": 3,
+        "N_unreadable": 0,
+        "closure_ok": true
+      }
+    },
+    "four_cell_all_closed": true,
+    "duplicate_key_conflicts": 0,
+    "n_pairs": 106,
+    "unreadable_count": 0,
+    "estimator_primary": "paired_mean_of_admin_mtm_net_diff",
+    "mean_diff": 0.06258483615405017,
+    "ci95": [
+      -0.025235567555702314,
+      0.21977461573293816
+    ],
+    "n_clusters": 69,
+    "n_eff": 54.01923076923077,
+    "mde": 0.273749234151685,
+    "left_tail_5pct_diff": -0.18391068477435774,
+    "max_adverse_diff": -0.7287722364849342,
+    "top5_right_tail_retention": 1.3386981377468794,
+    "natural_lifecycle_sensitivity": {
+      "n_closed_both": 102,
+      "mean_natural_diff": 0.065039143454209,
+      "sum_natural_diff": 6.633992632329318,
+      "note": "自然生命周期完全闭合为并列敏感性；右删失样本未纳入该敏感性均值"
+    },
+    "by_stratum": {
+      "non_mirror": {
+        "n_pairs": 20,
+        "mean_diff": 0.36339145055245775,
+        "sum_diff": 7.267829011049155,
+        "ci95": [
+          0.0,
+          1.1475519491130246
+        ]
+      },
+      "mirror": {
+        "n_pairs": 86,
+        "mean_diff": -0.007370190450230665,
+        "sum_diff": -0.6338363787198372,
+        "ci95": [
+          -0.04038442972608836,
+          0.026856123145528068
+        ]
+      },
+      "by_entry_channel": {
+        "main_direct": {
+          "n_pairs": 9,
+          "mean_diff": 0.8075365567832394,
+          "sum_diff": 7.267829011049155,
+          "ci95": [
+            0.0,
+            2.725435879143433
+          ]
+        },
+        "main_probe": {
+          "n_pairs": 6,
+          "mean_diff": 0.0,
+          "sum_diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "mirror_ab_sample": {
+          "n_pairs": 86,
+          "mean_diff": -0.007370190450230665,
+          "sum_diff": -0.6338363787198372,
+          "ci95": [
+            -0.04038442972608836,
+            0.026856123145528068
+          ]
+        },
+        "q1_trend_launch": {
+          "n_pairs": 5,
+          "mean_diff": 0.0,
+          "sum_diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "status": "NOT_ESTABLISHED",
+    "oos_formal_status": "NOT_ESTABLISHED",
+    "status_note": "历史窗口含镜像 50U 小仓与非重叠 S2 5 对集中贡献，且历史装置曾受 payload.exit_mode 污染，只能作探索性证据；H3 需在新 v2 窗口重新攒样本。",
+    "unpaired_sample_first10": [
+      {
+        "arm": "trend_capture",
+        "key": [
+          "AVAXUSDT",
+          1797700500,
+          "SHORT",
+          "AVAXUSDT:1797700500:SHORT",
+          "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+        ],
+        "reason_code": "ARM_MISSING",
+        "record": {
+          "symbol": "AVAXUSDT",
+          "bar_open_time": 1797700500,
+          "side": "SHORT",
+          "signal_id": "AVAXUSDT:1797700500:SHORT",
+          "entry_config_hash": "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea",
+          "entry_channel": "q1_trend_launch",
+          "position_id": "AVAXUSDT:1797700500:SHORT",
+          "entry_price": 6.066,
+          "quantity": 9.928816353445434,
+          "stop_pct": 0.005,
+          "admin_net_full": -0.42189854100000185,
+          "closed": true,
+          "natural_closed": true,
+          "natural_net_full": -0.42189854100000185,
+          "right_censored_at_horizon": false,
+          "ledger_realized_all_leg_net": -0.06016797180000316,
+          "ledger_had_close": true,
+          "ledger_reduce_legs_n": 0,
+          "exit_modes_seen_on_events": [
+            "trend_capture"
+          ]
+        }
+      },
+      {
+        "arm": "trend_capture",
+        "key": [
+          "BTWUSDT",
+          1797665400,
+          "SHORT",
+          "BTWUSDT:1797665400:SHORT",
+          "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+        ],
+        "reason_code": "ARM_MISSING",
+        "record": {
+          "symbol": "BTWUSDT",
+          "bar_open_time": 1797665400,
+          "side": "SHORT",
+          "signal_id": "BTWUSDT:1797665400:SHORT",
+          "entry_config_hash": "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea",
+          "entry_channel": "main_direct",
+          "position_id": "BTWUSDT:1797665400:SHORT",
+          "entry_price": 3.4465,
+          "quantity": 205.3134194109967,
+          "stop_pct": 0.025589,
+          "admin_net_full": -19.54043388168027,
+          "closed": true,
+          "natural_closed": true,
+          "natural_net_full": -19.54043388168027,
+          "right_censored_at_horizon": false,
+          "ledger_realized_all_leg_net": -0.706905087300019,
+          "ledger_had_close": true,
+          "ledger_reduce_legs_n": 0,
+          "exit_modes_seen_on_events": [
+            "trend_capture"
+          ]
+        }
+      },
+      {
+        "arm": "trend_capture",
+        "key": [
+          "VVVUSDT",
+          1797850800,
+          "SHORT",
+          "VVVUSDT:1797850800:SHORT",
+          "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+        ],
+        "reason_code": "ARM_MISSING",
+        "record": {
+          "symbol": "VVVUSDT",
+          "bar_open_time": 1797850800,
+          "side": "SHORT",
+          "signal_id": "VVVUSDT:1797850800:SHORT",
+          "entry_config_hash": "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea",
+          "entry_channel": "q1_trend_launch",
+          "position_id": "VVVUSDT:1797850800:SHORT",
+          "entry_price": 29.992,
+          "quantity": 3.5260502800746862,
+          "stop_pct": 0.015183,
+          "admin_net_full": -0.7444726258835683,
+          "closed": true,
+          "natural_closed": true,
+          "natural_net_full": -0.7444726258835683,
+          "right_censored_at_horizon": false,
+          "ledger_realized_all_leg_net": -0.10564754669999994,
+          "ledger_had_close": true,
+          "ledger_reduce_legs_n": 0,
+          "exit_modes_seen_on_events": [
+            "trend_capture"
+          ]
+        }
+      }
+    ],
+    "unpaired_total": 3
+  },
+  "primary_admin_mtm_pairs_sample_first10": [
+    {
+      "key": [
+        "AAVEUSDT",
+        1797660000,
+        "SHORT",
+        "AAVEUSDT:1797660000:SHORT",
+        "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+      ],
+      "symbol": "AAVEUSDT",
+      "bar_open_time": 1797660000,
+      "side": "SHORT",
+      "signal_id": "AAVEUSDT:1797660000:SHORT",
+      "entry_channel": "mirror_ab_sample",
+      "mirror": true,
+      "baseline_net": -0.20418401332223296,
+      "treatment_net": -0.20418401332223296,
+      "diff_treatment_minus_control": 0.0,
+      "baseline_natural_net_full": -0.20418401332223296,
+      "treatment_natural_net_full": -0.20418401332223296,
+      "natural_closed_both": true,
+      "right_censored_any": false,
+      "block_id": "AAVEUSDT|1797638400"
+    },
+    {
+      "key": [
+        "AAVEUSDT",
+        1797696000,
+        "SHORT",
+        "AAVEUSDT:1797696000:SHORT",
+        "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+      ],
+      "symbol": "AAVEUSDT",
+      "bar_open_time": 1797696000,
+      "side": "SHORT",
+      "signal_id": "AAVEUSDT:1797696000:SHORT",
+      "entry_channel": "mirror_ab_sample",
+      "mirror": true,
+      "baseline_net": -0.3652695246179995,
+      "treatment_net": -0.3652695246179995,
+      "diff_treatment_minus_control": 0.0,
+      "baseline_natural_net_full": -0.3652695246179995,
+      "treatment_natural_net_full": -0.3652695246179995,
+      "natural_closed_both": true,
+      "right_censored_any": false,
+      "block_id": "AAVEUSDT|1797638400"
+    },
+    {
+      "key": [
+        "AAVEUSDT",
+        1797699600,
+        "SHORT",
+        "AAVEUSDT:1797699600:SHORT",
+        "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+      ],
+      "symbol": "AAVEUSDT",
+      "bar_open_time": 1797699600,
+      "side": "SHORT",
+      "signal_id": "AAVEUSDT:1797699600:SHORT",
+      "entry_channel": "mirror_ab_sample",
+      "mirror": true,
+      "baseline_net": 0.06219598553913552,
+      "treatment_net": 0.19107984910405285,
+      "diff_treatment_minus_control": 0.12888386356491732,
+      "baseline_natural_net_full": 0.06219598553913552,
+      "treatment_natural_net_full": 0.19107984910405285,
+      "natural_closed_both": true,
+      "right_censored_any": false,
+      "block_id": "AAVEUSDT|1797638400"
+    },
+    {
+      "key": [
+        "ADAUSDT",
+        1797700500,
+        "SHORT",
+        "ADAUSDT:1797700500:SHORT",
+        "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+      ],
+      "symbol": "ADAUSDT",
+      "bar_open_time": 1797700500,
+      "side": "SHORT",
+      "signal_id": "ADAUSDT:1797700500:SHORT",
+      "entry_channel": "mirror_ab_sample",
+      "mirror": true,
+      "baseline_net": -0.4315162907268114,
+      "treatment_net": -0.4315162907268114,
+      "diff_treatment_minus_control": 0.0,
+      "baseline_natural_net_full": -0.4315162907268114,
+      "treatment_natural_net_full": -0.4315162907268114,
+      "natural_closed_both": true,
+      "right_censored_any": false,
+      "block_id": "ADAUSDT|1797638400"
+    },
+    {
+      "key": [
+        "ADAUSDT",
+        1797743700,
+        "SHORT",
+        "ADAUSDT:1797743700:SHORT",
+        "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+      ],
+      "symbol": "ADAUSDT",
+      "bar_open_time": 1797743700,
+      "side": "SHORT",
+      "signal_id": "ADAUSDT:1797743700:SHORT",
+      "entry_channel": "mirror_ab_sample",
+      "mirror": true,
+      "baseline_net": -0.37792129406084085,
+      "treatment_net": -0.37792129406084085,
+      "diff_treatment_minus_control": 0.0,
+      "baseline_natural_net_full": -0.37792129406084085,
+      "treatment_natural_net_full": -0.37792129406084085,
+      "natural_closed_both": true,
+      "right_censored_any": false,
+      "block_id": "ADAUSDT|1797724800"
+    },
+    {
+      "key": [
+        "ADAUSDT",
+        1798247700,
+        "LONG",
+        "ADAUSDT:1798247700:LONG",
+        "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+      ],
+      "symbol": "ADAUSDT",
+      "bar_open_time": 1798247700,
+      "side": "LONG",
+      "signal_id": "ADAUSDT:1798247700:LONG",
+      "entry_channel": "mirror_ab_sample",
+      "mirror": true,
+      "baseline_net": -0.5371529454369834,
+      "treatment_net": -0.5371529454369834,
+      "diff_treatment_minus_control": 0.0,
+      "baseline_natural_net_full": -0.5371529454369834,
+      "treatment_natural_net_full": -0.5371529454369834,
+      "natural_closed_both": true,
+      "right_censored_any": false,
+      "block_id": "ADAUSDT|1798243200"
+    },
+    {
+      "key": [
+        "AVAXUSDT",
+        1797696000,
+        "SHORT",
+        "AVAXUSDT:1797696000:SHORT",
+        "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+      ],
+      "symbol": "AVAXUSDT",
+      "bar_open_time": 1797696000,
+      "side": "SHORT",
+      "signal_id": "AVAXUSDT:1797696000:SHORT",
+      "entry_channel": "mirror_ab_sample",
+      "mirror": true,
+      "baseline_net": 0.20780749999999965,
+      "treatment_net": 0.21858510791366986,
+      "diff_treatment_minus_control": 0.010777607913670217,
+      "baseline_natural_net_full": 0.20780749999999965,
+      "treatment_natural_net_full": 0.21858510791366986,
+      "natural_closed_both": true,
+      "right_censored_any": false,
+      "block_id": "AVAXUSDT|1797638400"
+    },
+    {
+      "key": [
+        "AVAXUSDT",
+        1797699600,
+        "SHORT",
+        "AVAXUSDT:1797699600:SHORT",
+        "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+      ],
+      "symbol": "AVAXUSDT",
+      "bar_open_time": 1797699600,
+      "side": "SHORT",
+      "signal_id": "AVAXUSDT:1797699600:SHORT",
+      "entry_channel": "mirror_ab_sample",
+      "mirror": true,
+      "baseline_net": 0.20780750000000175,
+      "treatment_net": 0.20401874856862648,
+      "diff_treatment_minus_control": -0.0037887514313752757,
+      "baseline_natural_net_full": 0.20780750000000175,
+      "treatment_natural_net_full": 0.20401874856862648,
+      "natural_closed_both": true,
+      "right_censored_any": false,
+      "block_id": "AVAXUSDT|1797638400"
+    },
+    {
+      "key": [
+        "BCHUSDT",
+        1797615000,
+        "LONG",
+        "BCHUSDT:1797615000:LONG",
+        "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+      ],
+      "symbol": "BCHUSDT",
+      "bar_open_time": 1797615000,
+      "side": "LONG",
+      "signal_id": "BCHUSDT:1797615000:LONG",
+      "entry_channel": "main_probe",
+      "mirror": false,
+      "baseline_net": -2.459465607452522,
+      "treatment_net": -2.459465607452522,
+      "diff_treatment_minus_control": 0.0,
+      "baseline_natural_net_full": -2.459465607452522,
+      "treatment_natural_net_full": -2.459465607452522,
+      "natural_closed_both": true,
+      "right_censored_any": false,
+      "block_id": "BCHUSDT|1797552000"
+    },
+    {
+      "key": [
+        "BCHUSDT",
+        1797640200,
+        "LONG",
+        "BCHUSDT:1797640200:LONG",
+        "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+      ],
+      "symbol": "BCHUSDT",
+      "bar_open_time": 1797640200,
+      "side": "LONG",
+      "signal_id": "BCHUSDT:1797640200:LONG",
+      "entry_channel": "mirror_ab_sample",
+      "mirror": true,
+      "baseline_net": 0.7291580601670333,
+      "treatment_net": 0.5987335859726858,
+      "diff_treatment_minus_control": -0.13042447419434755,
+      "baseline_natural_net_full": 0.7291580601670333,
+      "treatment_natural_net_full": 0.5987335859726858,
+      "natural_closed_both": true,
+      "right_censored_any": false,
+      "block_id": "BCHUSDT|1797638400"
+    }
+  ],
+  "sensitivity_second_fill_assumption_tp_first_gap_stress": {
+    "four_cell": {
+      "legacy": {
+        "N_start": 106,
+        "N_paired": 106,
+        "N_unpaired": 0,
+        "N_unreadable": 0,
+        "closure_ok": true
+      },
+      "trend_capture": {
+        "N_start": 109,
+        "N_paired": 106,
+        "N_unpaired": 3,
+        "N_unreadable": 0,
+        "closure_ok": true
+      }
+    },
+    "four_cell_all_closed": true,
+    "duplicate_key_conflicts": 0,
+    "n_pairs": 106,
+    "unreadable_count": 0,
+    "estimator_primary": "paired_mean_of_admin_mtm_net_diff",
+    "mean_diff": -0.11547439477136885,
+    "ci95": [
+      -0.2802078718926083,
+      -0.02561690538766863
+    ],
+    "n_clusters": 69,
+    "n_eff": 54.01923076923077,
+    "mde": 0.2834117645367698,
+    "left_tail_5pct_diff": -0.40008240515808335,
+    "max_adverse_diff": -7.590115063392188,
+    "top5_right_tail_retention": 0.6241630688795333,
+    "natural_lifecycle_sensitivity": {
+      "n_closed_both": 104,
+      "mean_natural_diff": -0.11666380620927976,
+      "sum_natural_diff": -12.133035845765095,
+      "note": "自然生命周期完全闭合为并列敏感性；右删失样本未纳入该敏感性均值"
+    },
+    "by_stratum": {
+      "non_mirror": {
+        "n_pairs": 20,
+        "mean_diff": -0.37950575316960944,
+        "sum_diff": -7.590115063392188,
+        "ci95": [
+          -1.1984392205356087,
+          0.0
+        ]
+      },
+      "mirror": {
+        "n_pairs": 86,
+        "mean_diff": -0.054071753283405924,
+        "sum_diff": -4.65017078237291,
+        "ci95": [
+          -0.08720740807883921,
+          -0.024468049707307173
+        ]
+      },
+      "by_entry_channel": {
+        "main_direct": {
+          "n_pairs": 9,
+          "mean_diff": -0.8433461181546876,
+          "sum_diff": -7.590115063392188,
+          "ci95": [
+            -2.8462931487720704,
+            0.0
+          ]
+        },
+        "main_probe": {
+          "n_pairs": 6,
+          "mean_diff": 0.0,
+          "sum_diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "mirror_ab_sample": {
+          "n_pairs": 86,
+          "mean_diff": -0.054071753283405924,
+          "sum_diff": -4.65017078237291,
+          "ci95": [
+            -0.08720740807883921,
+            -0.024468049707307173
+          ]
+        },
+        "q1_trend_launch": {
+          "n_pairs": 5,
+          "mean_diff": 0.0,
+          "sum_diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "status": "NOT_ESTABLISHED",
+    "oos_formal_status": "NOT_ESTABLISHED",
+    "status_note": "历史窗口含镜像 50U 小仓与非重叠 S2 5 对集中贡献，且历史装置曾受 payload.exit_mode 污染，只能作探索性证据；H3 需在新 v2 窗口重新攒样本。",
+    "unpaired_sample_first10": [
+      {
+        "arm": "trend_capture",
+        "key": [
+          "AVAXUSDT",
+          1797700500,
+          "SHORT",
+          "AVAXUSDT:1797700500:SHORT",
+          "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+        ],
+        "reason_code": "ARM_MISSING",
+        "record": {
+          "symbol": "AVAXUSDT",
+          "bar_open_time": 1797700500,
+          "side": "SHORT",
+          "signal_id": "AVAXUSDT:1797700500:SHORT",
+          "entry_config_hash": "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea",
+          "entry_channel": "q1_trend_launch",
+          "admin_net_full": -0.42189854100000185,
+          "closed": true,
+          "natural_closed": true,
+          "natural_net_full": -0.42189854100000185,
+          "right_censored_at_horizon": false
+        }
+      },
+      {
+        "arm": "trend_capture",
+        "key": [
+          "BTWUSDT",
+          1797665400,
+          "SHORT",
+          "BTWUSDT:1797665400:SHORT",
+          "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+        ],
+        "reason_code": "ARM_MISSING",
+        "record": {
+          "symbol": "BTWUSDT",
+          "bar_open_time": 1797665400,
+          "side": "SHORT",
+          "signal_id": "BTWUSDT:1797665400:SHORT",
+          "entry_config_hash": "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea",
+          "entry_channel": "main_direct",
+          "admin_net_full": -19.54043388168027,
+          "closed": true,
+          "natural_closed": true,
+          "natural_net_full": -19.54043388168027,
+          "right_censored_at_horizon": false
+        }
+      },
+      {
+        "arm": "trend_capture",
+        "key": [
+          "VVVUSDT",
+          1797850800,
+          "SHORT",
+          "VVVUSDT:1797850800:SHORT",
+          "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+        ],
+        "reason_code": "ARM_MISSING",
+        "record": {
+          "symbol": "VVVUSDT",
+          "bar_open_time": 1797850800,
+          "side": "SHORT",
+          "signal_id": "VVVUSDT:1797850800:SHORT",
+          "entry_config_hash": "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea",
+          "entry_channel": "q1_trend_launch",
+          "admin_net_full": -0.7444726258835683,
+          "closed": true,
+          "natural_closed": true,
+          "natural_net_full": -0.7444726258835683,
+          "right_censored_at_horizon": false
+        }
+      }
+    ],
+    "unpaired_total": 3
+  },
+  "sensitivity_historical_ledger_realized_all_leg_natural": {
+    "four_cell": {
+      "legacy": {
+        "N_start": 106,
+        "N_paired": 106,
+        "N_unpaired": 0,
+        "N_unreadable": 0,
+        "closure_ok": true
+      },
+      "trend_capture": {
+        "N_start": 109,
+        "N_paired": 106,
+        "N_unpaired": 3,
+        "N_unreadable": 0,
+        "closure_ok": true
+      }
+    },
+    "four_cell_all_closed": true,
+    "duplicate_key_conflicts": 0,
+    "n_pairs": 106,
+    "unreadable_count": 0,
+    "estimator_primary": "paired_mean_of_admin_mtm_net_diff",
+    "mean_diff": 0.09952144468517422,
+    "ci95": [
+      -0.042902508897920334,
+      0.2955212944316617
+    ],
+    "n_clusters": 69,
+    "n_eff": 54.01923076923077,
+    "mde": 0.35034394079840636,
+    "left_tail_5pct_diff": -0.37044093934598754,
+    "max_adverse_diff": -1.3806908024407973,
+    "top5_right_tail_retention": 1.308647892775756,
+    "natural_lifecycle_sensitivity": {
+      "n_closed_both": 103,
+      "mean_natural_diff": 0.10591307679511812,
+      "sum_natural_diff": 10.909046909897166,
+      "note": "自然生命周期完全闭合为并列敏感性；右删失样本未纳入该敏感性均值"
+    },
+    "by_stratum": {
+      "non_mirror": {
+        "n_pairs": 20,
+        "mean_diff": 0.8003463525974395,
+        "sum_diff": 16.00692705194879,
+        "ci95": [
+          0.0871271132635596,
+          1.807929973001055
+        ]
+      },
+      "mirror": {
+        "n_pairs": 86,
+        "mean_diff": -0.06346109203860839,
+        "sum_diff": -5.457653915320322,
+        "ci95": [
+          -0.09755938543913123,
+          -0.03286428728215053
+        ]
+      },
+      "by_entry_channel": {
+        "main_direct": {
+          "n_pairs": 9,
+          "mean_diff": 1.638516448508507,
+          "sum_diff": 14.746648036576563,
+          "ci95": [
+            0.17952857237482336,
+            3.602872993979388
+          ]
+        },
+        "main_probe": {
+          "n_pairs": 6,
+          "mean_diff": 0.23618885544305787,
+          "sum_diff": 1.4171331326583472,
+          "ci95": [
+            0.0,
+            0.7085665663291736
+          ]
+        },
+        "mirror_ab_sample": {
+          "n_pairs": 86,
+          "mean_diff": -0.06346109203860839,
+          "sum_diff": -5.457653915320322,
+          "ci95": [
+            -0.09755938543913123,
+            -0.03286428728215053
+          ]
+        },
+        "q1_trend_launch": {
+          "n_pairs": 5,
+          "mean_diff": -0.031370823457224126,
+          "sum_diff": -0.15685411728612064,
+          "ci95": [
+            -0.09411247037167239,
+            0.0
+          ]
+        }
+      }
+    },
+    "status": "NOT_ESTABLISHED",
+    "oos_formal_status": "NOT_ESTABLISHED",
+    "status_note": "历史窗口含镜像 50U 小仓与非重叠 S2 5 对集中贡献，且历史装置曾受 payload.exit_mode 污染，只能作探索性证据；H3 需在新 v2 窗口重新攒样本。",
+    "unpaired_sample_first10": [
+      {
+        "arm": "trend_capture",
+        "key": [
+          "AVAXUSDT",
+          1797700500,
+          "SHORT",
+          "AVAXUSDT:1797700500:SHORT",
+          "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+        ],
+        "reason_code": "ARM_MISSING",
+        "record": {
+          "symbol": "AVAXUSDT",
+          "bar_open_time": 1797700500,
+          "side": "SHORT",
+          "signal_id": "AVAXUSDT:1797700500:SHORT",
+          "entry_config_hash": "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea",
+          "entry_channel": "q1_trend_launch",
+          "position_id": "AVAXUSDT:1797700500:SHORT",
+          "entry_price": 6.066,
+          "quantity": 9.928816353445434,
+          "stop_pct": 0.005,
+          "admin_net_full": -0.06016797180000316,
+          "closed": true,
+          "natural_closed": true,
+          "natural_net_full": -0.06016797180000316,
+          "right_censored_at_horizon": false,
+          "ledger_realized_all_leg_net": -0.06016797180000316,
+          "ledger_had_close": true,
+          "ledger_reduce_legs_n": 0,
+          "exit_modes_seen_on_events": [
+            "trend_capture"
+          ],
+          "net_full": -0.06016797180000316
+        }
+      },
+      {
+        "arm": "trend_capture",
+        "key": [
+          "BTWUSDT",
+          1797665400,
+          "SHORT",
+          "BTWUSDT:1797665400:SHORT",
+          "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+        ],
+        "reason_code": "ARM_MISSING",
+        "record": {
+          "symbol": "BTWUSDT",
+          "bar_open_time": 1797665400,
+          "side": "SHORT",
+          "signal_id": "BTWUSDT:1797665400:SHORT",
+          "entry_config_hash": "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea",
+          "entry_channel": "main_direct",
+          "position_id": "BTWUSDT:1797665400:SHORT",
+          "entry_price": 3.4465,
+          "quantity": 205.3134194109967,
+          "stop_pct": 0.025589,
+          "admin_net_full": -0.706905087300019,
+          "closed": true,
+          "natural_closed": true,
+          "natural_net_full": -0.706905087300019,
+          "right_censored_at_horizon": false,
+          "ledger_realized_all_leg_net": -0.706905087300019,
+          "ledger_had_close": true,
+          "ledger_reduce_legs_n": 0,
+          "exit_modes_seen_on_events": [
+            "trend_capture"
+          ],
+          "net_full": -0.706905087300019
+        }
+      },
+      {
+        "arm": "trend_capture",
+        "key": [
+          "VVVUSDT",
+          1797850800,
+          "SHORT",
+          "VVVUSDT:1797850800:SHORT",
+          "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+        ],
+        "reason_code": "ARM_MISSING",
+        "record": {
+          "symbol": "VVVUSDT",
+          "bar_open_time": 1797850800,
+          "side": "SHORT",
+          "signal_id": "VVVUSDT:1797850800:SHORT",
+          "entry_config_hash": "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea",
+          "entry_channel": "q1_trend_launch",
+          "position_id": "VVVUSDT:1797850800:SHORT",
+          "entry_price": 29.992,
+          "quantity": 3.5260502800746862,
+          "stop_pct": 0.015183,
+          "admin_net_full": -0.10564754669999994,
+          "closed": true,
+          "natural_closed": true,
+          "natural_net_full": -0.10564754669999994,
+          "right_censored_at_horizon": false,
+          "ledger_realized_all_leg_net": -0.10564754669999994,
+          "ledger_had_close": true,
+          "ledger_reduce_legs_n": 0,
+          "exit_modes_seen_on_events": [
+            "trend_capture"
+          ],
+          "net_full": -0.10564754669999994
+        }
+      }
+    ],
+    "unpaired_total": 3,
+    "closed_both_pairs_n": 103,
+    "closed_both_mean_diff": 0.10591307679511812,
+    "closed_both_sum_diff": 10.909046909897166,
+    "note": "历史账本自然生命周期口径：未在 cutoff 前平仓的样本不纳入 closed_both 均值但保留在四格账分母中；admin_net_full 占位 0 的样本已在 closed_both 显式剔除"
+  },
+  "admin_price_source": "cutoff 前已闭合 Binance 公共 15m bar close + 固定行政时点假设平仓 10bps（共享价格源，跨臂一致）",
+  "_stage_meta": {
+    "stage_key": "r17_ab",
+    "duration_seconds": 3.08,
+    "computed_at_utc": "2026-12-26T07:43:00Z",
+    "cache_json_sha256": "5acb685d792a804582513ebf534a87419809f81edf9454ab15177fe2b1d8cb05"
+  }
+}

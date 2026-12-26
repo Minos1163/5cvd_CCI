@@ -6,26 +6,16 @@
 换句话说，"赚的那点钱还没覆盖一次往返手续费与滑点"。这个比值必须写进报告，
 而且**不许把"算不出来"（UNKNOWN）当成"通过"（PASS）**。
 
-口径
-----
-- 分子：``|expectancy_per_trade|`` = |窗口内已平仓持仓的 net_pnl_full 均值|（USDT/笔）。
-  用**绝对值**：负期望同样是"没有余量"，取绝对值后与成本比较才有同一个尺度。
-- 分母：``round_trip_cost_per_trade`` = 窗口内双边成本合计 ÷ 笔数，
-  双边 = ``entry_cost + fee + slippage``（建仓 + 出场两侧）。
-- 区间：``stat_tools.block_bootstrap``，按 ``symbol|utc_day`` 分块。本项目同标的
-  同一天的持仓共享行情与当日预算，逐笔独立重抽会把区间算窄。
-
-四态判定（顺序即优先级，见 `classify_cost_headroom`）
------------------------------------------------------
-1. 分母缺失 / ≤ 0 / 无样本 → ``UNKNOWN``（算不出来 ≠ 通过）；
-2. ``cost_headroom < 1.0`` → ``NO_EDGE_OR_COST_BOUND``（点估计本身已证伪）；
-3. 期望 95% 区间跨 0（或块数 < 2 无法给区间）→ ``NOT_ESTABLISHED``（点估计看着够，
-   但证据不足；同样不是 PASS）；
-4. 否则 → ``PASS``。
-
-第 2 条排在 3 前面的理由：12-05 窗口 headroom ≈ 0.006，它的期望区间同时跨 0。
-若先判"跨 0"，结论会被写成 NOT_ESTABLISHED（"证据不足"），而真实含义是
-**"就算按最有利的点估计也不够付成本"**——后者是更强的否定，必须优先报出来。
+口径（R-01 cost-sign-rule-v2-20261226，有符号口径）
+----------------------------------------------------
+- 分子：``mean`` = 窗口内已平仓持仓的 ``net_pnl_full`` 均值（USDT/笔，**保留正负号**）。
+- 分母：``round_trip_cost_per_trade`` = 双边成本合计 ÷ 笔数
+  （``entry_cost + fee + slippage``）。
+- 主字段 ``cost_headroom == signed_headroom == mean/cost``（全精度有符号值）；
+  ``abs(mean)/cost`` 只写入 ``abs_cost_ratio_diagnostic``，绝不参与判定。
+- 区间：``stat_tools.block_bootstrap`` 按 ``symbol|utc_day`` 分块整块重抽；MDE 用簇均值
+  标准差与 Kish ``n_eff`` 计算。PASS 充要条件与优先级以
+  ``src.observability.cost_rules.COST_PASS_RULE_TEXT`` / ``COST_STATUS_PRIORITY`` 为唯一真相源。
 
 只读 ``logs/``，不写运行时状态；本模块**不参与任何生产判定**。
 """
@@ -35,9 +25,15 @@ import argparse
 import collections
 import datetime as dt
 import json
+import math
 import os
 import statistics as st
+import sys
 from typing import Any, Iterable, Mapping, Sequence
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)  # 保证直接作为脚本运行时也能 import src.* 与 scripts.*
 
 try:  # 作为包导入（pytest / 从仓库根 import）
     from scripts.analysis.stat_tools import (
@@ -45,34 +41,74 @@ try:  # 作为包导入（pytest / 从仓库根 import）
         WINDOW_12_05_START_TS,
         WINDOW_12_12_START_TS,
         block_bootstrap,
+        effective_sample_size,
         ledger_legs_from_logs,
         select_window_legs,
     )
-except ImportError:  # 直接 `python scripts/analysis/cost_headroom.py`（sys.path[0] 是脚本目录）
-    from stat_tools import (  # type: ignore[no-redef]
+except ImportError:  # 直接 `python scripts/analysis/cost_headroom.py`
+    from scripts.analysis.stat_tools import (  # type: ignore[no-redef]
         WINDOW_11_29_START_TS,
         WINDOW_12_05_START_TS,
         WINDOW_12_12_START_TS,
         block_bootstrap,
+        effective_sample_size,
         ledger_legs_from_logs,
         select_window_legs,
     )
 
-ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from src.observability.cost_rules import (  # noqa: E402
+    COST_CRITERION_RULE_VERSION,
+    DEFAULT_TARGET_EFFECT_USDT,
+    FUNDING_MISSING_STATUSES,
+    FUNDING_PASS_STATUSES,
+    MIN_BLOCKS,
+)
 
 #: 判定阈值。1.0 = "期望刚好覆盖一次往返成本"。
 COST_HEADROOM_MIN = 1.0
 
+#: W_full（12-19 00:00 BJT 至 12-26 12:00:22 BJT cutoff）封口时间戳。
+WINDOW_12_19_START_TS = 1797609600  # 2026-12-18 16:00:00 UTC = 2026-12-19 00:00:00 BJT
+WINDOW_12_19_END_TS = 1798257622    # 2026-12-26 04:00:22 UTC = 2026-12-26 12:00:22 BJT
+WINDOW_12_12_END_TS = 1797750000    # 2026-12-20 07:00:00 UTC（12-12 历史回放封口，43 笔）
+
+INVALID_INPUT = "INVALID_INPUT"
 UNKNOWN = "UNKNOWN"
+UNDERPOWERED = "UNDERPOWERED"
+NEGATIVE_EXPECTANCY = "NEGATIVE_EXPECTANCY"
 NO_EDGE_OR_COST_BOUND = "NO_EDGE_OR_COST_BOUND"
 NOT_ESTABLISHED = "NOT_ESTABLISHED"
 PASS = "PASS"
-STATUSES = frozenset({UNKNOWN, NO_EDGE_OR_COST_BOUND, NOT_ESTABLISHED, PASS})
+STATUSES = frozenset({
+    INVALID_INPUT, UNKNOWN, UNDERPOWERED, NEGATIVE_EXPECTANCY,
+    NO_EDGE_OR_COST_BOUND, NOT_ESTABLISHED, PASS,
+})
 
 #: 只允许 PASS 这一种状态被下游当作"通过"。任何其余状态（含 UNKNOWN）都不算通过。
 PASSING_STATUS = PASS
 
 UTC = dt.timezone.utc
+
+_Z_ALPHA = 1.959963984540054
+_Z_POWER = 0.8416212335729143
+
+
+def cluster_mde_and_n_eff(
+    values: Sequence[float],
+    block_ids: Sequence[str],
+) -> tuple[float | None, float]:
+    """由簇（``symbol|utc_day``）均值标准差与 Kish 有效样本量计算双侧 MDE 与 n_eff。"""
+    clusters: dict[str, list[float]] = collections.defaultdict(list)
+    for value, bid in zip(values, block_ids):
+        clusters[str(bid)].append(float(value))
+    sizes = [len(v) for v in clusters.values()]
+    means = [sum(v) / len(v) for v in clusters.values() if v]
+    n_eff = float(effective_sample_size(sizes)) if sizes else 0.0
+    if n_eff <= 0.0:
+        return None, n_eff
+    sd = st.stdev(means) if len(means) >= 2 else 0.0
+    mde = (_Z_ALPHA + _Z_POWER) * sd / math.sqrt(n_eff)
+    return mde, n_eff
 
 
 def classify_cost_headroom(
@@ -84,59 +120,114 @@ def classify_cost_headroom(
     n_positions: int,
     n_blocks: int,
     min_headroom: float = COST_HEADROOM_MIN,
+    min_blocks: int = MIN_BLOCKS,
+    mde: float | None = None,
+    target_effect: float | None = DEFAULT_TARGET_EFFECT_USDT,
+    funding_required: bool = False,
+    funding_status: str | None = None,
 ) -> dict[str, Any]:
-    """四态判定的**纯函数**（不读数据、不重抽样），便于用构造样本逐条验边界。
+    """有符号成本余量判定的**纯函数**（优先级与正文见 ``cost_rules.COST_PASS_RULE_TEXT``）。
 
-    返回 ``{"status", "status_reason", "cost_headroom", "passes"}``；
-    ``passes`` 严格等于 ``status == "PASS"``，UNKNOWN 永远不会是 True。
+    所有返回 dict 都带 ``status/reason_code/status_reason/cost_headroom/signed_headroom``
+    ``/abs_cost_ratio_diagnostic/passes``；``passes`` 严格等于 ``status == "PASS"``。
     """
-    def _unknown(reason: str) -> dict[str, Any]:
-        return {"status": UNKNOWN, "status_reason": reason, "cost_headroom": None, "passes": False}
-
-    if n_positions <= 0:
-        return _unknown("无已平仓持仓：没有期望可算")
-    if cost_per_trade is None or not isinstance(cost_per_trade, (int, float)) or cost_per_trade <= 0.0:
-        return _unknown(f"往返成本分母缺失或为 0（cost_per_trade={cost_per_trade!r}）")
-    if expectancy_point is None or expectancy_point != expectancy_point:  # nan
-        return _unknown("单笔期望无定义（nan）")
-
-    headroom = abs(float(expectancy_point)) / float(cost_per_trade)
-    if headroom < min_headroom:
+    def _out(status: str, reason_code: str, status_reason: str,
+             headroom: float | None = None, abs_ratio: float | None = None) -> dict[str, Any]:
         return {
-            "status": NO_EDGE_OR_COST_BOUND,
-            "status_reason": (
-                f"|expectancy|/cost={headroom:.4f} < {min_headroom}：期望不足以覆盖一次往返成本，"
-                "实盘准入结论作废"
-            ),
+            "status": status,
+            "reason_code": reason_code,
+            "status_reason": status_reason,
             "cost_headroom": headroom,
-            "passes": False,
+            "signed_headroom": headroom,
+            "abs_cost_ratio_diagnostic": abs_ratio,
+            "passes": status == PASS,
+            "criterion_rule_version": COST_CRITERION_RULE_VERSION,
         }
-    crosses_zero = (
-        ci_low is None
-        or ci_high is None
-        or n_blocks < 2
-        or (float(ci_low) <= 0.0 <= float(ci_high))
-    )
-    if crosses_zero:
-        reason = (
-            "块数 < 2，无法给 95% 区间"
-            if n_blocks < 2
-            else f"期望 95% 区间 [{ci_low}, {ci_high}] 跨 0"
-        )
-        return {
-            "status": NOT_ESTABLISHED,
-            "status_reason": f"{reason}：点估计 headroom={headroom:.4f} 但证据不足",
-            "cost_headroom": headroom,
-            "passes": False,
-        }
-    return {
-        "status": PASS,
-        "status_reason": (
-            f"headroom={headroom:.4f} ≥ {min_headroom}，且期望 95% 区间 [{ci_low}, {ci_high}] 不跨 0"
-        ),
-        "cost_headroom": headroom,
-        "passes": True,
-    }
+
+    def _is_num(v: Any) -> bool:
+        return isinstance(v, (int, float)) and not isinstance(v, bool)
+
+    # 1. INVALID_INPUT：结构性/数值域非法（NaN/inf/负成本/负块数/负持仓数）
+    if not _is_num(n_positions) or not _is_num(n_blocks):
+        return _out(INVALID_INPUT, "INVALID_INPUT", f"n_positions/n_blocks 非数值: {n_positions!r}, {n_blocks!r}")
+    if int(n_positions) < 0 or int(n_blocks) < 0:
+        return _out(INVALID_INPUT, "INVALID_INPUT", f"n_positions/n_blocks 不能为负: {n_positions}, {n_blocks}")
+    if cost_per_trade is not None and (
+        not _is_num(cost_per_trade) or math.isnan(float(cost_per_trade))
+        or math.isinf(float(cost_per_trade)) or float(cost_per_trade) < 0.0
+    ):
+        return _out(INVALID_INPUT, "INVALID_INPUT", f"cost_per_trade 非法（负值/NaN/inf/非数值）: {cost_per_trade!r}")
+    if expectancy_point is not None and _is_num(expectancy_point) and math.isinf(float(expectancy_point)):
+        return _out(INVALID_INPUT, "INVALID_INPUT", f"expectancy_point 为 inf: {expectancy_point!r}")
+    if expectancy_point is not None and not _is_num(expectancy_point):
+        return _out(INVALID_INPUT, "INVALID_INPUT", f"expectancy_point 非数值: {expectancy_point!r}")
+    for name, ci in (("ci_low", ci_low), ("ci_high", ci_high)):
+        if ci is not None and (not _is_num(ci) or math.isnan(float(ci)) or math.isinf(float(ci))):
+            return _out(INVALID_INPUT, "INVALID_INPUT", f"{name} 非法（NaN/inf/非数值）: {ci!r}")
+    if mde is not None and (not _is_num(mde) or math.isnan(float(mde)) or math.isinf(float(mde))):
+        return _out(INVALID_INPUT, "INVALID_INPUT", f"mde 非法（NaN/inf/非数值）: {mde!r}")
+
+    # 2. UNKNOWN：算不出来不等于通过
+    if int(n_positions) == 0:
+        return _out(UNKNOWN, "NO_POSITIONS", "无已平仓持仓：没有期望可算")
+    if cost_per_trade is None:
+        return _out(UNKNOWN, "COST_INPUT_MISSING", "往返成本分母缺失（cost_per_trade=None）")
+    if float(cost_per_trade) == 0.0:
+        return _out(UNKNOWN, "COST_DENOMINATOR_ZERO", "往返成本分母为 0（cost_per_trade=0）")
+    if expectancy_point is None or math.isnan(float(expectancy_point)):
+        return _out(UNKNOWN, "EXPECTANCY_MISSING", f"单笔期望无定义或缺失（{expectancy_point!r}）")
+
+    mean = float(expectancy_point)
+    cost = float(cost_per_trade)
+    signed = mean / cost
+    abs_ratio = abs(mean) / cost
+
+    # 3. UNDERPOWERED（块数硬门槛）与 CI 缺失检查
+    if int(n_blocks) < int(min_blocks):
+        return _out(UNDERPOWERED, "BLOCKS_BELOW_MINIMUM",
+                    f"块数 n_blocks={n_blocks} < min_blocks={min_blocks}：独立簇不足", signed, abs_ratio)
+    if ci_low is None or ci_high is None:
+        return _out(UNKNOWN, "CI_MISSING", "期望 95% 区间缺失（ci_low/ci_high 为 None）", signed, abs_ratio)
+
+    # 4. NEGATIVE_EXPECTANCY / NO_EDGE_OR_COST_BOUND：负期望或余量不足是点估计层面的证伪，
+    #    必须先于 MDE 功效判定报告（否则大 MDE 会把 12-12 / 12-05 已证伪的余量掩盖成"功效不足"）。
+    if float(ci_high) <= 0.0:
+        return _out(NEGATIVE_EXPECTANCY, "NEGATIVE_EXPECTANCY",
+                    f"期望 95% 区间上界 ci_high={ci_high} <= 0：期望显著为负（signed_headroom={signed:.6f}）",
+                    signed, abs_ratio)
+    if mean <= 0.0:
+        return _out(NO_EDGE_OR_COST_BOUND, "NEGATIVE_EXPECTANCY",
+                    f"单笔期望点估计 mean={mean} <= 0（点估计非正），signed_headroom={signed:.6f}",
+                    signed, abs_ratio)
+    if signed < float(min_headroom):
+        return _out(NO_EDGE_OR_COST_BOUND, "COST_HEADROOM_BELOW_ONE",
+                    f"signed_headroom={signed:.6f} < {min_headroom}：正期望不足以覆盖一次往返成本",
+                    signed, abs_ratio)
+
+    # 5. UNDERPOWERED（MDE 门槛）：点估计未证伪但统计功效不足以确认目标效应
+    if mde is not None and target_effect is not None and float(mde) > float(target_effect):
+        return _out(UNDERPOWERED, "MDE_ABOVE_TARGET",
+                    f"MDE={mde:.6f} > target_effect={target_effect}：统计功效不足", signed, abs_ratio)
+
+    # 6. 区间下界必须严格 > 0
+    if float(ci_low) <= 0.0:
+        code = "CI_LOWER_NOT_POSITIVE" if float(ci_low) == 0.0 else "CI_CROSSES_ZERO"
+        return _out(NOT_ESTABLISHED, code,
+                    f"期望 95% 区间 [{ci_low}, {ci_high}] 下界未严格大于 0（H1 要求 ci_low>0）", signed, abs_ratio)
+
+    # 7. funding 预注册规则（仅 funding_required=True 时作为门槛；负期望已在上方拦截）
+    if funding_required and funding_status not in FUNDING_PASS_STATUSES:
+        if funding_status is None or funding_status in FUNDING_MISSING_STATUSES:
+            return _out(UNKNOWN, "FUNDING_MISSING",
+                        f"funding_required=True 但 funding_status={funding_status!r} 未实测/未记录",
+                        signed, abs_ratio)
+        return _out(NOT_ESTABLISHED, "FUNDING_RULE_NOT_SATISFIED",
+                    f"funding_status={funding_status!r} 不在预注册允许集合 {sorted(FUNDING_PASS_STATUSES)}",
+                    signed, abs_ratio)
+
+    return _out(PASS, "COST_OK",
+                f"signed_headroom={signed:.6f} ≥ {min_headroom}，CI=[{ci_low}, {ci_high}] 下界>0，"
+                f"n_blocks={n_blocks}≥{min_blocks}，满足 v2 成本余量判据", signed, abs_ratio)
 
 
 def position_metrics(legs: Iterable[Mapping[str, Any]]) -> list[dict[str, Any]]:
@@ -192,12 +283,17 @@ def cost_headroom(
     seed: int = 42,
     alpha: float = 0.05,
     min_headroom: float = COST_HEADROOM_MIN,
+    min_blocks: int = MIN_BLOCKS,
+    target_effect: float | None = DEFAULT_TARGET_EFFECT_USDT,
+    funding_required: bool = False,
+    funding_status: str | None = None,
 ) -> dict[str, Any]:
-    """核心计算：期望 + 分块自助区间 + 往返成本分母 → 四态判定。
+    """核心计算：期望 + 分块自助区间 + 往返成本分母 + 簇级 MDE → 有符号 v2 判定。
 
-    分母缺失时**不抛错**、不按 0 处理，而是给出 ``UNKNOWN``：这是"算不出来"，
-    与"没有余量"（NO_EDGE_OR_COST_BOUND）是两回事，报告里必须能区分。
+    分母缺失时**不抛错**、不按 0 处理，而是给出 ``UNKNOWN``；负期望不会通过 ``abs`` 洗白。
     """
+    from src.observability.criterion_registry import criterion_hash, criterion_metadata
+
     rows = list(positions)
     n_positions = len(rows)
     nets = [float(row["net"]) for row in rows]
@@ -211,6 +307,7 @@ def cost_headroom(
         if n_positions
         else {"n": 0, "n_blocks": 0, "n_boot": 0, "mean": {"point": float("nan"), "ci_low": None, "ci_high": None}}
     )
+    mde, n_eff = cluster_mde_and_n_eff(nets, block_ids) if n_positions else (None, 0.0)
     expectancy_point = boot["mean"]["point"]
     verdict = classify_cost_headroom(
         expectancy_point=expectancy_point,
@@ -220,13 +317,15 @@ def cost_headroom(
         n_positions=n_positions,
         n_blocks=int(boot.get("n_blocks") or 0),
         min_headroom=min_headroom,
+        min_blocks=min_blocks,
+        mde=mde,
+        target_effect=target_effect,
+        funding_required=funding_required,
+        funding_status=funding_status,
     )
     assert verdict["status"] in STATUSES
     return {
-        "status": verdict["status"],
-        "status_reason": verdict["status_reason"],
-        "passes": verdict["passes"],
-        "cost_headroom": verdict["cost_headroom"],
+        **verdict,
         "expectancy_per_trade": {
             "point": None if expectancy_point != expectancy_point else expectancy_point,
             "ci_low": boot["mean"]["ci_low"],
@@ -245,6 +344,12 @@ def cost_headroom(
             "components": ["entry_cost", "fee", "slippage"],
         },
         "threshold": min_headroom,
+        "min_blocks": min_blocks,
+        "mde": mde,
+        "n_eff": n_eff,
+        "target_effect": target_effect,
+        "criterion_hash": criterion_hash(),
+        "criterion_version": criterion_metadata()["criterion_version"],
     }
 
 
@@ -255,7 +360,7 @@ def window_cost_headroom(
     n_boot: int = 2000,
     seed: int = 42,
 ) -> dict[str, Any]:
-    """按窗口名（``12-05`` / ``11-29``）读日志、切窗口、算 headroom。"""
+    """按窗口名（``11-29`` / ``12-05`` / ``12-12`` / ``12-19`` / ``W_full``）读日志算有符号 headroom。"""
     import glob as _glob
 
     dirs = [
@@ -270,19 +375,29 @@ def window_cost_headroom(
         )
         start_ts, end_ts = WINDOW_12_05_START_TS, WINDOW_12_12_START_TS
     elif window == "12-12":
-        picked = select_window_legs(legs, entry_start_ts=WINDOW_12_12_START_TS)
-        start_ts, end_ts = WINDOW_12_12_START_TS, None
+        picked = select_window_legs(
+            legs, entry_start_ts=WINDOW_12_12_START_TS, entry_end_ts=WINDOW_12_12_END_TS
+        )
+        start_ts, end_ts = WINDOW_12_12_START_TS, WINDOW_12_12_END_TS
     elif window == "11-29":
         picked = select_window_legs(
             legs, entry_start_ts=WINDOW_11_29_START_TS, entry_end_ts=WINDOW_12_05_START_TS
         )
         start_ts, end_ts = WINDOW_11_29_START_TS, WINDOW_12_05_START_TS
+    elif window in ("12-19", "W_full"):
+        picked = select_window_legs(
+            legs, entry_start_ts=WINDOW_12_19_START_TS, entry_end_ts=WINDOW_12_19_END_TS
+        )
+        start_ts, end_ts = WINDOW_12_19_START_TS, WINDOW_12_19_END_TS
     else:
-        raise ValueError(f"未知窗口 {window!r}（支持 11-29 / 12-05）")
+        raise ValueError(f"未知窗口 {window!r}（支持 11-29 / 12-05 / 12-12 / 12-19 / W_full）")
 
     report = cost_headroom(position_metrics(picked), n_boot=n_boot, seed=seed)
+    report["replay_label"] = "HISTORICAL_REPLAY_CALIBER_CHECK"
     report["window"] = {
         "name": window,
+        "entry_start_ts": start_ts,
+        "entry_end_ts": end_ts,
         "entry_start_utc": dt.datetime.fromtimestamp(start_ts, UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "entry_end_utc": (
             dt.datetime.fromtimestamp(end_ts, UTC).strftime("%Y-%m-%dT%H:%M:%SZ") if end_ts else None
@@ -294,8 +409,13 @@ def window_cost_headroom(
 
 
 def main(argv: Sequence[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="F2 cost_headroom（单笔期望 ÷ 单笔往返成本）")
-    parser.add_argument("--window", default="12-05", choices=("12-05", "12-12", "11-29"), help="窗口名")
+    parser = argparse.ArgumentParser(description="F2 cost_headroom（有符号单笔期望 ÷ 单笔往返成本）")
+    parser.add_argument(
+        "--window",
+        default="12-05",
+        choices=("12-05", "12-12", "11-29", "12-19", "W_full"),
+        help="窗口名",
+    )
     parser.add_argument("--root", default=ROOT, help="仓库根目录")
     parser.add_argument("--n-boot", type=int, default=2000, help="分块自助重抽次数")
     parser.add_argument("--seed", type=int, default=42)

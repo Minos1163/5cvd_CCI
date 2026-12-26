@@ -1,0 +1,85 @@
+{
+  "R01_abs_bug_on_HEAD": {
+    "input": {
+      "expectancy_point": -3.569357971555962,
+      "ci95_n_boot_4000_seed_42": [
+        -6.669691550042828,
+        -0.6590659206267668
+      ],
+      "cost_per_trade": 1.7442579200751736,
+      "n_blocks": 22
+    },
+    "head_output": {
+      "status": "PASS",
+      "status_reason": "headroom=2.0463 ≥ 1.0，且期望 95% 区间 [-6.669691550042828, -0.6590659206267668] 不跨 0",
+      "cost_headroom": 2.0463475788042462,
+      "passes": true
+    },
+    "current_v2_output": {
+      "status": "NEGATIVE_EXPECTANCY",
+      "reason_code": "NEGATIVE_EXPECTANCY",
+      "status_reason": "期望 95% 区间上界 ci_high=-0.6590659206267668 <= 0：期望显著为负（signed_headroom=-2.046348）",
+      "cost_headroom": -2.0463475788042462,
+      "signed_headroom": -2.0463475788042462,
+      "abs_cost_ratio_diagnostic": 2.0463475788042462,
+      "passes": false,
+      "criterion_rule_version": "cost-sign-rule-v2-20261226"
+    },
+    "negative_control_red_on_HEAD": true,
+    "fixed_on_current": true,
+    "head_code_evidence": "HEAD:scripts/analysis/cost_headroom.py:103 headroom = abs(float(expectancy_point)) / float(cost_per_trade)；:117 n_blocks < 2（非 10）"
+  },
+  "R00_R17_exit_mode_payload_override": {
+    "fixture": "exit_config.mode='legacy'，decision_payload.exit_mode='trend_capture'",
+    "HEAD_position_exit_mode": "trend_capture",
+    "current_enforce_ledger_exit_mode_true_position_exit_mode": "legacy",
+    "negative_control_red_on_HEAD": true,
+    "fixed_on_current": true,
+    "head_code_evidence": "HEAD:src/observability/paper_trading.py:280 exit_mode=str(decision_payload.get(\"exit_mode\") or self.exit_config.mode)",
+    "also_covered_by": "run_live_dry_run.effective_paper_exit_mode 恒返回 config.paper_exit_mode，main/scout/AB 三账本均 enforce_ledger_exit_mode=True"
+  },
+  "R00_closed_stats_close_only_on_HEAD": {
+    "fixture": "同一持仓 REDUCE +10、REDUCE +8、CLOSE -2，整仓应为 +16（item 218）",
+    "HEAD_realized_pnl": -2.0,
+    "current_realized_pnl": 16.0,
+    "negative_control_red_on_HEAD": true,
+    "fixed_on_current": true,
+    "head_code_evidence": "HEAD:scripts/run_live_dry_run.py paper_ab_closed_stats 仅过滤 event == 'PAPER_CLOSE'"
+  },
+  "R04_breakeven_mislabel_on_HEAD": {
+    "fixture": "LONG entry=100 stop_pct=0.02 初始止损98；bar1 high=102.2（>1R 保本触发、<1.2R TP1）将止损移至 BE≈100.1；bar2 回落至 100.0 打止损，全程未触发 TP（tp_consumed=[]）",
+    "HEAD_close_row": {
+      "reason": "INITIAL_STOP_HIT",
+      "price": 100.1,
+      "stop_price": 100.1,
+      "stop_provenance": null,
+      "stop_class_v2": null
+    },
+    "current_close_row": {
+      "reason": "BREAKEVEN_STOP_HIT",
+      "price": 100.1,
+      "stop_price": 100.1,
+      "stop_provenance": "EARLY_BREAKEVEN",
+      "stop_class_v2": "PROTECTIVE_BREAKEVEN_STOP",
+      "exit_reason_schema_version": "exit-reason-v2"
+    },
+    "HEAD_has_is_true_initial_stop_close": false,
+    "current_is_true_initial_stop_close": false,
+    "negative_control_red_on_HEAD": true,
+    "fixed_on_current": true,
+    "head_code_evidence": "HEAD:src/observability/paper_trading.py:1035-1036 _stop_exit_reason = BREAKEVEN_STOP_HIT if position.tp_consumed else INITIAL_STOP_HIT；当前 paper_trading.py:480-484 provenance_v2_enabled 时按 stop_provenance=='INITIAL' 判定并写 stop_class_v2/stop_provenance/stop_history"
+  },
+  "R05_pool_external_manager_absent_on_HEAD": {
+    "HEAD_has_update_pool_external_positions": false,
+    "current_has_update_pool_external_positions": true,
+    "negative_control_red_on_HEAD": true,
+    "fixed_on_current": true
+  },
+  "all_prefix_negative_controls_red_and_fixed": true,
+  "_stage_meta": {
+    "stage_key": "prefix_controls",
+    "duration_seconds": 0.89,
+    "computed_at_utc": "2026-12-26T07:42:48Z",
+    "cache_json_sha256": "5acb685d792a804582513ebf534a87419809f81edf9454ab15177fe2b1d8cb05"
+  }
+}

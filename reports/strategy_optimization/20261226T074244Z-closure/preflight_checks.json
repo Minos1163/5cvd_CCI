@@ -1,0 +1,36 @@
+{
+  "all_preflight_checks_pass": true,
+  "checks": {
+    "a_json_sha_matches_appendix_B": true,
+    "c_json_sha_matches_appendix_B": true,
+    "prereg_v2_json_sha_matches_lock_receipt": true,
+    "prereg_v2_md_sha_matches_lock_receipt": true,
+    "prereg_v2_verify_only_rc0": true,
+    "prereg_v1_json_sha_unchanged": true,
+    "prereg_v1_md_sha_unchanged": true,
+    "cache_json_sha_matches_cache_receipt": true,
+    "regime_shadow_config_sha_matches_expected": true,
+    "tracked_configs_git_diff_empty": true,
+    "cost_caliber_hash_unchanged_since_stage0": true
+  },
+  "hashes": {
+    "a_json_sha256": "5c705c927f2ab9b31d10fe26d7c97e2303f690dd211f061840599f6dccf8323d",
+    "c_json_sha256": "4e9cb3fda22cf7a33e007072baf1c0295d0783b8d17695746f46ca50ec59d57a",
+    "prereg_v2_json_sha256": "caf7f71bb9736341ef96c394137fdd6f209ef26f817cf026f67d1f5c569d7560",
+    "prereg_v2_md_sha256": "3912a0bae131fc880fdb2f0dee4d645e8a9360b1f53926bf0a2f6941e675063e",
+    "prereg_v1_json_sha256": "bf166b10a871176bd8d1b98033515aba66e22d962039ad0c151eccc844c61603",
+    "prereg_v1_md_sha256": "4eb43688e175a7fd416f042ea807dcbb3d9cf99c2caedec5af33ac1b82a02761",
+    "cache_json_sha256": "5acb685d792a804582513ebf534a87419809f81edf9454ab15177fe2b1d8cb05",
+    "cache_receipt_cache_sha256": "5acb685d792a804582513ebf534a87419809f81edf9454ab15177fe2b1d8cb05",
+    "regime_shadow_config_sha256": "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+  },
+  "prereg_v2_prereg_hash": "82e6d96503391426df2c15ca571d16c101e58f77b734fd2663888ca502644730",
+  "prereg_v2_locked_at": "2026-12-26T06:49:10Z",
+  "prereg_v2_verify_only_stdout_tail": "",
+  "prereg_v2_verify_only_stderr_tail": "",
+  "cost_caliber_version": "ai300-cost-caliber-v2-20261220",
+  "cost_caliber_hash": "db59af8274e3b10e6e70395bef4196fbd093bc45e5074dc81e017e6e94f2e33c",
+  "stage0_cost_caliber_hash": "db59af8274e3b10e6e70395bef4196fbd093bc45e5074dc81e017e6e94f2e33c",
+  "stage0_criterion_hash_v1": "5673d804466b7031ce3c33eb6916e066a71551ab8fec20f3af8a17453fa1af11",
+  "fail_closed_rule": "若 A-JSON/C-JSON SHA 或预注册锁定哈希不符，立即停止结论输出（item 775）。"
+}

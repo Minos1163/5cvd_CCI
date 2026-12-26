@@ -774,6 +774,7 @@ def test_early_breakeven_moves_stop_to_cost_after_plus1r_before_tp(tmp_path):
     )
     assert round(ledger.positions["SOLUSDT"].stop_price, 4) == 100.1
     # 回落到 99.8: 止损(已在成本 100.1)触发, 收益≈0(而非初始止损 -1.5%)
+    # R-04（provenance_v2_enabled 默认开启）修正：EARLY_BREAKEVEN 收紧后的止损归类为 BREAKEVEN_STOP_HIT。
     events = ledger.on_decision(
         symbol="SOLUSDT",
         decision_payload={"action": "NO_TRADE"},
@@ -781,7 +782,7 @@ def test_early_breakeven_moves_stop_to_cost_after_plus1r_before_tp(tmp_path):
         kline={"close": 99.8, "high": 100.2, "low": 99.8},
         timestamp=2800,
     )
-    assert events and events[0].startswith("PAPER_CLOSE:SOLUSDT:INITIAL_STOP_HIT:")
+    assert events and events[0].startswith("PAPER_CLOSE:SOLUSDT:BREAKEVEN_STOP_HIT:")
     pnl = float(events[0].rsplit(":", 1)[1])
     assert abs(pnl) < 0.05  # 保本止损: 收益≈0, 而非初始止损的 -1.5%
 

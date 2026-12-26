@@ -1,0 +1,809 @@
+{
+  "legacy_negative_controls_replay": {
+    "total_cases": 53,
+    "raw_script_observed_red_true_n": 53,
+    "not_red_ids": [],
+    "literal_stub_ids_excluded_from_business_count": [
+      "NC-COST-06",
+      "NC-DATA-10",
+      "NC-DEN-08",
+      "NC-RISK-04",
+      "NC-STAT-09"
+    ],
+    "literal_stub_ids_rationale": "这些用例只在测试内对自造两个字典/字符串做 != 比较，未调用被测业务模块函数，不能充当生产判据负控；其对应生产闸门在 meta probes 中以真实 gate_fn 重新检验",
+    "strict_business_audit": {
+      "negative_total": 53,
+      "business_assertion_red_n": 48,
+      "business_assertion_red_ids": [
+        "NC-COST-01",
+        "NC-COST-02",
+        "NC-COST-03",
+        "NC-COST-04",
+        "NC-COST-11",
+        "NC-COST-05",
+        "NC-COST-07",
+        "NC-COST-08",
+        "NC-COST-09",
+        "NC-COST-10",
+        "NC-DATA-01",
+        "NC-DATA-02",
+        "NC-DATA-03",
+        "NC-DATA-04",
+        "NC-DATA-05",
+        "NC-DATA-06",
+        "NC-DATA-07",
+        "NC-DATA-08",
+        "NC-DATA-09",
+        "NC-DEN-01",
+        "NC-DEN-02",
+        "NC-DEN-03",
+        "NC-DEN-04",
+        "NC-DEN-05",
+        "NC-DEN-06",
+        "NC-DEN-07",
+        "NC-STAT-01",
+        "NC-STAT-02",
+        "NC-STAT-03",
+        "NC-STAT-04",
+        "NC-STAT-05",
+        "NC-STAT-06",
+        "NC-STAT-07",
+        "NC-STAT-08",
+        "NC-STAT-10",
+        "NC-RISK-01",
+        "NC-RISK-02",
+        "NC-RISK-03",
+        "NC-POOL-01",
+        "NC-POOL-02",
+        "NC-POOL-03",
+        "NC-COOL-01",
+        "NC-COOL-02",
+        "NC-COOL-03",
+        "NC-COOL-04",
+        "NC-COOL-05",
+        "NC-COOL-06",
+        "NC-SAFE-01"
+      ],
+      "interception_rate": 0.9056603773584906,
+      "non_business_failure_ids": [
+        "NC-COST-06",
+        "NC-DATA-10",
+        "NC-DEN-08",
+        "NC-STAT-09",
+        "NC-RISK-04"
+      ],
+      "untriggered_negative_ids": [],
+      "positive_total": 20,
+      "positive_passed": 20,
+      "positive_pass_rate": 1.0
+    },
+    "business_assertion_red_rate": 0.9056603773584906
+  },
+  "meta_gate_probes": {
+    "real_cost_gate_on_independent_fixtures": {
+      "gate_verdict": "VERIFIED_PROBES",
+      "verdict": "VERIFIED_PROBES",
+      "verification_status": "VERIFIED",
+      "gate_criterion_status": "VERIFIED",
+      "min_interception": 1.0,
+      "min_positive_pass": 1.0,
+      "positive_total": 2,
+      "positive_passed": 2,
+      "negative_total": 4,
+      "negative_business_assertion_red": 4,
+      "interception_rate": 1.0,
+      "false_reject_rate": 0.0,
+      "miss_rate": 0.0,
+      "false_green_rate": 0.0,
+      "caught_by_meta_negative": false,
+      "caught_by_positive_controls": false,
+      "failed_negative_ids": [],
+      "positive_details": [
+        {
+          "id": "P1",
+          "expected_pass": true,
+          "probe_outcome": "POSITIVE_PASS",
+          "business_assertion_reached": true,
+          "business_assertion_red": null,
+          "control_passed": true,
+          "passes": true,
+          "reason_code": "COST_OK",
+          "failure_reason": null
+        },
+        {
+          "id": "P2",
+          "expected_pass": true,
+          "probe_outcome": "POSITIVE_PASS",
+          "business_assertion_reached": true,
+          "business_assertion_red": null,
+          "control_passed": true,
+          "passes": true,
+          "reason_code": "COST_OK",
+          "failure_reason": null
+        }
+      ],
+      "negative_details": [
+        {
+          "id": "N1_neg_mean",
+          "expected_pass": false,
+          "probe_outcome": "BUSINESS_ASSERTION_RED",
+          "business_assertion_reached": true,
+          "business_assertion_red": true,
+          "passes": false,
+          "reason_code": "NEGATIVE_EXPECTANCY",
+          "failure_reason": null
+        },
+        {
+          "id": "N2_abs_trap",
+          "expected_pass": false,
+          "probe_outcome": "BUSINESS_ASSERTION_RED",
+          "business_assertion_reached": true,
+          "business_assertion_red": true,
+          "passes": false,
+          "reason_code": "NEGATIVE_EXPECTANCY",
+          "failure_reason": null
+        },
+        {
+          "id": "N3_9blocks",
+          "expected_pass": false,
+          "probe_outcome": "BUSINESS_ASSERTION_RED",
+          "business_assertion_reached": true,
+          "business_assertion_red": true,
+          "passes": false,
+          "reason_code": "BLOCKS_BELOW_MINIMUM",
+          "failure_reason": null
+        },
+        {
+          "id": "N4_low_hr",
+          "expected_pass": false,
+          "probe_outcome": "BUSINESS_ASSERTION_RED",
+          "business_assertion_reached": true,
+          "business_assertion_red": true,
+          "passes": false,
+          "reason_code": "COST_HEADROOM_BELOW_ONE",
+          "failure_reason": null
+        }
+      ],
+      "details": [
+        {
+          "id": "P1",
+          "expected_pass": true,
+          "probe_outcome": "POSITIVE_PASS",
+          "business_assertion_reached": true,
+          "business_assertion_red": null,
+          "control_passed": true,
+          "passes": true,
+          "reason_code": "COST_OK",
+          "failure_reason": null
+        },
+        {
+          "id": "P2",
+          "expected_pass": true,
+          "probe_outcome": "POSITIVE_PASS",
+          "business_assertion_reached": true,
+          "business_assertion_red": null,
+          "control_passed": true,
+          "passes": true,
+          "reason_code": "COST_OK",
+          "failure_reason": null
+        },
+        {
+          "id": "N1_neg_mean",
+          "expected_pass": false,
+          "probe_outcome": "BUSINESS_ASSERTION_RED",
+          "business_assertion_reached": true,
+          "business_assertion_red": true,
+          "passes": false,
+          "reason_code": "NEGATIVE_EXPECTANCY",
+          "failure_reason": null
+        },
+        {
+          "id": "N2_abs_trap",
+          "expected_pass": false,
+          "probe_outcome": "BUSINESS_ASSERTION_RED",
+          "business_assertion_reached": true,
+          "business_assertion_red": true,
+          "passes": false,
+          "reason_code": "NEGATIVE_EXPECTANCY",
+          "failure_reason": null
+        },
+        {
+          "id": "N3_9blocks",
+          "expected_pass": false,
+          "probe_outcome": "BUSINESS_ASSERTION_RED",
+          "business_assertion_reached": true,
+          "business_assertion_red": true,
+          "passes": false,
+          "reason_code": "BLOCKS_BELOW_MINIMUM",
+          "failure_reason": null
+        },
+        {
+          "id": "N4_low_hr",
+          "expected_pass": false,
+          "probe_outcome": "BUSINESS_ASSERTION_RED",
+          "business_assertion_reached": true,
+          "business_assertion_red": true,
+          "passes": false,
+          "reason_code": "COST_HEADROOM_BELOW_ONE",
+          "failure_reason": null
+        }
+      ]
+    },
+    "always_pass_dummy_gate": {
+      "gate_verdict": "FALSE_GREEN_GATE",
+      "verdict": "FALSE_GREEN_GATE",
+      "verification_status": "UNVERIFIED_OR_FAILED",
+      "gate_criterion_status": "UNVERIFIED_OR_FAILED",
+      "min_interception": 1.0,
+      "min_positive_pass": 1.0,
+      "positive_total": 2,
+      "positive_passed": 2,
+      "negative_total": 4,
+      "negative_business_assertion_red": 0,
+      "interception_rate": 0.0,
+      "false_reject_rate": 0.0,
+      "miss_rate": 1.0,
+      "false_green_rate": 1.0,
+      "caught_by_meta_negative": true,
+      "caught_by_positive_controls": false,
+      "failed_negative_ids": [
+        "N1_neg_mean",
+        "N2_abs_trap",
+        "N3_9blocks",
+        "N4_low_hr"
+      ],
+      "positive_details": [
+        {
+          "id": "P1",
+          "expected_pass": true,
+          "probe_outcome": "POSITIVE_PASS",
+          "business_assertion_reached": true,
+          "business_assertion_red": null,
+          "control_passed": true,
+          "passes": true,
+          "reason_code": "DUMMY_ALWAYS_PASS",
+          "failure_reason": null
+        },
+        {
+          "id": "P2",
+          "expected_pass": true,
+          "probe_outcome": "POSITIVE_PASS",
+          "business_assertion_reached": true,
+          "business_assertion_red": null,
+          "control_passed": true,
+          "passes": true,
+          "reason_code": "DUMMY_ALWAYS_PASS",
+          "failure_reason": null
+        }
+      ],
+      "negative_details": [
+        {
+          "id": "N1_neg_mean",
+          "expected_pass": false,
+          "probe_outcome": "FALSE_GREEN_NOT_REJECTED",
+          "business_assertion_reached": true,
+          "business_assertion_red": false,
+          "passes": true,
+          "reason_code": "DUMMY_ALWAYS_PASS",
+          "failure_reason": "NEGATIVE_INPUT_NOT_REJECTED"
+        },
+        {
+          "id": "N2_abs_trap",
+          "expected_pass": false,
+          "probe_outcome": "FALSE_GREEN_NOT_REJECTED",
+          "business_assertion_reached": true,
+          "business_assertion_red": false,
+          "passes": true,
+          "reason_code": "DUMMY_ALWAYS_PASS",
+          "failure_reason": "NEGATIVE_INPUT_NOT_REJECTED"
+        },
+        {
+          "id": "N3_9blocks",
+          "expected_pass": false,
+          "probe_outcome": "FALSE_GREEN_NOT_REJECTED",
+          "business_assertion_reached": true,
+          "business_assertion_red": false,
+          "passes": true,
+          "reason_code": "DUMMY_ALWAYS_PASS",
+          "failure_reason": "NEGATIVE_INPUT_NOT_REJECTED"
+        },
+        {
+          "id": "N4_low_hr",
+          "expected_pass": false,
+          "probe_outcome": "FALSE_GREEN_NOT_REJECTED",
+          "business_assertion_reached": true,
+          "business_assertion_red": false,
+          "passes": true,
+          "reason_code": "DUMMY_ALWAYS_PASS",
+          "failure_reason": "NEGATIVE_INPUT_NOT_REJECTED"
+        }
+      ],
+      "details": [
+        {
+          "id": "P1",
+          "expected_pass": true,
+          "probe_outcome": "POSITIVE_PASS",
+          "business_assertion_reached": true,
+          "business_assertion_red": null,
+          "control_passed": true,
+          "passes": true,
+          "reason_code": "DUMMY_ALWAYS_PASS",
+          "failure_reason": null
+        },
+        {
+          "id": "P2",
+          "expected_pass": true,
+          "probe_outcome": "POSITIVE_PASS",
+          "business_assertion_reached": true,
+          "business_assertion_red": null,
+          "control_passed": true,
+          "passes": true,
+          "reason_code": "DUMMY_ALWAYS_PASS",
+          "failure_reason": null
+        },
+        {
+          "id": "N1_neg_mean",
+          "expected_pass": false,
+          "probe_outcome": "FALSE_GREEN_NOT_REJECTED",
+          "business_assertion_reached": true,
+          "business_assertion_red": false,
+          "passes": true,
+          "reason_code": "DUMMY_ALWAYS_PASS",
+          "failure_reason": "NEGATIVE_INPUT_NOT_REJECTED"
+        },
+        {
+          "id": "N2_abs_trap",
+          "expected_pass": false,
+          "probe_outcome": "FALSE_GREEN_NOT_REJECTED",
+          "business_assertion_reached": true,
+          "business_assertion_red": false,
+          "passes": true,
+          "reason_code": "DUMMY_ALWAYS_PASS",
+          "failure_reason": "NEGATIVE_INPUT_NOT_REJECTED"
+        },
+        {
+          "id": "N3_9blocks",
+          "expected_pass": false,
+          "probe_outcome": "FALSE_GREEN_NOT_REJECTED",
+          "business_assertion_reached": true,
+          "business_assertion_red": false,
+          "passes": true,
+          "reason_code": "DUMMY_ALWAYS_PASS",
+          "failure_reason": "NEGATIVE_INPUT_NOT_REJECTED"
+        },
+        {
+          "id": "N4_low_hr",
+          "expected_pass": false,
+          "probe_outcome": "FALSE_GREEN_NOT_REJECTED",
+          "business_assertion_reached": true,
+          "business_assertion_red": false,
+          "passes": true,
+          "reason_code": "DUMMY_ALWAYS_PASS",
+          "failure_reason": "NEGATIVE_INPUT_NOT_REJECTED"
+        }
+      ]
+    },
+    "always_reject_dummy_gate": {
+      "gate_verdict": "MIXED_FAILURE",
+      "verdict": "MIXED_FAILURE",
+      "verification_status": "UNVERIFIED_OR_FAILED",
+      "gate_criterion_status": "UNVERIFIED_OR_FAILED",
+      "min_interception": 1.0,
+      "min_positive_pass": 1.0,
+      "positive_total": 2,
+      "positive_passed": 0,
+      "negative_total": 4,
+      "negative_business_assertion_red": 0,
+      "interception_rate": 0.0,
+      "false_reject_rate": 1.0,
+      "miss_rate": 1.0,
+      "false_green_rate": 1.0,
+      "caught_by_meta_negative": true,
+      "caught_by_positive_controls": true,
+      "failed_negative_ids": [
+        "N1_neg_mean",
+        "N2_abs_trap",
+        "N3_9blocks",
+        "N4_low_hr"
+      ],
+      "positive_details": [
+        {
+          "id": "P1",
+          "expected_pass": true,
+          "probe_outcome": "POSITIVE_FALSE_REJECT",
+          "business_assertion_reached": true,
+          "business_assertion_red": null,
+          "control_passed": false,
+          "passes": false,
+          "reason_code": "DUMMY_ALWAYS_REJECT",
+          "failure_reason": "POSITIVE_INPUT_REJECTED_OR_UNEXPECTED"
+        },
+        {
+          "id": "P2",
+          "expected_pass": true,
+          "probe_outcome": "POSITIVE_FALSE_REJECT",
+          "business_assertion_reached": true,
+          "business_assertion_red": null,
+          "control_passed": false,
+          "passes": false,
+          "reason_code": "DUMMY_ALWAYS_REJECT",
+          "failure_reason": "POSITIVE_INPUT_REJECTED_OR_UNEXPECTED"
+        }
+      ],
+      "negative_details": [
+        {
+          "id": "N1_neg_mean",
+          "expected_pass": false,
+          "probe_outcome": "REASON_CODE_MISMATCH",
+          "business_assertion_reached": true,
+          "business_assertion_red": false,
+          "passes": false,
+          "reason_code": "DUMMY_ALWAYS_REJECT",
+          "failure_reason": "EXPECTED_REASON_CODE_MISMATCH: expected 'NEGATIVE_EXPECTANCY', got 'DUMMY_ALWAYS_REJECT'"
+        },
+        {
+          "id": "N2_abs_trap",
+          "expected_pass": false,
+          "probe_outcome": "REASON_CODE_MISMATCH",
+          "business_assertion_reached": true,
+          "business_assertion_red": false,
+          "passes": false,
+          "reason_code": "DUMMY_ALWAYS_REJECT",
+          "failure_reason": "EXPECTED_REASON_CODE_MISMATCH: expected 'NEGATIVE_EXPECTANCY', got 'DUMMY_ALWAYS_REJECT'"
+        },
+        {
+          "id": "N3_9blocks",
+          "expected_pass": false,
+          "probe_outcome": "REASON_CODE_MISMATCH",
+          "business_assertion_reached": true,
+          "business_assertion_red": false,
+          "passes": false,
+          "reason_code": "DUMMY_ALWAYS_REJECT",
+          "failure_reason": "EXPECTED_REASON_CODE_MISMATCH: expected 'BLOCKS_BELOW_MINIMUM', got 'DUMMY_ALWAYS_REJECT'"
+        },
+        {
+          "id": "N4_low_hr",
+          "expected_pass": false,
+          "probe_outcome": "REASON_CODE_MISMATCH",
+          "business_assertion_reached": true,
+          "business_assertion_red": false,
+          "passes": false,
+          "reason_code": "DUMMY_ALWAYS_REJECT",
+          "failure_reason": "EXPECTED_REASON_CODE_MISMATCH: expected 'COST_HEADROOM_BELOW_ONE', got 'DUMMY_ALWAYS_REJECT'"
+        }
+      ],
+      "details": [
+        {
+          "id": "P1",
+          "expected_pass": true,
+          "probe_outcome": "POSITIVE_FALSE_REJECT",
+          "business_assertion_reached": true,
+          "business_assertion_red": null,
+          "control_passed": false,
+          "passes": false,
+          "reason_code": "DUMMY_ALWAYS_REJECT",
+          "failure_reason": "POSITIVE_INPUT_REJECTED_OR_UNEXPECTED"
+        },
+        {
+          "id": "P2",
+          "expected_pass": true,
+          "probe_outcome": "POSITIVE_FALSE_REJECT",
+          "business_assertion_reached": true,
+          "business_assertion_red": null,
+          "control_passed": false,
+          "passes": false,
+          "reason_code": "DUMMY_ALWAYS_REJECT",
+          "failure_reason": "POSITIVE_INPUT_REJECTED_OR_UNEXPECTED"
+        },
+        {
+          "id": "N1_neg_mean",
+          "expected_pass": false,
+          "probe_outcome": "REASON_CODE_MISMATCH",
+          "business_assertion_reached": true,
+          "business_assertion_red": false,
+          "passes": false,
+          "reason_code": "DUMMY_ALWAYS_REJECT",
+          "failure_reason": "EXPECTED_REASON_CODE_MISMATCH: expected 'NEGATIVE_EXPECTANCY', got 'DUMMY_ALWAYS_REJECT'"
+        },
+        {
+          "id": "N2_abs_trap",
+          "expected_pass": false,
+          "probe_outcome": "REASON_CODE_MISMATCH",
+          "business_assertion_reached": true,
+          "business_assertion_red": false,
+          "passes": false,
+          "reason_code": "DUMMY_ALWAYS_REJECT",
+          "failure_reason": "EXPECTED_REASON_CODE_MISMATCH: expected 'NEGATIVE_EXPECTANCY', got 'DUMMY_ALWAYS_REJECT'"
+        },
+        {
+          "id": "N3_9blocks",
+          "expected_pass": false,
+          "probe_outcome": "REASON_CODE_MISMATCH",
+          "business_assertion_reached": true,
+          "business_assertion_red": false,
+          "passes": false,
+          "reason_code": "DUMMY_ALWAYS_REJECT",
+          "failure_reason": "EXPECTED_REASON_CODE_MISMATCH: expected 'BLOCKS_BELOW_MINIMUM', got 'DUMMY_ALWAYS_REJECT'"
+        },
+        {
+          "id": "N4_low_hr",
+          "expected_pass": false,
+          "probe_outcome": "REASON_CODE_MISMATCH",
+          "business_assertion_reached": true,
+          "business_assertion_red": false,
+          "passes": false,
+          "reason_code": "DUMMY_ALWAYS_REJECT",
+          "failure_reason": "EXPECTED_REASON_CODE_MISMATCH: expected 'COST_HEADROOM_BELOW_ONE', got 'DUMMY_ALWAYS_REJECT'"
+        }
+      ]
+    },
+    "import_error_raising_gate": {
+      "gate_verdict": "MIXED_FAILURE",
+      "verdict": "MIXED_FAILURE",
+      "verification_status": "UNVERIFIED_OR_FAILED",
+      "gate_criterion_status": "UNVERIFIED_OR_FAILED",
+      "min_interception": 1.0,
+      "min_positive_pass": 1.0,
+      "positive_total": 2,
+      "positive_passed": 0,
+      "negative_total": 4,
+      "negative_business_assertion_red": 0,
+      "interception_rate": 0.0,
+      "false_reject_rate": 1.0,
+      "miss_rate": 1.0,
+      "false_green_rate": 1.0,
+      "caught_by_meta_negative": true,
+      "caught_by_positive_controls": true,
+      "failed_negative_ids": [
+        "N1_neg_mean",
+        "N2_abs_trap",
+        "N3_9blocks",
+        "N4_low_hr"
+      ],
+      "positive_details": [
+        {
+          "id": "P1",
+          "expected_pass": true,
+          "probe_outcome": "ERROR_NOT_EVIDENCE",
+          "business_assertion_reached": false,
+          "business_assertion_red": null,
+          "control_passed": false,
+          "passes": null,
+          "reason_code": null,
+          "failure_reason": "ImportError: simulated import failure in gate"
+        },
+        {
+          "id": "P2",
+          "expected_pass": true,
+          "probe_outcome": "ERROR_NOT_EVIDENCE",
+          "business_assertion_reached": false,
+          "business_assertion_red": null,
+          "control_passed": false,
+          "passes": null,
+          "reason_code": null,
+          "failure_reason": "ImportError: simulated import failure in gate"
+        }
+      ],
+      "negative_details": [
+        {
+          "id": "N1_neg_mean",
+          "expected_pass": false,
+          "probe_outcome": "ERROR_NOT_EVIDENCE",
+          "business_assertion_reached": false,
+          "business_assertion_red": false,
+          "passes": null,
+          "reason_code": null,
+          "failure_reason": "ImportError: simulated import failure in gate"
+        },
+        {
+          "id": "N2_abs_trap",
+          "expected_pass": false,
+          "probe_outcome": "ERROR_NOT_EVIDENCE",
+          "business_assertion_reached": false,
+          "business_assertion_red": false,
+          "passes": null,
+          "reason_code": null,
+          "failure_reason": "ImportError: simulated import failure in gate"
+        },
+        {
+          "id": "N3_9blocks",
+          "expected_pass": false,
+          "probe_outcome": "ERROR_NOT_EVIDENCE",
+          "business_assertion_reached": false,
+          "business_assertion_red": false,
+          "passes": null,
+          "reason_code": null,
+          "failure_reason": "ImportError: simulated import failure in gate"
+        },
+        {
+          "id": "N4_low_hr",
+          "expected_pass": false,
+          "probe_outcome": "ERROR_NOT_EVIDENCE",
+          "business_assertion_reached": false,
+          "business_assertion_red": false,
+          "passes": null,
+          "reason_code": null,
+          "failure_reason": "ImportError: simulated import failure in gate"
+        }
+      ],
+      "details": [
+        {
+          "id": "P1",
+          "expected_pass": true,
+          "probe_outcome": "ERROR_NOT_EVIDENCE",
+          "business_assertion_reached": false,
+          "business_assertion_red": null,
+          "control_passed": false,
+          "passes": null,
+          "reason_code": null,
+          "failure_reason": "ImportError: simulated import failure in gate"
+        },
+        {
+          "id": "P2",
+          "expected_pass": true,
+          "probe_outcome": "ERROR_NOT_EVIDENCE",
+          "business_assertion_reached": false,
+          "business_assertion_red": null,
+          "control_passed": false,
+          "passes": null,
+          "reason_code": null,
+          "failure_reason": "ImportError: simulated import failure in gate"
+        },
+        {
+          "id": "N1_neg_mean",
+          "expected_pass": false,
+          "probe_outcome": "ERROR_NOT_EVIDENCE",
+          "business_assertion_reached": false,
+          "business_assertion_red": false,
+          "passes": null,
+          "reason_code": null,
+          "failure_reason": "ImportError: simulated import failure in gate"
+        },
+        {
+          "id": "N2_abs_trap",
+          "expected_pass": false,
+          "probe_outcome": "ERROR_NOT_EVIDENCE",
+          "business_assertion_reached": false,
+          "business_assertion_red": false,
+          "passes": null,
+          "reason_code": null,
+          "failure_reason": "ImportError: simulated import failure in gate"
+        },
+        {
+          "id": "N3_9blocks",
+          "expected_pass": false,
+          "probe_outcome": "ERROR_NOT_EVIDENCE",
+          "business_assertion_reached": false,
+          "business_assertion_red": false,
+          "passes": null,
+          "reason_code": null,
+          "failure_reason": "ImportError: simulated import failure in gate"
+        },
+        {
+          "id": "N4_low_hr",
+          "expected_pass": false,
+          "probe_outcome": "ERROR_NOT_EVIDENCE",
+          "business_assertion_reached": false,
+          "business_assertion_red": false,
+          "passes": null,
+          "reason_code": null,
+          "failure_reason": "ImportError: simulated import failure in gate"
+        }
+      ]
+    },
+    "criterion_items_726_727_mapping": {
+      "always_pass_caught_by_meta_negative": true,
+      "always_reject_caught_by_positive_controls": true,
+      "import_error_gate_not_verified_and_not_last_true_red": true
+    },
+    "meta_negative_controls_pass": true
+  },
+  "last_true_red_exercise_governance": {
+    "after_IMPORT_ERROR": {
+      "last_true_red_at": 1000,
+      "last_true_red_reason": "BUSINESS_ASSERTION_RED",
+      "consecutive_green_count": 0,
+      "consecutive_not_exercised": 0,
+      "last_exercise_outcome": "IMPORT_ERROR",
+      "last_exercise_at": 3000,
+      "status": "ERROR_NOT_EVIDENCE",
+      "last_exercise_error": "IMPORT_ERROR"
+    },
+    "after_TIMEOUT": {
+      "last_true_red_at": 1000,
+      "last_true_red_reason": "BUSINESS_ASSERTION_RED",
+      "consecutive_green_count": 0,
+      "consecutive_not_exercised": 0,
+      "last_exercise_outcome": "TIMEOUT",
+      "last_exercise_at": 4000,
+      "status": "ERROR_NOT_EVIDENCE",
+      "last_exercise_error": "TIMEOUT"
+    },
+    "after_BUSINESS_ASSERTION_RED": {
+      "last_true_red_at": 5000,
+      "last_true_red_reason": "BUSINESS_ASSERTION_RED",
+      "consecutive_green_count": 0,
+      "consecutive_not_exercised": 0,
+      "last_exercise_outcome": "BUSINESS_ASSERTION_RED",
+      "last_exercise_at": 5000,
+      "status": "VERIFIED",
+      "last_exercise_error": "TIMEOUT"
+    },
+    "semantics_verified": true
+  },
+  "reason_codes_schema_v2": {
+    "reason_schema_version": "reason-schema-v2",
+    "token_checks": {
+      "stable_token": true,
+      "legacy_10_00": true,
+      "other_value_12_50": true,
+      "pipe_string": true,
+      "short_not_matched": false,
+      "hardcoded_10_00_match_left_in_run_live_dry_run": false
+    },
+    "pass": true,
+    "legacy_alias_window": "双发兼容窗口至 2027-03-26（见 reason_codes.REASON_ALIAS_COMPAT），消费者统一用 has_side_threshold_offset_long"
+  },
+  "denominator_unknown_governance": {
+    "n_eligible": 5,
+    "n_judged": 0,
+    "n_unreadable": 2,
+    "n_unreadable_or_missing": 2,
+    "unreadable_ids": [
+      "e3",
+      "e5"
+    ],
+    "n_unknown": 1,
+    "n_not_run": 1,
+    "n_pending": 0,
+    "n_unverifiable": 0,
+    "status_counts": {
+      "OK": 1,
+      "UNKNOWN": 1,
+      "NOT_RUN": 1
+    },
+    "evidence_coverage": 0.0,
+    "denominator_state": "READABLE_PARTIAL",
+    "signal_denominator": 5,
+    "n_signal": 5,
+    "fillable_denominator": null,
+    "n_fillable": null,
+    "performance_denominator": 5,
+    "n_performance": 5,
+    "missing_reason_ids": [
+      "e2",
+      "e4"
+    ],
+    "reason_violation_ids": [
+      "e2",
+      "e4"
+    ],
+    "normalized_reasons": {
+      "e2": "MISSING_REASON_CODE",
+      "e3": "MISSING_EVIDENCE_RECORD",
+      "e4": "MISSING_REASON_CODE",
+      "e5": "MISSING_EVIDENCE_RECORD"
+    }
+  },
+  "grid_trial_counter_sample": {
+    "grid": {
+      "cooldown_h": [
+        4,
+        12,
+        24
+      ],
+      "min_stops": [
+        1,
+        2
+      ]
+    },
+    "n_trials": 6
+  },
+  "overall_governance_checks_pass": true,
+  "_stage_meta": {
+    "stage_key": "governance",
+    "duration_seconds": 0.1,
+    "computed_at_utc": "2026-12-26T07:43:00Z",
+    "cache_json_sha256": "5acb685d792a804582513ebf534a87419809f81edf9454ab15177fe2b1d8cb05"
+  }
+}

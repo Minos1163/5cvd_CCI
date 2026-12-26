@@ -1,0 +1,22 @@
+{
+  "smoke": {
+    "command": "D:\\AIDCA\\AI300-fwdlib\\.venv\\Scripts\\python.exe scripts/run_live_dry_run.py --config configs/entry_chain.dry_run_fib_pa_v1.json --target-tier aggressive --market-data-source synthetic --once --log-root reports/strategy_optimization/20261226T074244Z-closure/smoke_dry_run_logs",
+    "isolated_log_root": "reports/strategy_optimization/20261226T074244Z-closure/smoke_dry_run_logs",
+    "returncode": 0,
+    "parsed_last_json_line": {
+      "status": "dry_run_completed",
+      "orders_submitted": 0
+    },
+    "stdout_tail": "{\"status\": \"dry_run_completed\", \"orders_submitted\": 0}\n",
+    "stderr_tail": "",
+    "safety_orders_submitted_zero": true,
+    "note": "synthetic 离线 smoke 写入独立 smoke_dry_run_logs 目录，不触碰生产 logs/ 账本；同时证明当前工作树代码主循环可正常跑通一轮（离线 liveness 行为证据）。"
+  },
+  "prereg_cleanliness": {
+    "local_ledger_max_bar_timestamp": 1798242300,
+    "local_ledger_max_bar_utc": "2026-12-25T23:45:00Z",
+    "prereg_cutoff_ts": 1798257622,
+    "prereg_locked_at_unix": 1798267750,
+    "no_v2_oos_data_read_before_lock": true
+  }
+}

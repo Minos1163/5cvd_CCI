@@ -23,7 +23,21 @@ from src.execution.live_entry_chain_adapter import build_live_entry_order_draft
 from src.backtest.engine import BacktestBar
 from src.observability.decision_audit import DecisionAuditWriter
 from src.observability.dry_run_summary import DryRunSummary, write_summary
-from src.observability.paper_trading import FEE_BPS, PNL_ACCOUNTING_MODE, PNL_SCHEMA_VERSION, SLIPPAGE_BPS, TP_FRACTIONS, TP_LEVELS, PaperExitConfig, PaperTradingLedger, PortfolioStateSnapshot
+from src.observability.paper_trading import (
+    EXIT_REASON_SCHEMA_VERSION,
+    FEE_BPS,
+    PNL_ACCOUNTING_MODE,
+    PNL_SCHEMA_VERSION,
+    SLIPPAGE_BPS,
+    TP_FRACTIONS,
+    TP_LEVELS,
+    PaperExitConfig,
+    PaperTradingLedger,
+    PortfolioStateSnapshot,
+    is_true_initial_stop_close,
+)
+from src.observability.reason_codes import REASON_SCHEMA_VERSION, has_side_threshold_offset_long
+from src.observability.market_data_health import DATA_GATE_VERSION, evaluate_market_data_health
 from src.observability.run_manifest import build_run_manifest
 from src.risk.net_beta_exposure_model import (
     NET_BETA_EXPOSURE_CAP_PCT,
@@ -212,6 +226,10 @@ STABLE_IDS = {
     "spiko-amundi-overnight-swap-fund-eur",
 }
 FOUR_QUADRANT_EXPERIMENT_ID = "four_quadrant_navigation_v1"
+# R-00：主账本 exit_mode 锁定在正式配置 paper_exit_mode；AB 自动报告只产 shadow 建议。
+MAIN_LEDGER_EXIT_MODE_GUARD = "LOCKED_TO_CONFIG"
+# R-05：池外未平仓标的只更新出场、绝不开仓（可用 getattr(config, ...) 显式关闭以做逐字节回放对照）。
+POOL_EXTERNAL_POSITION_MANAGEMENT_DEFAULT = True
 COINGECKO_BASE_OVERRIDES = {
     "binancecoin": "BNB",
     "the-open-network": "TON",
@@ -420,6 +438,27 @@ def run(args: argparse.Namespace) -> None:
                     if rejection is not None:
                         runtime_lines.append(render_same_bar_cluster_log(rejection))
                     processed += 1
+            # R-05：池外未平仓标的（不在本轮 symbols 内）只做 position-only 出场管理，
+            # 不进入入场链、不触发新开仓；开关关闭时该块完全跳过（历史回放逐字节一致）。
+            pool_external_audit = update_pool_external_positions(
+                now=now,
+                symbols=symbols,
+                paper=paper,
+                paper_exit_ab_ledgers=paper_exit_ab_ledgers,
+                args=args,
+                config=config,
+            )
+            n_stale_marks = sum(
+                1
+                for info in pool_external_audit["stale_mark_report"]["positions"].values()
+                if info.get("status") == "POSITION_MARK_STALE"
+            )
+            if pool_external_audit["external_symbols"]:
+                runtime_lines.append(
+                    f"池外持仓管理(position-only): symbols={pool_external_audit['external_symbols']} "
+                    f"events={sum(len(v.get('events') or []) for v in pool_external_audit['per_symbol'].values())} "
+                    f"stale={n_stale_marks}"
+                )
             elapsed = time.perf_counter() - cycle_started
             cycle_finished_ts = time.time()
             runtime_lines.append(f"本轮扫描完成: processed={processed}/{len(symbols)}, elapsed={elapsed:.2f}s, orders_submitted={orders_submitted}")
@@ -435,6 +474,7 @@ def run(args: argparse.Namespace) -> None:
                 config.dry_run_warmup_15m_bars,
                 run_id=runtime_run_id,
                 manifest_hash=runtime_manifest_hash,
+                pool_external_audit=pool_external_audit,
             )
             summary.record_portfolio_snapshot(portfolio_exposure_snapshot(paper.get_portfolio_state_snapshot(now), config, paper.positions))
             if config.quadrant_pending_state_enabled and quadrant_pending_path is not None:
@@ -446,12 +486,44 @@ def run(args: argparse.Namespace) -> None:
                 ab_ledgers=paper_exit_ab_ledgers,
                 timestamp=now,
             )
-            effective_mode = effective_paper_exit_mode(config, resolve_paper_state_dir(args))
-            if paper.exit_config.mode != effective_mode:
-                paper.exit_config = paper_exit_config(config, scout=False, mode_override=effective_mode)
+            # R-00 主账本防热切：不再按 ab_switch_state.json 热替换 paper.exit_config；
+            # 若外部代码意外改动，立刻恢复为正式配置对应的 PaperExitConfig 并留痕。
+            if paper.exit_config.mode != config.paper_exit_mode:
+                paper.exit_config = paper_exit_config(config, scout=False)
+                runtime_lines.append(f"WARN main_ledger exit_mode reset to config: {config.paper_exit_mode}")
+                write_runtime_log(output_dir, runtime_lines[-1:])
             summary.assumptions = {
                 **dict(summary.assumptions),
                 "effective_paper_exit_mode": paper.exit_config.mode,
+                "main_ledger_exit_mode_guard": MAIN_LEDGER_EXIT_MODE_GUARD,
+                "lifecycle_caliber_version": EXIT_REASON_SCHEMA_VERSION,
+                "data_gate_version": DATA_GATE_VERSION,
+                "reason_schema_version": REASON_SCHEMA_VERSION,
+                "pool_external_position_management": {
+                    k: v for k, v in pool_external_audit.items() if k != "stale_mark_report"
+                },
+                "market_data_health_shadow_pool_external": {
+                    "data_gate_version": DATA_GATE_VERSION,
+                    "hard_gate_enabled": False,
+                    "status_by_symbol": {
+                        s: (info.get("market_data_health_shadow") or {}).get("status")
+                        for s, info in (pool_external_audit.get("per_symbol") or {}).items()
+                        if info.get("market_data_health_shadow") is not None
+                    },
+                    "would_reject_symbols": [
+                        s for s, info in (pool_external_audit.get("per_symbol") or {}).items()
+                        if (info.get("market_data_health_shadow") or {}).get("would_reject") is True
+                    ],
+                    "pool_symbols_shadow_location": "decisions payload market_data_health_shadow",
+                },
+                "position_mark_freshness": {
+                    "as_of": pool_external_audit["stale_mark_report"]["timestamp"],
+                    "n_stale_positions": n_stale_marks,
+                    "total_unrealized_pnl": pool_external_audit["stale_mark_report"]["total_unrealized_pnl"],
+                    "reliable_unrealized_pnl_for_risk_budget": pool_external_audit["stale_mark_report"][
+                        "reliable_unrealized_pnl_for_budget"
+                    ],
+                },
                 "paper_ab_last_report": {
                     "batch": ab_report.get("batch"),
                     "closed_trade_count": ab_report.get("closed_trade_count"),
@@ -1071,6 +1143,9 @@ def enrich_decision_payload(
     ):
         if key in debug:
             enriched[key] = debug[key]
+    # R-18 数据健康影子字段（纯观测，含 would_reject 与 hard_gate_applied=False，绝不改判 action）
+    if "market_data_health_shadow" in debug:
+        enriched["market_data_health_shadow"] = debug["market_data_health_shadow"]
     metadata = enriched.get("metadata", {})
     if isinstance(metadata, Mapping):
         for key in ("experiment_id", "entry_channel", "source_quadrant", "exit_mode"):
@@ -1080,6 +1155,7 @@ def enrich_decision_payload(
 
 
 def paper_exit_config(config: EntryChainConfig, *, scout: bool, mode_override: str | None = None) -> PaperExitConfig:
+    """主账本 PaperExitConfig 恒取 config.paper_exit_mode（R-00 锁定），mode_override 仅为兼容旧调用签名保留且被忽略。"""
     if scout:
         return PaperExitConfig(
             mode=config.scout_micro_exit_mode,
@@ -1087,22 +1163,26 @@ def paper_exit_config(config: EntryChainConfig, *, scout: bool, mode_override: s
             trailing_r_mult=config.scout_micro_exit_trailing_r_mult,
             min_stop_pct=config.min_stop_pct,
             max_stop_pct=config.max_stop_pct,
+            enforce_ledger_exit_mode=True,
         )
     return PaperExitConfig(
-        mode=mode_override or config.paper_exit_mode,
+        mode=str(config.paper_exit_mode),
         trend_trigger_r=config.paper_exit_trend_trigger_r,
         trailing_r_mult=config.paper_exit_trailing_r_mult,
         min_stop_pct=config.min_stop_pct,
         max_stop_pct=config.max_stop_pct,
+        enforce_ledger_exit_mode=True,
     )
 
 
 def build_paper_exit_ab_ledgers(output_dir: Path, state_dir: Path, config: EntryChainConfig) -> dict[str, PaperTradingLedger]:
+    # R-17/R-00：各臂独立 exit_config 且 enforce_ledger_exit_mode=True，
+    # 防止共享 decision_payload["exit_mode"] 把某一臂的出场模式覆盖掉。
     ledgers = {
         "legacy": PaperTradingLedger(
             output_dir / "paper_ab" / "legacy",
             state_dir=state_dir / "paper_ab" / "legacy",
-            exit_config=PaperExitConfig(mode="legacy"),
+            exit_config=PaperExitConfig(mode="legacy", enforce_ledger_exit_mode=True),
             ledger_id="ab_legacy",  # P0 A6
         ),
         "trend_capture": PaperTradingLedger(
@@ -1114,6 +1194,7 @@ def build_paper_exit_ab_ledgers(output_dir: Path, state_dir: Path, config: Entry
                 trailing_r_mult=config.paper_exit_trailing_r_mult,
                 early_breakeven_enabled=config.mirror_ab_payoff_pilot_enabled,
                 early_breakeven_trigger_r=config.mirror_ab_payoff_early_breakeven_trigger_r,
+                enforce_ledger_exit_mode=True,
             ),
             ledger_id="ab_trend_capture",  # P0 A6
         ),
@@ -1124,10 +1205,99 @@ def build_paper_exit_ab_ledgers(output_dir: Path, state_dir: Path, config: Entry
         ledgers["pure_ladder"] = PaperTradingLedger(
             output_dir / "paper_ab" / "pure_ladder",
             state_dir=state_dir / "paper_ab" / "pure_ladder",
-            exit_config=PaperExitConfig(mode="legacy", defensive_overlay=False),
+            exit_config=PaperExitConfig(mode="legacy", defensive_overlay=False, enforce_ledger_exit_mode=True),
             ledger_id="ab_pure_ladder",  # P0 A6
         )
     return ledgers
+
+
+def update_pool_external_positions(
+    *,
+    now: int,
+    symbols: Sequence[str],
+    paper: PaperTradingLedger,
+    paper_exit_ab_ledgers: Mapping[str, PaperTradingLedger],
+    args: argparse.Namespace,
+    config: EntryChainConfig,
+) -> dict[str, Any]:
+    """R-05 池外未平仓标的 position-only 更新（绝不进入入场链、绝不开新仓）。
+
+    - 开关：``getattr(config, "pool_external_position_management_enabled", True)``；关闭时不拉取、不写账本。
+    - 管理范围：``(主账本 ∪ 各 AB 臂持仓标的) - 当前池 symbols``，主账本与 AB 臂各自只更新自己持有的标的。
+    - 拉取 Binance 15m 已闭合 bar 逐根喂给 ``update_position_only``；失败或坏价不覆盖 ``last_price``，
+      由 ``stale_mark_report`` 标记 ``POSITION_MARK_STALE`` 并从风险预算正贡献中剔除陈旧浮盈。
+    """
+    enabled = bool(getattr(config, "pool_external_position_management_enabled", POOL_EXTERNAL_POSITION_MANAGEMENT_DEFAULT))
+    pool_set = {str(s).upper() for s in symbols}
+    all_ledgers: list[PaperTradingLedger] = [paper, *paper_exit_ab_ledgers.values()]
+    open_all: set[str] = set()
+    for ledger in all_ledgers:
+        open_all.update(str(s).upper() for s in ledger.positions)
+    external = sorted(open_all - pool_set) if enabled else []
+    max_age = int(getattr(config, "position_mark_max_age_seconds", 1800) or 1800)
+    per_symbol: dict[str, dict[str, Any]] = {}
+    if args.market_data_source != "public-binance":
+        # synthetic 模式不访问公网；若存在池外持仓，仅通过 stale_mark_report 如实暴露陈旧标记。
+        external_fetch = []
+    else:
+        external_fetch = external
+    for symbol in external:
+        info: dict[str, Any] = {"bars_applied": 0, "events": [], "error": None, "allow_open": False}
+        try:
+            last_ts_candidates = [
+                int(ledger.positions[symbol].last_processed_kline_ts)
+                for ledger in all_ledgers
+                if symbol in ledger.positions
+            ]
+            oldest_last_ts = min(last_ts_candidates) if last_ts_candidates else now - 86400
+            limit = max(5, min(1500, int((now - oldest_last_ts) // 900) + 10))
+            bars = sorted(fetch_public_klines(symbol, "15m", limit=limit), key=lambda b: b.timestamp)
+            seen_bar_ts: set[int] = set()
+            for bar in bars:
+                bar_ts = int(bar.timestamp)
+                if bar_ts in seen_bar_ts:
+                    continue
+                seen_bar_ts.add(bar_ts)
+                kline_dict = {
+                    "timestamp": bar_ts,
+                    "open": bar.open,
+                    "high": bar.high,
+                    "low": bar.low,
+                    "close": bar.close,
+                    "volume": bar.volume,
+                }
+                # 只处理每本账本尚未处理过的 bar，避免重复推进已结算 K 线
+                updated_any = False
+                for ledger in all_ledgers:
+                    if symbol not in ledger.positions:
+                        continue
+                    if bar_ts <= int(ledger.positions[symbol].last_processed_kline_ts):
+                        continue
+                    evs = ledger.update_position_only(symbol, kline_dict, bar_ts, decision_payload=None)
+                    info["events"].extend(evs or [])
+                    updated_any = True
+                if updated_any:
+                    info["bars_applied"] += 1
+            # R-18 影子数据健康覆盖池外未平仓标的（item 722）：只记录 would_reject，绝不触碰出场/入场行为
+            if getattr(config, "market_data_health_shadow_enabled", True):
+                info["market_data_health_shadow"] = evaluate_market_data_health(
+                    bars,
+                    now_ts=int(now),
+                    interval_s=900,
+                    post_close_delay_s=float(getattr(args, "post_close_delay_seconds", 10.0) or 10.0),
+                )
+        except Exception as exc:  # noqa: BLE001 - 拉取失败保持旧标记并由 stale 报告暴露
+            info["error"] = f"{exc.__class__.__name__}: {exc}"
+        per_symbol[symbol] = info
+    stale_report = paper.stale_mark_report(int(now), max_age_seconds=max_age)
+    return {
+        "enabled": enabled,
+        "allow_open": False,
+        "interface": "update_position_only",
+        "external_symbols": external,
+        "per_symbol": per_symbol,
+        "stale_mark_report": stale_report,
+    }
 
 
 def paper_ab_state_dir(state_dir: Path) -> Path:
@@ -1158,11 +1328,12 @@ def write_paper_ab_state(path: Path, payload: Mapping[str, Any]) -> None:
 
 
 def effective_paper_exit_mode(config: EntryChainConfig, state_dir: Path) -> str:
-    state = load_paper_ab_state(paper_ab_switch_state_path(state_dir))
-    override = str(state.get("paper_exit_mode_override") or "").strip().lower()
-    if config.paper_ab_auto_switch_enabled and override == "trend_capture":
-        return "trend_capture"
-    return config.paper_exit_mode
+    """R-00：主账本生效 exit_mode 恒等于正式配置 config.paper_exit_mode（LOCKED_TO_CONFIG）。
+
+    ``ab_switch_state.json`` 里的 ``paper_exit_mode_override`` 只允许作为 shadow 建议存在，
+    即使存在伪造/历史 override 且 ``paper_ab_auto_switch_enabled=True`` 也不得改变主账本模式。
+    """
+    return str(config.paper_exit_mode)
 
 
 def paper_exit_ab_summary(ab_ledgers: Mapping[str, PaperTradingLedger], timestamp: int) -> dict[str, Any]:
@@ -1170,18 +1341,26 @@ def paper_exit_ab_summary(ab_ledgers: Mapping[str, PaperTradingLedger], timestam
 
 
 def paper_ab_closed_stats(ledger: PaperTradingLedger) -> dict[str, Any]:
-    closed = [row for row in ledger.trade_events() if row.get("event") == "PAPER_CLOSE"]
-    # 2026-10-31 评审 P0:改读 net_pnl_full(全成本口径,建仓+出场)。
-    # 旧实现读 position_margin_realized_pnl,那是 net*leverage 的双计值;
-    # 虽然 PF/胜率对统一乘数不变,但跨笔杠杆不同会扭曲加权。
-    def _pnl(row: Mapping[str, Any]) -> float:
-        return float(
-            row.get("net_pnl_full")
-            or row.get("position_realized_pnl")
-            or row.get("net_pnl")
-            or 0.0
-        )
-
+    """按 position_id 聚合 REDUCE + CLOSE 全腿 net_pnl_full（仅统计出现过 PAPER_CLOSE 的已平仓持仓）。"""
+    groups: dict[Any, dict[str, Any]] = {}
+    for idx, row in enumerate(ledger.trade_events()):
+        if row.get("event") not in ("PAPER_CLOSE", "PAPER_REDUCE"):
+            continue
+        pid = row.get("position_id")
+        key = ("pid", str(pid)) if pid else ("row", idx)
+        bucket = groups.setdefault(key, {"pnl": 0.0, "closed": False, "entry_channel": None})
+        pnl_val = row.get("net_pnl_full")
+        if pnl_val is None:
+            pnl_val = row.get("position_realized_pnl")
+        if pnl_val is None:
+            pnl_val = row.get("net_pnl")
+        bucket["pnl"] += float(pnl_val or 0.0)
+        if row.get("event") == "PAPER_CLOSE":
+            bucket["closed"] = True
+        if bucket["entry_channel"] is None and row.get("entry_channel") is not None:
+            bucket["entry_channel"] = row.get("entry_channel")
+    closed = [b for b in groups.values() if b["closed"]]
+    # 2026-10-31 评审 P0:只读 net_pnl_full（全成本口径，建仓+出场），全腿合计。
     def _stats(pnls: list[float]) -> dict[str, Any]:
         wins = [item for item in pnls if item > 0.0]
         losses = [item for item in pnls if item < 0.0]
@@ -1199,15 +1378,13 @@ def paper_ab_closed_stats(ledger: PaperTradingLedger) -> dict[str, Any]:
             "profit_factor": gross_profit / gross_loss if gross_loss > 0.0 else (gross_profit if gross_profit > 0.0 else 0.0),
         }
 
-    pnls = [_pnl(row) for row in closed]
-    # 2026-10-31 评审 D5:mirror_ab_sample 以固定 50 USDT 名义记录,54 笔里占 45 笔,
-    # 会把 AB 统计的重心从真实决策挪到小额镜像样本。这里并列给出剔除镜像后的口径,
-    # 自动切臂仍用全样本(保持原有行为),但报告必须两边都看。
-    real_pnls = [_pnl(row) for row in closed if row.get("entry_channel") != "mirror_ab_sample"]
+    pnls = [float(b["pnl"]) for b in closed]
+    real_pnls = [float(b["pnl"]) for b in closed if b["entry_channel"] != "mirror_ab_sample"]
     result = _stats(pnls)
     # 兼容旧键名(有下游读 realized_margin_pnl),但值现在是全成本 notional 口径
     result["realized_margin_pnl"] = result["realized_pnl"]
     result["pnl_basis"] = "net_pnl_full"
+    result["pnl_aggregation"] = "position_id_all_legs_reduce_plus_close"
     result["excluding_mirror"] = _stats(real_pnls)
     result["excluding_mirror"]["mirror_trades"] = len(pnls) - len(real_pnls)
     return result
@@ -1241,6 +1418,13 @@ def maybe_write_paper_ab_auto_report(
         "closed_trade_interval": interval,
         "closed_trade_count": closed_count,
         "ledgers": stats,
+        "main_ledger_exit_mode_guard": MAIN_LEDGER_EXIT_MODE_GUARD,
+        "shadow_only": True,
+        "eligible_for_main_ledger_switch": False,
+        "recommendation_note": (
+            "shadow 出场建议，未通过确认性 OOS；主账本 exit_mode 锁定在 config.paper_exit_mode，"
+            "override 不影响主账本（R-00）"
+        ),
         "assumptions": {
             "auto_report_enabled": config.paper_ab_auto_report_enabled,
             "auto_switch_enabled": config.paper_ab_auto_switch_enabled,
@@ -1300,6 +1484,9 @@ def maybe_update_paper_ab_auto_switch(
         return switch_state
     switch_state = {
         "paper_exit_mode_override": "trend_capture",
+        "scope": "shadow_only",
+        "main_ledger_exit_mode_guard": MAIN_LEDGER_EXIT_MODE_GUARD,
+        "main_ledger_applied": False,
         "triggered_at": timestamp,
         "trigger_report_batch": report.get("batch"),
         "trigger_closed_trade_count": closed_trade_count,
@@ -1732,7 +1919,7 @@ def _is_targeted_long_offset_near_miss(payload: Mapping[str, Any]) -> bool:
     if isinstance(component_points, Mapping):
         pa_score = float(component_points.get("price_action_structure") or 0.0)
     return (
-        "SIDE_THRESHOLD_OFFSET_LONG_10.00" in reason_list
+        has_side_threshold_offset_long(reason_list)
         and str(payload.get("intended_side") or "").upper() == "LONG"
         and float(payload.get("score") or 0.0) >= 80.0
         and pa_score >= 18.0
@@ -1928,7 +2115,7 @@ def _high_score_long_offset_probe_eligible(symbol: str, near_miss: Mapping[str, 
     reasons = _near_miss_reasons(near_miss)
     tags = near_miss.get("scout_tags", [])
     tag_list = [str(item) for item in tags] if isinstance(tags, list) else [str(tags)]
-    if "SIDE_THRESHOLD_OFFSET_LONG_10.00" not in reasons and "TARGETED_LONG_OFFSET" not in tag_list:
+    if not has_side_threshold_offset_long(reasons) and "TARGETED_LONG_OFFSET" not in tag_list:
         return False
     return (
         float(near_miss.get("score") or 0.0) >= float(config.scout_micro_high_score_long_offset_min_score)
@@ -1990,7 +2177,8 @@ def _scout_micro_cooldown_reason(
     initial_stop_hours = int(config.scout_micro_initial_stop_cooldown_hours)
     if initial_stop_hours > 0:
         since_ts = int(timestamp) - initial_stop_hours * 3600
-        if scout_paper.recent_closed_trades(symbol, reason="INITIAL_STOP_HIT", since_ts=since_ts, until_ts=int(timestamp)):
+        rows = scout_paper.recent_closed_trades(symbol, since_ts=since_ts, until_ts=int(timestamp))
+        if any(is_true_initial_stop_close(row) for row in rows):
             return "SCOUT_MICRO_INITIAL_STOP_COOLDOWN"
     same_side_hours = int(config.scout_micro_same_side_cooldown_hours)
     if same_side_hours > 0:
@@ -2020,7 +2208,7 @@ def _scout_micro_mission_stop_cooldown_reason(
     recent = rows[:required]
     if len(recent) < required:
         return None
-    if all(row.get("reason") == "INITIAL_STOP_HIT" for row in recent):
+    if all(is_true_initial_stop_close(row) for row in recent):
         return f"SCOUT_MICRO_MISSION_INITIAL_STOP_CIRCUIT_{mission}"
     return None
 
@@ -2963,12 +3151,15 @@ def _post_initial_stop_cooldown_active(
     if not config.post_initial_stop_cooldown_enabled:
         return False
     cooldown_seconds = max(1, int(config.post_initial_stop_cooldown_hours)) * 3600
-    stops = paper.recent_closed_trades(
-        symbol,
-        reason="INITIAL_STOP_HIT",
-        since_ts=timestamp - cooldown_seconds,
-        until_ts=timestamp,
-    )
+    stops = [
+        row
+        for row in paper.recent_closed_trades(
+            symbol,
+            since_ts=timestamp - cooldown_seconds,
+            until_ts=timestamp,
+        )
+        if is_true_initial_stop_close(row)
+    ]
     if not stops:
         return False
     latest_stop_ts = max(int(row.get("timestamp") or 0) for row in stops)
@@ -2985,12 +3176,15 @@ def _rolling_initial_stop_cooldown_active(
         return False
     window_seconds = max(1, int(config.rolling_symbol_cooldown_window_hours)) * 3600
     cooldown_seconds = max(1, int(config.rolling_symbol_cooldown_hours)) * 3600
-    stops = paper.recent_closed_trades(
-        symbol,
-        reason="INITIAL_STOP_HIT",
-        since_ts=timestamp - window_seconds,
-        until_ts=timestamp,
-    )
+    stops = [
+        row
+        for row in paper.recent_closed_trades(
+            symbol,
+            since_ts=timestamp - window_seconds,
+            until_ts=timestamp,
+        )
+        if is_true_initial_stop_close(row)
+    ]
     if len(stops) < max(1, int(config.rolling_symbol_cooldown_stop_threshold)):
         return False
     latest_stop_ts = max(int(row.get("timestamp") or 0) for row in stops)
@@ -3010,7 +3204,7 @@ def _portfolio_consecutive_stop_circuit_active(
     if len(closed) < required:
         return False
     recent = sorted(closed, key=lambda row: int(row.get("timestamp") or 0))[-required:]
-    if any(row.get("reason") != "INITIAL_STOP_HIT" for row in recent):
+    if any(not is_true_initial_stop_close(row) for row in recent):
         return False
     latest_stop_ts = int(recent[-1].get("timestamp") or 0)
     return timestamp < latest_stop_ts + cooldown_seconds
@@ -3198,6 +3392,16 @@ def write_run_manifest(
             started_at_utc=datetime.fromtimestamp(startup_ts, tz=UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
         )
         manifest_path = manifest.write(output_dir / f"run_manifest-{manifest.run_id}.json")
+        # R-00/R-04/R-18/R-22：把口径与防护版本写进 manifest（纯观测附加键，不改 resolved_config 213 键哈希）。
+        attach_manifest_extra_fields(
+            manifest_path,
+            {
+                "main_ledger_exit_mode_guard": MAIN_LEDGER_EXIT_MODE_GUARD,
+                "lifecycle_caliber_version": EXIT_REASON_SCHEMA_VERSION,
+                "data_gate_version": DATA_GATE_VERSION,
+                "reason_schema_version": REASON_SCHEMA_VERSION,
+            },
+        )
         # F3 留痕：滞回带生效时把 retained_by_band / dropped 一并写进 manifest。
         hysteresis = symbol_meta.get("universe_hysteresis")
         if isinstance(hysteresis, Mapping) and hysteresis.get("band_active"):
@@ -3211,6 +3415,15 @@ def write_run_manifest(
         except OSError:
             pass
         return None
+
+
+def attach_manifest_extra_fields(path: str | Path, extra: Mapping[str, Any]) -> bool:
+    """向已落盘的 manifest 追加顶层观测字段（不改 resolved_config 与 config_sha256）。"""
+    target = Path(path)
+    data = json.loads(target.read_text(encoding="utf-8"))
+    data.update(extra)
+    target.write_text(json.dumps(data, ensure_ascii=False, indent=2, sort_keys=True), encoding="utf-8")
+    return True
 
 
 def attach_universe_hysteresis(path: str | Path, payload: Mapping[str, Any]) -> bool:
@@ -3852,9 +4065,17 @@ def build_context(
         attach_s1_core_shadow(debug, None, config)
         attach_regime_overlay(debug, None, config)
         return context, "OK", debug
+    shadow_enabled = bool(getattr(config, "market_data_health_shadow_enabled", True))
     try:
         histories = fetch_public_market_histories(symbol, limit=public_history_limit(args, config))
         context, debug = public_market_context(symbol, timestamp, histories, config)
+        if shadow_enabled:
+            debug["market_data_health_shadow"] = evaluate_market_data_health(
+                histories.get("15m", []),
+                now_ts=int(timestamp),
+                interval_s=900,
+                post_close_delay_s=float(getattr(args, "post_close_delay_seconds", 10.0) or 10.0),
+            )
         attach_s1_core_shadow(debug, histories, config)
         attach_regime_overlay(debug, histories, config)
         return context, "OK", debug
@@ -3863,6 +4084,15 @@ def build_context(
             context, debug = public_market_context(symbol, timestamp, warmup_history, config)
             debug["warmup"]["cache_fallback"] = True
             debug["warmup"]["error"] = exc.__class__.__name__
+            if shadow_enabled:
+                # 缓存回退显式标 DEGRADED_CACHE（闭集五态之一）；context_health/data_health 保持 DEGRADED 兼容
+                debug["market_data_health_shadow"] = evaluate_market_data_health(
+                    warmup_history.get("15m", []),
+                    now_ts=int(timestamp),
+                    interval_s=900,
+                    post_close_delay_s=float(getattr(args, "post_close_delay_seconds", 10.0) or 10.0),
+                    cache_fallback=True,
+                )
             attach_s1_core_shadow(debug, warmup_history, config)
             attach_regime_overlay(debug, warmup_history, config)
             return context, "DEGRADED", debug
@@ -4375,12 +4605,15 @@ def write_health(
     *,
     run_id: str | None = None,
     manifest_hash: str | None = None,
+    pool_external_audit: Mapping[str, Any] | None = None,
+    cost_gate_result_path: Path | None = None,
 ) -> None:
     """写 `health.json`（schema_version=2）。
 
-    新增的成本/绩效/数据/池/判据/执行字段遵循 fail-closed：运行期算不出来的
-    一律写 `NOT_RUN` / `UNKNOWN` / `None`，**不得**用 0、`OK` 或 `PASS` 占位
-    （任务书 §12.1）。旧 8 个键保持不变，向后兼容。
+    成本结果不在 15m 主循环里同步跑 bootstrap，只读外部异步产出的 `cost_gate_latest.json`
+    （或显式传入的 `cost_gate_result_path`）；须满足 criterion_hash 一致、computed_at 未超龄、
+    input_fingerprint 非空才接入，否则保持 `NOT_RUN`（fail-closed，绝不用 0/OK/PASS 占位）。
+    `last_true_red_at` 只由真实业务断言变红刷新，运行期主循环原样承接上一轮的值与原因。
     """
     from src.observability.cost_caliber import cost_caliber_metadata
     from src.observability.criterion_registry import criterion_metadata
@@ -4389,6 +4622,74 @@ def write_health(
     members_hash = _sha256_json(sorted(str(s) for s in symbols))
     cost_meta = cost_caliber_metadata()
     criterion_meta = criterion_metadata()
+    prev_last_true_red_at: Any = None
+    prev_last_true_red_reason: str | None = None
+    prev_consecutive_green = 0
+    health_path = output_dir / "health.json"
+    if health_path.exists():
+        try:
+            prev = json.loads(health_path.read_text(encoding="utf-8"))
+            if isinstance(prev, Mapping):
+                prev_last_true_red_at = prev.get("last_true_red_at")
+                prev_last_true_red_reason = prev.get("last_true_red_reason")
+                prev_consecutive_green = int(prev.get("consecutive_green_count") or 0)
+        except (OSError, ValueError, TypeError):
+            pass
+
+    # 外部异步成本闸门结果接入（带判据哈希与新鲜度核验）
+    cost_headroom_val: Any = None
+    cost_state_val = "NOT_RUN"
+    strategy_verdict_val = "NOT_RUN"
+    n_trades_val: Any = None
+    n_clusters_val: Any = None
+    n_eff_val: Any = None
+    ci_lower_val: Any = None
+    ci_upper_val: Any = None
+    cost_input_status = "NOT_PROVIDED"
+    cg_path = cost_gate_result_path or (output_dir / "cost_gate_latest.json")
+    if cg_path.exists():
+        try:
+            cg = json.loads(cg_path.read_text(encoding="utf-8"))
+            if not isinstance(cg, Mapping):
+                cost_input_status = "INVALID_JSON_SHAPE"
+            elif cg.get("criterion_hash") != criterion_meta["criterion_hash"]:
+                cost_input_status = "CRITERION_HASH_MISMATCH"
+            elif not cg.get("input_fingerprint"):
+                cost_input_status = "INPUT_FINGERPRINT_MISSING"
+            elif not cg.get("computed_at"):
+                cost_input_status = "COMPUTED_AT_MISSING"
+            elif cg.get("cost_caliber_hash") and cg.get("cost_caliber_hash") != cost_meta["cost_caliber_hash"]:
+                cost_input_status = "COST_CALIBER_HASH_MISMATCH"
+            else:
+                computed_ts = cg.get("computed_ts")
+                if computed_ts is None:
+                    try:
+                        computed_ts = int(datetime.fromisoformat(str(cg["computed_at"]).replace("Z", "+00:00")).timestamp())
+                    except (ValueError, TypeError):
+                        computed_ts = None
+                max_age = int(criterion_meta.get("max_cost_result_age_seconds", 21600) or 21600)
+                if computed_ts is not None and (as_of - int(computed_ts)) > max_age:
+                    cost_input_status = "STALE_COST_RESULT"
+                else:
+                    cand_cost_state = str(cg.get("cost_state") or cg.get("status") or "NOT_RUN")
+                    # 白名单外状态一律拒绝写成 PASS
+                    allowed_cost_states = {
+                        "PASS", "UNKNOWN", "UNDERPOWERED", "NEGATIVE_EXPECTANCY",
+                        "NO_EDGE_OR_COST_BOUND", "NOT_ESTABLISHED", "NOT_RUN", "INVALID_INPUT",
+                    }
+                    cost_state_val = cand_cost_state if cand_cost_state in allowed_cost_states else "UNKNOWN"
+                    cost_headroom_val = cg.get("cost_headroom")
+                    cand_sv = str(cg.get("strategy_verdict") or "NOT_RUN")
+                    strategy_verdict_val = cand_sv if cand_sv != "GO_LIVE" else "NOT_RUN"
+                    n_trades_val = cg.get("n_trades", cg.get("n_positions"))
+                    n_clusters_val = cg.get("n_clusters", cg.get("n_blocks"))
+                    n_eff_val = cg.get("n_eff")
+                    ci_lower_val = cg.get("ci_lower", cg.get("ci_low"))
+                    ci_upper_val = cg.get("ci_upper", cg.get("ci_high"))
+                    cost_input_status = "ACCEPTED"
+        except (OSError, ValueError) as exc:
+            cost_input_status = f"READ_ERROR:{exc.__class__.__name__}"
+
     payload: dict[str, Any] = {
         # ---- v1 兼容字段（保持原语义） ----
         "mode": "dry_run",
@@ -4406,17 +4707,18 @@ def write_health(
         "result_hash": None,
         "readback_status": "NOT_RUN",
         # ---- 成本闸门摘要（运行期未计算 -> NOT_RUN，不是 0） ----
-        "cost_headroom": None,
-        "cost_state": "NOT_RUN",
+        "cost_headroom": cost_headroom_val,
+        "cost_state": cost_state_val,
         "cost_caliber": cost_meta["cost_caliber"],
         "cost_caliber_hash": cost_meta["cost_caliber_hash"],
+        "cost_result_input_status": cost_input_status,
         # ---- 绩效证据（运行期未计算 -> NOT_RUN） ----
-        "strategy_verdict": "NOT_RUN",
-        "n_trades": None,
-        "n_clusters": None,
-        "n_eff": None,
-        "ci_lower": None,
-        "ci_upper": None,
+        "strategy_verdict": strategy_verdict_val,
+        "n_trades": n_trades_val,
+        "n_clusters": n_clusters_val,
+        "n_eff": n_eff_val,
+        "ci_lower": ci_lower_val,
+        "ci_upper": ci_upper_val,
         # ---- 数据状态 ----
         "data_status": "OK" if str(data_health).upper() == "OK" else str(data_health),
         "as_of": as_of,
@@ -4428,9 +4730,38 @@ def write_health(
         # ---- 判据状态 ----
         "criterion_version": criterion_meta["criterion_version"],
         "criterion_hash": criterion_meta["criterion_hash"],
-        "last_true_red_at": None,
-        "consecutive_green_count": 0,
+        # R-23：主循环自身不产生业务断言真红，也不把已有真红时间戳抹成 None
+        "last_true_red_at": prev_last_true_red_at,
+        "last_true_red_reason": prev_last_true_red_reason,
+        "consecutive_green_count": prev_consecutive_green + 1,
+        # ---- 2026-12-26 口径与防护版本 ----
+        "main_ledger_exit_mode_guard": MAIN_LEDGER_EXIT_MODE_GUARD,
+        "lifecycle_caliber_version": EXIT_REASON_SCHEMA_VERSION,
+        "data_gate_version": DATA_GATE_VERSION,
+        "reason_schema_version": REASON_SCHEMA_VERSION,
     }
+    if pool_external_audit is not None:
+        sm = pool_external_audit.get("stale_mark_report") or {}
+        payload["position_mark_freshness"] = {
+            "n_stale_positions": sum(
+                1 for info in (sm.get("positions") or {}).values() if info.get("status") == "POSITION_MARK_STALE"
+            ),
+            "total_unrealized_pnl": sm.get("total_unrealized_pnl"),
+            "reliable_unrealized_pnl_for_budget": sm.get("reliable_unrealized_pnl_for_budget"),
+        }
+        ext_shadow = {
+            s: info["market_data_health_shadow"]
+            for s, info in (pool_external_audit.get("per_symbol") or {}).items()
+            if isinstance(info.get("market_data_health_shadow"), Mapping)
+        }
+        payload["market_data_health_shadow_pool_external"] = {
+            "hard_gate_enabled": False,
+            "n_external_open_symbols": len(ext_shadow),
+            "status_counts": dict(
+                __import__("collections").Counter(str(v.get("status")) for v in ext_shadow.values())
+            ),
+            "would_reject_symbols": [s for s, v in ext_shadow.items() if v.get("would_reject")],
+        }
     payload["result_hash"] = _sha256_json({k: v for k, v in payload.items() if k not in ("result_hash", "readback_status")})
     output_dir.mkdir(parents=True, exist_ok=True)
     health_path = output_dir / "health.json"

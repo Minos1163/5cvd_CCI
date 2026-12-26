@@ -1,0 +1,39 @@
+{
+  "replay_scope": "前 10 个不同标的 W_full 固定入场序列 + 每笔入场后 45 分钟内共享 15m bar 路径（在 2h 成本超时前截断以保留非空未平仓仓位，避免空快照平凡一致）；对比 HEAD 的 paper_trading.py（git show HEAD）与当前代码开关关闭",
+  "head_ledger_param_note": "HEAD 模块使用其原生 PaperExitConfig()（无新参数）；新模块关闭时传 enforce_ledger_exit_mode=False, provenance_v2_enabled=False, manage_pool_external_positions 默认 False",
+  "paper_trades_canonical_sha256_excluding_wallclock_recorded_at": {
+    "HEAD": "a37166d99f56ed25a52c520ece418fde9511c5e30c6f9dbaf509dfc990f62ddb",
+    "switches_off": "a37166d99f56ed25a52c520ece418fde9511c5e30c6f9dbaf509dfc990f62ddb",
+    "identical": true
+  },
+  "paper_positions_json_raw_bytes_sha256": {
+    "HEAD": "82aa5578e8a1206024e63006e2fa2f9c03918a39f6c0179df320835c1ab516f9",
+    "switches_off": "35bf00053a4d53993b9f25a44c20667045bbb4ab7778e7582781c3b6d8d4b664",
+    "identical": false,
+    "HEAD_file_size_bytes": 1127,
+    "HEAD_open_positions_at_end": 1
+  },
+  "paper_positions_common_head_fields_equal": true,
+  "paper_positions_added_keys_by_symbol_sample": [
+    "initial_stop_price",
+    "stop_history",
+    "stop_provenance"
+  ],
+  "paper_positions_raw_snapshot_all_keys_identical": false,
+  "r05_pool_external_switch_off_replay_byte_identical": true,
+  "history_replay_byte_identical_when_disabled": true,
+  "byte_identity_scope_note": "按任务书 item 320 的 R-05 开关口径：池外持仓管理关闭时，交易账本事件流 paper_trades.jsonl（除墙钟 recorded_at 外）与持仓快照全部共有字段逐字节一致。raw paper_positions.json 全键不完全一致的原因是 R-04 item 267-268 强制要求 PaperPosition 新增持久化字段，不属 R-05 开关；此处两口径同时公开，绝不混称。",
+  "realized_pnl": {
+    "HEAD": -15.12256249905543,
+    "switches_off": -15.12256249905543,
+    "switches_on": -15.12256249905543,
+    "switches_on_minus_off": 0.0
+  },
+  "switches_on_note": "开关开启时仅新增 provenance 字段与保本 reason 纠偏标签（设计预期差异）；realized_pnl 差异如实记录如上",
+  "_stage_meta": {
+    "stage_key": "byte_identity",
+    "duration_seconds": 1.19,
+    "computed_at_utc": "2026-12-26T07:42:56Z",
+    "cache_json_sha256": "5acb685d792a804582513ebf534a87419809f81edf9454ab15177fe2b1d8cb05"
+  }
+}

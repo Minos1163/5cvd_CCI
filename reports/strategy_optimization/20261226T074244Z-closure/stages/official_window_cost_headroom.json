@@ -1,0 +1,108 @@
+{
+  "12-12_n_boot_4000_seed_42": {
+    "status": "NO_EDGE_OR_COST_BOUND",
+    "reason_code": "COST_HEADROOM_BELOW_ONE",
+    "status_reason": "signed_headroom=0.004085 < 1.0：正期望不足以覆盖一次往返成本",
+    "cost_headroom": 0.004085284551193203,
+    "signed_headroom": 0.004085284551193203,
+    "abs_cost_ratio_diagnostic": 0.004085284551193203,
+    "passes": false,
+    "criterion_rule_version": "cost-sign-rule-v2-20261226",
+    "expectancy_per_trade": {
+      "point": 0.005739152637144833,
+      "ci_low": -3.4468223503633606,
+      "ci_high": 4.419871651228131,
+      "n_positions": 43,
+      "n_blocks": 31,
+      "n_boot": 4000,
+      "alpha": 0.05,
+      "block_key": "symbol|utc_day"
+    },
+    "round_trip_cost_per_trade": 1.4048354686746556,
+    "cost_basis": {
+      "total_two_sided": 60.40792515301019,
+      "n_positions": 43,
+      "denominator_missing": false,
+      "components": [
+        "entry_cost",
+        "fee",
+        "slippage"
+      ]
+    },
+    "threshold": 1.0,
+    "min_blocks": 10,
+    "mde": 5.687979460453611,
+    "n_eff": 26.797101449275363,
+    "target_effect": 1.4048,
+    "criterion_hash": "9b3a17eff99c445b9669cd01b24603ba883ee286e2d39d1b3c6c9a97f4fa97c4",
+    "criterion_version": "ai300-criterion-v2-20261226",
+    "replay_label": "HISTORICAL_REPLAY_CALIBER_CHECK",
+    "window": {
+      "name": "12-12",
+      "entry_start_ts": 1797073402,
+      "entry_end_ts": 1797750000,
+      "entry_start_utc": "2026-12-12T11:03:22Z",
+      "entry_end_utc": "2026-12-20T07:00:00Z",
+      "source": "logs/*/paper_trades.jsonl (PAPER_CLOSE+PAPER_REDUCE)",
+      "ledger": {
+        "files": 29,
+        "rows": 385,
+        "duplicates": 0,
+        "missing_position_id": 0
+      }
+    }
+  },
+  "W_full_n_boot_4000_seed_42": {
+    "status": "NEGATIVE_EXPECTANCY",
+    "reason_code": "NEGATIVE_EXPECTANCY",
+    "status_reason": "期望 95% 区间上界 ci_high=-0.6590659206267668 <= 0：期望显著为负（signed_headroom=-2.046348）",
+    "cost_headroom": -2.0463475788042462,
+    "signed_headroom": -2.0463475788042462,
+    "abs_cost_ratio_diagnostic": 2.0463475788042462,
+    "passes": false,
+    "criterion_rule_version": "cost-sign-rule-v2-20261226",
+    "expectancy_per_trade": {
+      "point": -3.569357971555962,
+      "ci_low": -6.669691550042828,
+      "ci_high": -0.6590659206267668,
+      "n_positions": 26,
+      "n_blocks": 22,
+      "n_boot": 4000,
+      "alpha": 0.05,
+      "block_key": "symbol|utc_day"
+    },
+    "round_trip_cost_per_trade": 1.7442579200751736,
+    "cost_basis": {
+      "total_two_sided": 45.350705921954514,
+      "n_positions": 26,
+      "denominator_missing": false,
+      "components": [
+        "entry_cost",
+        "fee",
+        "slippage"
+      ]
+    },
+    "threshold": 1.0,
+    "min_blocks": 10,
+    "mde": 4.851471502633272,
+    "n_eff": 19.88235294117647,
+    "target_effect": 1.4048,
+    "criterion_hash": "9b3a17eff99c445b9669cd01b24603ba883ee286e2d39d1b3c6c9a97f4fa97c4",
+    "criterion_version": "ai300-criterion-v2-20261226",
+    "replay_label": "HISTORICAL_REPLAY_CALIBER_CHECK",
+    "window": {
+      "name": "W_full",
+      "entry_start_ts": 1797609600,
+      "entry_end_ts": 1798257622,
+      "entry_start_utc": "2026-12-18T16:00:00Z",
+      "entry_end_utc": "2026-12-26T04:00:22Z",
+      "source": "logs/*/paper_trades.jsonl (PAPER_CLOSE+PAPER_REDUCE)",
+      "ledger": {
+        "files": 29,
+        "rows": 385,
+        "duplicates": 0,
+        "missing_position_id": 0
+      }
+    }
+  }
+}

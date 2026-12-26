@@ -1,0 +1,31 @@
+{
+  "lock_version": "prereg-v2-metric-definitions-lock-1",
+  "locked_at_utc": "2026-12-26T07:43:03Z",
+  "bound_to_prereg_version": "ai300-oos-prereg-v2-20261226",
+  "bound_to_prereg_hash": "82e6d96503391426df2c15ca571d16c101e58f77b734fd2663888ca502644730",
+  "prereg_v2_json_sha256_before_and_after": "caf7f71bb9736341ef96c394137fdd6f209ef26f817cf026f67d1f5c569d7560",
+  "prereg_v2_file_modified": false,
+  "note": "prereg v2 已锁定字段名与阈值但未内嵌公式文本；本文件在任何 v2 OOS 窗口存在之前固化实现公式（当前本地账本最大时间戳 <= CUTOFF），不回改 prereg v2。",
+  "formulas": {
+    "top5_right_tail_retention": {
+      "definition_version": "baseline-top5-net-retention-v1",
+      "formula": "在配对样本中，取 baseline 臂 net 最大的 min(5, n_baseline_positive) 笔交易集合 T5；top5_right_tail_retention = sum(treatment_net on T5) / sum(baseline_net on T5)。",
+      "threshold_in_prereg": ">= 0.5",
+      "code_location": "scripts/analysis/opt20261226/ab_pairing.py pair_positions"
+    },
+    "left_tail_5pct_diff": "配对净差序列的 5% 分位（线性插值），通过条件 >= -5 USDT",
+    "endpoint_primary_mtm_32": "固定行政随访 32 根 15m bar：未自然闭合部分按随访末根 close 计 mark-to-market，扣估计平仓双边成本 10bps（fee 5 + slippage 5）与建仓成本份额；实现见 exit_sim.simulate_exit(admin_followup_bars=32)",
+    "mfe_mirage_placebo": "随机时点（同标的、同持有期 32 根）安慰剂改善均值 >= 0.5 * 真实候选改善均值时记 mfe_mirage=True（MFE_MIRAGE），候选不通过",
+    "holm_family": {
+      "hypotheses": [
+        "H1",
+        "H4",
+        "H5"
+      ],
+      "m": 3,
+      "method": "holm-step-down-v1",
+      "alpha": 0.05,
+      "p_value": "cluster_bootstrap(n_boot=10000, seed=20261226) 双侧"
+    }
+  }
+}

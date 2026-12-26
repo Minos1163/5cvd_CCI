@@ -153,9 +153,29 @@ def run_all_negative_controls(ctx: Mapping[str, Any] | None = None) -> list[dict
     res = cca.evaluate_cost_gate([only_open])
     cases.append(_case("NC-COST-03", "cost", "only open leg, no close leg", "UNKNOWN",
                        "COST_CLOSE_LEG_MISSING", res["status"], res["reason_code"]))
-    res = cca.evaluate_cost_gate([_pos(gross=1.0, entry_cost=0.7, fee_close=0.35, slip_close=0.35, net=-0.4)])
-    cases.append(_case("NC-COST-04", "cost", "gross 1.0 / cost 1.4 / net -0.4", "NO_EDGE_OR_COST_BOUND",
+    # R-01 新优先级下 UNDERPOWERED（n_blocks<10）与 NEGATIVE_EXPECTANCY 均先于 COST_HEADROOM_BELOW_ONE。
+    # 因此构造 >=10 个独立簇、零簇间方差（CI 不跨 0 且 mde=0）、mean>0 但 mean<cost 的样本，专门验证 headroom<1 拒绝。
+    low_hr_pos = [
+        _pos(pid=f"LH{i}", symbol=f"LH{i}USDT", entry=1797100000 + i * 60, exit_ts=1797103600 + i * 60,
+             gross=1.5, entry_cost=0.7, fee_close=0.35, slip_close=0.35, net=0.1)
+        for i in range(20)
+    ]
+    for i, row in enumerate(low_hr_pos):
+        row["entry_utc_day"] = f"2026-12-{10 + (i % 15):02d}" if i < 15 else "2026-12-25"
+    # 保证 20 个 symbol|utc_day 键互不相同（symbol 本身已唯一）
+    res = cca.evaluate_cost_gate(low_hr_pos, n_boot=200)
+    cases.append(_case("NC-COST-04", "cost", "20 clusters, mean=0.1 > 0, cost=1.4 -> signed_headroom=0.0714",
+                       "NO_EDGE_OR_COST_BOUND",
                        "COST_HEADROOM_BELOW_ONE", res["status"], res["reason_code"]))
+    neg_pos = [
+        _pos(pid=f"NE{i}", symbol=f"NE{i}USDT", entry=1797100000 + i * 60, exit_ts=1797103600 + i * 60,
+             gross=-1.4, entry_cost=0.3, fee_close=0.15, slip_close=0.15, net=-2.0)
+        for i in range(20)
+    ]
+    res_neg = cca.evaluate_cost_gate(neg_pos, n_boot=200)
+    cases.append(_case("NC-COST-11", "cost", "20 clusters all net=-2.0 (mean=-2.0, ci_high<0)",
+                       "NEGATIVE_EXPECTANCY", "NEGATIVE_EXPECTANCY",
+                       res_neg["status"], res_neg["reason_code"]))
     fund_pos = _pos(entry=1797100000, exit_ts=1797100000 + 10 * 3600)
     fs = cca.funding_state_for(fund_pos)
     cases.append(_case("NC-COST-05", "cost", "position crosses 8h funding boundary, funding missing",

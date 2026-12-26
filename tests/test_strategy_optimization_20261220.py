@@ -88,9 +88,11 @@ def test_negative_control_cost_gate_fails_when_gross_below_cost() -> None:
     rows = [_mk(f"P{i}", net=-0.4, cost=1.4, symbol=f"S{i % 10}USDT", day=f"2026-12-{14 + i % 5:02d}", gross=1.0)
             for i in range(40)]
     gate = cca.evaluate_cost_gate(rows, n_boot=1000)
-    assert gate["status"] == "NO_EDGE_OR_COST_BOUND"
+    # 有符号口径：net 恒为 -0.4 → CI=[-0.4,-0.4] 全负，直接判 NEGATIVE_EXPECTANCY
+    assert gate["status"] == "NEGATIVE_EXPECTANCY"
     assert gate["passes"] is False
-    assert gate["reason_code"] == "COST_HEADROOM_BELOW_ONE"
+    assert gate["reason_code"] == "NEGATIVE_EXPECTANCY"
+    assert gate["cost_headroom"] < 0
 
 
 def test_cost_gate_ci_crosses_zero_is_not_established() -> None:

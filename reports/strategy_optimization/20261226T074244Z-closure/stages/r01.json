@@ -1,0 +1,374 @@
+{
+  "replay_label": "HISTORICAL_REPLAY_CALIBER_CHECK",
+  "criterion_rule_version": "cost-sign-rule-v2-20261226",
+  "criterion_version": "ai300-criterion-v2-20261226",
+  "criterion_hash": "9b3a17eff99c445b9669cd01b24603ba883ee286e2d39d1b3c6c9a97f4fa97c4",
+  "cost_caliber_version": "ai300-cost-caliber-v2-20261220",
+  "cost_caliber_hash": "db59af8274e3b10e6e70395bef4196fbd093bc45e5074dc81e017e6e94f2e33c",
+  "cost_pass_rule_text": "cost-sign-rule-v2-20261226 有符号成本余量规则（signed cost-headroom rule）: PASS 当且仅当以下全部同时成立 (PASS iff ALL hold simultaneously): (1) mean>0 且 ci_low>0 且 ci_high>0（95% CI 不跨 0 且下界严格大于 0; ci_low==0 不 PASS）; (2) signed_headroom = mean/cost >= min_headroom（默认 1.0）; (3) n_blocks >= min_blocks（默认 MIN_BLOCKS=10, symbol|utc_day 簇数; 9 簇必 UNDERPOWERED）; (4) 若提供 mde 则 mde <= target_effect（默认 DEFAULT_TARGET_EFFECT_USDT=1.4048）; (5) 若 funding_required=True 则 funding_status ∈ {MEASURED_OK, STRESS_BOUND_OK, NOT_APPLICABLE_PROVEN} （funding UNKNOWN / NOT_RECORDED / None 不放行）。状态优先级 COST_STATUS_PRIORITY（UNDERPOWERED 分块数与 MDE 两段触发，精确判定顺序如下）: 1) INVALID_INPUT（NaN/inf/负 cost/负 n_blocks/负 n_positions 等非法输入） -> 2) UNKNOWN（cost 缺失 COST_INPUT_MISSING / 为 0 COST_DENOMINATOR_ZERO / n_positions<=0 / expectancy 缺失或 NaN） -> 3) UNDERPOWERED（n_blocks<min_blocks, reason=BLOCKS_BELOW_MINIMUM） -> 4) UNKNOWN（块数达标但 CI 缺失, reason=CI_MISSING） -> 5) NEGATIVE_EXPECTANCY（ci_high<=0, reason=NEGATIVE_EXPECTANCY） -> 6) NO_EDGE_OR_COST_BOUND（mean<=0 且 ci_high>0 时 reason=NEGATIVE_EXPECTANCY；或 mean>0 且 signed_headroom<min_headroom 时 reason=COST_HEADROOM_BELOW_ONE；点估计证伪先于 MDE 判定） -> 7) UNDERPOWERED（mde>target_effect, reason=MDE_ABOVE_TARGET） -> 8) NOT_ESTABLISHED（ci_low<0<ci_high reason=CI_CROSSES_ZERO 或 ci_low==0 reason=CI_LOWER_NOT_POSITIVE；或 funding_required 且 funding_status 非预注册允许值 reason=FUNDING_RULE_NOT_SATISFIED） -> 9) UNKNOWN（funding_required 且 funding_status 为 UNKNOWN/NOT_RECORDED/None, reason=FUNDING_MISSING） -> PASS。输出 cost_headroom 与 signed_headroom 均为有符号 mean/cost 全精度浮点；abs_cost_ratio_diagnostic = abs(mean)/cost 仅作诊断，绝不参与 passes 或 readiness/LIVE 判定；所有 UNKNOWN / INVALID_INPUT / 非 PASS 状态 passes=False，passes 严格等于 status==PASS。",
+  "W_full": {
+    "n_positions": 26,
+    "net_sum": -92.80330726045501,
+    "gross_minus_cost_check_net": -92.80330726045501,
+    "cost_sum": 45.350705921954514,
+    "mean_net": -3.569357971555962,
+    "mean_cost": 1.7442579200751736,
+    "ci95": [
+      -6.6278443675115,
+      -0.5493081472609117
+    ],
+    "n_blocks": 22,
+    "n_eff": 19.88235294117647,
+    "mde": 4.851471502633272,
+    "old_v1_mechanical_abs_formula": {
+      "headroom": 2.0463475788042462,
+      "status": "PASS",
+      "passes": true,
+      "formula": "abs(expectancy_point)/cost_per_trade（P0 缺陷：负期望取绝对值后跨 0 CI 因负号反被当成显著而 PASS）"
+    },
+    "old_v1_recorded_from_weekly_json": {
+      "status": "PASS",
+      "cost_headroom": 2.0463475788042462,
+      "passes": true
+    },
+    "new_v2_signed_rule": {
+      "status": "NEGATIVE_EXPECTANCY",
+      "reason_code": "NEGATIVE_EXPECTANCY",
+      "passes": false,
+      "signed_headroom": -2.0463475788042462,
+      "cost_headroom": -2.0463475788042462,
+      "abs_cost_ratio_diagnostic": 2.0463475788042462,
+      "criterion_hash": "9b3a17eff99c445b9669cd01b24603ba883ee286e2d39d1b3c6c9a97f4fa97c4",
+      "criterion_rule_version": "cost-sign-rule-v2-20261226"
+    },
+    "w_full_official_window_cost_headroom_fn": {
+      "status": "NEGATIVE_EXPECTANCY",
+      "reason_code": "NEGATIVE_EXPECTANCY",
+      "status_reason": "期望 95% 区间上界 ci_high=-0.6481421680319909 <= 0：期望显著为负（signed_headroom=-2.046348）",
+      "cost_headroom": -2.0463475788042462,
+      "signed_headroom": -2.0463475788042462,
+      "abs_cost_ratio_diagnostic": 2.0463475788042462,
+      "passes": false,
+      "criterion_rule_version": "cost-sign-rule-v2-20261226",
+      "expectancy_per_trade": {
+        "point": -3.569357971555962,
+        "ci_low": -6.611933914156321,
+        "ci_high": -0.6481421680319909,
+        "n_positions": 26,
+        "n_blocks": 22,
+        "n_boot": 2000,
+        "alpha": 0.05,
+        "block_key": "symbol|utc_day"
+      },
+      "round_trip_cost_per_trade": 1.7442579200751736,
+      "cost_basis": {
+        "total_two_sided": 45.350705921954514,
+        "n_positions": 26,
+        "denominator_missing": false,
+        "components": [
+          "entry_cost",
+          "fee",
+          "slippage"
+        ]
+      },
+      "threshold": 1.0,
+      "min_blocks": 10,
+      "mde": 4.851471502633272,
+      "n_eff": 19.88235294117647,
+      "target_effect": 1.4048,
+      "criterion_hash": "9b3a17eff99c445b9669cd01b24603ba883ee286e2d39d1b3c6c9a97f4fa97c4",
+      "criterion_version": "ai300-criterion-v2-20261226",
+      "replay_label": "HISTORICAL_REPLAY_CALIBER_CHECK",
+      "window": {
+        "name": "W_full",
+        "entry_start_ts": 1797609600,
+        "entry_end_ts": 1798257622,
+        "entry_start_utc": "2026-12-18T16:00:00Z",
+        "entry_end_utc": "2026-12-26T04:00:22Z",
+        "source": "logs/*/paper_trades.jsonl (PAPER_CLOSE+PAPER_REDUCE)",
+        "ledger": {
+          "files": 29,
+          "rows": 385,
+          "duplicates": 0,
+          "missing_position_id": 0
+        }
+      }
+    },
+    "cluster_sensitivity": [
+      {
+        "cluster_definition": "symbol|utc_day",
+        "n_blocks": 22,
+        "n_eff": 19.88235294117647,
+        "mde": 4.851471502633272,
+        "mean_net": -3.569357971555962,
+        "ci_low": -6.674902154950723,
+        "ci_high": -0.5480515128387653,
+        "signed_headroom": -2.0463475788042462,
+        "status": "NEGATIVE_EXPECTANCY",
+        "passes": false,
+        "ci_reused": false
+      },
+      {
+        "cluster_definition": "utc_day_all_portfolio",
+        "n_blocks": 8,
+        "n_eff": 6.76,
+        "mde": 4.711236739515792,
+        "mean_net": -3.569357971555962,
+        "ci_low": -6.711645714590132,
+        "ci_high": -0.3833598088515392,
+        "signed_headroom": -2.0463475788042462,
+        "status": "UNDERPOWERED",
+        "passes": false,
+        "ci_reused": false
+      },
+      {
+        "cluster_definition": "symbol",
+        "n_blocks": 13,
+        "n_eff": 9.941176470588236,
+        "mde": 3.550937308507407,
+        "mean_net": -3.569357971555962,
+        "ci_low": -6.367104201857775,
+        "ci_high": -0.7200878086244851,
+        "signed_headroom": -2.0463475788042462,
+        "status": "NEGATIVE_EXPECTANCY",
+        "passes": false,
+        "ci_reused": false
+      }
+    ],
+    "beta_residualized_sensitivity": {
+      "label": "BETA_PROXY",
+      "n_resid_used": 26,
+      "mean_resid_net": -7.153650986245653,
+      "ci95": [
+        -10.921313043841607,
+        -3.4054254881061823
+      ],
+      "signed_headroom_on_resid": -4.101257562836434,
+      "status": "NEGATIVE_EXPECTANCY",
+      "passes": false
+    },
+    "funding_audit": {
+      "stress_bps_per_8h": 3.0,
+      "stress_policy": "正 funding 收益不计，跨资金费点按名义 * 3bps 最坏方向加计额外成本",
+      "positions_crossing_funding_n": 7,
+      "funding_crossings_total": 7,
+      "funding_status": "STRESS_BOUND_FAILED",
+      "measured_funding_recorded_n": 0,
+      "measured_path_note": "账本 PAPER_CLOSE/REDUCE 无实测 funding 金额字段（模型口径 const 5bps+5bps 不含 funding）-> 实测路径 UNKNOWN（不记 0）",
+      "measured_path_funding_status": "UNKNOWN",
+      "original": {
+        "n_positions": 26,
+        "mean_net": -3.569357971555962,
+        "ci_low": -6.674902154950723,
+        "ci_high": -0.5480515128387653,
+        "mean_cost": 1.7442579200751736,
+        "signed_headroom": -2.0463475788042462
+      },
+      "stress_bound": {
+        "n_positions": 26,
+        "mean_net": -3.6492961700175,
+        "ci_low": -6.736904546253747,
+        "ci_high": -0.6198305690020607,
+        "mean_cost": 1.824196118536712,
+        "signed_headroom": -2.000495523992673
+      },
+      "per_position": [
+        {
+          "position_id": "BCHUSDT:1797615000:LONG",
+          "funding_crossings": 0,
+          "extra_stress_cost": 0.0
+        },
+        {
+          "position_id": "BTWUSDT:1797665400:SHORT",
+          "funding_crossings": 1,
+          "extra_stress_cost": 0.21228381
+        },
+        {
+          "position_id": "BTWUSDT:1797699600:SHORT",
+          "funding_crossings": 0,
+          "extra_stress_cost": 0.0
+        },
+        {
+          "position_id": "AVAXUSDT:1797700500:SHORT",
+          "funding_crossings": 0,
+          "extra_stress_cost": 0.0
+        },
+        {
+          "position_id": "LINKUSDT:1797743700:SHORT",
+          "funding_crossings": 0,
+          "extra_stress_cost": 0.0
+        },
+        {
+          "position_id": "TAOUSDT:1797777900:SHORT",
+          "funding_crossings": 1,
+          "extra_stress_cost": 0.52811346
+        },
+        {
+          "position_id": "ENAUSDT:1797802200:SHORT",
+          "funding_crossings": 0,
+          "extra_stress_cost": 0.0
+        },
+        {
+          "position_id": "LTCUSDT:1797810300:SHORT",
+          "funding_crossings": 1,
+          "extra_stress_cost": 0.03173181
+        },
+        {
+          "position_id": "VVVUSDT:1797821100:SHORT",
+          "funding_crossings": 0,
+          "extra_stress_cost": 0.0
+        },
+        {
+          "position_id": "VVVUSDT:1797849900:SHORT",
+          "funding_crossings": 0,
+          "extra_stress_cost": 0.0
+        },
+        {
+          "position_id": "BCHUSDT:1797921000:SHORT",
+          "funding_crossings": 1,
+          "extra_stress_cost": 0.3407676
+        },
+        {
+          "position_id": "VVVUSDT:1797945300:SHORT",
+          "funding_crossings": 0,
+          "extra_stress_cost": 0.0
+        },
+        {
+          "position_id": "LTCUSDT:1797988500:SHORT",
+          "funding_crossings": 0,
+          "extra_stress_cost": 0.0
+        },
+        {
+          "position_id": "NEARUSDT:1797992100:SHORT",
+          "funding_crossings": 0,
+          "extra_stress_cost": 0.0
+        },
+        {
+          "position_id": "HYPEUSDT:1798002000:SHORT",
+          "funding_crossings": 0,
+          "extra_stress_cost": 0.0
+        },
+        {
+          "position_id": "VVVUSDT:1798030800:LONG",
+          "funding_crossings": 0,
+          "extra_stress_cost": 0.0
+        },
+        {
+          "position_id": "ENAUSDT:1798084800:SHORT",
+          "funding_crossings": 0,
+          "extra_stress_cost": 0.0
+        },
+        {
+          "position_id": "ENAUSDT:1798136100:SHORT",
+          "funding_crossings": 0,
+          "extra_stress_cost": 0.0
+        },
+        {
+          "position_id": "DOGEUSDT:1798137000:SHORT",
+          "funding_crossings": 0,
+          "extra_stress_cost": 0.0
+        },
+        {
+          "position_id": "LINKUSDT:1798138800:SHORT",
+          "funding_crossings": 0,
+          "extra_stress_cost": 0.0
+        },
+        {
+          "position_id": "HYPEUSDT:1798141500:SHORT",
+          "funding_crossings": 0,
+          "extra_stress_cost": 0.0
+        },
+        {
+          "position_id": "VVVUSDT:1798207200:SHORT",
+          "funding_crossings": 1,
+          "extra_stress_cost": 0.4156518
+        },
+        {
+          "position_id": "HYPEUSDT:1798208100:SHORT",
+          "funding_crossings": 1,
+          "extra_stress_cost": 0.01795233
+        },
+        {
+          "position_id": "UNIUSDT:1798210800:SHORT",
+          "funding_crossings": 1,
+          "extra_stress_cost": 0.53189235
+        },
+        {
+          "position_id": "UNIUSDT:1798225200:SHORT",
+          "funding_crossings": 0,
+          "extra_stress_cost": 0.0
+        },
+        {
+          "position_id": "BNBUSDT:1798239600:LONG",
+          "funding_crossings": 0,
+          "extra_stress_cost": 0.0
+        }
+      ]
+    }
+  },
+  "sealed_12_12_window": {
+    "status": "NO_EDGE_OR_COST_BOUND",
+    "reason_code": "COST_HEADROOM_BELOW_ONE",
+    "status_reason": "signed_headroom=0.004085 < 1.0：正期望不足以覆盖一次往返成本",
+    "cost_headroom": 0.004085284551193203,
+    "signed_headroom": 0.004085284551193203,
+    "abs_cost_ratio_diagnostic": 0.004085284551193203,
+    "passes": false,
+    "criterion_rule_version": "cost-sign-rule-v2-20261226",
+    "expectancy_per_trade": {
+      "point": 0.005739152637144833,
+      "ci_low": -3.537575477359923,
+      "ci_high": 4.213043485790071,
+      "n_positions": 43,
+      "n_blocks": 31,
+      "n_boot": 2000,
+      "alpha": 0.05,
+      "block_key": "symbol|utc_day"
+    },
+    "round_trip_cost_per_trade": 1.4048354686746556,
+    "cost_basis": {
+      "total_two_sided": 60.40792515301019,
+      "n_positions": 43,
+      "denominator_missing": false,
+      "components": [
+        "entry_cost",
+        "fee",
+        "slippage"
+      ]
+    },
+    "threshold": 1.0,
+    "min_blocks": 10,
+    "mde": 5.687979460453611,
+    "n_eff": 26.797101449275363,
+    "target_effect": 1.4048,
+    "criterion_hash": "9b3a17eff99c445b9669cd01b24603ba883ee286e2d39d1b3c6c9a97f4fa97c4",
+    "criterion_version": "ai300-criterion-v2-20261226",
+    "replay_label": "HISTORICAL_REPLAY_CALIBER_CHECK",
+    "window": {
+      "name": "12-12",
+      "entry_start_ts": 1797073402,
+      "entry_end_ts": 1797750000,
+      "entry_start_utc": "2026-12-12T11:03:22Z",
+      "entry_end_utc": "2026-12-20T07:00:00Z",
+      "source": "logs/*/paper_trades.jsonl (PAPER_CLOSE+PAPER_REDUCE)",
+      "ledger": {
+        "files": 29,
+        "rows": 385,
+        "duplicates": 0,
+        "missing_position_id": 0
+      }
+    }
+  },
+  "readiness_interpretation": {
+    "w_full_cost_state": "NEGATIVE_EXPECTANCY",
+    "readiness_can_pass_now": false,
+    "paper_collection_must_continue": true,
+    "note": "成本闸门红灯只阻止 readiness/LIVE 准入宣告，绝不停止 PAPER 数据采集。"
+  },
+  "_stage_meta": {
+    "stage_key": "r01",
+    "duration_seconds": 3.14,
+    "computed_at_utc": "2026-12-26T07:42:51Z",
+    "cache_json_sha256": "5acb685d792a804582513ebf534a87419809f81edf9454ab15177fe2b1d8cb05"
+  }
+}

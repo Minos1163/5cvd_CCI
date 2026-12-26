@@ -1,0 +1,20 @@
+{
+  "equity": 10000.0,
+  "equity_peak": 10000.0,
+  "initial_equity": 10000.0,
+  "latest_kline_timestamp": 1798270984,
+  "margin_equity": 10000.0,
+  "margin_pnl_status": "deprecated_leverage_double_count",
+  "max_drawdown": 0.0,
+  "open_positions": 0,
+  "pnl_accounting_mode": "notional_primary_margin_reporting",
+  "pnl_schema_version": 2,
+  "realized_margin_pnl": 0.0,
+  "realized_notional_pnl": 0.0,
+  "realized_pnl": 0.0,
+  "timestamp": 1798270984,
+  "unrealized_margin_pnl": 0.0,
+  "unrealized_notional_pnl": 0.0,
+  "unrealized_pnl": 0.0,
+  "updated_at": 1798270985
+}

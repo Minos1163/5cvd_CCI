@@ -8,9 +8,9 @@ import statistics as st
 from typing import Any, Mapping, Sequence
 
 try:
-    from .common import LOG_DIRS, RESTART_TS, build_positions, dedupe, f, load_jsonl, trade_key
+    from .common import LOG_DIRS, RESTART_TS, WINDOW_12_12_END_TS, build_positions, dedupe, f, load_jsonl, trade_key
 except ImportError:
-    from common import LOG_DIRS, RESTART_TS, build_positions, dedupe, f, load_jsonl, trade_key  # type: ignore[no-redef]
+    from common import LOG_DIRS, RESTART_TS, WINDOW_12_12_END_TS, build_positions, dedupe, f, load_jsonl, trade_key  # type: ignore[no-redef]
 
 ARMS = ("legacy", "trend_capture")
 
@@ -24,7 +24,7 @@ def _load_arm(arm: str) -> list[dict[str, Any]]:
     for p in build_positions(rows):
         if p.get("channel") == "mirror_ab_sample":
             continue
-        if p["closed"] and p["entry_time"] and p["entry_time"] >= RESTART_TS:
+        if p["closed"] and p["entry_time"] and RESTART_TS <= p["entry_time"] < WINDOW_12_12_END_TS:
             out.append(p)
     return out
 

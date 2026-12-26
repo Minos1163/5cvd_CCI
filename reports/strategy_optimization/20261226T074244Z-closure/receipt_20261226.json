@@ -1,0 +1,1256 @@
+{
+  "receipt_schema_version": "ai300-closure-receipt-20261226",
+  "generated_at_utc": "2026-12-26T07:44:24Z",
+  "engineering_status": "DONE",
+  "strategy_verdict": "NO_GO",
+  "live_permission": false,
+  "orders_submitted": 0,
+  "exchange_mutation_enabled": false,
+  "production_strategy_parameters_changed": false,
+  "vps_restarted": false,
+  "vps_restarted_approval_evidence": "OWNER_EXPLICIT_APPROVAL_NOT_YET_GIVEN_ITEM571_FORBIDS_UNAPPROVED_RESTART",
+  "main_ledger_exit_mode_guard": "LOCKED_TO_CONFIG",
+  "cost_criterion_version": "cost-sign-rule-v2-20261226",
+  "criterion_version": "ai300-criterion-v2-20261226",
+  "criterion_hash": "9b3a17eff99c445b9669cd01b24603ba883ee286e2d39d1b3c6c9a97f4fa97c4",
+  "cost_caliber_hash": "db59af8274e3b10e6e70395bef4196fbd093bc45e5074dc81e017e6e94f2e33c",
+  "cost_caliber_version": "ai300-cost-caliber-v2-20261220",
+  "reason_schema_version": "reason-schema-v2",
+  "lifecycle_caliber_version": "exit-reason-v2",
+  "data_gate_version": "market-data-shadow-v1",
+  "oos_prereg_version": "v2",
+  "oos_prereg_version_full": "ai300-oos-prereg-v2-20261226",
+  "oos_prereg_hash": "82e6d96503391426df2c15ca571d16c101e58f77b734fd2663888ca502644730",
+  "negative_controls_total": 53,
+  "negative_controls_business_assertion_red": 48,
+  "positive_controls_total": 20,
+  "positive_controls_passed": 20,
+  "meta_negative_controls_passed": 3,
+  "meta_negative_controls_total": 3,
+  "pytest_passed": 1434,
+  "pytest_failed": 0,
+  "pytest_skipped": 0,
+  "pytest_xfailed": 0,
+  "pytest_xpassed": 0,
+  "pytest_ignored_file_disclosure": "0 skipped / 0 xfailed / 0 xpassed 凑绿；唯一 --ignore 的 tests/test_verify_five_factor_orthogonality.py 为仓库既有基线忽略（顶部 import numpy 而 requirements.txt 与 .venv 均无 numpy），该文件本轮 0 修改。",
+  "history_replay_byte_identical_when_disabled": true,
+  "qnt_catchup_status": "SHADOW_DONE",
+  "ab_state_readback_status": "UNKNOWN",
+  "ab_state_readback_status_reason_code": "VPS_STATE_NOT_MOUNTED_LOCALLY_AND_NO_SSH_CHANNEL_IN_ENV",
+  "vps_dirty_tree_status": "UNKNOWN",
+  "vps_dirty_tree_status_reason_code": "VPS_WORKING_TREE_NOT_INSPECTED_NO_SSH_CHANNEL",
+  "readiness_status": "FAIL",
+  "readiness_status_reason_code": "W_FULL_NEGATIVE_EXPECTANCY_AND_FUNDING_NOT_WHITELISTED_LIVE_PROMOTION_BLOCKED_PAPER_CONTINUES",
+  "liveness_status": "UNKNOWN",
+  "liveness_status_reason_code": "VPS_LIVE_HEALTH_JSON_NOT_INSPECTED_NO_SSH_IN_ENV",
+  "offline_code_and_smoke_liveness_check_status": "PASS",
+  "offline_code_and_smoke_liveness_rule_version": "r02-liveness-v2 + synthetic-once-smoke",
+  "remaining_blockers": [
+    "RB-01 VPS 部署与受控重启未执行：需主理人显式批准（item 571），本轮未连接 VPS、未重启进程（vps_restarted=false）。",
+    "RB-02 VPS 实时状态只读核查缺失（无 SSH 通道）：ab_state_readback_status=UNKNOWN（原因 VPS_STATE_NOT_MOUNTED_LOCALLY_AND_NO_SSH_CHANNEL_IN_ENV），vps_dirty_tree_status=UNKNOWN（原因 VPS_WORKING_TREE_NOT_INSPECTED_NO_SSH_CHANNEL），VPS 实际 systemd/cron 命令行参数 UNKNOWN（原因 UNKNOWN_NOT_INSPECTED_ON_VPS_NO_SSH）；已在交付末尾给出只读核查命令。",
+    "RB-03 策略经济资格未通过（非工程 bug）：W_full 净 -92.8033 USDT、mean=-3.5694、CI95 [-6.6697,-0.6591] 全负，v2 判据 NEGATIVE_EXPECTANCY（signed_headroom=-2.0463 < 1）；strategy_verdict=NO_GO，live_permission=false。",
+    "RB-04 funding 实测未落账（measured_path funding_status=UNKNOWN，原因 FUNDING_FIELD_NOT_RECORDED_IN_LEDGER），3bps/8h 保守压力路径亦未通过（STRESS_BOUND_FAILED）；funding 绝不按 0 处理，成本/funding 准入未达标。",
+    "RB-05 R-19 行情硬门影子周未完成：线上影子样本=0（VPS 未重启），按 item 563/723 硬门保持关闭（工程验收合规，硬门开启保持 PARTIAL 待办）。",
+    "RB-06 QNT 池外持仓在生产账本尚未追平：离线影子已完成（qnt_catchup_status=SHADOW_DONE），生产账本未写（非 APPROVED）；需 VPS 重启后由在线 update_position_only 从真实 VPS 快照推进，并审计过渡 equity（LIFECYCLE_CATCHUP_TRANSITION 非 alpha）。",
+    "RB-07 v2 确认性 OOS 尚未开始积累样本：H1/H4/H5 确认性结论均为 NOT_ESTABLISHED（n=0），必须等待重启后满 14 天积累期 + 48h 宽限一次性读数，禁止用 S1/S2/S3 或历史影子结果提前宣告通过。",
+    "RB-08 负控业务断言真红率非 100%：53 条旧负控中 5 条为字面量比较桩，业务断言红 48/53（90.57%），正控 20/20；长期未红判据不得直接视为验证通过。"
+  ],
+  "rollback_plan": {
+    "general_steps": [
+      "代码回滚：在主理人批准后执行 git revert <本轮提交SHA>（或在合并前本地回滚：git checkout ce494bc3bea9343df5f476f60074daf9571cb9a9 -- <受影响文件列表>，再删除本轮新增模块文件）。",
+      "部署回滚仅在主理人书面批准后进行：恢复上一版代码后按同一受控 dry-run 重启流程重启 ai300-dry-run（先只读核查 unit 名、systemctl cat 与 crontab -l）。",
+      "数据/账本回滚边界：绝不回改 paper_trades.jsonl 原始 reason、绝不覆盖 ab_switch_state.json / ab_report_state.json 或手工删除状态文件（item 204/279）；配置回滚只能改签发 config 并记录新 config hash。"
+    ],
+    "per_task": {
+      "R-00": {
+        "steps": [
+          "代码回滚：在主理人批准后执行 git revert <本轮提交SHA>（或在合并前本地回滚：git checkout ce494bc3bea9343df5f476f60074daf9571cb9a9 -- <受影响文件列表>，再删除本轮新增模块文件）。",
+          "部署回滚仅在主理人书面批准后进行：恢复上一版代码后按同一受控 dry-run 重启流程重启 ai300-dry-run（先只读核查 unit 名、systemctl cat 与 crontab -l）。",
+          "数据/账本回滚边界：绝不回改 paper_trades.jsonl 原始 reason、绝不覆盖 ab_switch_state.json / ab_report_state.json 或手工删除状态文件（item 204/279）；配置回滚只能改签发 config 并记录新 config hash。"
+        ],
+        "triggers": [
+          "主账本 main_direct/main_probe 实际仓位 exit_mode 与签发 config.paper_exit_mode 不一致，或状态文件 override 再次改变主账本行为。",
+          "池外持仓出现新开仓、重新进入正常入场决策链或退出管理中断；陈旧正浮盈被计入可用风险预算。",
+          "保本收紧止损再次触发 INITIAL_STOP_HIT 冷却/组合熔断，或真初始止损不触发冷却。",
+          "healthcheck readiness 对 NOT_RUN / NEGATIVE_EXPECTANCY / UNDERPOWERED 等白名单外状态给出 PASS，或 liveness 红灯在重启后持续异常。",
+          "开关关闭时 replay 与 HEAD 共有字段或事件流不再一致（非 R-04 强制持久化字段外）。"
+        ]
+      },
+      "R-01": {
+        "steps": [
+          "代码回滚：在主理人批准后执行 git revert <本轮提交SHA>（或在合并前本地回滚：git checkout ce494bc3bea9343df5f476f60074daf9571cb9a9 -- <受影响文件列表>，再删除本轮新增模块文件）。",
+          "部署回滚仅在主理人书面批准后进行：恢复上一版代码后按同一受控 dry-run 重启流程重启 ai300-dry-run（先只读核查 unit 名、systemctl cat 与 crontab -l）。",
+          "数据/账本回滚边界：绝不回改 paper_trades.jsonl 原始 reason、绝不覆盖 ab_switch_state.json / ab_report_state.json 或手工删除状态文件（item 204/279）；配置回滚只能改签发 config 并记录新 config hash。"
+        ],
+        "triggers": [
+          "主账本 main_direct/main_probe 实际仓位 exit_mode 与签发 config.paper_exit_mode 不一致，或状态文件 override 再次改变主账本行为。",
+          "池外持仓出现新开仓、重新进入正常入场决策链或退出管理中断；陈旧正浮盈被计入可用风险预算。",
+          "保本收紧止损再次触发 INITIAL_STOP_HIT 冷却/组合熔断，或真初始止损不触发冷却。",
+          "healthcheck readiness 对 NOT_RUN / NEGATIVE_EXPECTANCY / UNDERPOWERED 等白名单外状态给出 PASS，或 liveness 红灯在重启后持续异常。",
+          "开关关闭时 replay 与 HEAD 共有字段或事件流不再一致（非 R-04 强制持久化字段外）。"
+        ]
+      },
+      "R-02": {
+        "steps": [
+          "代码回滚：在主理人批准后执行 git revert <本轮提交SHA>（或在合并前本地回滚：git checkout ce494bc3bea9343df5f476f60074daf9571cb9a9 -- <受影响文件列表>，再删除本轮新增模块文件）。",
+          "部署回滚仅在主理人书面批准后进行：恢复上一版代码后按同一受控 dry-run 重启流程重启 ai300-dry-run（先只读核查 unit 名、systemctl cat 与 crontab -l）。",
+          "数据/账本回滚边界：绝不回改 paper_trades.jsonl 原始 reason、绝不覆盖 ab_switch_state.json / ab_report_state.json 或手工删除状态文件（item 204/279）；配置回滚只能改签发 config 并记录新 config hash。"
+        ],
+        "triggers": [
+          "主账本 main_direct/main_probe 实际仓位 exit_mode 与签发 config.paper_exit_mode 不一致，或状态文件 override 再次改变主账本行为。",
+          "池外持仓出现新开仓、重新进入正常入场决策链或退出管理中断；陈旧正浮盈被计入可用风险预算。",
+          "保本收紧止损再次触发 INITIAL_STOP_HIT 冷却/组合熔断，或真初始止损不触发冷却。",
+          "healthcheck readiness 对 NOT_RUN / NEGATIVE_EXPECTANCY / UNDERPOWERED 等白名单外状态给出 PASS，或 liveness 红灯在重启后持续异常。",
+          "开关关闭时 replay 与 HEAD 共有字段或事件流不再一致（非 R-04 强制持久化字段外）。"
+        ]
+      },
+      "R-03": {
+        "steps": [
+          "代码回滚：在主理人批准后执行 git revert <本轮提交SHA>（或在合并前本地回滚：git checkout ce494bc3bea9343df5f476f60074daf9571cb9a9 -- <受影响文件列表>，再删除本轮新增模块文件）。",
+          "部署回滚仅在主理人书面批准后进行：恢复上一版代码后按同一受控 dry-run 重启流程重启 ai300-dry-run（先只读核查 unit 名、systemctl cat 与 crontab -l）。",
+          "数据/账本回滚边界：绝不回改 paper_trades.jsonl 原始 reason、绝不覆盖 ab_switch_state.json / ab_report_state.json 或手工删除状态文件（item 204/279）；配置回滚只能改签发 config 并记录新 config hash。"
+        ],
+        "triggers": [
+          "主账本 main_direct/main_probe 实际仓位 exit_mode 与签发 config.paper_exit_mode 不一致，或状态文件 override 再次改变主账本行为。",
+          "池外持仓出现新开仓、重新进入正常入场决策链或退出管理中断；陈旧正浮盈被计入可用风险预算。",
+          "保本收紧止损再次触发 INITIAL_STOP_HIT 冷却/组合熔断，或真初始止损不触发冷却。",
+          "healthcheck readiness 对 NOT_RUN / NEGATIVE_EXPECTANCY / UNDERPOWERED 等白名单外状态给出 PASS，或 liveness 红灯在重启后持续异常。",
+          "开关关闭时 replay 与 HEAD 共有字段或事件流不再一致（非 R-04 强制持久化字段外）。"
+        ]
+      },
+      "R-04": {
+        "steps": [
+          "代码回滚：在主理人批准后执行 git revert <本轮提交SHA>（或在合并前本地回滚：git checkout ce494bc3bea9343df5f476f60074daf9571cb9a9 -- <受影响文件列表>，再删除本轮新增模块文件）。",
+          "部署回滚仅在主理人书面批准后进行：恢复上一版代码后按同一受控 dry-run 重启流程重启 ai300-dry-run（先只读核查 unit 名、systemctl cat 与 crontab -l）。",
+          "数据/账本回滚边界：绝不回改 paper_trades.jsonl 原始 reason、绝不覆盖 ab_switch_state.json / ab_report_state.json 或手工删除状态文件（item 204/279）；配置回滚只能改签发 config 并记录新 config hash。"
+        ],
+        "triggers": [
+          "主账本 main_direct/main_probe 实际仓位 exit_mode 与签发 config.paper_exit_mode 不一致，或状态文件 override 再次改变主账本行为。",
+          "池外持仓出现新开仓、重新进入正常入场决策链或退出管理中断；陈旧正浮盈被计入可用风险预算。",
+          "保本收紧止损再次触发 INITIAL_STOP_HIT 冷却/组合熔断，或真初始止损不触发冷却。",
+          "healthcheck readiness 对 NOT_RUN / NEGATIVE_EXPECTANCY / UNDERPOWERED 等白名单外状态给出 PASS，或 liveness 红灯在重启后持续异常。",
+          "开关关闭时 replay 与 HEAD 共有字段或事件流不再一致（非 R-04 强制持久化字段外）。"
+        ]
+      },
+      "R-05": {
+        "steps": [
+          "代码回滚：在主理人批准后执行 git revert <本轮提交SHA>（或在合并前本地回滚：git checkout ce494bc3bea9343df5f476f60074daf9571cb9a9 -- <受影响文件列表>，再删除本轮新增模块文件）。",
+          "部署回滚仅在主理人书面批准后进行：恢复上一版代码后按同一受控 dry-run 重启流程重启 ai300-dry-run（先只读核查 unit 名、systemctl cat 与 crontab -l）。",
+          "数据/账本回滚边界：绝不回改 paper_trades.jsonl 原始 reason、绝不覆盖 ab_switch_state.json / ab_report_state.json 或手工删除状态文件（item 204/279）；配置回滚只能改签发 config 并记录新 config hash。"
+        ],
+        "triggers": [
+          "主账本 main_direct/main_probe 实际仓位 exit_mode 与签发 config.paper_exit_mode 不一致，或状态文件 override 再次改变主账本行为。",
+          "池外持仓出现新开仓、重新进入正常入场决策链或退出管理中断；陈旧正浮盈被计入可用风险预算。",
+          "保本收紧止损再次触发 INITIAL_STOP_HIT 冷却/组合熔断，或真初始止损不触发冷却。",
+          "healthcheck readiness 对 NOT_RUN / NEGATIVE_EXPECTANCY / UNDERPOWERED 等白名单外状态给出 PASS，或 liveness 红灯在重启后持续异常。",
+          "开关关闭时 replay 与 HEAD 共有字段或事件流不再一致（非 R-04 强制持久化字段外）。"
+        ]
+      },
+      "QNT-CATCHUP": {
+        "steps": [
+          "代码回滚：在主理人批准后执行 git revert <本轮提交SHA>（或在合并前本地回滚：git checkout ce494bc3bea9343df5f476f60074daf9571cb9a9 -- <受影响文件列表>，再删除本轮新增模块文件）。",
+          "部署回滚仅在主理人书面批准后进行：恢复上一版代码后按同一受控 dry-run 重启流程重启 ai300-dry-run（先只读核查 unit 名、systemctl cat 与 crontab -l）。",
+          "数据/账本回滚边界：绝不回改 paper_trades.jsonl 原始 reason、绝不覆盖 ab_switch_state.json / ab_report_state.json 或手工删除状态文件（item 204/279）；配置回滚只能改签发 config 并记录新 config hash。"
+        ],
+        "triggers": [
+          "主账本 main_direct/main_probe 实际仓位 exit_mode 与签发 config.paper_exit_mode 不一致，或状态文件 override 再次改变主账本行为。",
+          "池外持仓出现新开仓、重新进入正常入场决策链或退出管理中断；陈旧正浮盈被计入可用风险预算。",
+          "保本收紧止损再次触发 INITIAL_STOP_HIT 冷却/组合熔断，或真初始止损不触发冷却。",
+          "healthcheck readiness 对 NOT_RUN / NEGATIVE_EXPECTANCY / UNDERPOWERED 等白名单外状态给出 PASS，或 liveness 红灯在重启后持续异常。",
+          "开关关闭时 replay 与 HEAD 共有字段或事件流不再一致（非 R-04 强制持久化字段外）。"
+        ]
+      },
+      "R-17": {
+        "steps": [
+          "代码回滚：在主理人批准后执行 git revert <本轮提交SHA>（或在合并前本地回滚：git checkout ce494bc3bea9343df5f476f60074daf9571cb9a9 -- <受影响文件列表>，再删除本轮新增模块文件）。",
+          "部署回滚仅在主理人书面批准后进行：恢复上一版代码后按同一受控 dry-run 重启流程重启 ai300-dry-run（先只读核查 unit 名、systemctl cat 与 crontab -l）。",
+          "数据/账本回滚边界：绝不回改 paper_trades.jsonl 原始 reason、绝不覆盖 ab_switch_state.json / ab_report_state.json 或手工删除状态文件（item 204/279）；配置回滚只能改签发 config 并记录新 config hash。"
+        ],
+        "triggers": [
+          "主账本 main_direct/main_probe 实际仓位 exit_mode 与签发 config.paper_exit_mode 不一致，或状态文件 override 再次改变主账本行为。",
+          "池外持仓出现新开仓、重新进入正常入场决策链或退出管理中断；陈旧正浮盈被计入可用风险预算。",
+          "保本收紧止损再次触发 INITIAL_STOP_HIT 冷却/组合熔断，或真初始止损不触发冷却。",
+          "healthcheck readiness 对 NOT_RUN / NEGATIVE_EXPECTANCY / UNDERPOWERED 等白名单外状态给出 PASS，或 liveness 红灯在重启后持续异常。",
+          "开关关闭时 replay 与 HEAD 共有字段或事件流不再一致（非 R-04 强制持久化字段外）。"
+        ]
+      },
+      "R-18": {
+        "steps": [
+          "代码回滚：在主理人批准后执行 git revert <本轮提交SHA>（或在合并前本地回滚：git checkout ce494bc3bea9343df5f476f60074daf9571cb9a9 -- <受影响文件列表>，再删除本轮新增模块文件）。",
+          "部署回滚仅在主理人书面批准后进行：恢复上一版代码后按同一受控 dry-run 重启流程重启 ai300-dry-run（先只读核查 unit 名、systemctl cat 与 crontab -l）。",
+          "数据/账本回滚边界：绝不回改 paper_trades.jsonl 原始 reason、绝不覆盖 ab_switch_state.json / ab_report_state.json 或手工删除状态文件（item 204/279）；配置回滚只能改签发 config 并记录新 config hash。"
+        ],
+        "triggers": [
+          "主账本 main_direct/main_probe 实际仓位 exit_mode 与签发 config.paper_exit_mode 不一致，或状态文件 override 再次改变主账本行为。",
+          "池外持仓出现新开仓、重新进入正常入场决策链或退出管理中断；陈旧正浮盈被计入可用风险预算。",
+          "保本收紧止损再次触发 INITIAL_STOP_HIT 冷却/组合熔断，或真初始止损不触发冷却。",
+          "healthcheck readiness 对 NOT_RUN / NEGATIVE_EXPECTANCY / UNDERPOWERED 等白名单外状态给出 PASS，或 liveness 红灯在重启后持续异常。",
+          "开关关闭时 replay 与 HEAD 共有字段或事件流不再一致（非 R-04 强制持久化字段外）。"
+        ]
+      },
+      "R-19": {
+        "steps": [
+          "代码回滚：在主理人批准后执行 git revert <本轮提交SHA>（或在合并前本地回滚：git checkout ce494bc3bea9343df5f476f60074daf9571cb9a9 -- <受影响文件列表>，再删除本轮新增模块文件）。",
+          "部署回滚仅在主理人书面批准后进行：恢复上一版代码后按同一受控 dry-run 重启流程重启 ai300-dry-run（先只读核查 unit 名、systemctl cat 与 crontab -l）。",
+          "数据/账本回滚边界：绝不回改 paper_trades.jsonl 原始 reason、绝不覆盖 ab_switch_state.json / ab_report_state.json 或手工删除状态文件（item 204/279）；配置回滚只能改签发 config 并记录新 config hash。"
+        ],
+        "triggers": [
+          "主账本 main_direct/main_probe 实际仓位 exit_mode 与签发 config.paper_exit_mode 不一致，或状态文件 override 再次改变主账本行为。",
+          "池外持仓出现新开仓、重新进入正常入场决策链或退出管理中断；陈旧正浮盈被计入可用风险预算。",
+          "保本收紧止损再次触发 INITIAL_STOP_HIT 冷却/组合熔断，或真初始止损不触发冷却。",
+          "healthcheck readiness 对 NOT_RUN / NEGATIVE_EXPECTANCY / UNDERPOWERED 等白名单外状态给出 PASS，或 liveness 红灯在重启后持续异常。",
+          "开关关闭时 replay 与 HEAD 共有字段或事件流不再一致（非 R-04 强制持久化字段外）。"
+        ]
+      },
+      "R-21a": {
+        "steps": [
+          "代码回滚：在主理人批准后执行 git revert <本轮提交SHA>（或在合并前本地回滚：git checkout ce494bc3bea9343df5f476f60074daf9571cb9a9 -- <受影响文件列表>，再删除本轮新增模块文件）。",
+          "部署回滚仅在主理人书面批准后进行：恢复上一版代码后按同一受控 dry-run 重启流程重启 ai300-dry-run（先只读核查 unit 名、systemctl cat 与 crontab -l）。",
+          "数据/账本回滚边界：绝不回改 paper_trades.jsonl 原始 reason、绝不覆盖 ab_switch_state.json / ab_report_state.json 或手工删除状态文件（item 204/279）；配置回滚只能改签发 config 并记录新 config hash。"
+        ],
+        "triggers": [
+          "主账本 main_direct/main_probe 实际仓位 exit_mode 与签发 config.paper_exit_mode 不一致，或状态文件 override 再次改变主账本行为。",
+          "池外持仓出现新开仓、重新进入正常入场决策链或退出管理中断；陈旧正浮盈被计入可用风险预算。",
+          "保本收紧止损再次触发 INITIAL_STOP_HIT 冷却/组合熔断，或真初始止损不触发冷却。",
+          "healthcheck readiness 对 NOT_RUN / NEGATIVE_EXPECTANCY / UNDERPOWERED 等白名单外状态给出 PASS，或 liveness 红灯在重启后持续异常。",
+          "开关关闭时 replay 与 HEAD 共有字段或事件流不再一致（非 R-04 强制持久化字段外）。"
+        ]
+      },
+      "R-20 / R-22 / R-23a": {
+        "steps": [
+          "代码回滚：在主理人批准后执行 git revert <本轮提交SHA>（或在合并前本地回滚：git checkout ce494bc3bea9343df5f476f60074daf9571cb9a9 -- <受影响文件列表>，再删除本轮新增模块文件）。",
+          "部署回滚仅在主理人书面批准后进行：恢复上一版代码后按同一受控 dry-run 重启流程重启 ai300-dry-run（先只读核查 unit 名、systemctl cat 与 crontab -l）。",
+          "数据/账本回滚边界：绝不回改 paper_trades.jsonl 原始 reason、绝不覆盖 ab_switch_state.json / ab_report_state.json 或手工删除状态文件（item 204/279）；配置回滚只能改签发 config 并记录新 config hash。"
+        ],
+        "triggers": [
+          "主账本 main_direct/main_probe 实际仓位 exit_mode 与签发 config.paper_exit_mode 不一致，或状态文件 override 再次改变主账本行为。",
+          "池外持仓出现新开仓、重新进入正常入场决策链或退出管理中断；陈旧正浮盈被计入可用风险预算。",
+          "保本收紧止损再次触发 INITIAL_STOP_HIT 冷却/组合熔断，或真初始止损不触发冷却。",
+          "healthcheck readiness 对 NOT_RUN / NEGATIVE_EXPECTANCY / UNDERPOWERED 等白名单外状态给出 PASS，或 liveness 红灯在重启后持续异常。",
+          "开关关闭时 replay 与 HEAD 共有字段或事件流不再一致（非 R-04 强制持久化字段外）。"
+        ]
+      },
+      "PREREG-V2": {
+        "steps": [
+          "代码回滚：在主理人批准后执行 git revert <本轮提交SHA>（或在合并前本地回滚：git checkout ce494bc3bea9343df5f476f60074daf9571cb9a9 -- <受影响文件列表>，再删除本轮新增模块文件）。",
+          "部署回滚仅在主理人书面批准后进行：恢复上一版代码后按同一受控 dry-run 重启流程重启 ai300-dry-run（先只读核查 unit 名、systemctl cat 与 crontab -l）。",
+          "数据/账本回滚边界：绝不回改 paper_trades.jsonl 原始 reason、绝不覆盖 ab_switch_state.json / ab_report_state.json 或手工删除状态文件（item 204/279）；配置回滚只能改签发 config 并记录新 config hash。"
+        ],
+        "triggers": [
+          "主账本 main_direct/main_probe 实际仓位 exit_mode 与签发 config.paper_exit_mode 不一致，或状态文件 override 再次改变主账本行为。",
+          "池外持仓出现新开仓、重新进入正常入场决策链或退出管理中断；陈旧正浮盈被计入可用风险预算。",
+          "保本收紧止损再次触发 INITIAL_STOP_HIT 冷却/组合熔断，或真初始止损不触发冷却。",
+          "healthcheck readiness 对 NOT_RUN / NEGATIVE_EXPECTANCY / UNDERPOWERED 等白名单外状态给出 PASS，或 liveness 红灯在重启后持续异常。",
+          "开关关闭时 replay 与 HEAD 共有字段或事件流不再一致（非 R-04 强制持久化字段外）。"
+        ]
+      },
+      "H4": {
+        "steps": [
+          "代码回滚：在主理人批准后执行 git revert <本轮提交SHA>（或在合并前本地回滚：git checkout ce494bc3bea9343df5f476f60074daf9571cb9a9 -- <受影响文件列表>，再删除本轮新增模块文件）。",
+          "部署回滚仅在主理人书面批准后进行：恢复上一版代码后按同一受控 dry-run 重启流程重启 ai300-dry-run（先只读核查 unit 名、systemctl cat 与 crontab -l）。",
+          "数据/账本回滚边界：绝不回改 paper_trades.jsonl 原始 reason、绝不覆盖 ab_switch_state.json / ab_report_state.json 或手工删除状态文件（item 204/279）；配置回滚只能改签发 config 并记录新 config hash。"
+        ],
+        "triggers": [
+          "主账本 main_direct/main_probe 实际仓位 exit_mode 与签发 config.paper_exit_mode 不一致，或状态文件 override 再次改变主账本行为。",
+          "池外持仓出现新开仓、重新进入正常入场决策链或退出管理中断；陈旧正浮盈被计入可用风险预算。",
+          "保本收紧止损再次触发 INITIAL_STOP_HIT 冷却/组合熔断，或真初始止损不触发冷却。",
+          "healthcheck readiness 对 NOT_RUN / NEGATIVE_EXPECTANCY / UNDERPOWERED 等白名单外状态给出 PASS，或 liveness 红灯在重启后持续异常。",
+          "开关关闭时 replay 与 HEAD 共有字段或事件流不再一致（非 R-04 强制持久化字段外）。"
+        ]
+      },
+      "H5": {
+        "steps": [
+          "代码回滚：在主理人批准后执行 git revert <本轮提交SHA>（或在合并前本地回滚：git checkout ce494bc3bea9343df5f476f60074daf9571cb9a9 -- <受影响文件列表>，再删除本轮新增模块文件）。",
+          "部署回滚仅在主理人书面批准后进行：恢复上一版代码后按同一受控 dry-run 重启流程重启 ai300-dry-run（先只读核查 unit 名、systemctl cat 与 crontab -l）。",
+          "数据/账本回滚边界：绝不回改 paper_trades.jsonl 原始 reason、绝不覆盖 ab_switch_state.json / ab_report_state.json 或手工删除状态文件（item 204/279）；配置回滚只能改签发 config 并记录新 config hash。"
+        ],
+        "triggers": [
+          "主账本 main_direct/main_probe 实际仓位 exit_mode 与签发 config.paper_exit_mode 不一致，或状态文件 override 再次改变主账本行为。",
+          "池外持仓出现新开仓、重新进入正常入场决策链或退出管理中断；陈旧正浮盈被计入可用风险预算。",
+          "保本收紧止损再次触发 INITIAL_STOP_HIT 冷却/组合熔断，或真初始止损不触发冷却。",
+          "healthcheck readiness 对 NOT_RUN / NEGATIVE_EXPECTANCY / UNDERPOWERED 等白名单外状态给出 PASS，或 liveness 红灯在重启后持续异常。",
+          "开关关闭时 replay 与 HEAD 共有字段或事件流不再一致（非 R-04 强制持久化字段外）。"
+        ]
+      },
+      "H6": {
+        "steps": [
+          "代码回滚：在主理人批准后执行 git revert <本轮提交SHA>（或在合并前本地回滚：git checkout ce494bc3bea9343df5f476f60074daf9571cb9a9 -- <受影响文件列表>，再删除本轮新增模块文件）。",
+          "部署回滚仅在主理人书面批准后进行：恢复上一版代码后按同一受控 dry-run 重启流程重启 ai300-dry-run（先只读核查 unit 名、systemctl cat 与 crontab -l）。",
+          "数据/账本回滚边界：绝不回改 paper_trades.jsonl 原始 reason、绝不覆盖 ab_switch_state.json / ab_report_state.json 或手工删除状态文件（item 204/279）；配置回滚只能改签发 config 并记录新 config hash。"
+        ],
+        "triggers": [
+          "主账本 main_direct/main_probe 实际仓位 exit_mode 与签发 config.paper_exit_mode 不一致，或状态文件 override 再次改变主账本行为。",
+          "池外持仓出现新开仓、重新进入正常入场决策链或退出管理中断；陈旧正浮盈被计入可用风险预算。",
+          "保本收紧止损再次触发 INITIAL_STOP_HIT 冷却/组合熔断，或真初始止损不触发冷却。",
+          "healthcheck readiness 对 NOT_RUN / NEGATIVE_EXPECTANCY / UNDERPOWERED 等白名单外状态给出 PASS，或 liveness 红灯在重启后持续异常。",
+          "开关关闭时 replay 与 HEAD 共有字段或事件流不再一致（非 R-04 强制持久化字段外）。"
+        ]
+      },
+      "H7": {
+        "steps": [
+          "代码回滚：在主理人批准后执行 git revert <本轮提交SHA>（或在合并前本地回滚：git checkout ce494bc3bea9343df5f476f60074daf9571cb9a9 -- <受影响文件列表>，再删除本轮新增模块文件）。",
+          "部署回滚仅在主理人书面批准后进行：恢复上一版代码后按同一受控 dry-run 重启流程重启 ai300-dry-run（先只读核查 unit 名、systemctl cat 与 crontab -l）。",
+          "数据/账本回滚边界：绝不回改 paper_trades.jsonl 原始 reason、绝不覆盖 ab_switch_state.json / ab_report_state.json 或手工删除状态文件（item 204/279）；配置回滚只能改签发 config 并记录新 config hash。"
+        ],
+        "triggers": [
+          "主账本 main_direct/main_probe 实际仓位 exit_mode 与签发 config.paper_exit_mode 不一致，或状态文件 override 再次改变主账本行为。",
+          "池外持仓出现新开仓、重新进入正常入场决策链或退出管理中断；陈旧正浮盈被计入可用风险预算。",
+          "保本收紧止损再次触发 INITIAL_STOP_HIT 冷却/组合熔断，或真初始止损不触发冷却。",
+          "healthcheck readiness 对 NOT_RUN / NEGATIVE_EXPECTANCY / UNDERPOWERED 等白名单外状态给出 PASS，或 liveness 红灯在重启后持续异常。",
+          "开关关闭时 replay 与 HEAD 共有字段或事件流不再一致（非 R-04 强制持久化字段外）。"
+        ]
+      },
+      "H8": {
+        "steps": [
+          "代码回滚：在主理人批准后执行 git revert <本轮提交SHA>（或在合并前本地回滚：git checkout ce494bc3bea9343df5f476f60074daf9571cb9a9 -- <受影响文件列表>，再删除本轮新增模块文件）。",
+          "部署回滚仅在主理人书面批准后进行：恢复上一版代码后按同一受控 dry-run 重启流程重启 ai300-dry-run（先只读核查 unit 名、systemctl cat 与 crontab -l）。",
+          "数据/账本回滚边界：绝不回改 paper_trades.jsonl 原始 reason、绝不覆盖 ab_switch_state.json / ab_report_state.json 或手工删除状态文件（item 204/279）；配置回滚只能改签发 config 并记录新 config hash。"
+        ],
+        "triggers": [
+          "主账本 main_direct/main_probe 实际仓位 exit_mode 与签发 config.paper_exit_mode 不一致，或状态文件 override 再次改变主账本行为。",
+          "池外持仓出现新开仓、重新进入正常入场决策链或退出管理中断；陈旧正浮盈被计入可用风险预算。",
+          "保本收紧止损再次触发 INITIAL_STOP_HIT 冷却/组合熔断，或真初始止损不触发冷却。",
+          "healthcheck readiness 对 NOT_RUN / NEGATIVE_EXPECTANCY / UNDERPOWERED 等白名单外状态给出 PASS，或 liveness 红灯在重启后持续异常。",
+          "开关关闭时 replay 与 HEAD 共有字段或事件流不再一致（非 R-04 强制持久化字段外）。"
+        ]
+      },
+      "H9": {
+        "steps": [
+          "代码回滚：在主理人批准后执行 git revert <本轮提交SHA>（或在合并前本地回滚：git checkout ce494bc3bea9343df5f476f60074daf9571cb9a9 -- <受影响文件列表>，再删除本轮新增模块文件）。",
+          "部署回滚仅在主理人书面批准后进行：恢复上一版代码后按同一受控 dry-run 重启流程重启 ai300-dry-run（先只读核查 unit 名、systemctl cat 与 crontab -l）。",
+          "数据/账本回滚边界：绝不回改 paper_trades.jsonl 原始 reason、绝不覆盖 ab_switch_state.json / ab_report_state.json 或手工删除状态文件（item 204/279）；配置回滚只能改签发 config 并记录新 config hash。"
+        ],
+        "triggers": [
+          "主账本 main_direct/main_probe 实际仓位 exit_mode 与签发 config.paper_exit_mode 不一致，或状态文件 override 再次改变主账本行为。",
+          "池外持仓出现新开仓、重新进入正常入场决策链或退出管理中断；陈旧正浮盈被计入可用风险预算。",
+          "保本收紧止损再次触发 INITIAL_STOP_HIT 冷却/组合熔断，或真初始止损不触发冷却。",
+          "healthcheck readiness 对 NOT_RUN / NEGATIVE_EXPECTANCY / UNDERPOWERED 等白名单外状态给出 PASS，或 liveness 红灯在重启后持续异常。",
+          "开关关闭时 replay 与 HEAD 共有字段或事件流不再一致（非 R-04 强制持久化字段外）。"
+        ]
+      }
+    },
+    "prereg_v2_note": "v2 预注册已锁定且不可回改；若工程代码回滚，v2 OOS 窗口有效性须由主理人按预注册作废条款书面裁决并记录，绝不静默覆盖 prereg 文件。"
+  },
+  "artifact_manifest": {
+    "reports/strategy_optimization/20261226T074244Z-closure/context_bundle.json": "1d0719566528e678c4e838fb12af1765a5ada538d581e2364d3a5507a1132ca4",
+    "reports/strategy_optimization/20261226T074244Z-closure/manifest.json": "5e4cfe84db7980b945f6f8940ca96208b021ae24a361c07c30179194b1833851",
+    "reports/strategy_optimization/20261226T074244Z-closure/preflight_checks.json": "16597d70866e8c52bf10ef928796f2d90f89e7def2e853aee5d37a0457ac35ac",
+    "reports/strategy_optimization/20261226T074244Z-closure/prereg_v2_metric_definitions_lock.json": "d6794a15e6b4db5ba193170f3d7bbae57088dbe55f88f01194fbc668bdaffcd5",
+    "reports/strategy_optimization/20261226T074244Z-closure/pytest_junit.xml": "26682ba3061ad779cae97d485901443216e35b7ce86063b3134948dc75062157",
+    "reports/strategy_optimization/20261226T074244Z-closure/pytest_node_results.json": "47e6fda071ce6ddf9c9c1e7b69b848030a96ce4613eda82e00d30cf79a3a44a7",
+    "reports/strategy_optimization/20261226T074244Z-closure/pytest_stdout.txt": "7b4d93adab804aab3ec0c24807b6a31b77d59b0564580c5e249f4f2668246fc9",
+    "reports/strategy_optimization/20261226T074244Z-closure/pytest_summary.json": "3c33237580a817c07504ef76f72b263417ef8d1fcc3b9c5bcdf7251cd6fba02d",
+    "reports/strategy_optimization/20261226T074244Z-closure/r04_stop_label_sidecar.csv": "74db7b0fea9cc9735e9cd81c78028a585196034a7078ee1b9e88fa0a91427a83",
+    "reports/strategy_optimization/20261226T074244Z-closure/r04_stop_label_sidecar.json": "cd6cdd7c04e162cb776ba1edbb48db5d81b885e49dabb199c7bd2d5d0658a3d6",
+    "reports/strategy_optimization/20261226T074244Z-closure/report_20261226_closure.md": "0db10602e281690e6c6ba281ffda5b1d4884cdb3a0afeedb584889c0691f99c9",
+    "reports/strategy_optimization/20261226T074244Z-closure/smoke_and_prereg_cleanliness.json": "8b0f46236a163783edfaf921227eb78f968126a991e9cf74ae261328a92a04c6",
+    "reports/strategy_optimization/20261226T074244Z-closure/smoke_dry_run_logs/2026-12/2026-12-26/attribution.jsonl": "04af2d4069f958cf8ab5235faf820d949984511695448e996e576615abc0e86d",
+    "reports/strategy_optimization/20261226T074244Z-closure/smoke_dry_run_logs/2026-12/2026-12-26/decisions.jsonl": "0d7e9443c8569c17c114454ebd7ea420afd4e7e6d2dcb018f2c28344b2384a20",
+    "reports/strategy_optimization/20261226T074244Z-closure/smoke_dry_run_logs/2026-12/2026-12-26/gate_rejections.csv": "1f7efb79b18189d8a903a5258d3752054df13239285b72d8e20b7a23fb203a39",
+    "reports/strategy_optimization/20261226T074244Z-closure/smoke_dry_run_logs/2026-12/2026-12-26/gate_rejections.jsonl": "637508d62d36008677101a2e206db34342dc9e3f597140e16c0e78e10cfe3fb0",
+    "reports/strategy_optimization/20261226T074244Z-closure/smoke_dry_run_logs/2026-12/2026-12-26/health.json": "09a7911c49558782f3b6cc05aa875de723018997258d2c5754d5cf1cce3a47d6",
+    "reports/strategy_optimization/20261226T074244Z-closure/smoke_dry_run_logs/2026-12/2026-12-26/near_misses.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reports/strategy_optimization/20261226T074244Z-closure/smoke_dry_run_logs/2026-12/2026-12-26/order_drafts.jsonl": "d2dcf9af3d889f10c0c531c6afcd6a744b9b7fb07a5a8aeca20cb953b60cd73e",
+    "reports/strategy_optimization/20261226T074244Z-closure/smoke_dry_run_logs/2026-12/2026-12-26/paper_ab/legacy/paper_equity.json": "0c511c8ff2c40c4e1ba1036149dc78fb3372628e382a1a6935b7b30ca7ffd411",
+    "reports/strategy_optimization/20261226T074244Z-closure/smoke_dry_run_logs/2026-12/2026-12-26/paper_ab/legacy/paper_positions.json": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "reports/strategy_optimization/20261226T074244Z-closure/smoke_dry_run_logs/2026-12/2026-12-26/paper_ab/legacy/paper_summary.json": "6784e8ebae6923e59afd58ae9c5669a291d401bf5e4b8cd4a524ad6bb3f3fcd7",
+    "reports/strategy_optimization/20261226T074244Z-closure/smoke_dry_run_logs/2026-12/2026-12-26/paper_ab/legacy/paper_trades.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reports/strategy_optimization/20261226T074244Z-closure/smoke_dry_run_logs/2026-12/2026-12-26/paper_ab/trend_capture/paper_equity.json": "0c511c8ff2c40c4e1ba1036149dc78fb3372628e382a1a6935b7b30ca7ffd411",
+    "reports/strategy_optimization/20261226T074244Z-closure/smoke_dry_run_logs/2026-12/2026-12-26/paper_ab/trend_capture/paper_positions.json": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "reports/strategy_optimization/20261226T074244Z-closure/smoke_dry_run_logs/2026-12/2026-12-26/paper_ab/trend_capture/paper_summary.json": "de0137e2eb6fc562a1fa55d601997a848c2857bace18019c4c7ba188a6343a81",
+    "reports/strategy_optimization/20261226T074244Z-closure/smoke_dry_run_logs/2026-12/2026-12-26/paper_ab/trend_capture/paper_trades.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reports/strategy_optimization/20261226T074244Z-closure/smoke_dry_run_logs/2026-12/2026-12-26/paper_equity.json": "0c511c8ff2c40c4e1ba1036149dc78fb3372628e382a1a6935b7b30ca7ffd411",
+    "reports/strategy_optimization/20261226T074244Z-closure/smoke_dry_run_logs/2026-12/2026-12-26/paper_positions.json": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "reports/strategy_optimization/20261226T074244Z-closure/smoke_dry_run_logs/2026-12/2026-12-26/paper_summary.json": "b6fc2d969aac2d5e3279862fb66819630fc0af1df96065ac17f3249f7b4902e2",
+    "reports/strategy_optimization/20261226T074244Z-closure/smoke_dry_run_logs/2026-12/2026-12-26/paper_trades.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reports/strategy_optimization/20261226T074244Z-closure/smoke_dry_run_logs/2026-12/2026-12-26/run_manifest-20261226T074304Z-b33c6909.json": "f63bf9e47c8110db1985ae0fea63a58a42478f87013bd5109efbb5f8c9138a8a",
+    "reports/strategy_optimization/20261226T074244Z-closure/smoke_dry_run_logs/2026-12/2026-12-26/runtime.out.06.log": "95f8c7ed3db1c00a112ecef04868272954e1adf85f26f4c876ed367e3813733f",
+    "reports/strategy_optimization/20261226T074244Z-closure/smoke_dry_run_logs/2026-12/2026-12-26/scout_decisions.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reports/strategy_optimization/20261226T074244Z-closure/smoke_dry_run_logs/2026-12/2026-12-26/scout_micro/paper_equity.json": "0c511c8ff2c40c4e1ba1036149dc78fb3372628e382a1a6935b7b30ca7ffd411",
+    "reports/strategy_optimization/20261226T074244Z-closure/smoke_dry_run_logs/2026-12/2026-12-26/scout_micro/paper_positions.json": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "reports/strategy_optimization/20261226T074244Z-closure/smoke_dry_run_logs/2026-12/2026-12-26/scout_micro/paper_summary.json": "de0137e2eb6fc562a1fa55d601997a848c2857bace18019c4c7ba188a6343a81",
+    "reports/strategy_optimization/20261226T074244Z-closure/smoke_dry_run_logs/2026-12/2026-12-26/scout_micro/paper_trades.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reports/strategy_optimization/20261226T074244Z-closure/smoke_dry_run_logs/2026-12/2026-12-26/summary.json": "9c57bc5058e2734004083c0d8657374f86a7026a9584fb94b7911fafdc78f8ea",
+    "reports/strategy_optimization/20261226T074244Z-closure/stages/byte_identity.json": "06d350f2fa698c41cd37851edfb2380f7acd8f47fd3acbacaaa26b9b291ebd27",
+    "reports/strategy_optimization/20261226T074244Z-closure/stages/governance.json": "974ed9a11299a9ce3ea2187f2c1f152ddf8795d18f1ec6de64f245f9b9b1a778",
+    "reports/strategy_optimization/20261226T074244Z-closure/stages/official_window_cost_headroom.json": "989339f01c74362324a5e3b728668bcf4dfaee8615b9d2e4faa7db472a31d12c",
+    "reports/strategy_optimization/20261226T074244Z-closure/stages/p2.json": "0bbae98deb8ec861b6f11f8ba0038d56b85a17b669d088a67179c6e8f14d5d6e",
+    "reports/strategy_optimization/20261226T074244Z-closure/stages/prefix_controls.json": "0632794cef01202bef70a68a8ba09b6de0315ab71423849f58d82b4376848a7d",
+    "reports/strategy_optimization/20261226T074244Z-closure/stages/qnt.json": "bdfdb8fe93fa101256ae129bf8e95441cbc71c2c508fe996fcb335f0e09c5147",
+    "reports/strategy_optimization/20261226T074244Z-closure/stages/r01.json": "272ae8312f7d03b383dca903262d0d56643fabf94fed4d64bc803abeb7a92494",
+    "reports/strategy_optimization/20261226T074244Z-closure/stages/r02.json": "ca9654cfc4c82e4af6d8fbfe114744139d06bb3f1b49124da193d3abcce5f56b",
+    "reports/strategy_optimization/20261226T074244Z-closure/stages/r03_h6.json": "3782f87b98c787be58ec1cd306b83b0e21e5182c142c068975395d7b38244d81",
+    "reports/strategy_optimization/20261226T074244Z-closure/stages/r04.json": "1450fade9fb6982cea60bdde10af19ef06b155fa82b8d4fe1f046bc38afff8aa",
+    "reports/strategy_optimization/20261226T074244Z-closure/stages/r04_controls.json": "0f47d69319c69c42d0a22ddccb3e527f0971055462a94e53a217ff78048171ae",
+    "reports/strategy_optimization/20261226T074244Z-closure/stages/r17_ab.json": "da86df4c53bb5f29033b9768df0b75223b0db309b0012538caf81a1bef6f83a1",
+    "reports/strategy_optimization/20261226T074244Z-closure/stages/r17_pairing_neg.json": "e70c29e0ee18869ed0090dc58b5d0d7f8a1b58abf20fb6ea2339a347d47049f7",
+    "reports/strategy_optimization/20261226T074244Z-closure/stages/r18_pit.json": "cf5a32d651ebcf3af44ba98db9e226c75654f55a8e10f36ad41ec3128e8ccabc",
+    "reports/strategy_optimization/20261226T074244Z-closure/state/paper/paper_ab/legacy/paper_equity.json": "0c511c8ff2c40c4e1ba1036149dc78fb3372628e382a1a6935b7b30ca7ffd411",
+    "reports/strategy_optimization/20261226T074244Z-closure/state/paper/paper_ab/legacy/paper_positions.json": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "reports/strategy_optimization/20261226T074244Z-closure/state/paper/paper_ab/legacy/paper_summary.json": "6784e8ebae6923e59afd58ae9c5669a291d401bf5e4b8cd4a524ad6bb3f3fcd7",
+    "reports/strategy_optimization/20261226T074244Z-closure/state/paper/paper_ab/legacy/paper_trades.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reports/strategy_optimization/20261226T074244Z-closure/state/paper/paper_ab/trend_capture/paper_equity.json": "0c511c8ff2c40c4e1ba1036149dc78fb3372628e382a1a6935b7b30ca7ffd411",
+    "reports/strategy_optimization/20261226T074244Z-closure/state/paper/paper_ab/trend_capture/paper_positions.json": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "reports/strategy_optimization/20261226T074244Z-closure/state/paper/paper_ab/trend_capture/paper_summary.json": "de0137e2eb6fc562a1fa55d601997a848c2857bace18019c4c7ba188a6343a81",
+    "reports/strategy_optimization/20261226T074244Z-closure/state/paper/paper_ab/trend_capture/paper_trades.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reports/strategy_optimization/20261226T074244Z-closure/state/paper/paper_equity.json": "0c511c8ff2c40c4e1ba1036149dc78fb3372628e382a1a6935b7b30ca7ffd411",
+    "reports/strategy_optimization/20261226T074244Z-closure/state/paper/paper_positions.json": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "reports/strategy_optimization/20261226T074244Z-closure/state/paper/paper_summary.json": "6784e8ebae6923e59afd58ae9c5669a291d401bf5e4b8cd4a524ad6bb3f3fcd7",
+    "reports/strategy_optimization/20261226T074244Z-closure/state/paper/paper_trades.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reports/strategy_optimization/20261226T074244Z-closure/state/paper/quadrant_pending.json": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "reports/strategy_optimization/20261226T074244Z-closure/state/paper/scout_micro/paper_equity.json": "0c511c8ff2c40c4e1ba1036149dc78fb3372628e382a1a6935b7b30ca7ffd411",
+    "reports/strategy_optimization/20261226T074244Z-closure/state/paper/scout_micro/paper_positions.json": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "reports/strategy_optimization/20261226T074244Z-closure/state/paper/scout_micro/paper_summary.json": "de0137e2eb6fc562a1fa55d601997a848c2857bace18019c4c7ba188a6343a81",
+    "reports/strategy_optimization/20261226T074244Z-closure/state/paper/scout_micro/paper_trades.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reports/strategy_optimization/20261226T074244Z-closure/task_closure_evidence.json": "5a926d3d775f351f1d0cb11083c8dc0aa673b0f8c606ec3d4680dd84c34827b9",
+    "reports/strategy_optimization/20261226T074244Z-closure/task_closure_evidence.md": "57a7bd13f21b75e53bae0513118c711c66ea3a81ebd9598cfe9237daea165757",
+    "reports/strategy_optimization/20261226T074244Z-closure/vps_pull_and_restart_commands.md": "224b33fa6ca0052d4c82e34bfe4a9eaff165e4228c18516b4606f7f7919c0118",
+    "reports/strategy_optimization/20261226T074244Z-closure/windows_and_external.json": "c5075ebf82a8e2f8dd795b1cbce8d33459e98b0d373906dac19527d8354ac948",
+    "reports/strategy_optimization/20261226T074244Z-closure/write_readback_during_compute.json": "20c42f4f491e933f2cd066fee43dd841dff7494ba9a13dd65b36ec37fc0b949f"
+  },
+  "artifact_manifest_note": "列出除回执自身与回执 sha 边车外的全部交付文件；回执自身哈希见 receipt_20261226.sha256 与 final_independent_readback.json。",
+  "independent_readback": {
+    "read_paths_root": "D:\\AIDCA\\AI300-fwdlib",
+    "read_at_utc": "2026-12-26T07:44:24Z",
+    "n_files_independently_read_back": 75,
+    "n_files_hash_verified": 75,
+    "all_hashes_verified": true,
+    "details": [
+      {
+        "path": "reports/strategy_optimization/20261226T074244Z-closure/context_bundle.json",
+        "read_at_utc": "2026-12-26T07:44:24Z",
+        "sha256_expected": "1d0719566528e678c4e838fb12af1765a5ada538d581e2364d3a5507a1132ca4",
+        "sha256_readback": "1d0719566528e678c4e838fb12af1765a5ada538d581e2364d3a5507a1132ca4",
+        "verified": true
+      },
+      {
+        "path": "reports/strategy_optimization/20261226T074244Z-closure/manifest.json",
+        "read_at_utc": "2026-12-26T07:44:24Z",
+        "sha256_expected": "5e4cfe84db7980b945f6f8940ca96208b021ae24a361c07c30179194b1833851",
+        "sha256_readback": "5e4cfe84db7980b945f6f8940ca96208b021ae24a361c07c30179194b1833851",
+        "verified": true
+      },
+      {
+        "path": "reports/strategy_optimization/20261226T074244Z-closure/preflight_checks.json",
+        "read_at_utc": "2026-12-26T07:44:24Z",
+        "sha256_expected": "16597d70866e8c52bf10ef928796f2d90f89e7def2e853aee5d37a0457ac35ac",
+        "sha256_readback": "16597d70866e8c52bf10ef928796f2d90f89e7def2e853aee5d37a0457ac35ac",
+        "verified": true
+      },
+      {
+        "path": "reports/strategy_optimization/20261226T074244Z-closure/prereg_v2_metric_definitions_lock.json",
+        "read_at_utc": "2026-12-26T07:44:24Z",
+        "sha256_expected": "d6794a15e6b4db5ba193170f3d7bbae57088dbe55f88f01194fbc668bdaffcd5",
+        "sha256_readback": "d6794a15e6b4db5ba193170f3d7bbae57088dbe55f88f01194fbc668bdaffcd5",
+        "verified": true
+      },
+      {
+        "path": "reports/strategy_optimization/20261226T074244Z-closure/pytest_junit.xml",
+        "read_at_utc": "2026-12-26T07:44:24Z",
+        "sha256_expected": "26682ba3061ad779cae97d485901443216e35b7ce86063b3134948dc75062157",
+        "sha256_readback": "26682ba3061ad779cae97d485901443216e35b7ce86063b3134948dc75062157",
+        "verified": true
+      },
+      {
+        "path": "reports/strategy_optimization/20261226T074244Z-closure/pytest_node_results.json",
+        "read_at_utc": "2026-12-26T07:44:24Z",
+        "sha256_expected": "47e6fda071ce6ddf9c9c1e7b69b848030a96ce4613eda82e00d30cf79a3a44a7",
+        "sha256_readback": "47e6fda071ce6ddf9c9c1e7b69b848030a96ce4613eda82e00d30cf79a3a44a7",
+        "verified": true
+      },
+      {
+        "path": "reports/strategy_optimization/20261226T074244Z-closure/pytest_stdout.txt",
+        "read_at_utc": "2026-12-26T07:44:24Z",
+        "sha256_expected": "7b4d93adab804aab3ec0c24807b6a31b77d59b0564580c5e249f4f2668246fc9",
+        "sha256_readback": "7b4d93adab804aab3ec0c24807b6a31b77d59b0564580c5e249f4f2668246fc9",
+        "verified": true
+      },
+      {
+        "path": "reports/strategy_optimization/20261226T074244Z-closure/pytest_summary.json",
+        "read_at_utc": "2026-12-26T07:44:24Z",
+        "sha256_expected": "3c33237580a817c07504ef76f72b263417ef8d1fcc3b9c5bcdf7251cd6fba02d",
+        "sha256_readback": "3c33237580a817c07504ef76f72b263417ef8d1fcc3b9c5bcdf7251cd6fba02d",
+        "verified": true
+      },
+      {
+        "path": "reports/strategy_optimization/20261226T074244Z-closure/r04_stop_label_sidecar.csv",
+        "read_at_utc": "2026-12-26T07:44:24Z",
+        "sha256_expected": "74db7b0fea9cc9735e9cd81c78028a585196034a7078ee1b9e88fa0a91427a83",
+        "sha256_readback": "74db7b0fea9cc9735e9cd81c78028a585196034a7078ee1b9e88fa0a91427a83",
+        "verified": true
+      },
+      {
+        "path": "reports/strategy_optimization/20261226T074244Z-closure/r04_stop_label_sidecar.json",
+        "read_at_utc": "2026-12-26T07:44:24Z",
+        "sha256_expected": "cd6cdd7c04e162cb776ba1edbb48db5d81b885e49dabb199c7bd2d5d0658a3d6",
+        "sha256_readback": "cd6cdd7c04e162cb776ba1edbb48db5d81b885e49dabb199c7bd2d5d0658a3d6",
+        "verified": true
+      },
+      {
+        "path": "reports/strategy_optimization/20261226T074244Z-closure/report_20261226_closure.md",
+        "read_at_utc": "2026-12-26T07:44:24Z",
+        "sha256_expected": "0db10602e281690e6c6ba281ffda5b1d4884cdb3a0afeedb584889c0691f99c9",
+        "sha256_readback": "0db10602e281690e6c6ba281ffda5b1d4884cdb3a0afeedb584889c0691f99c9",
+        "verified": true
+      },
+      {
+        "path": "reports/strategy_optimization/20261226T074244Z-closure/smoke_and_prereg_cleanliness.json",
+        "read_at_utc": "2026-12-26T07:44:24Z",
+        "sha256_expected": "8b0f46236a163783edfaf921227eb78f968126a991e9cf74ae261328a92a04c6",
+        "sha256_readback": "8b0f46236a163783edfaf921227eb78f968126a991e9cf74ae261328a92a04c6",
+        "verified": true
+      },
+      {
+        "path": "reports/strategy_optimization/20261226T074244Z-closure/smoke_dry_run_logs/2026-12/2026-12-26/attribution.jsonl",
+        "read_at_utc": "2026-12-26T07:44:24Z",
+        "sha256_expected": "04af2d4069f958cf8ab5235faf820d949984511695448e996e576615abc0e86d",
+        "sha256_readback": "04af2d4069f958cf8ab5235faf820d949984511695448e996e576615abc0e86d",
+        "verified": true
+      },
+      {
+        "path": "reports/strategy_optimization/20261226T074244Z-closure/smoke_dry_run_logs/2026-12/2026-12-26/decisions.jsonl",
+        "read_at_utc": "2026-12-26T07:44:24Z",
+        "sha256_expected": "0d7e9443c8569c17c114454ebd7ea420afd4e7e6d2dcb018f2c28344b2384a20",
+        "sha256_readback": "0d7e9443c8569c17c114454ebd7ea420afd4e7e6d2dcb018f2c28344b2384a20",
+        "verified": true
+      },
+      {
+        "path": "reports/strategy_optimization/20261226T074244Z-closure/smoke_dry_run_logs/2026-12/2026-12-26/gate_rejections.csv",
+        "read_at_utc": "2026-12-26T07:44:24Z",
+        "sha256_expected": "1f7efb79b18189d8a903a5258d3752054df13239285b72d8e20b7a23fb203a39",
+        "sha256_readback": "1f7efb79b18189d8a903a5258d3752054df13239285b72d8e20b7a23fb203a39",
+        "verified": true
+      },
+      {
+        "path": "reports/strategy_optimization/20261226T074244Z-closure/smoke_dry_run_logs/2026-12/2026-12-26/gate_rejections.jsonl",
+        "read_at_utc": "2026-12-26T07:44:24Z",
+        "sha256_expected": "637508d62d36008677101a2e206db34342dc9e3f597140e16c0e78e10cfe3fb0",
+        "sha256_readback": "637508d62d36008677101a2e206db34342dc9e3f597140e16c0e78e10cfe3fb0",
+        "verified": true
+      },
+      {
+        "path": "reports/strategy_optimization/20261226T074244Z-closure/smoke_dry_run_logs/2026-12/2026-12-26/health.json",
+        "read_at_utc": "2026-12-26T07:44:24Z",
+        "sha256_expected": "09a7911c49558782f3b6cc05aa875de723018997258d2c5754d5cf1cce3a47d6",
+        "sha256_readback": "09a7911c49558782f3b6cc05aa875de723018997258d2c5754d5cf1cce3a47d6",
+        "verified": true
+      },
+      {
+        "path": "reports/strategy_optimization/20261226T074244Z-closure/smoke_dry_run_logs/2026-12/2026-12-26/near_misses.jsonl",
+        "read_at_utc": "2026-12-26T07:44:24Z",
+        "sha256_expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "sha256_readback": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "verified": true
+      },
+      {
+        "path": "reports/strategy_optimization/20261226T074244Z-closure/smoke_dry_run_logs/2026-12/2026-12-26/order_drafts.jsonl",
+        "read_at_utc": "2026-12-26T07:44:24Z",
+        "sha256_expected": "d2dcf9af3d889f10c0c531c6afcd6a744b9b7fb07a5a8aeca20cb953b60cd73e",
+        "sha256_readback": "d2dcf9af3d889f10c0c531c6afcd6a744b9b7fb07a5a8aeca20cb953b60cd73e",
+        "verified": true
+      },
+      {
+        "path": "reports/strategy_optimization/20261226T074244Z-closure/smoke_dry_run_logs/2026-12/2026-12-26/paper_ab/legacy/paper_equity.json",
+        "read_at_utc": "2026-12-26T07:44:24Z",
+        "sha256_expected": "0c511c8ff2c40c4e1ba1036149dc78fb3372628e382a1a6935b7b30ca7ffd411",
+        "sha256_readback": "0c511c8ff2c40c4e1ba1036149dc78fb3372628e382a1a6935b7b30ca7ffd411",
+        "verified": true
+      },
+      {
+        "path": "reports/strategy_optimization/20261226T074244Z-closure/smoke_dry_run_logs/2026-12/2026-12-26/paper_ab/legacy/paper_positions.json",
+        "read_at_utc": "2026-12-26T07:44:24Z",
+        "sha256_expected": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "sha256_readback": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "verified": true
+      },
+      {
+        "path": "reports/strategy_optimization/20261226T074244Z-closure/smoke_dry_run_logs/2026-12/2026-12-26/paper_ab/legacy/paper_summary.json",
+        "read_at_utc": "2026-12-26T07:44:24Z",
+        "sha256_expected": "6784e8ebae6923e59afd58ae9c5669a291d401bf5e4b8cd4a524ad6bb3f3fcd7",
+        "sha256_readback": "6784e8ebae6923e59afd58ae9c5669a291d401bf5e4b8cd4a524ad6bb3f3fcd7",
+        "verified": true
+      },
+      {
+        "path": "reports/strategy_optimization/20261226T074244Z-closure/smoke_dry_run_logs/2026-12/2026-12-26/paper_ab/legacy/paper_trades.jsonl",
+        "read_at_utc": "2026-12-26T07:44:24Z",
+        "sha256_expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "sha256_readback": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "verified": true
+      },
+      {
+        "path": "reports/strategy_optimization/20261226T074244Z-closure/smoke_dry_run_logs/2026-12/2026-12-26/paper_ab/trend_capture/paper_equity.json",
+        "read_at_utc": "2026-12-26T07:44:24Z",
+        "sha256_expected": "0c511c8ff2c40c4e1ba1036149dc78fb3372628e382a1a6935b7b30ca7ffd411",
+        "sha256_readback": "0c511c8ff2c40c4e1ba1036149dc78fb3372628e382a1a6935b7b30ca7ffd411",
+        "verified": true
+      },
+      {
+        "path": "reports/strategy_optimization/20261226T074244Z-closure/smoke_dry_run_logs/2026-12/2026-12-26/paper_ab/trend_capture/paper_positions.json",
+        "read_at_utc": "2026-12-26T07:44:24Z",
+        "sha256_expected": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "sha256_readback": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "verified": true
+      },
+      {
+        "path": "reports/strategy_optimization/20261226T074244Z-closure/smoke_dry_run_logs/2026-12/2026-12-26/paper_ab/trend_capture/paper_summary.json",
+        "read_at_utc": "2026-12-26T07:44:24Z",
+        "sha256_expected": "de0137e2eb6fc562a1fa55d601997a848c2857bace18019c4c7ba188a6343a81",
+        "sha256_readback": "de0137e2eb6fc562a1fa55d601997a848c2857bace18019c4c7ba188a6343a81",
+        "verified": true
+      },
+      {
+        "path": "reports/strategy_optimization/20261226T074244Z-closure/smoke_dry_run_logs/2026-12/2026-12-26/paper_ab/trend_capture/paper_trades.jsonl",
+        "read_at_utc": "2026-12-26T07:44:24Z",
+        "sha256_expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "sha256_readback": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "verified": true
+      },
+      {
+        "path": "reports/strategy_optimization/20261226T074244Z-closure/smoke_dry_run_logs/2026-12/2026-12-26/paper_equity.json",
+        "read_at_utc": "2026-12-26T07:44:24Z",
+        "sha256_expected": "0c511c8ff2c40c4e1ba1036149dc78fb3372628e382a1a6935b7b30ca7ffd411",
+        "sha256_readback": "0c511c8ff2c40c4e1ba1036149dc78fb3372628e382a1a6935b7b30ca7ffd411",
+        "verified": true
+      },
+      {
+        "path": "reports/strategy_optimization/20261226T074244Z-closure/smoke_dry_run_logs/2026-12/2026-12-26/paper_positions.json",
+        "read_at_utc": "2026-12-26T07:44:24Z",
+        "sha256_expected": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "sha256_readback": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "verified": true
+      },
+      {
+        "path": "reports/strategy_optimization/20261226T074244Z-closure/smoke_dry_run_logs/2026-12/2026-12-26/paper_summary.json",
+        "read_at_utc": "2026-12-26T07:44:24Z",
+        "sha256_expected": "b6fc2d969aac2d5e3279862fb66819630fc0af1df96065ac17f3249f7b4902e2",
+        "sha256_readback": "b6fc2d969aac2d5e3279862fb66819630fc0af1df96065ac17f3249f7b4902e2",
+        "verified": true
+      },
+      {
+        "path": "reports/strategy_optimization/20261226T074244Z-closure/smoke_dry_run_logs/2026-12/2026-12-26/paper_trades.jsonl",
+        "read_at_utc": "2026-12-26T07:44:24Z",
+        "sha256_expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "sha256_readback": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "verified": true
+      },
+      {
+        "path": "reports/strategy_optimization/20261226T074244Z-closure/smoke_dry_run_logs/2026-12/2026-12-26/run_manifest-20261226T074304Z-b33c6909.json",
+        "read_at_utc": "2026-12-26T07:44:24Z",
+        "sha256_expected": "f63bf9e47c8110db1985ae0fea63a58a42478f87013bd5109efbb5f8c9138a8a",
+        "sha256_readback": "f63bf9e47c8110db1985ae0fea63a58a42478f87013bd5109efbb5f8c9138a8a",
+        "verified": true
+      },
+      {
+        "path": "reports/strategy_optimization/20261226T074244Z-closure/smoke_dry_run_logs/2026-12/2026-12-26/runtime.out.06.log",
+        "read_at_utc": "2026-12-26T07:44:24Z",
+        "sha256_expected": "95f8c7ed3db1c00a112ecef04868272954e1adf85f26f4c876ed367e3813733f",
+        "sha256_readback": "95f8c7ed3db1c00a112ecef04868272954e1adf85f26f4c876ed367e3813733f",
+        "verified": true
+      },
+      {
+        "path": "reports/strategy_optimization/20261226T074244Z-closure/smoke_dry_run_logs/2026-12/2026-12-26/scout_decisions.jsonl",
+        "read_at_utc": "2026-12-26T07:44:24Z",
+        "sha256_expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "sha256_readback": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "verified": true
+      },
+      {
+        "path": "reports/strategy_optimization/20261226T074244Z-closure/smoke_dry_run_logs/2026-12/2026-12-26/scout_micro/paper_equity.json",
+        "read_at_utc": "2026-12-26T07:44:24Z",
+        "sha256_expected": "0c511c8ff2c40c4e1ba1036149dc78fb3372628e382a1a6935b7b30ca7ffd411",
+        "sha256_readback": "0c511c8ff2c40c4e1ba1036149dc78fb3372628e382a1a6935b7b30ca7ffd411",
+        "verified": true
+      },
+      {
+        "path": "reports/strategy_optimization/20261226T074244Z-closure/smoke_dry_run_logs/2026-12/2026-12-26/scout_micro/paper_positions.json",
+        "read_at_utc": "2026-12-26T07:44:24Z",
+        "sha256_expected": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "sha256_readback": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "verified": true
+      },
+      {
+        "path": "reports/strategy_optimization/20261226T074244Z-closure/smoke_dry_run_logs/2026-12/2026-12-26/scout_micro/paper_summary.json",
+        "read_at_utc": "2026-12-26T07:44:24Z",
+        "sha256_expected": "de0137e2eb6fc562a1fa55d601997a848c2857bace18019c4c7ba188a6343a81",
+        "sha256_readback": "de0137e2eb6fc562a1fa55d601997a848c2857bace18019c4c7ba188a6343a81",
+        "verified": true
+      },
+      {
+        "path": "reports/strategy_optimization/20261226T074244Z-closure/smoke_dry_run_logs/2026-12/2026-12-26/scout_micro/paper_trades.jsonl",
+        "read_at_utc": "2026-12-26T07:44:24Z",
+        "sha256_expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "sha256_readback": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "verified": true
+      },
+      {
+        "path": "reports/strategy_optimization/20261226T074244Z-closure/smoke_dry_run_logs/2026-12/2026-12-26/summary.json",
+        "read_at_utc": "2026-12-26T07:44:24Z",
+        "sha256_expected": "9c57bc5058e2734004083c0d8657374f86a7026a9584fb94b7911fafdc78f8ea",
+        "sha256_readback": "9c57bc5058e2734004083c0d8657374f86a7026a9584fb94b7911fafdc78f8ea",
+        "verified": true
+      },
+      {
+        "path": "reports/strategy_optimization/20261226T074244Z-closure/stages/byte_identity.json",
+        "read_at_utc": "2026-12-26T07:44:24Z",
+        "sha256_expected": "06d350f2fa698c41cd37851edfb2380f7acd8f47fd3acbacaaa26b9b291ebd27",
+        "sha256_readback": "06d350f2fa698c41cd37851edfb2380f7acd8f47fd3acbacaaa26b9b291ebd27",
+        "verified": true
+      },
+      {
+        "path": "reports/strategy_optimization/20261226T074244Z-closure/stages/governance.json",
+        "read_at_utc": "2026-12-26T07:44:24Z",
+        "sha256_expected": "974ed9a11299a9ce3ea2187f2c1f152ddf8795d18f1ec6de64f245f9b9b1a778",
+        "sha256_readback": "974ed9a11299a9ce3ea2187f2c1f152ddf8795d18f1ec6de64f245f9b9b1a778",
+        "verified": true
+      },
+      {
+        "path": "reports/strategy_optimization/20261226T074244Z-closure/stages/official_window_cost_headroom.json",
+        "read_at_utc": "2026-12-26T07:44:24Z",
+        "sha256_expected": "989339f01c74362324a5e3b728668bcf4dfaee8615b9d2e4faa7db472a31d12c",
+        "sha256_readback": "989339f01c74362324a5e3b728668bcf4dfaee8615b9d2e4faa7db472a31d12c",
+        "verified": true
+      },
+      {
+        "path": "reports/strategy_optimization/20261226T074244Z-closure/stages/p2.json",
+        "read_at_utc": "2026-12-26T07:44:24Z",
+        "sha256_expected": "0bbae98deb8ec861b6f11f8ba0038d56b85a17b669d088a67179c6e8f14d5d6e",
+        "sha256_readback": "0bbae98deb8ec861b6f11f8ba0038d56b85a17b669d088a67179c6e8f14d5d6e",
+        "verified": true
+      },
+      {
+        "path": "reports/strategy_optimization/20261226T074244Z-closure/stages/prefix_controls.json",
+        "read_at_utc": "2026-12-26T07:44:24Z",
+        "sha256_expected": "0632794cef01202bef70a68a8ba09b6de0315ab71423849f58d82b4376848a7d",
+        "sha256_readback": "0632794cef01202bef70a68a8ba09b6de0315ab71423849f58d82b4376848a7d",
+        "verified": true
+      },
+      {
+        "path": "reports/strategy_optimization/20261226T074244Z-closure/stages/qnt.json",
+        "read_at_utc": "2026-12-26T07:44:24Z",
+        "sha256_expected": "bdfdb8fe93fa101256ae129bf8e95441cbc71c2c508fe996fcb335f0e09c5147",
+        "sha256_readback": "bdfdb8fe93fa101256ae129bf8e95441cbc71c2c508fe996fcb335f0e09c5147",
+        "verified": true
+      },
+      {
+        "path": "reports/strategy_optimization/20261226T074244Z-closure/stages/r01.json",
+        "read_at_utc": "2026-12-26T07:44:24Z",
+        "sha256_expected": "272ae8312f7d03b383dca903262d0d56643fabf94fed4d64bc803abeb7a92494",
+        "sha256_readback": "272ae8312f7d03b383dca903262d0d56643fabf94fed4d64bc803abeb7a92494",
+        "verified": true
+      },
+      {
+        "path": "reports/strategy_optimization/20261226T074244Z-closure/stages/r02.json",
+        "read_at_utc": "2026-12-26T07:44:24Z",
+        "sha256_expected": "ca9654cfc4c82e4af6d8fbfe114744139d06bb3f1b49124da193d3abcce5f56b",
+        "sha256_readback": "ca9654cfc4c82e4af6d8fbfe114744139d06bb3f1b49124da193d3abcce5f56b",
+        "verified": true
+      },
+      {
+        "path": "reports/strategy_optimization/20261226T074244Z-closure/stages/r03_h6.json",
+        "read_at_utc": "2026-12-26T07:44:24Z",
+        "sha256_expected": "3782f87b98c787be58ec1cd306b83b0e21e5182c142c068975395d7b38244d81",
+        "sha256_readback": "3782f87b98c787be58ec1cd306b83b0e21e5182c142c068975395d7b38244d81",
+        "verified": true
+      },
+      {
+        "path": "reports/strategy_optimization/20261226T074244Z-closure/stages/r04.json",
+        "read_at_utc": "2026-12-26T07:44:24Z",
+        "sha256_expected": "1450fade9fb6982cea60bdde10af19ef06b155fa82b8d4fe1f046bc38afff8aa",
+        "sha256_readback": "1450fade9fb6982cea60bdde10af19ef06b155fa82b8d4fe1f046bc38afff8aa",
+        "verified": true
+      },
+      {
+        "path": "reports/strategy_optimization/20261226T074244Z-closure/stages/r04_controls.json",
+        "read_at_utc": "2026-12-26T07:44:24Z",
+        "sha256_expected": "0f47d69319c69c42d0a22ddccb3e527f0971055462a94e53a217ff78048171ae",
+        "sha256_readback": "0f47d69319c69c42d0a22ddccb3e527f0971055462a94e53a217ff78048171ae",
+        "verified": true
+      },
+      {
+        "path": "reports/strategy_optimization/20261226T074244Z-closure/stages/r17_ab.json",
+        "read_at_utc": "2026-12-26T07:44:24Z",
+        "sha256_expected": "da86df4c53bb5f29033b9768df0b75223b0db309b0012538caf81a1bef6f83a1",
+        "sha256_readback": "da86df4c53bb5f29033b9768df0b75223b0db309b0012538caf81a1bef6f83a1",
+        "verified": true
+      },
+      {
+        "path": "reports/strategy_optimization/20261226T074244Z-closure/stages/r17_pairing_neg.json",
+        "read_at_utc": "2026-12-26T07:44:24Z",
+        "sha256_expected": "e70c29e0ee18869ed0090dc58b5d0d7f8a1b58abf20fb6ea2339a347d47049f7",
+        "sha256_readback": "e70c29e0ee18869ed0090dc58b5d0d7f8a1b58abf20fb6ea2339a347d47049f7",
+        "verified": true
+      },
+      {
+        "path": "reports/strategy_optimization/20261226T074244Z-closure/stages/r18_pit.json",
+        "read_at_utc": "2026-12-26T07:44:24Z",
+        "sha256_expected": "cf5a32d651ebcf3af44ba98db9e226c75654f55a8e10f36ad41ec3128e8ccabc",
+        "sha256_readback": "cf5a32d651ebcf3af44ba98db9e226c75654f55a8e10f36ad41ec3128e8ccabc",
+        "verified": true
+      },
+      {
+        "path": "reports/strategy_optimization/20261226T074244Z-closure/state/paper/paper_ab/legacy/paper_equity.json",
+        "read_at_utc": "2026-12-26T07:44:24Z",
+        "sha256_expected": "0c511c8ff2c40c4e1ba1036149dc78fb3372628e382a1a6935b7b30ca7ffd411",
+        "sha256_readback": "0c511c8ff2c40c4e1ba1036149dc78fb3372628e382a1a6935b7b30ca7ffd411",
+        "verified": true
+      },
+      {
+        "path": "reports/strategy_optimization/20261226T074244Z-closure/state/paper/paper_ab/legacy/paper_positions.json",
+        "read_at_utc": "2026-12-26T07:44:24Z",
+        "sha256_expected": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "sha256_readback": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "verified": true
+      },
+      {
+        "path": "reports/strategy_optimization/20261226T074244Z-closure/state/paper/paper_ab/legacy/paper_summary.json",
+        "read_at_utc": "2026-12-26T07:44:24Z",
+        "sha256_expected": "6784e8ebae6923e59afd58ae9c5669a291d401bf5e4b8cd4a524ad6bb3f3fcd7",
+        "sha256_readback": "6784e8ebae6923e59afd58ae9c5669a291d401bf5e4b8cd4a524ad6bb3f3fcd7",
+        "verified": true
+      },
+      {
+        "path": "reports/strategy_optimization/20261226T074244Z-closure/state/paper/paper_ab/legacy/paper_trades.jsonl",
+        "read_at_utc": "2026-12-26T07:44:24Z",
+        "sha256_expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "sha256_readback": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "verified": true
+      },
+      {
+        "path": "reports/strategy_optimization/20261226T074244Z-closure/state/paper/paper_ab/trend_capture/paper_equity.json",
+        "read_at_utc": "2026-12-26T07:44:24Z",
+        "sha256_expected": "0c511c8ff2c40c4e1ba1036149dc78fb3372628e382a1a6935b7b30ca7ffd411",
+        "sha256_readback": "0c511c8ff2c40c4e1ba1036149dc78fb3372628e382a1a6935b7b30ca7ffd411",
+        "verified": true
+      },
+      {
+        "path": "reports/strategy_optimization/20261226T074244Z-closure/state/paper/paper_ab/trend_capture/paper_positions.json",
+        "read_at_utc": "2026-12-26T07:44:24Z",
+        "sha256_expected": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "sha256_readback": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "verified": true
+      },
+      {
+        "path": "reports/strategy_optimization/20261226T074244Z-closure/state/paper/paper_ab/trend_capture/paper_summary.json",
+        "read_at_utc": "2026-12-26T07:44:24Z",
+        "sha256_expected": "de0137e2eb6fc562a1fa55d601997a848c2857bace18019c4c7ba188a6343a81",
+        "sha256_readback": "de0137e2eb6fc562a1fa55d601997a848c2857bace18019c4c7ba188a6343a81",
+        "verified": true
+      },
+      {
+        "path": "reports/strategy_optimization/20261226T074244Z-closure/state/paper/paper_ab/trend_capture/paper_trades.jsonl",
+        "read_at_utc": "2026-12-26T07:44:24Z",
+        "sha256_expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "sha256_readback": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "verified": true
+      },
+      {
+        "path": "reports/strategy_optimization/20261226T074244Z-closure/state/paper/paper_equity.json",
+        "read_at_utc": "2026-12-26T07:44:24Z",
+        "sha256_expected": "0c511c8ff2c40c4e1ba1036149dc78fb3372628e382a1a6935b7b30ca7ffd411",
+        "sha256_readback": "0c511c8ff2c40c4e1ba1036149dc78fb3372628e382a1a6935b7b30ca7ffd411",
+        "verified": true
+      },
+      {
+        "path": "reports/strategy_optimization/20261226T074244Z-closure/state/paper/paper_positions.json",
+        "read_at_utc": "2026-12-26T07:44:24Z",
+        "sha256_expected": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "sha256_readback": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "verified": true
+      },
+      {
+        "path": "reports/strategy_optimization/20261226T074244Z-closure/state/paper/paper_summary.json",
+        "read_at_utc": "2026-12-26T07:44:24Z",
+        "sha256_expected": "6784e8ebae6923e59afd58ae9c5669a291d401bf5e4b8cd4a524ad6bb3f3fcd7",
+        "sha256_readback": "6784e8ebae6923e59afd58ae9c5669a291d401bf5e4b8cd4a524ad6bb3f3fcd7",
+        "verified": true
+      },
+      {
+        "path": "reports/strategy_optimization/20261226T074244Z-closure/state/paper/paper_trades.jsonl",
+        "read_at_utc": "2026-12-26T07:44:24Z",
+        "sha256_expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "sha256_readback": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "verified": true
+      },
+      {
+        "path": "reports/strategy_optimization/20261226T074244Z-closure/state/paper/quadrant_pending.json",
+        "read_at_utc": "2026-12-26T07:44:24Z",
+        "sha256_expected": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "sha256_readback": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "verified": true
+      },
+      {
+        "path": "reports/strategy_optimization/20261226T074244Z-closure/state/paper/scout_micro/paper_equity.json",
+        "read_at_utc": "2026-12-26T07:44:24Z",
+        "sha256_expected": "0c511c8ff2c40c4e1ba1036149dc78fb3372628e382a1a6935b7b30ca7ffd411",
+        "sha256_readback": "0c511c8ff2c40c4e1ba1036149dc78fb3372628e382a1a6935b7b30ca7ffd411",
+        "verified": true
+      },
+      {
+        "path": "reports/strategy_optimization/20261226T074244Z-closure/state/paper/scout_micro/paper_positions.json",
+        "read_at_utc": "2026-12-26T07:44:24Z",
+        "sha256_expected": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "sha256_readback": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "verified": true
+      },
+      {
+        "path": "reports/strategy_optimization/20261226T074244Z-closure/state/paper/scout_micro/paper_summary.json",
+        "read_at_utc": "2026-12-26T07:44:24Z",
+        "sha256_expected": "de0137e2eb6fc562a1fa55d601997a848c2857bace18019c4c7ba188a6343a81",
+        "sha256_readback": "de0137e2eb6fc562a1fa55d601997a848c2857bace18019c4c7ba188a6343a81",
+        "verified": true
+      },
+      {
+        "path": "reports/strategy_optimization/20261226T074244Z-closure/state/paper/scout_micro/paper_trades.jsonl",
+        "read_at_utc": "2026-12-26T07:44:24Z",
+        "sha256_expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "sha256_readback": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "verified": true
+      },
+      {
+        "path": "reports/strategy_optimization/20261226T074244Z-closure/task_closure_evidence.json",
+        "read_at_utc": "2026-12-26T07:44:24Z",
+        "sha256_expected": "5a926d3d775f351f1d0cb11083c8dc0aa673b0f8c606ec3d4680dd84c34827b9",
+        "sha256_readback": "5a926d3d775f351f1d0cb11083c8dc0aa673b0f8c606ec3d4680dd84c34827b9",
+        "verified": true
+      },
+      {
+        "path": "reports/strategy_optimization/20261226T074244Z-closure/task_closure_evidence.md",
+        "read_at_utc": "2026-12-26T07:44:24Z",
+        "sha256_expected": "57a7bd13f21b75e53bae0513118c711c66ea3a81ebd9598cfe9237daea165757",
+        "sha256_readback": "57a7bd13f21b75e53bae0513118c711c66ea3a81ebd9598cfe9237daea165757",
+        "verified": true
+      },
+      {
+        "path": "reports/strategy_optimization/20261226T074244Z-closure/vps_pull_and_restart_commands.md",
+        "read_at_utc": "2026-12-26T07:44:24Z",
+        "sha256_expected": "224b33fa6ca0052d4c82e34bfe4a9eaff165e4228c18516b4606f7f7919c0118",
+        "sha256_readback": "224b33fa6ca0052d4c82e34bfe4a9eaff165e4228c18516b4606f7f7919c0118",
+        "verified": true
+      },
+      {
+        "path": "reports/strategy_optimization/20261226T074244Z-closure/windows_and_external.json",
+        "read_at_utc": "2026-12-26T07:44:24Z",
+        "sha256_expected": "c5075ebf82a8e2f8dd795b1cbce8d33459e98b0d373906dac19527d8354ac948",
+        "sha256_readback": "c5075ebf82a8e2f8dd795b1cbce8d33459e98b0d373906dac19527d8354ac948",
+        "verified": true
+      },
+      {
+        "path": "reports/strategy_optimization/20261226T074244Z-closure/write_readback_during_compute.json",
+        "read_at_utc": "2026-12-26T07:44:24Z",
+        "sha256_expected": "20c42f4f491e933f2cd066fee43dd841dff7494ba9a13dd65b36ec37fc0b949f",
+        "sha256_readback": "20c42f4f491e933f2cd066fee43dd841dff7494ba9a13dd65b36ec37fc0b949f",
+        "verified": true
+      }
+    ],
+    "stage0_preflight_and_lock_readback": {
+      "a_json_sha256": "5c705c927f2ab9b31d10fe26d7c97e2303f690dd211f061840599f6dccf8323d",
+      "c_json_sha256": "4e9cb3fda22cf7a33e007072baf1c0295d0783b8d17695746f46ca50ec59d57a",
+      "prereg_v2_json_sha256": "caf7f71bb9736341ef96c394137fdd6f209ef26f817cf026f67d1f5c569d7560",
+      "prereg_v2_md_sha256": "3912a0bae131fc880fdb2f0dee4d645e8a9360b1f53926bf0a2f6941e675063e",
+      "prereg_v1_json_sha256": "bf166b10a871176bd8d1b98033515aba66e22d962039ad0c151eccc844c61603",
+      "prereg_v1_md_sha256": "4eb43688e175a7fd416f042ea807dcbb3d9cf99c2caedec5af33ac1b82a02761",
+      "cache_json_sha256": "5acb685d792a804582513ebf534a87419809f81edf9454ab15177fe2b1d8cb05",
+      "cache_receipt_cache_sha256": "5acb685d792a804582513ebf534a87419809f81edf9454ab15177fe2b1d8cb05",
+      "regime_shadow_config_sha256": "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+    }
+  },
+  "final_statement": "工程闭环与策略资格是两个独立结论：本轮工程修复与离线证据链状态为 engineering_status=DONE（由任务书 710-729 逐项实测、pytest 与写后独立回读哈希共同决定）；而策略当前不具备任何 LIVE 资格（strategy_verdict=NO_GO，live_permission=false）：W_full 在 v2 有符号成本判据下为 NEGATIVE_EXPECTANCY（净 -92.8033 USDT、CI 全负），v2 预注册前瞻 OOS 尚未开始积累样本。PAPER dry-run 只读观测必须继续，成本/readiness 红灯只阻止 LIVE 晋级，绝不停止 PAPER 采集；未触碰交易所写权限、未改生产策略参数、未重启 VPS。",
+  "acceptance_items_710_729": [
+    {
+      "item": 710,
+      "requirement": "R-00 热切暗门已被真实负控证实封堵",
+      "satisfied": true,
+      "evidence": {
+        "prefix": {
+          "fixture": "exit_config.mode='legacy'，decision_payload.exit_mode='trend_capture'",
+          "HEAD_position_exit_mode": "trend_capture",
+          "current_enforce_ledger_exit_mode_true_position_exit_mode": "legacy",
+          "negative_control_red_on_HEAD": true,
+          "fixed_on_current": true,
+          "head_code_evidence": "HEAD:src/observability/paper_trading.py:280 exit_mode=str(decision_payload.get(\"exit_mode\") or self.exit_config.mode)",
+          "also_covered_by": "run_live_dry_run.effective_paper_exit_mode 恒返回 config.paper_exit_mode，main/scout/AB 三账本均 enforce_ledger_exit_mode=True"
+        },
+        "tests": "test_effective_exit_mode_ignores_forged_override_over_10_rounds_and_config_positive_control passed"
+      }
+    },
+    {
+      "item": 711,
+      "requirement": "R-01 负期望 PASS 漏洞已被真实负控证实封堵",
+      "satisfied": true,
+      "evidence": {
+        "HEAD_status": "PASS",
+        "current_status": "NEGATIVE_EXPECTANCY"
+      }
+    },
+    {
+      "item": 712,
+      "requirement": "R-02 readiness 非白名单状态无法通过",
+      "satisfied": true,
+      "evidence": "r02 CLI/函数演示全过且 readiness 无 allow_not_run_cost 参数，readiness_status=FAIL"
+    },
+    {
+      "item": 713,
+      "requirement": "liveness 与 readiness 已分离",
+      "satisfied": true,
+      "evidence": {
+        "schema_only": {
+          "exit_code": 0,
+          "out": {
+            "mode": "schema-only",
+            "status": "ok",
+            "problems": [],
+            "health_validation": {
+              "path": "C:\\Users\\Huang\\AppData\\Local\\Temp\\tmp14y4ququ\\health.json",
+              "problems": []
+            },
+            "note": "schema-only 只验证结构与闭集枚举，不代表策略 readiness 或 LIVE 晋级资格"
+          }
+        },
+        "liveness": {
+          "exit_code": 0,
+          "out": {
+            "mode": "liveness",
+            "status": "ok",
+            "liveness_status": "PASS",
+            "paper_collection_allowed": true,
+            "liveness": {
+              "liveness_status": "PASS",
+              "problems": []
+            },
+            "problems": [],
+            "readiness_reference": null
+          }
+        },
+        "readiness_w_full": {
+          "exit_code": 1,
+          "out": {
+            "mode": "readiness",
+            "status": "failed",
+            "liveness_status": "PASS",
+            "readiness_status": "FAIL",
+            "paper_collection_allowed": true,
+            "liveness": {
+              "liveness_status": "PASS",
+              "problems": []
+            },
+            "readiness": {
+              "readiness_status": "FAIL",
+              "problems": [
+                "cost_state_not_pass:NOT_RUN",
+                "signed_headroom_below_one:None",
+                "ci_lower_not_positive:None",
+                "strategy_verdict_not_pass:NOT_RUN",
+                "cost_gate_not_pass:NEGATIVE_EXPECTANCY"
+              ]
+            },
+            "cost_gate": {
+              "window": "W_full",
+              "status": "NEGATIVE_EXPECTANCY",
+              "passes": false,
+              "cost_headroom": -2.0463475788042462,
+              "status_reason": "期望 95% 区间上界 ci_high=-0.6590659206267668 <= 0：期望显著为负（signed_headroom=-2.046348）",
+              "n_positions": 26,
+              "n_blocks": 22
+            },
+            "problems": [
+              "readiness:cost_state_not_pass:NOT_RUN",
+              "readiness:signed_headroom_below_one:None",
+              "readiness:ci_lower_not_positive:None",
+              "readiness:strategy_verdict_not_pass:NOT_RUN",
+              "readiness:cost_gate_not_pass:NEGATIVE_EXPECTANCY"
+            ]
+          }
+        },
+        "readiness_missing_window_exit_code": 2
+      }
+    },
+    {
+      "item": 714,
+      "requirement": "R-04 止损来源字段可逐事件追踪",
+      "satisfied": true,
+      "evidence": "stop_provenance / stop_history / initial_stop_price / stop_class_v2 逐事件写入测试通过"
+    },
+    {
+      "item": 715,
+      "requirement": "冷却与熔断只计入真初始止损",
+      "satisfied": true,
+      "evidence": {
+        "positive_30min_two_true_stops_circuit": true,
+        "positive_30min_two_true_stops_post4h": true,
+        "positive_48h_two_true_stops_rolling_24h_same_symbol": true,
+        "rolling_cooldown_symbol_scoped_other_symbol_false": true,
+        "negative_be_mislabelled_initial_excluded_from_circuit": true,
+        "negative_be_mislabelled_initial_excluded_from_post4h": true,
+        "negative_be_mislabelled_initial_excluded_from_rolling": true,
+        "negative_be_predicate_flags_all_false": true,
+        "negative_mixed_1true_1be_circuit_not_triggered": true,
+        "mixed_1true_still_in_post4h_true": true
+      }
+    },
+    {
+      "item": 716,
+      "requirement": "R-05 池外未平仓标的仍能更新和退出",
+      "satisfied": true,
+      "evidence": "池外 update_position_only 更新与退出测试通过且 0 新开仓"
+    },
+    {
+      "item": 717,
+      "requirement": "QNT catch-up 已完成离线复演",
+      "satisfied": true,
+      "evidence": {
+        "qnt_catchup_status": "SHADOW_DONE",
+        "legs_n": 2,
+        "final_close_utc": "2026-12-10T23:00:00Z"
+      }
+    },
+    {
+      "item": 718,
+      "requirement": "QNT 陈旧浮盈不再被当作可靠风险预算正贡献",
+      "satisfied": true,
+      "evidence": {
+        "fixture": "last_processed_kline_ts=entry_ts，报告时刻 entry_ts+3601s（>1800s 容差），last_price 人工置为有利价 115",
+        "position_status": "POSITION_MARK_STALE",
+        "stale_unrealized_pnl_excluded": true,
+        "total_unrealized_pnl": 148.85000000000002,
+        "reliable_unrealized_pnl_for_budget": 0.0,
+        "pass": true
+      }
+    },
+    {
+      "item": 719,
+      "requirement": "R-17 AB 两臂 exit mode 隔离有效",
+      "satisfied": true,
+      "evidence": "enforce_ledger_exit_mode=True 三测试全过"
+    },
+    {
+      "item": 720,
+      "requirement": "AB 整仓全腿聚合闭合",
+      "satisfied": true,
+      "evidence": {
+        "reduce_plus_close_fixture_16": 16.0,
+        "four_cell_all_closed": true
+      }
+    },
+    {
+      "item": 721,
+      "requirement": "AB 配对未匹配样本没有被静默丢弃",
+      "satisfied": true,
+      "evidence": {
+        "neg_controls_all_pass": true,
+        "real_unpaired_total_and_reason": {
+          "unpaired_total": 3,
+          "four_cell": {
+            "legacy": {
+              "N_start": 106,
+              "N_paired": 106,
+              "N_unpaired": 0,
+              "N_unreadable": 0,
+              "closure_ok": true
+            },
+            "trend_capture": {
+              "N_start": 109,
+              "N_paired": 106,
+              "N_unpaired": 3,
+              "N_unreadable": 0,
+              "closure_ok": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "item": 722,
+      "requirement": "R-18 数据健康影子监控覆盖所有未平仓标的",
+      "satisfied": true,
+      "evidence": {
+        "function": "scripts/run_live_dry_run.py::update_pool_external_positions",
+        "contains_evaluate_market_data_health_and_shadow_field": true,
+        "main_summary_and_health_carry_pool_external_shadow_field": true,
+        "pass": true
+      }
+    },
+    {
+      "item": 723,
+      "requirement": "R-19 若未完成影子周验证，硬门保持关闭",
+      "satisfied": true,
+      "evidence": {
+        "r19_hard_data_gate_enabled": false,
+        "hard_gate_applied_all_samples_false": true
+      }
+    },
+    {
+      "item": 724,
+      "requirement": "R-21a PIT 测试通过",
+      "satisfied": true,
+      "evidence": {
+        "pit_tests": "3/3 passed",
+        "wrapped_exact_equal": true
+      }
+    },
+    {
+      "item": 725,
+      "requirement": "R-22 UNKNOWN 分母与 reason 机制通过",
+      "satisfied": true,
+      "evidence": {
+        "denominator_unknown_governance": {
+          "n_eligible": 5,
+          "n_judged": 0,
+          "evidence_coverage": 0.0,
+          "reason_violation_ids": [
+            "e2",
+            "e4"
+          ]
+        },
+        "reason_pass": true
+      }
+    },
+    {
+      "item": 726,
+      "requirement": "恒 PASS 哑门被 meta-负控识别",
+      "satisfied": true,
+      "evidence": {
+        "gate_verdict": "FALSE_GREEN_GATE",
+        "caught_by_meta_negative": true
+      }
+    },
+    {
+      "item": 727,
+      "requirement": "恒 REJECT 哑门被正控识别",
+      "satisfied": true,
+      "evidence": {
+        "false_reject_rate": 1.0,
+        "caught_by_positive_controls": true
+      }
+    },
+    {
+      "item": 728,
+      "requirement": "旧报告、旧账本和 v1 prereg 未被覆写",
+      "satisfied": true,
+      "evidence": {
+        "A_C_sha_ok": true,
+        "v1_sha_ok": true,
+        "raw_ledgers_unchanged": true,
+        "audit_baseline_dir_files_intact": true
+      }
+    },
+    {
+      "item": 729,
+      "requirement": "所有新产物均完成写后回读和 hash 校验",
+      "satisfied": true,
+      "evidence": {
+        "compute_stage_readback_all_ok": true,
+        "independent_readback_now_n_files": 11,
+        "final_receipt_readback_also_enforced_in_engineering_status_formula": true
+      }
+    }
+  ],
+  "task_status_summary": {
+    "DONE": 18,
+    "PARTIAL": 1
+  },
+  "extra_observability_fields": {
+    "paper_positions_raw_snapshot_all_keys_identical": false,
+    "paper_positions_common_head_fields_equal": true,
+    "vps_actual_cmdline_status_reason_code": "UNKNOWN_NOT_INSPECTED_ON_VPS_NO_SSH"
+  }
+}

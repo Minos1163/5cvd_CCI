@@ -1,0 +1,39 @@
+{
+  "sidecar_csv_path": "reports/strategy_optimization/20261226T074244Z-closure/r04_stop_label_sidecar.csv",
+  "sidecar_csv_sha256": "74db7b0fea9cc9735e9cd81c78028a585196034a7078ee1b9e88fa0a91427a83",
+  "sidecar_json_sha256": "cd6cdd7c04e162cb776ba1edbb48db5d81b885e49dabb199c7bd2d5d0658a3d6",
+  "w_full_initial_stop_label_summary": {
+    "n_initial_stop_hit_rows": 9,
+    "n_true_initial": 5,
+    "n_protective_breakeven": 4,
+    "protective_net_sum": -0.18938230897962982,
+    "true_initial_net_sum": -91.55296308310808
+  },
+  "cooldown_replay_comparison_w_full": {
+    "config_basis": "post_initial_stop_cooldown 4h / rolling 2 stops in 48h -> 24h cooldown / portfolio 2 consecutive stops -> 2h circuit（regime_shadow）",
+    "post4h_active_before_entry_naive_n": 0,
+    "post4h_active_before_entry_clean_n": 0,
+    "rolling_active_before_entry_naive_n": 0,
+    "rolling_active_before_entry_clean_n": 0,
+    "portfolio_circuit_active_before_entry_naive_n": 0,
+    "portfolio_circuit_active_before_entry_clean_n": 0,
+    "differing_entries_detail": [],
+    "note": "本比较统计『若该规则严格执行会在入场时点触发拦截』的反事实口径；线上实际 4h 冷却已有 0 漏拦（leak_post_4h_rule_n=0），差异主要出现在收紧型规则或历史回放的计数上，逐笔列出，不硬凑报告数字。"
+  },
+  "if_4h_applied_to_all_initial_code_naive_vs_clean": {
+    "naive_n": 0,
+    "clean_n": 0,
+    "naive_blocked_net_sum": 0,
+    "clean_blocked_net_sum": 0,
+    "naive_blocked_rows": [],
+    "clean_blocked_rows": []
+  },
+  "raw_ledgers_sha256_unchanged": true,
+  "exit_reason_schema_version": "exit-reason-v2",
+  "_stage_meta": {
+    "stage_key": "r04",
+    "duration_seconds": 0.02,
+    "computed_at_utc": "2026-12-26T07:42:55Z",
+    "cache_json_sha256": "5acb685d792a804582513ebf534a87419809f81edf9454ab15177fe2b1d8cb05"
+  }
+}

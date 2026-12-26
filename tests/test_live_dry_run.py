@@ -2001,7 +2001,7 @@ def test_mirror_ab_update_caps_each_ledger_independently(tmp_path):
     assert ab_ledgers["trend_capture"].positions["SOLUSDT"].notional == 666.6667
 
 
-def test_paper_ab_auto_report_writes_report_and_auto_switches_after_two_qualified_batches(tmp_path):
+def test_paper_ab_auto_report_writes_shadow_only_report_without_switching_main_ledger(tmp_path):
     output_dir = tmp_path / "logs"
     state_dir = tmp_path / "state"
     config = EntryChainConfig(
@@ -2031,6 +2031,8 @@ def test_paper_ab_auto_report_writes_report_and_auto_switches_after_two_qualifie
 
     assert first is not None
     assert first["closed_trade_count"] == 20
+    assert first["main_ledger_exit_mode_guard"] == "LOCKED_TO_CONFIG"
+    assert first["shadow_only"] is True
     assert (output_dir / "paper_ab" / "reports" / "ab_report_batch_0001.json").exists()
     assert effective_paper_exit_mode(config, state_dir) == "legacy"
 
@@ -2050,9 +2052,12 @@ def test_paper_ab_auto_report_writes_report_and_auto_switches_after_two_qualifie
 
     assert second is not None
     assert second["closed_trade_count"] == 40
-    assert effective_paper_exit_mode(config, state_dir) == "trend_capture"
+    # R-00：即使自动报告达标并写出 paper_exit_mode_override，主账本仍锁定为配置的 legacy
+    assert effective_paper_exit_mode(config, state_dir) == "legacy"
     switch_state = json.loads(paper_ab_switch_state_path(state_dir).read_text(encoding="utf-8"))
     assert switch_state["paper_exit_mode_override"] == "trend_capture"
+    assert switch_state["scope"] == "shadow_only"
+    assert switch_state["main_ledger_applied"] is False
 
 
 def test_experiment_entry_circuit_blocks_after_war_fund_loss(tmp_path):

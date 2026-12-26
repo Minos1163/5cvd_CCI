@@ -11,7 +11,25 @@ import hashlib
 import json
 from typing import Any
 
-CRITERION_VERSION = "ai300-criterion-v1-20261220"
+try:
+    from src.observability.cost_rules import COST_PASS_RULE_TEXT
+except ImportError:  # 直接以文件路径加载时
+    from cost_rules import COST_PASS_RULE_TEXT  # type: ignore[no-redef]
+
+CRITERION_VERSION = "ai300-criterion-v2-20261226"
+
+#: 判据负控锻炼结果闭集枚举（只有 BUSINESS_ASSERTION_RED 才算真实负控命中）。
+EXERCISE_OUTCOME_ENUM = frozenset({
+    "BUSINESS_ASSERTION_RED",
+    "GREEN",
+    "GREEN_NO_TRIGGER_SAMPLE",
+    "IMPORT_ERROR",
+    "TIMEOUT",
+    "DEPENDENCY_ERROR",
+    "HOST_ERROR",
+})
+EXERCISE_ERROR_OUTCOMES = frozenset({"IMPORT_ERROR", "TIMEOUT", "DEPENDENCY_ERROR", "HOST_ERROR"})
+NOT_EXERCISED_THRESHOLD = 5
 
 #: 每条判据：风险、输入、预期、必败样本 ID、首次/最近一次真实变红时间（由管线回填）。
 CRITERIA: tuple[dict[str, Any], ...] = (
@@ -27,9 +45,12 @@ CRITERIA: tuple[dict[str, Any], ...] = (
     {
         "id": "C-COST-01",
         "risk": "P1 成本余量与期望",
-        "inputs": ["expectancy_point", "ci_low", "ci_high", "cost_per_trade", "n_positions", "n_blocks"],
+        "inputs": [
+            "expectancy_point", "ci_low", "ci_high", "cost_per_trade", "n_positions", "n_blocks",
+            "signed_headroom", "mde", "target_effect", "funding_status",
+        ],
         "source": "scripts/analysis/cost_headroom.py:classify_cost_headroom",
-        "expected": "headroom>=1 且 95% CI 不跨 0 且 n_blocks>=2 才 PASS；分母缺失/为 0 -> UNKNOWN",
+        "expected": COST_PASS_RULE_TEXT,
         "must_fail_sample": "NC-COST-01",
         "scope": "cost_gate",
     },
@@ -96,6 +117,42 @@ CRITERIA: tuple[dict[str, Any], ...] = (
         "must_fail_sample": "NC-DATA-05",
         "scope": "artifact_readback",
     },
+    {
+        "id": "C-HOTSWITCH-01",
+        "risk": "P0 主账本 exit_mode 热切暗门",
+        "inputs": ["config_exit_mode", "paper_exit_mode_override", "exit_mode", "effective_paper_exit_mode"],
+        "source": "scripts/run_live_dry_run.py:effective_paper_exit_mode / src/execution/paper_trading.py",
+        "expected": "主账本 exit_mode 锁定配置值；状态文件 override 不生效（主账本保持 legacy），伪造 override 必被拒",
+        "must_fail_sample": "NC-HOTSWITCH-01",
+        "scope": "runtime_main_ledger",
+    },
+    {
+        "id": "C-READY-01",
+        "risk": "P0 liveness 与 readiness 混淆 / 非白名单放行",
+        "inputs": ["liveness_status", "readiness_status", "cost_state", "signed_headroom", "ci_lower", "n_clusters"],
+        "source": "scripts/vps_dry_run_healthcheck.py:check_liveness / check_readiness",
+        "expected": "liveness 只查存活/数据推进/写后读回/安全开关；readiness 只放行白名单 PASS 且 ci_lower>0、signed_headroom>=1、n_clusters>=10，无 allow_not_run_cost 旁路",
+        "must_fail_sample": "NC-READY-01",
+        "scope": "healthcheck",
+    },
+    {
+        "id": "C-STOPPROV-01",
+        "risk": "P1 止损来源混淆导致冷却/熔断误计",
+        "inputs": ["stop_provenance", "exit_reason", "breakeven_tightened", "initial_stop_flag"],
+        "source": "src/execution/paper_trading.py / scripts/analysis/opt20261220/cooldown_audit.py",
+        "expected": "冷却与熔断只计真初始止损 INITIAL_STOP_HIT；保本收紧/保本止损不计入初始止损计数",
+        "must_fail_sample": "NC-STOPPROV-01",
+        "scope": "stop_provenance",
+    },
+    {
+        "id": "C-ABPAIR-01",
+        "risk": "P1 AB 对照部分腿汇总或静默丢未配对样本",
+        "inputs": ["position_id", "leg_key", "arm", "paired_key", "unpaired_n"],
+        "source": "scripts/run_live_dry_run.py / scripts/analysis/opt20261220/exit_ab_replay.py",
+        "expected": "AB 对比按整仓全腿聚合闭合，使用稳定键配对；unpaired 样本单列报告、绝不静默丢弃",
+        "must_fail_sample": "NC-ABPAIR-01",
+        "scope": "ab_pairing",
+    },
 )
 
 
@@ -115,3 +172,53 @@ def criterion_metadata() -> dict[str, Any]:
         "last_true_red_at": None,
         "consecutive_green_count": 0,
     }
+
+
+def update_exercise_record(
+    record: dict,
+    outcome_kind: str,
+    *,
+    now_ts: int,
+    has_trigger_sample: bool = True,
+) -> dict:
+    """回填判据负控锻炼记录（纯函数，返回新 dict，不修改入参）。
+
+    - ``BUSINESS_ASSERTION_RED``：业务断言层真实命中负控，刷新 ``last_true_red_at``、
+      清零 ``consecutive_green_count`` / ``consecutive_not_exercised``，状态 ``VERIFIED``；
+    - ``GREEN``：正向通过（累加 ``consecutive_green_count``，不刷新 ``last_true_red_at``）；
+    - ``GREEN_NO_TRIGGER_SAMPLE`` 或 ``has_trigger_sample=False``：长期未出现可触发样本，
+      累加 ``consecutive_not_exercised``，达到阈值 5 时 ``status="NOT_EXERCISED"``（不得冒充 VERIFIED）；
+    - ``IMPORT_ERROR`` / ``TIMEOUT`` / ``DEPENDENCY_ERROR`` / ``HOST_ERROR``：环境/宿主错误不是负控证据，
+      绝不刷新 ``last_true_red_at``，状态标 ``ERROR_NOT_EVIDENCE``。
+    """
+    if outcome_kind not in EXERCISE_OUTCOME_ENUM:
+        raise ValueError(f"outcome_kind 不在闭集枚举 {sorted(EXERCISE_OUTCOME_ENUM)} 内: {outcome_kind!r}")
+    out = dict(record or {})
+    out["consecutive_green_count"] = int(out.get("consecutive_green_count") or 0)
+    out["consecutive_not_exercised"] = int(out.get("consecutive_not_exercised") or 0)
+    out["last_exercise_outcome"] = outcome_kind
+    out["last_exercise_at"] = int(now_ts)
+
+    if outcome_kind in EXERCISE_ERROR_OUTCOMES:
+        out["status"] = "ERROR_NOT_EVIDENCE"
+        out["last_exercise_error"] = outcome_kind
+        return out
+
+    if outcome_kind == "BUSINESS_ASSERTION_RED":
+        out["last_true_red_at"] = int(now_ts)
+        out["last_true_red_reason"] = outcome_kind
+        out["consecutive_green_count"] = 0
+        out["consecutive_not_exercised"] = 0
+        out["status"] = "VERIFIED"
+        return out
+
+    if outcome_kind == "GREEN_NO_TRIGGER_SAMPLE" or not has_trigger_sample:
+        out["consecutive_not_exercised"] += 1
+        if out["consecutive_not_exercised"] >= NOT_EXERCISED_THRESHOLD:
+            out["status"] = "NOT_EXERCISED"
+        return out
+
+    # outcome_kind == "GREEN" 且 has_trigger_sample=True
+    out["consecutive_green_count"] += 1
+    out["consecutive_not_exercised"] = 0
+    return out

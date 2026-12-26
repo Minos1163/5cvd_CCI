@@ -1,0 +1,11 @@
+{
+  "read_at_utc": "2026-12-26T07:44:24Z",
+  "receipt_path": "reports/strategy_optimization/20261226T074244Z-closure/receipt_20261226.json",
+  "receipt_sha256_sidecar_value": "324221a509b1c2f23bafd0c8c93f2bee770c290c88ce38d346a915c04fc94c51",
+  "receipt_sha256_recomputed_after_sidecar_write": "324221a509b1c2f23bafd0c8c93f2bee770c290c88ce38d346a915c04fc94c51",
+  "receipt_unchanged_and_sha_verified": true,
+  "report_sha256_recomputed": "0db10602e281690e6c6ba281ffda5b1d4884cdb3a0afeedb584889c0691f99c9",
+  "report_sha256_matches_manifest_and_artifact_manifest": true,
+  "all_write_readback_records_pass": true,
+  "n_write_readback_records": 30
+}

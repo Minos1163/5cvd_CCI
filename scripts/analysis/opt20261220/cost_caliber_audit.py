@@ -22,18 +22,34 @@ from src.observability.cost_caliber import (  # noqa: E402
     cost_caliber_hash,
 )
 
+from src.observability.cost_rules import (  # noqa: E402
+    COST_CRITERION_RULE_VERSION,
+    DEFAULT_TARGET_EFFECT_USDT,
+    MIN_BLOCKS,
+)
+from src.observability.criterion_registry import (  # noqa: E402
+    CRITERION_VERSION,
+    criterion_hash,
+)
+
 try:  # 包导入
     from .common import canonical_json, f, sha256_bytes  # noqa: E402
-    from scripts.analysis.cost_headroom import classify_cost_headroom  # noqa: E402
+    from scripts.analysis.cost_headroom import (  # noqa: E402
+        classify_cost_headroom,
+        cluster_mde_and_n_eff,
+    )
     from scripts.analysis.stat_tools import block_bootstrap, effective_sample_size  # noqa: E402
 except ImportError:  # 直接运行脚本
     from common import canonical_json, f, sha256_bytes  # type: ignore[no-redef]
-    from scripts.analysis.cost_headroom import classify_cost_headroom  # type: ignore[no-redef]
+    from scripts.analysis.cost_headroom import (  # type: ignore[no-redef]
+        classify_cost_headroom,
+        cluster_mde_and_n_eff,
+    )
     from scripts.analysis.stat_tools import block_bootstrap, effective_sample_size  # type: ignore[no-redef]
 
 STATE_VERSION = "cost-state-v2"
 REQUIRED_COST_FIELDS = ("entry_cost", "fee_close", "slippage_close")
-MIN_REGISTERED_BLOCKS = 10  # 预注册：块数 < 10 即使点估计过线也判 UNDERPOWERED
+MIN_REGISTERED_BLOCKS = MIN_BLOCKS  # 预注册：块数 < 10 即使点估计过线也判 UNDERPOWERED
 
 REASON_CODES = {
     "COST_DENOMINATOR_ZERO",
@@ -277,10 +293,14 @@ def evaluate_cost_gate(
     seed: int = 42,
     alpha: float = 0.05,
     min_headroom: float = 1.0,
-    min_blocks: int = MIN_REGISTERED_BLOCKS,
+    min_blocks: int = MIN_BLOCKS,
     funding_required: bool = False,
 ) -> dict[str, Any]:
-    """成本余量闸门（fail-closed）。返回带 reason_code 的结构化状态。"""
+    """成本余量闸门（fail-closed，与 ``classify_cost_headroom`` 同一状态优先级）。
+
+    数值输出（``cost_headroom`` / ``ci_low`` / ``ci_high`` / 成本与期望等）全部保留 full precision，
+    不做 2/4 位四舍五入；判据版本变化体现在 ``criterion_hash``，成本模型未变时 ``cost_caliber_hash`` 不变。
+    """
     inputs = classify_cost_inputs(positions)
     base = {
         "state_version": STATE_VERSION,
@@ -288,6 +308,9 @@ def evaluate_cost_gate(
         "input_fingerprint": _fingerprint(positions),
         "cost_caliber": COST_CALIBER_VERSION,
         "cost_caliber_hash": cost_caliber_hash(),
+        "criterion_version": CRITERION_VERSION,
+        "criterion_hash": criterion_hash(),
+        "criterion_rule_version": COST_CRITERION_RULE_VERSION,
         "cost_model_version": COST_MODEL_VERSION,
         "allocation_method": COST_CALIBER_SPEC["allocation_method"],
         "funding_state": "UNKNOWN",
@@ -295,36 +318,46 @@ def evaluate_cost_gate(
         "maker_taker_state": "UNKNOWN",
         "n_positions": len(positions),
     }
+    empty_numbers = {
+        "cost_headroom": None,
+        "cost_headroom_raw": None,
+        "signed_headroom": None,
+        "abs_cost_ratio_diagnostic": None,
+        "expectancy_per_trade": None,
+        "expectancy_per_trade_raw": None,
+        "ci_low": None,
+        "ci_high": None,
+        "mde": None,
+        "n_eff": None,
+        "min_blocks": min_blocks,
+        "target_effect": DEFAULT_TARGET_EFFECT_USDT,
+        "round_trip_cost_per_trade": None,
+        "round_trip_cost_per_trade_raw": None,
+        "n_blocks": 0,
+        "passes": False,
+    }
     if inputs["state"] != "OK":
         return {
             **base,
+            **empty_numbers,
             "state": inputs["state"],
             "status": inputs["state"],
-            "passes": False,
             "reason_code": inputs["reason_code"],
+            "status_reason": f"成本输入完整性检查未通过: {inputs['reason_code']}",
             "missing": inputs["missing"],
-            "cost_headroom": None,
-            "expectancy_per_trade": None,
-            "ci_low": None,
-            "ci_high": None,
-            "n_blocks": 0,
-            "round_trip_cost_per_trade": None,
         }
     n = len(positions)
     total_cost = sum(float(p.get("fees", 0.0)) for p in positions)
     cost_per = total_cost / n if n else 0.0
-    if cost_per <= 0.0:
+    if cost_per <= 0.0 or not math.isfinite(cost_per):
         return {
             **base,
-            "status": "UNKNOWN",
-            "passes": False,
-            "reason_code": "COST_DENOMINATOR_ZERO",
-            "cost_headroom": None,
-            "expectancy_per_trade": None,
-            "ci_low": None,
-            "ci_high": None,
-            "n_blocks": 0,
+            **empty_numbers,
+            "status": "UNKNOWN" if cost_per <= 0.0 else "INVALID_INPUT",
+            "reason_code": "COST_DENOMINATOR_ZERO" if cost_per <= 0.0 else "INVALID_INPUT",
+            "status_reason": f"往返成本分母异常: {cost_per!r}",
             "round_trip_cost_per_trade": cost_per,
+            "round_trip_cost_per_trade_raw": cost_per,
         }
     nets = [float(p["net_full"]) for p in positions]
     blocks = [f"{p.get('symbol')}|{p.get('entry_utc_day')}" for p in positions]
@@ -332,6 +365,12 @@ def evaluate_cost_gate(
     point = boot["mean"]["point"]
     ci_low, ci_high = boot["mean"]["ci_low"], boot["mean"]["ci_high"]
     n_blocks = int(boot.get("n_blocks") or 0)
+    mde, n_eff = cluster_mde_and_n_eff(nets, blocks)
+
+    funding_any = any(funding_state_for(p)["funding_events"] > 0 for p in positions)
+    funding_state = "UNKNOWN" if funding_any else "NOT_APPLICABLE"
+    classify_funding_status = "UNKNOWN" if funding_any else "NOT_APPLICABLE_PROVEN"
+
     verdict = classify_cost_headroom(
         expectancy_point=point,
         ci_low=ci_low,
@@ -340,45 +379,44 @@ def evaluate_cost_gate(
         n_positions=n,
         n_blocks=n_blocks,
         min_headroom=min_headroom,
+        min_blocks=min_blocks,
+        mde=mde,
+        target_effect=DEFAULT_TARGET_EFFECT_USDT,
+        funding_required=funding_required,
+        funding_status=classify_funding_status,
     )
     status = verdict["status"]
-    reason = "COST_OK"
-    if status == "NO_EDGE_OR_COST_BOUND":
-        reason = "COST_HEADROOM_BELOW_ONE"
-    elif status == "NOT_ESTABLISHED":
-        reason = "BLOCKS_BELOW_MINIMUM" if n_blocks < 2 else "CI_CROSSES_ZERO"
-    elif status == "UNKNOWN":
-        reason = "COST_DENOMINATOR_ZERO"
-    elif status == "PASS" and n_blocks < min_blocks:
-        status = "UNDERPOWERED"
-        reason = "BLOCKS_BELOW_MINIMUM"
-        verdict = {**verdict, "passes": False}
-    # 资金费未记录：策略结论已是否定态时不改判；若点估计本可 PASS，则降级为 NOT_ESTABLISHED
-    funding_any = any(funding_state_for(p)["funding_events"] > 0 for p in positions)
-    funding_state = "UNKNOWN" if funding_any else "NOT_APPLICABLE"
-    if funding_state == "UNKNOWN" and status == "PASS":
+    reason_code = verdict["reason_code"]
+    passes = bool(verdict["passes"])
+    status_reason = verdict["status_reason"]
+    # 跨结算时点且 funding 未实测：仅在本可 PASS 时降级（负期望/NO_EDGE/UNDERPOWERED 不被掩盖）；
+    # funding_required=True 时 classify_cost_headroom 已按 FUNDING_MISSING 拦截。
+    if funding_state == "UNKNOWN" and not funding_required and status == "PASS":
         status = "NOT_ESTABLISHED"
-        reason = "FUNDING_MISSING"
-        verdict = {**verdict, "passes": False}
-    if funding_required and funding_state == "UNKNOWN":
-        status = "UNKNOWN"
-        reason = "FUNDING_MISSING"
-        verdict = {**verdict, "passes": False}
+        reason_code = "FUNDING_MISSING"
+        passes = False
+        status_reason = f"{status_reason}；持仓跨资金费结算时点且 funding 未实测，降级 NOT_ESTABLISHED"
+
     return {
         **base,
         "status": status,
-        "passes": bool(verdict["passes"]),
-        "reason_code": reason,
-        "status_reason": verdict["status_reason"],
-        "cost_headroom": f(verdict["cost_headroom"], 4) if verdict.get("cost_headroom") is not None else None,
-        "cost_headroom_raw": verdict.get("cost_headroom"),
-        "expectancy_per_trade": f(point, 4),
+        "passes": passes,
+        "reason_code": reason_code,
+        "status_reason": status_reason,
+        "cost_headroom": verdict["cost_headroom"],
+        "cost_headroom_raw": verdict["cost_headroom"],
+        "signed_headroom": verdict["signed_headroom"],
+        "abs_cost_ratio_diagnostic": verdict["abs_cost_ratio_diagnostic"],
+        "expectancy_per_trade": point,
         "expectancy_per_trade_raw": point,
-        "ci_low": f(ci_low, 2) if ci_low is not None else None,
-        "ci_high": f(ci_high, 2) if ci_high is not None else None,
+        "ci_low": ci_low,
+        "ci_high": ci_high,
         "n_blocks": n_blocks,
-        "n_eff": f(effective_sample_size([sum(1 for b in blocks if b == k) for k in set(blocks)]), 2),
-        "round_trip_cost_per_trade": f(cost_per, 4),
+        "n_eff": n_eff,
+        "mde": mde,
+        "min_blocks": min_blocks,
+        "target_effect": DEFAULT_TARGET_EFFECT_USDT,
+        "round_trip_cost_per_trade": cost_per,
         "round_trip_cost_per_trade_raw": cost_per,
         "funding_state": funding_state,
         "funding_events_total": sum(funding_state_for(p)["funding_events"] for p in positions),

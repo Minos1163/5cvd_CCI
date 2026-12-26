@@ -1,0 +1,200 @@
+{
+  "mode": "dry_run",
+  "symbols": [
+    "BNBUSDT",
+    "XRPUSDT",
+    "SOLUSDT",
+    "TRXUSDT",
+    "HYPEUSDT",
+    "DOGEUSDT",
+    "ZECUSDT",
+    "XLMUSDT",
+    "ADAUSDT",
+    "XMRUSDT",
+    "LINKUSDT",
+    "CCUSDT",
+    "LABUSDT",
+    "TONUSDT"
+  ],
+  "symbol_universe": {
+    "source": "configured_synthetic",
+    "rank_start": null,
+    "rank_end": null,
+    "fallback_used": false,
+    "error": null
+  },
+  "warmup": {
+    "BNBUSDT": {
+      "15m": 240,
+      "30m": 0,
+      "1h": 0,
+      "4h": 0,
+      "latest_15m_timestamp": 1798270084,
+      "required_15m": 240,
+      "ready_15m": true
+    },
+    "XRPUSDT": {
+      "15m": 240,
+      "30m": 0,
+      "1h": 0,
+      "4h": 0,
+      "latest_15m_timestamp": 1798270084,
+      "required_15m": 240,
+      "ready_15m": true
+    },
+    "SOLUSDT": {
+      "15m": 240,
+      "30m": 0,
+      "1h": 0,
+      "4h": 0,
+      "latest_15m_timestamp": 1798270084,
+      "required_15m": 240,
+      "ready_15m": true
+    },
+    "TRXUSDT": {
+      "15m": 240,
+      "30m": 0,
+      "1h": 0,
+      "4h": 0,
+      "latest_15m_timestamp": 1798270084,
+      "required_15m": 240,
+      "ready_15m": true
+    },
+    "HYPEUSDT": {
+      "15m": 240,
+      "30m": 0,
+      "1h": 0,
+      "4h": 0,
+      "latest_15m_timestamp": 1798270084,
+      "required_15m": 240,
+      "ready_15m": true
+    },
+    "DOGEUSDT": {
+      "15m": 240,
+      "30m": 0,
+      "1h": 0,
+      "4h": 0,
+      "latest_15m_timestamp": 1798270084,
+      "required_15m": 240,
+      "ready_15m": true
+    },
+    "ZECUSDT": {
+      "15m": 240,
+      "30m": 0,
+      "1h": 0,
+      "4h": 0,
+      "latest_15m_timestamp": 1798270084,
+      "required_15m": 240,
+      "ready_15m": true
+    },
+    "XLMUSDT": {
+      "15m": 240,
+      "30m": 0,
+      "1h": 0,
+      "4h": 0,
+      "latest_15m_timestamp": 1798270084,
+      "required_15m": 240,
+      "ready_15m": true
+    },
+    "ADAUSDT": {
+      "15m": 240,
+      "30m": 0,
+      "1h": 0,
+      "4h": 0,
+      "latest_15m_timestamp": 1798270084,
+      "required_15m": 240,
+      "ready_15m": true
+    },
+    "XMRUSDT": {
+      "15m": 240,
+      "30m": 0,
+      "1h": 0,
+      "4h": 0,
+      "latest_15m_timestamp": 1798270084,
+      "required_15m": 240,
+      "ready_15m": true
+    },
+    "LINKUSDT": {
+      "15m": 240,
+      "30m": 0,
+      "1h": 0,
+      "4h": 0,
+      "latest_15m_timestamp": 1798270084,
+      "required_15m": 240,
+      "ready_15m": true
+    },
+    "CCUSDT": {
+      "15m": 240,
+      "30m": 0,
+      "1h": 0,
+      "4h": 0,
+      "latest_15m_timestamp": 1798270084,
+      "required_15m": 240,
+      "ready_15m": true
+    },
+    "LABUSDT": {
+      "15m": 240,
+      "30m": 0,
+      "1h": 0,
+      "4h": 0,
+      "latest_15m_timestamp": 1798270084,
+      "required_15m": 240,
+      "ready_15m": true
+    },
+    "TONUSDT": {
+      "15m": 240,
+      "30m": 0,
+      "1h": 0,
+      "4h": 0,
+      "latest_15m_timestamp": 1798270084,
+      "required_15m": 240,
+      "ready_15m": true
+    }
+  },
+  "orders_submitted": 0,
+  "exchange_mutation_enabled": false,
+  "data_health": "OK",
+  "timestamp": 1798270985,
+  "schema_version": 2,
+  "run_id": "20261226T074304Z-b33c6909",
+  "run_status": "running",
+  "result_hash": "b69b307b3fe5efd816b47591f30f4403b5e56eeaacd023d8e401af2f70d20d87",
+  "readback_status": "MATCH",
+  "cost_headroom": null,
+  "cost_state": "NOT_RUN",
+  "cost_caliber": "ai300-cost-caliber-v2-20261220",
+  "cost_caliber_hash": "db59af8274e3b10e6e70395bef4196fbd093bc45e5074dc81e017e6e94f2e33c",
+  "cost_result_input_status": "NOT_PROVIDED",
+  "strategy_verdict": "NOT_RUN",
+  "n_trades": null,
+  "n_clusters": null,
+  "n_eff": null,
+  "ci_lower": null,
+  "ci_upper": null,
+  "data_status": "OK",
+  "as_of": 1798270985,
+  "snapshot_hash": null,
+  "manifest_hash": "f63bf9e47c8110db1985ae0fea63a58a42478f87013bd5109efbb5f8c9138a8a",
+  "universe_version": null,
+  "universe_members_hash": "4608f758717df7e698dd723abd01dc03beec68f3f9bc37f3d5f331ceb8cadda0",
+  "criterion_version": "ai300-criterion-v2-20261226",
+  "criterion_hash": "9b3a17eff99c445b9669cd01b24603ba883ee286e2d39d1b3c6c9a97f4fa97c4",
+  "last_true_red_at": null,
+  "last_true_red_reason": null,
+  "consecutive_green_count": 1,
+  "main_ledger_exit_mode_guard": "LOCKED_TO_CONFIG",
+  "lifecycle_caliber_version": "exit-reason-v2",
+  "data_gate_version": "market-data-shadow-v1",
+  "reason_schema_version": "reason-schema-v2",
+  "position_mark_freshness": {
+    "n_stale_positions": 0,
+    "total_unrealized_pnl": 0.0,
+    "reliable_unrealized_pnl_for_budget": 0.0
+  },
+  "market_data_health_shadow_pool_external": {
+    "hard_gate_enabled": false,
+    "n_external_open_symbols": 0,
+    "status_counts": {},
+    "would_reject_symbols": []
+  }
+}
