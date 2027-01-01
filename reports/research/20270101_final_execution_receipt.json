@@ -1,6 +1,6 @@
 {
   "schema_version": "task5-final-execution-receipt-v1",
-  "generated_at_utc": "2027-01-01T15:27:00.076Z",
+  "generated_at_utc": "2027-01-01T15:38:56.967Z",
   "task_book_sha256": "8c5b531e59f74c63234e47f7e1a1e7fc22b8f57c4508448b7a6659a754ad133f",
   "task_book_sha256_expected": "8c5b531e59f74c63234e47f7e1a1e7fc22b8f57c4508448b7a6659a754ad133f",
   "engineering_status": "PASS",
@@ -133,8 +133,8 @@
       "index": 11,
       "path": "reports/research/20270101_final_execution_report.md",
       "exists": true,
-      "size_bytes": 68961,
-      "sha256": "44445f5f280f74df71df39cf5bbf495d56c840dda9fb4acc4c9ca37fcc979c0d",
+      "size_bytes": 72683,
+      "sha256": "caeec48bb02c7c4f29c4b277d0246bc52ea33fadcf4a0f0db791e1fc47ab0d12",
       "self_reference_excluded": false,
       "sha256_source": "INLINE_VERIFIED_AGAINST_DISK"
     },
@@ -604,7 +604,7 @@
         "docs/research/20270101_exploratory_matrix_report.md"
       ],
       "reason_code": "TOP3_CONCENTRATION_RATIO_NOT_COMPUTED_AND_NET_EXPECTANCY_NEGATIVE",
-      "note": "已计算并报告单票/单日/单币/单周剔除敏感性（fragility_sensitivity_diagnostic_only：剔除后净额仍为负），但未单独计算精确的 top1/top3 盈利日或币种集中度占比指标；且所有已评估探索候选净期望均为负，不存在可归属的正 alpha 集中度结论。owner=研究主理人/回测工程（下一轮离线任务）。",
+      "note": "已计算并报告单票/单日/单币/单周剔除敏感性（fragility_sensitivity_diagnostic_only：剔除后净额仍为负）。源 result.json 的 metrics 已含 top1_profit_share（A0 实测 0.0308）、top3_profit_share（A0 实测 0.0779）、largest_winning_cluster_share（A0 实测 0.0587）等集中度字段；但 top1_share_of_net_sum / top3_share_of_net_sum 因净额为负而返回 None（源字段实测为 None，不当作 0），且精确 top3 盈利日占比或 top3 币种收益占比未单列指标字段。叠加所有已评估探索候选净期望均为负，不存在可归属的正 alpha 集中度结论。owner=研究主理人/回测工程（下一轮离线任务）。",
       "owner": "研究主理人/回测工程（下一轮离线任务）"
     },
     {
@@ -1235,6 +1235,15 @@
           "ledger_initial_plus_net_sum": null,
           "a9_potential_total": null,
           "pool_at_entry_false_ratio": 0.37155963302752293,
+          "pool_at_entry_false_n": 162,
+          "pool_at_entry_ratio_denominator": 436,
+          "pool_at_entry_ratio_basis": "trades.csv row count",
+          "pool_at_entry_false_ratio_detail": {
+            "numerator": 162,
+            "denominator": 436,
+            "ratio": 0.37155963302752293,
+            "basis": "trades.csv row count"
+          },
           "fragility_exclude_winner_net_sum": -291.82791934246217
         },
         {
@@ -1274,6 +1283,15 @@
           "ledger_initial_plus_net_sum": null,
           "a9_potential_total": null,
           "pool_at_entry_false_ratio": 0.37155963302752293,
+          "pool_at_entry_false_n": 162,
+          "pool_at_entry_ratio_denominator": 436,
+          "pool_at_entry_ratio_basis": "trades.csv row count",
+          "pool_at_entry_false_ratio_detail": {
+            "numerator": 162,
+            "denominator": 436,
+            "ratio": 0.37155963302752293,
+            "basis": "trades.csv row count"
+          },
           "fragility_exclude_winner_net_sum": -291.82791934246217
         },
         {
@@ -1315,6 +1333,15 @@
           "ledger_initial_plus_net_sum": null,
           "a9_potential_total": null,
           "pool_at_entry_false_ratio": 0.6830353595550258,
+          "pool_at_entry_false_n": 8596,
+          "pool_at_entry_ratio_denominator": 12585,
+          "pool_at_entry_ratio_basis": "trades.csv row count",
+          "pool_at_entry_false_ratio_detail": {
+            "numerator": 8596,
+            "denominator": 12585,
+            "ratio": 0.6830353595550258,
+            "basis": "trades.csv row count"
+          },
           "fragility_exclude_winner_net_sum": -4794.355662728432
         },
         {
@@ -1356,6 +1383,15 @@
           "ledger_initial_plus_net_sum": null,
           "a9_potential_total": null,
           "pool_at_entry_false_ratio": 0.6829348903822849,
+          "pool_at_entry_false_n": 6199,
+          "pool_at_entry_ratio_denominator": 9077,
+          "pool_at_entry_ratio_basis": "trades.csv row count",
+          "pool_at_entry_false_ratio_detail": {
+            "numerator": 6199,
+            "denominator": 9077,
+            "ratio": 0.6829348903822849,
+            "basis": "trades.csv row count"
+          },
           "fragility_exclude_winner_net_sum": -3656.6296374016283
         },
         {
@@ -1392,7 +1428,16 @@
           "skipped_reason_code_histogram": {},
           "ledger_initial_plus_net_sum": null,
           "a9_potential_total": null,
-          "pool_at_entry_false_ratio": 4.393538913362702,
+          "pool_at_entry_false_ratio": 0.6213914849428868,
+          "pool_at_entry_false_n": 2992,
+          "pool_at_entry_ratio_denominator": 4815,
+          "pool_at_entry_ratio_basis": "trades.csv row count (A4 = leg rows across both arms)",
+          "pool_at_entry_false_ratio_detail": {
+            "numerator": 2992,
+            "denominator": 4815,
+            "ratio": 0.6213914849428868,
+            "basis": "trades.csv row count (A4 = leg rows across both arms)"
+          },
           "fragility_exclude_winner_net_sum": -211.55206938482465
         },
         {
@@ -1432,6 +1477,15 @@
           "ledger_initial_plus_net_sum": null,
           "a9_potential_total": null,
           "pool_at_entry_false_ratio": 0.37155963302752293,
+          "pool_at_entry_false_n": 162,
+          "pool_at_entry_ratio_denominator": 436,
+          "pool_at_entry_ratio_basis": "trades.csv row count",
+          "pool_at_entry_false_ratio_detail": {
+            "numerator": 162,
+            "denominator": 436,
+            "ratio": 0.37155963302752293,
+            "basis": "trades.csv row count"
+          },
           "fragility_exclude_winner_net_sum": -1456.686957917253
         },
         {
@@ -1469,6 +1523,15 @@
           "ledger_initial_plus_net_sum": null,
           "a9_potential_total": null,
           "pool_at_entry_false_ratio": null,
+          "pool_at_entry_false_n": 0,
+          "pool_at_entry_ratio_denominator": 0,
+          "pool_at_entry_ratio_basis": "trades.csv row count",
+          "pool_at_entry_false_ratio_detail": {
+            "numerator": 0,
+            "denominator": 0,
+            "ratio": null,
+            "basis": "trades.csv row count"
+          },
           "fragility_exclude_winner_net_sum": null
         },
         {
@@ -1506,6 +1569,15 @@
           "ledger_initial_plus_net_sum": null,
           "a9_potential_total": null,
           "pool_at_entry_false_ratio": null,
+          "pool_at_entry_false_n": 0,
+          "pool_at_entry_ratio_denominator": 0,
+          "pool_at_entry_ratio_basis": "trades.csv row count",
+          "pool_at_entry_false_ratio_detail": {
+            "numerator": 0,
+            "denominator": 0,
+            "ratio": null,
+            "basis": "trades.csv row count"
+          },
           "fragility_exclude_winner_net_sum": null
         },
         {
@@ -1546,6 +1618,15 @@
           "ledger_initial_plus_net_sum": 9669.72145608432,
           "a9_potential_total": null,
           "pool_at_entry_false_ratio": 0.6586134453781513,
+          "pool_at_entry_false_n": 1254,
+          "pool_at_entry_ratio_denominator": 1904,
+          "pool_at_entry_ratio_basis": "trades.csv row count",
+          "pool_at_entry_false_ratio_detail": {
+            "numerator": 1254,
+            "denominator": 1904,
+            "ratio": 0.6586134453781513,
+            "basis": "trades.csv row count"
+          },
           "fragility_exclude_winner_net_sum": -536.150327852906
         },
         {
@@ -1589,9 +1670,25 @@
           "ledger_initial_plus_net_sum": null,
           "a9_potential_total": 68044,
           "pool_at_entry_false_ratio": 0.6769651935862339,
+          "pool_at_entry_false_n": 10386,
+          "pool_at_entry_ratio_denominator": 15342,
+          "pool_at_entry_ratio_basis": "trades.csv row count",
+          "pool_at_entry_false_ratio_detail": {
+            "numerator": 10386,
+            "denominator": 15342,
+            "ratio": 0.6769651935862339,
+            "basis": "trades.csv row count"
+          },
           "fragility_exclude_winner_net_sum": -16504.278910970937
         }
       ],
+      "concentration_sample_a0": {
+        "top1_profit_share": 0.03076241117083802,
+        "top3_profit_share": 0.07794057514968716,
+        "top1_share_of_net_sum": null,
+        "top3_share_of_net_sum": null,
+        "largest_winning_cluster_share": 0.05871512671549429
+      },
       "holm_exploration_ids": [
         "A2",
         "A3",
@@ -1680,7 +1777,7 @@
       "all_csv_readback_consistent": true,
       "pool_at_entry_false_ratio_min_max_pct": [
         37.2,
-        439.4
+        68.3
       ],
       "canonical_run_dirs_q2": [
         "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A0",
@@ -2130,13 +2227,14 @@
       ],
       "result_status": "PASS",
       "commit_shas": [
+        "2c408aa635bf1fca061e2e1c56511c1acc851352",
         "392a95c07657df4913e63c3669fedbddb2d7db8e"
       ],
       "hashes": {
-        "scripts/analysis/opt20270101/final_receipt.py": "08803d8bc158f20580d9a1df452680d8fb0f9b57071c036594aaae4ab690267d",
-        "tests/test_opt20270101_final_receipt.py": "838c8b394581ec6de8e7d877308048a239225fb09c491c281411ba1c3983063e"
+        "scripts/analysis/opt20270101/final_receipt.py": "deb7b98e1f91b6d8f4e2f3287e14d6711066610ad2b0077344e253846c1b67c6",
+        "tests/test_opt20270101_final_receipt.py": "c8d28338d4098a5dc44e04615f60f7b1d83c0b4646cac7a89eaa3c57a8073aae"
       },
-      "rollback_method": "git revert 392a95c07657df4913e63c3669fedbddb2d7db8e（在独立分支用 revert 生成反向提交；回滚前打备份分支，禁止无备份 reset 或手工拼回参数）"
+      "rollback_method": "git revert 2c408aa635bf1fca061e2e1c56511c1acc851352（在独立分支用 revert 生成反向提交；回滚前打备份分支，禁止无备份 reset 或手工拼回参数）"
     }
   ],
   "engineering_verification": {
@@ -2197,19 +2295,25 @@
     "pyyaml_reason_code": "PYYAML_NOT_INSTALLED_JSON_SUBSET_VERIFIED",
     "git_diff_check": {
       "range_exit_code": 2,
-      "range_output_lines_n": 62725,
-      "range_output_sample": ".gitignore:1: trailing whitespace.\n+__pycache__/\n.gitignore:2: trailing whitespace.\n+*.py[cod]\n.gitignore:3: trailing whitespace.\n+.pytest_cache/\n.gitignore:4: trailing whitespace.\n+.mypy_cache/\n.gitignore:5: trailing whitespace.\n+.ruff_cache/\n.gitignore:6: trailing whitespace.\n+.superpowers/\n.gitignore:7: trailing whitespace.\n+.venv/\n.gitignore:8: trailing whitespace.\n+venv/\n.gitignore:9: trailing whitespace.\n+env/\n.gitignore:10: trailing whitespace.\n+logs/\n.gitignore:11: trailing whitespace.\n+/data/\n.gitignore:12: trailing whitespace.\n+/reports/\n.gitignore:13: trailing whitespace.\n+*.log\n.gitignore:14: trailing whitespace.\n+.env\n.gitignore:15: trailing whitespace.\n+.env.*\n.gitignore:16: trailing whitespace.\n+*.pem\n.gitignore:17: trailing whitespace.\n+*.key\n.gitignore:18: trailing whitespace.\n+*.p12\n.gitignore:19: trailing whitespace.\n+*.pfx\n.gitignore:20: trailing whitespace.\n+id_rsa\n.gitignore:21: trailing whitespace.\n+id_ed25519\n.gitignore:22: trailing whitespace.\n+\n.gitignore:23: trailing whitespace.\n+# WorkBuddy agent workspace (memory / session state; do not commit)\n.gitignore:24: trailing whitespace.\n+.workbuddy/\n.gitignore:25: trailing whitespace.\n+\n.gitignore:26: trailing whitespace.\n+# AOCI agent host integration (machine-bound; do not commit)\n.gitignore:27: trailing whitespace.\n+.mcp.json\n.gitignore:28: trailing whitespace.\n+.mcp.json.backup.*\ndocs/AI300_GitHub策略研究与强制闭环优化任务书_20270101.md:2: trailing whitespace.\n+> **版本**：2027-01-01 / `AI300-GITHUB-STRATEGY-RESEARCH",
-      "worktree_exit_code": 0,
-      "worktree_output_lines_n": 0,
+      "range_output_lines_n": 62738,
+      "range_output_sample": ".gitignore:1: trailing whitespace.\n+__pycache__/\r\n.gitignore:2: trailing whitespace.\n+*.py[cod]\r\n.gitignore:3: trailing whitespace.\n+.pytest_cache/\r\n.gitignore:4: trailing whitespace.\n+.mypy_cache/\r\n.gitignore:5: trailing whitespace.\n+.ruff_cache/\r\n.gitignore:6: trailing whitespace.\n+.superpowers/\r\n.gitignore:7: trailing whitespace.\n+.venv/\r\n.gitignore:8: trailing whitespace.\n+venv/\r\n.gitignore:9: trailing whitespace.\n+env/\r\n.gitignore:10: trailing whitespace.\n+logs/\r\n.gitignore:11: trailing whitespace.\n+/data/\r\n.gitignore:12: trailing whitespace.\n+/reports/\r\n.gitignore:13: trailing whitespace.\n+*.log\r\n.gitignore:14: trailing whitespace.\n+.env\r\n.gitignore:15: trailing whitespace.\n+.env.*\r\n.gitignore:16: trailing whitespace.\n+*.pem\r\n.gitignore:17: trailing whitespace.\n+*.key\r\n.gitignore:18: trailing whitespace.\n+*.p12\r\n.gitignore:19: trailing whitespace.\n+*.pfx\r\n.gitignore:20: trailing whitespace.\n+id_rsa\r\n.gitignore:21: trailing whitespace.\n+id_ed25519\r\n.gitignore:22: trailing whitespace.\n+\r\n.gitignore:23: trailing whitespace.\n+# WorkBuddy agent workspace (memory / session state; do not commit)\r\n.gitignore:24: trailing whitespace.\n+.workbuddy/\r\n.gitignore:25: trailing whitespace.\n+\r\n.gitignore:26: trailing whitespace.\n+# AOCI agent host integration (machine-bound; do not commit)\r\n.gitignore:27: trailing whitespace.\n+.mcp.json\r\n.gitignore:28: trailing whitespace.\n+.mcp.json.backup.*\r\ndocs/AI300_GitHub策略研究与强制闭环优化任务书_20270101.md:2: trailing whitespace",
+      "plus_lines_n": 31368,
+      "plus_lines_crlf_n": 31356,
+      "plus_lines_crlf_ratio": 0.999617,
+      "worktree_exit_code": 2,
+      "worktree_output_lines_n": 62724,
+      "explanation_zh": "返回码 2 的提交区间输出主要是历史已提交 blob 中的 CRLF（\r）被 git diff --check 判为 trailing whitespace：实测以 + 开头的告警内容行 31368 行，其中以 CRLF(\r\n) 结尾的 31356 行（比例 0.9996），这些 CR 字节在多数仓库文本中原已存在，并非本轮新增 6 万余行真实空格污染；原始输出已用二进制 bytes 原样保留（text=True 会剥掉 \r 造成口径失真）。当前工作树未暂存 git diff --check 返回码为 2、输出行数 62724。",
       "raw_log_path": "reports/research/20270101_logs/git_diff_check.txt"
     }
   },
   "git_and_push": {
     "branch": "20270101",
-    "head": "392a95c07657df4913e63c3669fedbddb2d7db8e",
+    "head": "2c408aa635bf1fca061e2e1c56511c1acc851352",
+    "head_is_snapshot_at_generation": true,
+    "head_semantics": "本字段为回执生成时刻的本地 HEAD 快照，不断言永久等于后续动态 HEAD；推送后由主 agent 用 --refresh-push-status 核验 verified_remote_sha 为当前 HEAD 祖先。",
     "baseline_commit": "9814ae6f98b7397ffa23220470cb045bdf32fda0",
     "checkpoint_commit": "5aa9a8fb80bee2ce5f198556411ce7f5de6802db",
-    "tracked_worktree_clean_at_build": true,
+    "tracked_worktree_clean_at_build": false,
     "protected_base_commit": "9814ae6f98b7397ffa23220470cb045bdf32fda0",
     "protected_paths": [
       "src/",
@@ -2256,11 +2360,11 @@
       "push_status": "PENDING_PUSH",
       "push_verified": false,
       "remote_sha": null,
-      "local_head_at_check": "392a95c07657df4913e63c3669fedbddb2d7db8e",
-      "expected_remote_sha": "392a95c07657df4913e63c3669fedbddb2d7db8e",
+      "local_head_at_check": "2c408aa635bf1fca061e2e1c56511c1acc851352",
+      "expected_remote_sha": "2c408aa635bf1fca061e2e1c56511c1acc851352",
       "verified_remote_sha": null,
       "verified_against_local_head": null,
-      "checked_at_utc": "2027-01-01T15:26:58.608Z",
+      "checked_at_utc": "2027-01-01T15:38:55.468Z",
       "command": [
         "git",
         "ls-remote",
@@ -2277,10 +2381,10 @@
   "vps_handoff": {
     "discipline_note": "当前处于 v2 OOS 冻结窗口（至 2027-01-11 16:00 BJT readout）。默认只拉取代码到独立 worktree 或安全快进，不重启正在运行的 dry-run 进程；任何重启必须主理人显式书面批准。VPS 上真实路径与 systemd unit 名未在本机核实，命令用变量占位并要求先只读核实（不要假设 unit 一定叫 ai300-dry-run.service 或 aibot.service，仓库里两份 unit 都存在且声明参数与 10-31 实跑不符）。",
     "sections": {
-      "A": "# A. 只读盘点（先执行，不改任何进程/仓库/交易状态）\nREPO_DIR=\"${REPO_DIR:-/root/AIBOT}\"   # 占位默认路径：先核实实际仓库路径\nUNIT=\"${UNIT:-}\"                        # 不假设 unit 名；先只读核实（仓库内两份 unit 参数与 10-31 实跑不符）\ndate -u\necho \"REPO_DIR=$REPO_DIR\"; ls -ld \"$REPO_DIR\"\ncd \"$REPO_DIR\" && {\n  git rev-parse --show-toplevel\n  git rev-parse HEAD\n  git branch --show-current\n  git status --porcelain\n}\nif [ -z \"$UNIT\" ]; then\n  systemctl list-units --type=service | grep -iE 'ai300|aibot|dry' || true\n  echo \"请先从上面输出确认真实 UNIT 名并 export UNIT=<真实unit名>；未确认前不要执行 C 段\"\nelse\n  systemctl cat \"$UNIT\" || true\nfi\nps -eo pid,lstart,cmd | grep -E 'run_live_dry_run|python' | grep -v grep || true\ngrep -h 'process_start' logs/*/*/runtime.out* 2>/dev/null | tail -n 5 || true\necho \"请核对最近 process_start 行中的 config/tier/delay/symbols 与 manifest 实跑口径\"\nsha256sum scripts/run_live_dry_run.py scripts/analysis/cost_headroom.py configs/entry_chain.dry_run_regime_shadow.json docs/plans/ai300_oos_prereg_v2.json 2>/dev/null | tee /tmp/ai300_pre_pull_sha256_$(date +%s).txt\necho \"只读提示：运行中的 Python 进程继续执行已加载的旧代码；不重启则不会加载新拉取的代码；dry-run 下 orders_submitted 必须为 0、exchange_mutation_enabled 必须为 false。",
-      "B": "# B. 拉取 20270101（默认不重启线上进程）\ncd \"$REPO_DIR\" || exit 1\nTS=$(date +%s)\ngit status --porcelain > \"/tmp/ai300_pre_20270101_status_${TS}.txt\"\ngit diff > \"/tmp/ai300_pre_20270101_${TS}.patch\"\ngit diff --cached > \"/tmp/ai300_pre_20270101_staged_${TS}.patch\"\ngit ls-files --others --exclude-standard -z > \"/tmp/ai300_pre_20270101_untracked_${TS}.zlist\"\ngit ls-files --others --exclude-standard -z | tar --null --files-from=- --create --gzip --file=\"/tmp/ai300_untracked_${TS}.tgz\" 2>/dev/null || true\necho \"本地未提交补丁/status/untracked 清单已备份至 /tmp/ai300_pre_20270101_*_${TS}（绝不 git checkout -- / git reset --hard）\"\ngit fetch origin 20270101\ngit ls-remote origin 20270101\nEXPECTED_SHA=\"${EXPECTED_SHA:-}\"\nif [ -z \"$EXPECTED_SHA\" ]; then\n  echo \"REFUSED: 请先将 EXPECTED_SHA 设为主 agent 最终回复给出的 40 位交付 commit SHA\"\n  exit 1\nfi\nREMOTE_NOW=$(git ls-remote origin 20270101 | awk '{print $1}')\nif [ \"$REMOTE_NOW\" != \"$EXPECTED_SHA\" ]; then\n  echo \"REFUSED: 远端 20270101 SHA=$REMOTE_NOW 与期望 EXPECTED_SHA=$EXPECTED_SHA 不一致，停止拉取\"\n  exit 1\nfi\n# 首选：独立只读 worktree 拉取核对，完全不触碰在线进程工作树\nif [ ! -e /root/AI300-20270101-review ]; then\n  git worktree add /root/AI300-20270101-review \"$EXPECTED_SHA\"\nfi\ncd /root/AI300-20270101-review && git rev-parse HEAD && git diff --name-only 9814ae6f98b7397ffa23220470cb045bdf32fda0 -- src/ scripts/run_live_dry_run.py scripts/vps_dry_run_healthcheck.py configs/\n# 若主理人明确要求在原在线目录更新：仅在工作树干净且可快进时 ff-only（仍然不重启进程）\n# cd \"$REPO_DIR\" && [ -z \"$(git status --porcelain)\" ] && git merge --ff-only origin/20270101\n# 注意：不重启进程则运行中 Python 进程不加载新代码，且 src/ 相对 9814ae6 为 0 diff。\n# config_sha256 存在 CRLF 原始字节 sha 与 LF 规范化 sha 两口径（见 manifest_binding_sidecar.json），对账时勿混用。",
-      "C": "# C. 受控重启模板（默认禁止执行！当前 v2 OOS 冻结窗口至 2027-01-11 16:00 BJT readout）\n# 以下命令带默认拒绝守卫；未获主理人书面批准前绝不可执行或删除守卫。\n# 重启会污染 OOS，重启后必须记录 OOS restart 偏离事件并知会 readout 治理。\nALLOW_OOS_RESTART=\"${ALLOW_OOS_RESTART:-NO}\"\nif [ \"$ALLOW_OOS_RESTART\" != \"YES_EXPLICIT_APPROVED_BY_OWNER\" ]; then\n  echo \"REFUSED: OOS freeze window until 2027-01-11 16:00 BJT readout; explicit written approval by owner required.\"\n  exit 1\nfi\nif [ -z \"${UNIT:-}\" ]; then\n  echo \"REFUSED: UNIT 未设置；请先执行 A 段 systemctl list-units 核实真实 unit 名\"\n  exit 1\nfi\nsystemctl restart \"$UNIT\"\nsleep 15\n# 分离 liveness（进程存活）与 data readiness（数据新鲜度/口径就绪）只读检查\nsystemctl is-active \"$UNIT\"\nsystemctl status \"$UNIT\" --no-pager | head -n 30\nps -eo pid,lstart,cmd | grep -E 'run_live_dry_run' | grep -v grep\njournalctl -u \"$UNIT\" --since \"-5 min\" --no-pager | grep -E 'process_start|ERROR|Traceback' | tail -n 30\njournalctl -u \"$UNIT\" --since \"-5 min\" --no-pager | grep 'process_start' | tail -n 1\n# 用仓库只读体检脚本核对 liveness 与 freshness/readiness（先核实 config 路径）\nls -l scripts/vps_dry_run_healthcheck.py .venv/bin/python configs/\n.venv/bin/python scripts/vps_dry_run_healthcheck.py --config configs/entry_chain.dry_run_regime_shadow.json || true\n# 确认仍为 dry-run：orders_submitted=0、exchange_mutation_enabled=false；异常时立即停止并联系主理人\n# 追加 OOS restart 偏离事件（append-only，不改旧字节；先只读确认日志路径与函数存在）\nLOG_REL=\"research/strategy_brainstorm_20270101/oos_deviation_log.jsonl\"\ntest -f \"$LOG_REL\" && test -f scripts/analysis/opt20270101/manifest_binding_sidecar.py || { echo \"REFUSED: OOS log or sidecar module missing; do NOT run append\"; exit 1; }\npython3 - \"$LOG_REL\" <<'PY'\nimport sys, uuid, datetime\nfrom pathlib import Path\nsys.path.insert(0, str(Path.cwd()))\nfrom scripts.analysis.opt20270101.manifest_binding_sidecar import append_oos_event\nevent_id = f\"restart-{uuid.uuid4().hex[:12]}\"\nok = append_oos_event(sys.argv[1], {\n    \"event_id\": event_id,\n    \"event_type\": \"restart\",\n    \"recorded_at_utc\": datetime.datetime.now(datetime.timezone.utc).isoformat(),\n    \"actor\": \"owner_explicit_approved_vps_restart\",\n    \"summary\": \"VPS dry-run restart approved in writing by owner; OOS contamination disclosed\",\n    \"risk_tag\": \"OOS_CONTAMINATION_RISK\",\n    \"contamination_risk_level\": \"HIGH\",\n    \"vps_restarted\": True,\n})\nprint(\"oos_event_appended_or_idempotent:\", ok, event_id)\nPY\necho \"提醒：event_id 唯一幂等；risk_tag=OOS_CONTAMINATION_RISK；contamination_risk_level=HIGH；追加后须知会 readout 治理裁决 OOS 有效性。冻结窗口内不重启即无 restart 事件。",
-      "D": "# D. 观察与回滚纪律（只读观察；任何回滚重启同样须书面批准）\njournalctl -u \"${UNIT}\" --since \"-15 min\" --no-pager | tail -n 100 || true\ntail -n 100 \"$REPO_DIR/logs/$(date -u +%Y-%m)/$(date -u +%Y-%m-%d)/runtime.out\" 2>/dev/null || true\n# 观察要点：无异常重启循环、无 Traceback、process_start 口径正确、仍为 dry-run（orders_submitted=0）。\n# 代码回滚原则（优先 git revert；绝不无备份 reset）：\n# 1) 独立离线 worktree 内回滚：git revert <bad_commit_sha>（生成新提交，不改历史），或用\n#    git checkout <known_good_sha> -- <exact_files> 仅恢复到离线 worktree 指定文件。\n# 2) 若主理人批准在原目录回退 commit：先建备份分支/标签，再操作：\n#    BACKUP_BRANCH=\"backup/pre-rollback-$(date +%Y%m%d%H%M%S)\" && git branch \"$BACKUP_BRANCH\" HEAD\n#    git tag \"backup-pre-rollback-$(date +%Y%m%d%H%M%S)\" HEAD\n#    然后再考虑 git reset --hard <known_good_sha>（必须先确认 \"$BACKUP_BRANCH\" 存在且工作树已备份）。\n# 3) 任何回滚若涉及重启线上进程，同样必须主理人显式书面批准（去掉 C 段守卫）并按 C 段记 OOS restart 偏离。\n# 4) 本轮候选代码只停留在独立分支 20270101，不合并 main/master 主分支，不在 OOS 冻结窗口切换策略参数。"
+      "A": "# A. 只读盘点（先执行，不改任何进程/仓库/交易状态）\nREPO_DIR=\"${REPO_DIR:-/root/AIBOT}\"   # 占位默认路径：先核实实际仓库路径\nUNIT=\"${UNIT:-}\"                        # 不假设 unit 名；先只读核实（仓库内两份 unit 参数与 10-31 实跑不符）\ndate -u\necho \"REPO_DIR=$REPO_DIR\"; ls -ld \"$REPO_DIR\"\ncd \"$REPO_DIR\" && {\n  git rev-parse --show-toplevel\n  git rev-parse HEAD\n  git branch --show-current\n  git status --porcelain\n}\nif [ -z \"$UNIT\" ]; then\n  systemctl list-units --type=service | grep -iE 'ai300|aibot|dry' || true\n  echo \"请先从上面输出确认真实 UNIT 名并 export UNIT=<真实unit名>；未确认前不要执行 C 段\"\nelse\n  systemctl cat \"$UNIT\" || true\n  systemctl is-active \"$UNIT\" 2>/dev/null || true\nfi\nps -eo pid,lstart,cmd | grep -E 'run_live_dry_run|python' | grep -v grep || true\ngrep -h 'process_start' logs/*/*/runtime.out* 2>/dev/null | tail -n 5 || echo \"NOT_FOUND_ON_DISK: process_start line\"\necho \"请核对最近 process_start 行中的 config/tier/delay/symbols 与 manifest 实跑口径\"\necho \"=== 只读核查 dry_run / exchange_mutation_enabled / orders_submitted 配置项 ===\"\ngrep -nE 'orders_submitted|exchange_mutation_enabled|dry_run' configs/entry_chain.dry_run_regime_shadow.json 2>/dev/null || true\nLATEST_LOG=$(ls -t logs/*/*/runtime.out* 2>/dev/null | head -n 1 || true)\nif [ -n \"$LATEST_LOG\" ] && [ -f \"$LATEST_LOG\" ]; then\n  echo \"=== 最近日志只读核查: $LATEST_LOG ===\"\n  grep -E 'orders_submitted|exchange_mutation_enabled' \"$LATEST_LOG\" 2>/dev/null | tail -n 5 || echo \"NO_MATCHING_SAFETY_LINES_IN_LOG\"\nelse\n  echo \"NOT_FOUND_ON_DISK: 未找到运行中 runtime.out 日志文件（只读盘点不中断）\"\nfi\nsha256sum scripts/run_live_dry_run.py scripts/analysis/cost_headroom.py configs/entry_chain.dry_run_regime_shadow.json docs/plans/ai300_oos_prereg_v2.json 2>/dev/null | tee /tmp/ai300_pre_pull_sha256_$(date +%s).txt\necho \"只读提示：运行中的 Python 进程继续执行已加载的旧代码；不重启则不会加载新拉取的代码；dry-run 下 orders_submitted 必须为 0、exchange_mutation_enabled 必须为 false。\"\n",
+      "B": "# B. 拉取 20270101（默认不重启线上进程）\n# 严禁使用 git checkout 丢弃本地改动或无备份硬重置（以下仅备份+只读核验+worktree/ff-only）\ncd \"$REPO_DIR\" || exit 1\nTS=$(date +%s)\ngit status --porcelain > \"/tmp/ai300_pre_20270101_status_${TS}.txt\"\ngit diff > \"/tmp/ai300_pre_20270101_${TS}.patch\"\ngit diff --cached > \"/tmp/ai300_pre_20270101_staged_${TS}.patch\"\ngit ls-files --others --exclude-standard -z > \"/tmp/ai300_pre_20270101_untracked_${TS}.zlist\"\ngit ls-files --others --exclude-standard -z | tar --null --files-from=- --create --gzip --file=\"/tmp/ai300_untracked_${TS}.tgz\" 2>/dev/null || true\necho \"本地未提交补丁/status/untracked 清单已备份至 /tmp/ai300_pre_20270101_*_${TS}（禁止丢弃本地未提交改动）\"\ngit fetch origin 20270101\ngit ls-remote origin 20270101\nEXPECTED_SHA=\"${EXPECTED_SHA:-}\"\nif [ -z \"$EXPECTED_SHA\" ]; then\n  echo \"REFUSED: 请先将 EXPECTED_SHA 设为主 agent 最终回复给出的 40 位交付 commit SHA\"\n  exit 1\nfi\nREMOTE_NOW=$(git ls-remote origin 20270101 | awk '{print $1}')\nif [ \"$REMOTE_NOW\" != \"$EXPECTED_SHA\" ]; then\n  echo \"REFUSED: 远端 20270101 SHA=$REMOTE_NOW 与期望 EXPECTED_SHA=$EXPECTED_SHA 不一致，停止拉取\"\n  exit 1\nfi\n# 首选：独立只读 worktree 拉取核对，完全不触碰在线进程工作树\nif [ ! -e /root/AI300-20270101-review ]; then\n  git worktree add /root/AI300-20270101-review \"$EXPECTED_SHA\"\nfi\ncd /root/AI300-20270101-review && git rev-parse HEAD && git diff --name-only 9814ae6f98b7397ffa23220470cb045bdf32fda0 -- src/ scripts/run_live_dry_run.py scripts/vps_dry_run_healthcheck.py configs/\n# 若主理人明确要求在原在线目录更新：仅在工作树干净且可快进时 ff-only（仍然不重启进程）\n# cd \"$REPO_DIR\" && [ -z \"$(git status --porcelain)\" ] && git merge --ff-only origin/20270101\n# 注意：不重启进程则运行中 Python 进程不加载新代码，且 src/ 相对 9814ae6 为 0 diff。\n# config_sha256 存在 CRLF 原始字节 sha 与 LF 规范化 sha 两口径（见 manifest_binding_sidecar.json），对账时勿混用。\n",
+      "C": "# C. 受控重启模板（默认禁止执行！当前 v2 OOS 冻结窗口至 2027-01-11 16:00 BJT readout）\n# 整体在子 shell 中执行；未获主理人显式书面批准时拒绝并仅退出子 shell，不会断开当前 SSH 会话。\n# 以下命令带默认拒绝守卫；未获主理人书面批准前绝不可执行或删除守卫。\n# 重启会污染 OOS，重启后必须记录 OOS restart 偏离事件并知会 readout 治理。\n(\nALLOW_OOS_RESTART=\"${ALLOW_OOS_RESTART:-NO}\"\nif [ \"$ALLOW_OOS_RESTART\" != \"YES_EXPLICIT_APPROVED_BY_OWNER\" ]; then\n  echo \"REFUSED: OOS freeze window until 2027-01-11 16:00 BJT readout; explicit written approval by owner required.\"\n  exit 1\nfi\nif [ -z \"${UNIT:-}\" ]; then\n  echo \"REFUSED: UNIT 未设置；请先执行 A 段 systemctl list-units 核实真实 unit 名\"\n  exit 1\nfi\nsystemctl restart \"$UNIT\"\nsleep 15\n# 分离 liveness（进程存活）与 data readiness（数据新鲜度/口径就绪）只读检查\nsystemctl is-active \"$UNIT\"\nsystemctl status \"$UNIT\" --no-pager | head -n 30\nps -eo pid,lstart,cmd | grep -E 'run_live_dry_run' | grep -v grep\njournalctl -u \"$UNIT\" --since \"-5 min\" --no-pager | grep -E 'process_start|ERROR|Traceback' | tail -n 30\njournalctl -u \"$UNIT\" --since \"-5 min\" --no-pager | grep 'process_start' | tail -n 1\n# 用仓库只读体检脚本核对 liveness 与 freshness/readiness（先核实 config 路径）\nls -l scripts/vps_dry_run_healthcheck.py .venv/bin/python configs/\n.venv/bin/python scripts/vps_dry_run_healthcheck.py --config configs/entry_chain.dry_run_regime_shadow.json || true\n# 确认仍为 dry-run：orders_submitted=0、exchange_mutation_enabled=false；异常时立即停止并联系主理人\n# 追加 OOS restart 偏离事件（append-only，不改旧字节；先只读确认日志路径与函数存在）\nLOG_REL=\"research/strategy_brainstorm_20270101/oos_deviation_log.jsonl\"\ntest -f \"$LOG_REL\" && test -f scripts/analysis/opt20270101/manifest_binding_sidecar.py || { echo \"REFUSED: OOS log or sidecar module missing; do NOT run append\"; exit 1; }\npython3 - \"$LOG_REL\" <<'PY'\nimport sys, uuid, datetime\nfrom pathlib import Path\nsys.path.insert(0, str(Path.cwd()))\nfrom scripts.analysis.opt20270101.manifest_binding_sidecar import append_oos_event\nevent_id = f\"restart-{uuid.uuid4().hex[:12]}\"\nok = append_oos_event(sys.argv[1], {\n    \"event_id\": event_id,\n    \"event_type\": \"restart\",\n    \"recorded_at_utc\": datetime.datetime.now(datetime.timezone.utc).isoformat(),\n    \"actor\": \"owner_explicit_approved_vps_restart\",\n    \"summary\": \"VPS dry-run restart approved in writing by owner; OOS contamination disclosed\",\n    \"risk_tag\": \"OOS_CONTAMINATION_RISK\",\n    \"contamination_risk_level\": \"HIGH\",\n    \"vps_restarted\": True,\n})\nprint(\"oos_event_appended_or_idempotent:\", ok, event_id)\nPY\necho \"提醒：event_id 唯一幂等；risk_tag=OOS_CONTAMINATION_RISK；contamination_risk_level=HIGH；追加后须知会 readout 治理裁决 OOS 有效性。冻结窗口内不重启即无 restart 事件。\"\n)\n",
+      "D": "# D. 观察与回滚纪律（只读观察；任何回滚重启同样须书面批准）\njournalctl -u \"${UNIT}\" --since \"-15 min\" --no-pager | tail -n 100 || true\ntail -n 100 \"$REPO_DIR/logs/$(date -u +%Y-%m)/$(date -u +%Y-%m-%d)/runtime.out\" 2>/dev/null || true\n# 观察要点：无异常重启循环、无 Traceback、process_start 口径正确、仍为 dry-run（orders_submitted=0）。\n# 代码回滚原则（优先 git revert；绝不无备份 reset）：\n# 1) 独立离线 worktree 内回滚：git revert <bad_commit_sha>（生成新提交，不改历史），或用\n#    git checkout <known_good_sha> -- <exact_files> 仅恢复到离线 worktree 指定文件。\n# 2) 若主理人批准在原目录回退 commit：先建备份分支/标签，再操作：\n#    BACKUP_BRANCH=\"backup/pre-rollback-$(date +%Y%m%d%H%M%S)\" && git branch \"$BACKUP_BRANCH\" HEAD\n#    git tag \"backup-pre-rollback-$(date +%Y%m%d%H%M%S)\" HEAD\n#    然后再考虑 git reset --hard <known_good_sha>（必须先确认 \"$BACKUP_BRANCH\" 存在且工作树已备份）。\n# 3) 任何回滚若涉及重启线上进程，同样必须主理人显式书面批准（去掉 C 段守卫）并按 C 段记 OOS restart 偏离。\n# 4) 本轮候选代码只停留在独立分支 20270101，不合并 main/master 主分支，不在 OOS 冻结窗口切换策略参数。\n"
     }
   }
 }

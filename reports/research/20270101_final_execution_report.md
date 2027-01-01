@@ -1,7 +1,7 @@
 # AI300 20270101 离线策略研究与强制闭环 —— 最终执行总结报告（Task 5 / Phase 6 收口）
 
-- 生成时间（UTC）：`2027-01-01T15:27:00.076Z`
-- 分支：`20270101`；生成时本地 HEAD：`392a95c07657df4913e63c3669fedbddb2d7db8e`
+- 生成时间（UTC）：`2027-01-01T15:38:56.967Z`
+- 分支：`20270101`；生成时快照 HEAD（`head_is_snapshot_at_generation=true`）：`2c408aa635bf1fca061e2e1c56511c1acc851352`（生成时快照；最终提交与推送后由主 agent 用 `--refresh-push-status` 与 `git rev-parse HEAD` 更新/核验）
 - 任务书：`docs/AI300_GitHub策略研究与强制闭环优化任务书_20270101.md`（实测 sha256 `8c5b531e59f74c63234e47f7e1a1e7fc22b8f57c4508448b7a6659a754ad133f` 与期望值一致）
 - 收口状态说明：dev-loop S2–S7、整体 final code reviewer 与远端 `git push` 均**待主 agent 在本 implementer 交接后继续执行**；本报告不对 final code reviewer 结果或远端推送状态提前下结论。
 
@@ -31,7 +31,7 @@
 - **task2_health_m18_nc**（需求 AC3, AC4, AC5，状态 `PASS`）：8 条陈旧 K 线扫描与双分母、健康六维分离、M18 先锁 44 分母与半衰期、size-matched 置换与外部 intake 校验、S26-01 五桩替换。代码：`scripts/analysis/opt20270101/stale_kline_audit.py`、`scripts/analysis/opt20270101/health_state_separation.py`、`scripts/analysis/opt20270101/m18_criterion_governance.py`；证据：`reports/research/20270101_stale_kline_audit.csv`、`docs/research/20270101_data_health_audit.md`、`docs/research/20270101_criterion_governance_audit.md`；commit 实测数 2 个。
 - **task3_fill_cost_tree**（需求 AC6, AC2，状态 `PASS`）：1m/15m 双序与跳空压力、0.75x/1.25x 止损、四成本场景与 funding 不补 0、生产 cost_headroom 负控、8 标签决策树 22 用例回放。代码：`scripts/analysis/opt20270101/fill_model_stress.py`、`scripts/analysis/opt20270101/cost_funding_scenarios.py`、`scripts/analysis/opt20270101/readout_decision_tree.py`；证据：`docs/research/20270101_fill_model_stress.md`、`reports/research/20270101_fill_model_stress.json`、`reports/research/20270101_cost_funding_scenarios.json`；commit 实测数 2 个。
 - **task4_pit_github_matrix**（需求 AC7, AC8，状态 `PASS`）：GitHub 9 仓审查与注册表、prereg 先锁后跑、PIT harness/池 manifest、A0–A9 探索矩阵 q2 canonical 与 20 个 superseded 保留、参数接线审计。代码：`scripts/analysis/opt20270101/pit_harness.py`、`scripts/analysis/opt20270101/experiment_matrix.py`；证据：`docs/research/20270101_github_strategy_review.md`、`docs/research/20270101_exploratory_matrix_report.md`、`reports/research/20270101_candidate_matrix_summary.json`；commit 实测数 3 个。
-- **task5_final_closure**（需求 AC2, AC9，状态 `PASS`）：收口回执生成器、中文总结报告、SHA256SUMS 与独立回读、delivery manifest、AC2/AC9 单文件断言闭合（注：Task 5 产物提交 commit 见 git log，生成时本 commit 前的代码提交已实测）。代码：`scripts/analysis/opt20270101/final_receipt.py`、`tests/test_opt20270101_final_receipt.py`；证据：`reports/research/20270101_final_execution_receipt.json`、`reports/research/20270101_final_execution_report.md`、`reports/research/20270101_SHA256SUMS.txt`；commit 实测数 1 个。
+- **task5_final_closure**（需求 AC2, AC9，状态 `PASS`）：收口回执生成器、中文总结报告、SHA256SUMS 与独立回读、delivery manifest、AC2/AC9 单文件断言闭合（注：Task 5 产物提交 commit 见 git log，生成时本 commit 前的代码提交已实测）。代码：`scripts/analysis/opt20270101/final_receipt.py`、`tests/test_opt20270101_final_receipt.py`；证据：`reports/research/20270101_final_execution_receipt.json`、`reports/research/20270101_final_execution_report.md`、`reports/research/20270101_SHA256SUMS.txt`；commit 实测数 2 个。
 
 12 个必交文件路径见第 4 节表。其中 #10（本回执 JSON）、#11（本中文报告 MD）、#12（SHA256SUMS.txt）在 Task 5 统一生成：报告先定稿，再写含报告 sha 的回执，最后写覆盖回执与报告的最终 SHA256SUMS，严格单向无环。
 
@@ -56,8 +56,8 @@
 | 7 | `reports/research/20270101_baseline_reproduction.json` | True | 36783 | `6559a08a93ee5a98186bd49e01548f9897ff6515db9604e51607a5568cd3d73e` |
 | 8 | `reports/research/20270101_stale_kline_audit.csv` | True | 2937 | `6ec1db904bac5d4527270daf22d5b6dca639bdf1b9da31b00987479c2d13dcff` |
 | 9 | `reports/research/20270101_candidate_matrix.csv` | True | 15112 | `ae4851b2125ac66ade07192f069a79b6ca05290cec8ca12fe48a241a60bef4bb` |
-| 10 | `reports/research/20270101_final_execution_receipt.json` | True | 113797 | 本行 sha 由外部 `SHA256SUMS.txt` 承载（自引用不可内嵌）；测试现场 `verify_sha256sums` 复核 |
-| 11 | `reports/research/20270101_final_execution_report.md` | True | 68961 | `7382c18d1a92d7972ebaef8837c52a9d48a2f03ae2525c5d375091856453ff6f` |
+| 10 | `reports/research/20270101_final_execution_receipt.json` | True | 120000 | 本行 sha 由外部 `SHA256SUMS.txt` 承载（自引用不可内嵌）；测试现场 `verify_sha256sums` 复核 |
+| 11 | `reports/research/20270101_final_execution_report.md` | True | 72679 | `3a215604dbf8ff1dd3cca62011553ac26133f777640c2ab2d22a547e02345933` |
 | 12 | `reports/research/20270101_SHA256SUMS.txt` | True | 19157 | SHA256SUMS 清单文件本身不列自身；由外部 sha256sum 与测试独立核对 |
 
 SHA256SUMS 覆盖范围与无自引用循环设计：
@@ -113,7 +113,7 @@ SHA256SUMS.txt 覆盖：(1) 12 必交中除 #12 自身外的 11 个文件（含 
 | 11.2-16 | 失败试验和不可评估案例进入固定分母 | PASS | `FAILURES_AND_NOT_EVALUATED_IN_DENOMINATOR` | reports/research/20270101_candidate_matrix_summary.json; reports/research/20270101_m18_governance.json | A0–A9 固定 10 行（A6/A7 NOT_EVALUATED 占 2 行分母）；M18 固定 expected_n=44（18+8+8+5+5=44）；PIT 信号类型 9=6 PASS+3 NOT_EVALUATED。 |
 | 11.2-17 | 每个候选报告完整 trade list（或明确的空表/腿表） | PASS | `TRADE_LIST_CSV_COMPLETE` | reports/research/20270101_candidate_matrix_summary.json | 30 个 run 目录（q2 canonical 10 个 + q0/q1 superseded 20 个）均保留 trades CSV，q2 CSV 独立回读重算指标 diff=0（A4 为腿表 4815 行，A6/A7 空表 0 行）。 |
 | 11.2-18 | 每个候选报告 no-trade opportunity list（skipped CSV） | PASS | `SKIPPED_OPPORTUNITY_LIST_COMPLETE` | reports/research/20270101_candidate_matrix_summary.json | 各 run 均有 skipped_opportunities.csv 与 reason_code 直方图对账（A9 意向分母 68044=15342+52702；A8 skipped 190=15 funding UNKNOWN+175 掉池）。 |
-| 11.2-19 | 收益没有完全依赖一笔交易、一个交易日或少数币种 | NOT_EVALUATED | `TOP3_CONCENTRATION_RATIO_NOT_COMPUTED_AND_NET_EXPECTANCY_NEGATIVE` | reports/research/20270101_candidate_matrix_summary.json; docs/research/20270101_exploratory_matrix_report.md | 已计算并报告单票/单日/单币/单周剔除敏感性（fragility_sensitivity_diagnostic_only：剔除后净额仍为负），但未单独计算精确的 top1/top3 盈利日或币种集中度占比指标；且所有已评估探索候选净期望均为负，不存在可归属的正 alpha 集中度结论。owner=研究主理人/回测工程（下一轮离线任务）。 |
+| 11.2-19 | 收益没有完全依赖一笔交易、一个交易日或少数币种 | NOT_EVALUATED | `TOP3_CONCENTRATION_RATIO_NOT_COMPUTED_AND_NET_EXPECTANCY_NEGATIVE` | reports/research/20270101_candidate_matrix_summary.json; docs/research/20270101_exploratory_matrix_report.md | 已计算并报告单票/单日/单币/单周剔除敏感性（fragility_sensitivity_diagnostic_only：剔除后净额仍为负）。源 result.json 的 metrics 已含 top1_profit_share（A0 实测 0.0308）、top3_profit_share（A0 实测 0.0779）、largest_winning_cluster_share（A0 实测 0.0587）等集中度字段；但 top1_share_of_net_sum / top3_share_of_net_sum 因净额为负而返回 None（源字段实测为 None，不当作 0），且精确 top3 盈利日占比或 top3 币种收益占比未单列指标字段。叠加所有已评估探索候选净期望均为负，不存在可归属的正 alpha 集中度结论。owner=研究主理人/回测工程（下一轮离线任务）。 |
 | 11.2-20 | 每个策略主张至少有一个明确能推翻它的测试 | PASS | `FALSIFICATION_TESTS_DEFINED_AND_RUN` | reports/research/20270101_candidate_matrix_summary.json; docs/research/20270101_github_strategy_review.md | 各候选配置配对打乱/未来窗口/时间平移负控、M18 移位负控与 fold/成本压力；A1 真实 M18 MISS、A2/A3/A5/A9 负侧显著亏损直接否证正 alpha 主张。 |
 
 ### §11.3 晋级决策树逐项适用性
@@ -142,12 +142,14 @@ SHA256SUMS.txt 覆盖：(1) 12 必交中除 #12 自身外的 11 个文件（含 
 - 保护路径相对 `9814ae6f98b7397ffa23220470cb045bdf32fda0` diff 文件数 = `0`（逐路径：{'src/': 0, 'scripts/run_live_dry_run.py': 0, 'scripts/vps_dry_run_healthcheck.py': 0, 'scripts/analysis/opt20261226/exit_sim.py': 0, 'configs/': 0, 'docs/plans/ai300_oos_prereg_v2.json': 0}），保护路径包括 `src/`、`scripts/run_live_dry_run.py`、`scripts/vps_dry_run_healthcheck.py`、`scripts/analysis/opt20261226/exit_sim.py`、`configs/`、`docs/plans/ai300_oos_prereg_v2.json`。
 - `criterion_hash()` 实测 = `9b3a17eff99c445b9669cd01b24603ba883ee286e2d39d1b3c6c9a97f4fa97c4`（期望一致=True）；生产 `src/` AST 引用 `scripts.analysis.opt20270101` 文件数 `runtime_import_ref_n=0`。
 - 全部新生成 JSON 均用 `allow_nan=False` 序列化并由严格 `parse_constant` 拒绝非有限值；代码与文本统一 LF 字节。
-- `git diff --check`：提交区间返回码 `2`、告警行数 `62725`；工作区未暂存返回码 `0`（原始输出见 `reports/research/20270101_logs/git_diff_check.txt`）。
-  - 区间输出样本（原样披露）：`.gitignore:1: trailing whitespace. +__pycache__/ .gitignore:2: trailing whitespace. +*.py[cod] .gitignore:3: trailing whitespace. +.pytest_cache/ .gitignore:4: trailing whitespace. +.mypy_cache/ .gitignore:5: trailing whitespace. +.ruff_cache/ .gitignore:6: trailing whitespace. +.superpowers/ .gitignore:7: trailing whitespace. +.venv/ .gitignore:8: trailing whitespace. +venv/ .gitignore:9: trailing whitespace. +env/ .gitignore:10: trailing whitespace. +logs/ .gitignore:11: trailing whitespace. +/data/ .gitignore:12: trailing whitespace. +/reports/ .gitignore:13: trailing whitespace. +*.log .gitignore:14: trailing whitespace. +.env .gitignore:15: trailing whitespace. +.env.* .gitignore:16: trailing whitespace. +*.pem .gitignore:17: trailing whitespace. +*.key .gitignore:18: trailing whitespace. +*.p12 .gitignore:19: trailing whitespace. +*.pfx .gitignore:20: trailing whitespace. +id_rsa .gitignore:21: trailing whitespace. +id_ed25519 .gitignore:22: trailing whitespace. + .gitignore:23: trailing whitespace. +# WorkBuddy agent workspace (memory / session state; do not commit) .gitignore:24: trailing whitespace. +.workbuddy/ .gitignore:25: trailing whitespace. + .gitignore:26: trailing whitespace. +# AOCI agent host integration (machine-bound; do not commit) .gitignore:27: trailing whitespace. +.mcp.json .gitignore:28: trailing whitespace. +.mcp.json.backup.* docs/AI300_GitHub策略研究与强制闭环优化任务书_20270101.md:2: trailing whitespace. +> **版本**：2027-01-01 / `AI300-GITHUB-STRATEGY-RESEARCH`
+- `git diff --check`：提交区间返回码 `2`、输出行数 `62738`（`+` 行 CRLF 比例 `0.999617`）；工作区未暂存返回码 `2`（原始字节输出见 `reports/research/20270101_logs/git_diff_check.txt`）。
+  - 说明：返回码 2 的提交区间输出主要是历史已提交 blob 中的 CRLF（）被 git diff --check 判为 trailing whitespace：实测以 + 开头的告警内容行 31368 行，其中以 CRLF(
+) 结尾的 31356 行（比例 0.9996），这些 CR 字节在多数仓库文本中原已存在，并非本轮新增 6 万余行真实空格污染；原始输出已用二进制 bytes 原样保留（text=True 会剥掉  造成口径失真）。当前工作树未暂存 git diff --check 返回码为 2、输出行数 62724。
+  - 区间输出样本（原样披露）：`.gitignore:1: trailing whitespace. +__pycache__/ .gitignore:2: trailing whitespace. +*.py[cod] .gitignore:3: trailing whitespace. +.pytest_cache/ .gitignore:4: trailing whitespace. +.mypy_cache/ .gitignore:5: trailing whitespace. +.ruff_cache/ .gitignore:6: trailing whitespace. +.superpowers/ .gitignore:7: trailing whitespace. +.venv/ .gitignore:8: trailing whitespace. +venv/ .gitignore:9: trailing whitespace. +env/ .gitignore:10: trailing whitespace. +logs/ .gitignore:11: trailing whitespace. +/data/ .gitignore:12: trailing whitespace. +/reports/ .gitignore:13: trailing whitespace. +*.log .gitignore:14: trailing whitespace. +.env .gitignore:15: trailing whitespace. +.env.* .gitignore:16: trailing whitespace. +*.pem .gitignore:17: trailing whitespace. +*.key .gitignore:18: trailing whitespace. +*.p12 .gitignore:19: trailing whitespace. +*.pfx .gitignore:20: trailing whitespace. +id_rsa .gitignore:21: trailing whitespace. +id_ed25519 .gitignore:22: trailing whitespace. + .gitignore:23: trailing whitespace. +# WorkBuddy agent workspace (memory / session state; do not commit) .gitignore:24: trailing whitespace. +.workbuddy/ .gitignore:25: trailing whitespace. + .gitignore:26: trailing whitespace. +# AOCI agent host integration (machine-bound; do not commit) .gitignore:27: trailing whitespace. +.mcp.json .gitignore:28: trailing whitespace. +.mcp.json.backup.* docs/AI300_GitHub策略研究与强制闭环优化任务书_20270101.md:2: trailing whitespace`
 - PyYAML 外部 YAML 解析：`NOT_RUN`（`PYYAML_NOT_INSTALLED_JSON_SUBSET_VERIFIED`；registry 是合法 YAML 1.2 JSON 子集，`json.loads` 已验证）。
 - ruff：`NOT_RUN`（`RUFF_BINARY_ON_SYSTEM_PATH_BUT_NO_REPO_CONFIG_OR_GATE`，二进制在系统 PATH=True，仓库配置数=0）；mypy：`NOT_RUN`（`MYPY_NOT_INSTALLED_AND_NOT_CONFIGURED`）。
 - GitHub CI：`NOT_RUN`（`NO_GITHUB_WORKFLOWS_AND_ZERO_RUNS`；只读未认证 GET Actions API 实测 `total_count=0`，仓库 `.github/workflows` 存在=False，原始响应存 `reports/research/20270101_logs/github_actions_runs_initial.json`，绝不写绿）。
-- git / 远端：当前分支 `20270101`、HEAD `392a95c07657df4913e63c3669fedbddb2d7db8e`、tracked 干净 `True`；远端 `origin` 当前基线 `5aa9a8f` 尚未含 Task 1–5 提交，初始 push 状态 `PENDING_PUSH`（`AWAITING_FINAL_PUSH_BY_MAIN_AGENT`，观测远端 SHA `5aa9a8fb80bee2ce5f198556411ce7f5de6802db`），push 后须用 `--refresh-push-status` 只读 `git ls-remote` 并核对 `verified_remote_sha` 为当前 HEAD 祖先。
+- git / 远端：当前分支 `20270101`、HEAD `2c408aa635bf1fca061e2e1c56511c1acc851352`、tracked 干净 `False`；远端 `origin` 当前基线 `5aa9a8f` 尚未含 Task 1–5 提交，初始 push 状态 `PENDING_PUSH`（`AWAITING_FINAL_PUSH_BY_MAIN_AGENT`，观测远端 SHA `5aa9a8fb80bee2ce5f198556411ce7f5de6802db`），push 后须用 `--refresh-push-status` 只读 `git ls-remote` 并核对 `verified_remote_sha` 为当前 HEAD 祖先。
 
 ## 7. 基线复现、9 测试漂移根因与 F10 双 sha
 
@@ -202,20 +204,35 @@ SHA256SUMS.txt 覆盖：(1) 12 必交中除 #12 自身外的 11 个文件（含 
 - PIT 边界：实验 bar open 最大 `1798271100` < v2 `start_ts=1798272000`（15m max `1798271100`、1h max `1798268400`、funding max `1798268400000` ms），v2 OOS 违规 `0`；30/30 标的 15m 与 1h 缓存成功（funding 亦 30/30）；与本地 cache 重叠 `14880` 根 15m bar，OHLC 不一致 `0`（现场重算）。
 - PIT 注入负控 `5/5` 捕获（比例 1.0）、正控 `5/5`、截断不变性违规 `0`、EMA 启动稳定 `True`（burn-in 后比较点 `100`）。
 - 信号类型固定分母 v2：`9 = 6 PASS + 3 NOT_EVALUATED`，3 个未测类型与原因码：LEGACY_AI300_FULL_SCORER_CHAIN -> LEGACY_SCORER_CHAIN_REUSED_VIA_LOGGED_DECISIONS_NOT_REIMPLEMENTED_IN_HARNESS; CVD_ORDERFLOW_SIGNAL -> CVD_TICK_DATA_NOT_AVAILABLE_IN_PRE_V2_CACHE; ML_FEATURE_SIGNAL -> ML_MODEL_NOT_TRAINED_NOT_AUTHORIZED。
-- Universe：历史 manifest 最早 `2026-11-09T12:54:31Z`（`16` 段、`11` 个不同池集合，15/16 段与最新池不同）。首段之前按 `PRE_MANIFEST_UNOBSERVED_ADMITTED_NO_BACKFILL` 放行不回填；各已评估候选 `pool_at_entry=False` 成交占比范围 `37.2%–439.4%`（均来自首 manifest 前未观测段），已知段成交 `pool_at_entry=False=0`，掉池意向进 skipped（`OUT_OF_POOL_AT_ENTRY`）。hysteresis/掉池原因 `UNKNOWN_NOT_RECORDED_IN_MANIFEST`。
+- Universe：历史 manifest 最早 `2026-11-09T12:54:31Z`（`16` 段、`11` 个不同池集合，15/16 段与最新池不同）。首段之前按 `PRE_MANIFEST_UNOBSERVED_ADMITTED_NO_BACKFILL` 放行不回填；各已评估候选 `pool_at_entry=False` 占 trades.csv 行数比例范围 `37.2%–68.3%`（分母统一为 `trades_csv_row_n` 与源 `pool_row_counts.basis` 一致，分子 `pool_at_entry_false_n`，均来自首 manifest 前未观测段），已知段成交 `pool_at_entry=False=0`，掉池意向进 skipped（`OUT_OF_POOL_AT_ENTRY`）。hysteresis/掉池原因 `UNKNOWN_NOT_RECORDED_IN_MANIFEST`。
 
-| 候选 | status | strategy_edge | n_trades/腿 | skipped | 意向分母 | net_mean | net_sum | CI [low, high] | MDE | fold train/val/lockbox net_mean | 翻号 | NC 状态 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| A0 | NOT_ESTABLISHED | NOT_ESTABLISHED | 436 | 2 | 438 | -0.6443066925270253 | -280.91771794178305 | [-0.9290822475581881, -0.3677173202242321] | 0.4286266175917804 | -0.4783691905026686/-0.7661074733726337/-0.6986723798859004 | False | PASS |
-| A1 | NOT_ESTABLISHED | NOT_ESTABLISHED | 436 | 2 | 438 | -0.6443066925270253 | -280.91771794178305 | [-0.9293910876547434, -0.3566423416216343] | 0.41809709383434934 | -0.4783691905026686/-0.7661074733726337/-0.6986723798859004 | False | FAIL |
-| A2 | NOT_ESTABLISHED | NOT_ESTABLISHED | 12585 | 9838 | 22423 | -0.380617285213136 | -4790.068534407316 | [-0.4158955246006744, -0.3462424478876525] | 0.0504008234150573 | -0.3919803487812746/-0.3278868219791336/-0.4146245383704488 | False | PASS |
-| A3 | NOT_ESTABLISHED | NOT_ESTABLISHED | 9077 | 22821 | 31898 | -0.38744031210735924 | -3516.7957129984998 | [-0.49178999366700243, -0.2675298658767664] | 0.15931572705183308 | -0.4289508782091581/-0.41472865981087526/-0.1947453112247517 | False | PASS |
-| A4 | NOT_ESTABLISHED | NOT_ESTABLISHED | 681 | 0 | 4815 | -0.2539016662510501 | -172.90703471696511 | [-0.6155870899728322, 0.09372609046618204] | 0.5437791886557322 | -0.36048774007747075/0.5426064861030668/-0.7502019411877091 | True | PASS |
-| A5 | NOT_ESTABLISHED | NOT_ESTABLISHED | 436 | 2 | 438 | -3.322153737918018 | -1448.4590297322559 | [-3.707188465334308, -2.964639018661553] | 0.5313757528251446 | -2.868191374250229/-3.181835710371602/-3.871566619065195 | False | PASS |
-| A6 | NOT_EVALUATED | NOT_EVALUATED | 0 | 0 | 0 | None | None | None | None | None | None | NOT_RUN |
-| A7 | NOT_EVALUATED | NOT_EVALUATED | 0 | 0 | 0 | None | None | None | None | None | None | NOT_RUN |
-| A8 | NOT_ESTABLISHED | NOT_ESTABLISHED | 1904 | 190 | 2094 | -0.17346562180445343 | -330.27854391567934 | [-1.071160123392088, 0.5921411238030565] | 1.1596525213990139 | -0.2550598973733585/0.039193932108328715/-0.21176645402371022 | True | PASS |
-| A9 | NOT_ESTABLISHED | NOT_ESTABLISHED | 15342 | 52702 | 68044 | -1.0644045695904634 | -16330.094906656888 | [-1.1643138359897398, -0.9541954304410922] | 0.16137951061721503 | -1.088734165992946/-0.9107698052581565/-1.185588431301898 | False | PASS |
+| 候选 | status | strategy_edge | n_positions（主臂/持仓数） | trades_csv_rows（CSV行/腿数） | skipped | 意向分母（源 intention_denominator_n） | net_mean | net_sum | CI [low, high] | MDE | fold train/val/lockbox net_mean | 翻号 | NC 状态 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| A0 | NOT_ESTABLISHED | NOT_ESTABLISHED | 436 | 436 | 2 | 438 | -0.6443066925270253 | -280.91771794178305 | [-0.9290822475581881, -0.3677173202242321] | 0.4286266175917804 | -0.4783691905026686/-0.7661074733726337/-0.6986723798859004 | False | PASS |
+| A1 | NOT_ESTABLISHED | NOT_ESTABLISHED | 436 | 436 | 2 | 438 | -0.6443066925270253 | -280.91771794178305 | [-0.9293910876547434, -0.3566423416216343] | 0.41809709383434934 | -0.4783691905026686/-0.7661074733726337/-0.6986723798859004 | False | FAIL |
+| A2 | NOT_ESTABLISHED | NOT_ESTABLISHED | 12585 | 12585 | 9838 | 22423 | -0.380617285213136 | -4790.068534407316 | [-0.4158955246006744, -0.3462424478876525] | 0.0504008234150573 | -0.3919803487812746/-0.3278868219791336/-0.4146245383704488 | False | PASS |
+| A3 | NOT_ESTABLISHED | NOT_ESTABLISHED | 9077 | 9077 | 22821 | 31898 | -0.38744031210735924 | -3516.7957129984998 | [-0.49178999366700243, -0.2675298658767664] | 0.15931572705183308 | -0.4289508782091581/-0.41472865981087526/-0.1947453112247517 | False | PASS |
+| A4 | NOT_ESTABLISHED | NOT_ESTABLISHED | 681 | 4815 | 0 | 4815 | -0.2539016662510501 | -172.90703471696511 | [-0.6155870899728322, 0.09372609046618204] | 0.5437791886557322 | -0.36048774007747075/0.5426064861030668/-0.7502019411877091 | True | PASS |
+| A5 | NOT_ESTABLISHED | NOT_ESTABLISHED | 436 | 436 | 2 | 438 | -3.322153737918018 | -1448.4590297322559 | [-3.707188465334308, -2.964639018661553] | 0.5313757528251446 | -2.868191374250229/-3.181835710371602/-3.871566619065195 | False | PASS |
+| A6 | NOT_EVALUATED | NOT_EVALUATED | 0 | 0 | 0 | 0 | None | None | None | None | None | None | NOT_RUN |
+| A7 | NOT_EVALUATED | NOT_EVALUATED | 0 | 0 | 0 | 0 | None | None | None | None | None | None | NOT_RUN |
+| A8 | NOT_ESTABLISHED | NOT_ESTABLISHED | 1904 | 1904 | 190 | 2094 | -0.17346562180445343 | -330.27854391567934 | [-1.071160123392088, 0.5921411238030565] | 1.1596525213990139 | -0.2550598973733585/0.039193932108328715/-0.21176645402371022 | True | PASS |
+| A9 | NOT_ESTABLISHED | NOT_ESTABLISHED | 15342 | 15342 | 52702 | 68044 | -1.0644045695904634 | -16330.094906656888 | [-1.1643138359897398, -0.9541954304410922] | 0.16137951061721503 | -1.088734165992946/-0.9107698052581565/-1.185588431301898 | False | PASS |
+
+- 列口径说明：A4 主臂持仓 `n_positions=681`、双腿成交 CSV 行数 `trades_csv_rows=4815`（趋势臂 4134 + 回归臂 681），源 `result.json['intention_denominator_n']=4815` 是腿级意向分母（每腿独立 position_id 且 skipped=0），并非把 4815 误写成主臂持仓数。`pool_at_entry=False` 比例分母统一取 `trades_csv_row_n`（与 `pool_row_counts.basis` 的 trades.csv 行数口径对齐）：
+
+| 候选 | 分子 pool_at_entry_false_n | 分母 trades_csv_rows | 占比 % | 口径 basis |
+| --- | --- | --- | --- | --- |
+| A0 | 162 | 436 | 37.16 | trades.csv row count |
+| A1 | 162 | 436 | 37.16 | trades.csv row count |
+| A2 | 8596 | 12585 | 68.30 | trades.csv row count |
+| A3 | 6199 | 9077 | 68.29 | trades.csv row count |
+| A4 | 2992 | 4815 | 62.14 | trades.csv row count (A4 = leg rows across both arms) |
+| A5 | 162 | 436 | 37.16 | trades.csv row count |
+| A6 | 0 | 0 | None | trades.csv row count |
+| A7 | 0 | 0 | None | trades.csv row count |
+| A8 | 1254 | 1904 | 65.86 | trades.csv row count |
+| A9 | 10386 | 15342 | 67.70 | trades.csv row count |
 
 - **A1 重点披露**：真实 BTC M18 移位负控结果 `m18_negative_control_result=MISS`，`negative_control_status=FAIL`（合成植入效应负控能抓红，但真实 BTC regime 信号移位未产生预期崩塌，绝不伪造红）。
 - **A6/A7**：`status=NOT_EVALUATED`，`strategy_edge_status=NOT_EVALUATED`，`net_mean/net_sum/ci_low/ci_high/mde` 全为 `None`（CSV 空串，绝不补 0），仍占 10 行固定分母中的 2 行。
@@ -240,7 +257,7 @@ SHA256SUMS.txt 覆盖：(1) 12 必交中除 #12 自身外的 11 个文件（含 
 ## 13. 全部非 PASS / 未完成项原因码、owner 与下一步表
 
 §11.1/§11.2 中非 PASS 子项数：1（见下，其余非绿细粒度事实见下表与矩阵各字段）。
-- `11.2-19` status=`NOT_EVALUATED` reason_code=`TOP3_CONCENTRATION_RATIO_NOT_COMPUTED_AND_NET_EXPECTANCY_NEGATIVE`：已计算并报告单票/单日/单币/单周剔除敏感性（fragility_sensitivity_diagnostic_only：剔除后净额仍为负），但未单独计算精确的 top1/top3 盈利日或币种集中度占比指标；且所有已评估探索候选净期望均为负，不存在可归属的正 alpha 集中度结论。owner=研究主理人/回测工程（下一轮离线任务）。
+- `11.2-19` status=`NOT_EVALUATED` reason_code=`TOP3_CONCENTRATION_RATIO_NOT_COMPUTED_AND_NET_EXPECTANCY_NEGATIVE`：已计算并报告单票/单日/单币/单周剔除敏感性（fragility_sensitivity_diagnostic_only：剔除后净额仍为负）。源 result.json 的 metrics 已含 top1_profit_share（A0 实测 0.0308）、top3_profit_share（A0 实测 0.0779）、largest_winning_cluster_share（A0 实测 0.0587）等集中度字段；但 top1_share_of_net_sum / top3_share_of_net_sum 因净额为负而返回 None（源字段实测为 None，不当作 0），且精确 top3 盈利日占比或 top3 币种收益占比未单列指标字段。叠加所有已评估探索候选净期望均为负，不存在可归属的正 alpha 集中度结论。owner=研究主理人/回测工程（下一轮离线任务）。
 
 | category | item | status | reason_code | owner | 下一步 | 最早解锁时间/条件 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -303,18 +320,30 @@ if [ -z "$UNIT" ]; then
   echo "请先从上面输出确认真实 UNIT 名并 export UNIT=<真实unit名>；未确认前不要执行 C 段"
 else
   systemctl cat "$UNIT" || true
+  systemctl is-active "$UNIT" 2>/dev/null || true
 fi
 ps -eo pid,lstart,cmd | grep -E 'run_live_dry_run|python' | grep -v grep || true
-grep -h 'process_start' logs/*/*/runtime.out* 2>/dev/null | tail -n 5 || true
+grep -h 'process_start' logs/*/*/runtime.out* 2>/dev/null | tail -n 5 || echo "NOT_FOUND_ON_DISK: process_start line"
 echo "请核对最近 process_start 行中的 config/tier/delay/symbols 与 manifest 实跑口径"
+echo "=== 只读核查 dry_run / exchange_mutation_enabled / orders_submitted 配置项 ==="
+grep -nE 'orders_submitted|exchange_mutation_enabled|dry_run' configs/entry_chain.dry_run_regime_shadow.json 2>/dev/null || true
+LATEST_LOG=$(ls -t logs/*/*/runtime.out* 2>/dev/null | head -n 1 || true)
+if [ -n "$LATEST_LOG" ] && [ -f "$LATEST_LOG" ]; then
+  echo "=== 最近日志只读核查: $LATEST_LOG ==="
+  grep -E 'orders_submitted|exchange_mutation_enabled' "$LATEST_LOG" 2>/dev/null | tail -n 5 || echo "NO_MATCHING_SAFETY_LINES_IN_LOG"
+else
+  echo "NOT_FOUND_ON_DISK: 未找到运行中 runtime.out 日志文件（只读盘点不中断）"
+fi
 sha256sum scripts/run_live_dry_run.py scripts/analysis/cost_headroom.py configs/entry_chain.dry_run_regime_shadow.json docs/plans/ai300_oos_prereg_v2.json 2>/dev/null | tee /tmp/ai300_pre_pull_sha256_$(date +%s).txt
-echo "只读提示：运行中的 Python 进程继续执行已加载的旧代码；不重启则不会加载新拉取的代码；dry-run 下 orders_submitted 必须为 0、exchange_mutation_enabled 必须为 false。
+echo "只读提示：运行中的 Python 进程继续执行已加载的旧代码；不重启则不会加载新拉取的代码；dry-run 下 orders_submitted 必须为 0、exchange_mutation_enabled 必须为 false。"
+
 ```
 
 ### B. 拉取 `20270101`（默认不重启）
 
 ```bash
 # B. 拉取 20270101（默认不重启线上进程）
+# 严禁使用 git checkout 丢弃本地改动或无备份硬重置（以下仅备份+只读核验+worktree/ff-only）
 cd "$REPO_DIR" || exit 1
 TS=$(date +%s)
 git status --porcelain > "/tmp/ai300_pre_20270101_status_${TS}.txt"
@@ -322,7 +351,7 @@ git diff > "/tmp/ai300_pre_20270101_${TS}.patch"
 git diff --cached > "/tmp/ai300_pre_20270101_staged_${TS}.patch"
 git ls-files --others --exclude-standard -z > "/tmp/ai300_pre_20270101_untracked_${TS}.zlist"
 git ls-files --others --exclude-standard -z | tar --null --files-from=- --create --gzip --file="/tmp/ai300_untracked_${TS}.tgz" 2>/dev/null || true
-echo "本地未提交补丁/status/untracked 清单已备份至 /tmp/ai300_pre_20270101_*_${TS}（绝不 git checkout -- / git reset --hard）"
+echo "本地未提交补丁/status/untracked 清单已备份至 /tmp/ai300_pre_20270101_*_${TS}（禁止丢弃本地未提交改动）"
 git fetch origin 20270101
 git ls-remote origin 20270101
 EXPECTED_SHA="${EXPECTED_SHA:-}"
@@ -344,14 +373,17 @@ cd /root/AI300-20270101-review && git rev-parse HEAD && git diff --name-only 981
 # cd "$REPO_DIR" && [ -z "$(git status --porcelain)" ] && git merge --ff-only origin/20270101
 # 注意：不重启进程则运行中 Python 进程不加载新代码，且 src/ 相对 9814ae6 为 0 diff。
 # config_sha256 存在 CRLF 原始字节 sha 与 LF 规范化 sha 两口径（见 manifest_binding_sidecar.json），对账时勿混用。
+
 ```
 
 ### C. 受控重启模板（默认禁止执行，带 `ALLOW_OOS_RESTART` 守卫与 `exit 1` 默认拒绝）
 
 ```bash
 # C. 受控重启模板（默认禁止执行！当前 v2 OOS 冻结窗口至 2027-01-11 16:00 BJT readout）
+# 整体在子 shell 中执行；未获主理人显式书面批准时拒绝并仅退出子 shell，不会断开当前 SSH 会话。
 # 以下命令带默认拒绝守卫；未获主理人书面批准前绝不可执行或删除守卫。
 # 重启会污染 OOS，重启后必须记录 OOS restart 偏离事件并知会 readout 治理。
+(
 ALLOW_OOS_RESTART="${ALLOW_OOS_RESTART:-NO}"
 if [ "$ALLOW_OOS_RESTART" != "YES_EXPLICIT_APPROVED_BY_OWNER" ]; then
   echo "REFUSED: OOS freeze window until 2027-01-11 16:00 BJT readout; explicit written approval by owner required."
@@ -394,7 +426,9 @@ ok = append_oos_event(sys.argv[1], {
 })
 print("oos_event_appended_or_idempotent:", ok, event_id)
 PY
-echo "提醒：event_id 唯一幂等；risk_tag=OOS_CONTAMINATION_RISK；contamination_risk_level=HIGH；追加后须知会 readout 治理裁决 OOS 有效性。冻结窗口内不重启即无 restart 事件。
+echo "提醒：event_id 唯一幂等；risk_tag=OOS_CONTAMINATION_RISK；contamination_risk_level=HIGH；追加后须知会 readout 治理裁决 OOS 有效性。冻结窗口内不重启即无 restart 事件。"
+)
+
 ```
 
 ### D. 观察与回滚纪律
@@ -413,4 +447,5 @@ tail -n 100 "$REPO_DIR/logs/$(date -u +%Y-%m)/$(date -u +%Y-%m-%d)/runtime.out" 
 #    然后再考虑 git reset --hard <known_good_sha>（必须先确认 "$BACKUP_BRANCH" 存在且工作树已备份）。
 # 3) 任何回滚若涉及重启线上进程，同样必须主理人显式书面批准（去掉 C 段守卫）并按 C 段记 OOS restart 偏离。
 # 4) 本轮候选代码只停留在独立分支 20270101，不合并 main/master 主分支，不在 OOS 冻结窗口切换策略参数。
+
 ```

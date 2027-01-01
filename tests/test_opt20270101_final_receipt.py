@@ -479,7 +479,6 @@ def test_spec1_pool_at_entry_ratio_uses_trades_csv_rows():
 
 
 def test_spec2_vps_shell_lexical_quotes_and_subshell_guard():
-    import shutil
     receipt = _read_receipt()
     vps = receipt["vps_handoff"]
     report = (ROOT / REPORT_REL).read_text(encoding="utf-8")
@@ -506,14 +505,7 @@ def test_spec2_vps_shell_lexical_quotes_and_subshell_guard():
     subshell_pos = c_text.index("\n(") + 1 if "\n(" in c_text else c_text.index("(")
     assert subshell_pos < guard_pos < exit_pos < restart_pos
     assert "YES_EXPLICIT_APPROVED_BY_OWNER" in c_text
-    bash_bin = shutil.which("bash")
-    if bash_bin and "wsl" not in bash_bin.lower():
-        try:
-            cp = subprocess.run(["bash", "-n"], input="\n".join(vps["sections"].values()), text=True, capture_output=True, timeout=10)
-            # 本机 PortableGit bash 可能包装 WSL 返回非 0；按评审约定非 0/OSError 均不判失败，以词法状态机断言为准
-            assert isinstance(cp.returncode, int)
-        except (OSError, subprocess.SubprocessError):
-            pass
+    # 本机 bash 包装会触发被禁 WSL（安全策略拦截），因此 100% 依赖上方确定性词法状态机断言，绝不调用外部 bash
 
 
 def test_spec2_observations_note_diffcheck_crlf_and_head_semantics():
