@@ -1776,7 +1776,7 @@ def test_quality_obs1_2_4_5_8_csv_columns_status_and_run_integrity():
     assert _sha_file(f"{_SB}/github_review_cache/github_evidence_bundle.json") and _jload(f"{_SB}/github_review_cache/github_evidence_bundle.json")["bundle_payload_sha256"] == "165266f8e6716a956f03c3bfb28a8975dec2c447a2c4ffb356ae1aa2d331e605"
 
 
-def test_quality_obs3_minor10_github_fetch_and_cache_scripts():
+def test_quality_obs3_minor10_github_fetch_and_cache_scripts(tmp_path, monkeypatch):
     import inspect
     from scripts.analysis.opt20270101 import github_strategy_review_fetch as gsf, fetch_pre_v2_research_cache as fc
 
@@ -1834,6 +1834,38 @@ def test_quality_obs3_minor10_github_fetch_and_cache_scripts():
     assert "pit_signal_type_denominator_v2.json" in rep_md and "strategy_specific_assertion_verified" in rep_md
     assert "PRE_MANIFEST_UNOBSERVED_ADMITTED_NO_BACKFILL" in rep_md and "PRE_MANIFEST_UNOBSERVED_ADMITTED" in rep_md
     assert summary_has_old_superseded_and_new_report_ids(rep_md)
+
+    # Final review I-1 regression: corrupt partial JSON of type []/null/5 must skip & refetch, never raise AttributeError
+    fake_root = tmp_path / "fake_root"
+    part_dir = fake_root / fc.CACHE_DIR_REL / fc.PARTIAL_DIR_NAME
+    part_dir.mkdir(parents=True, exist_ok=True)
+    monkeypatch.setattr(fc, "ROOT", fake_root)
+    monkeypatch.setattr(fc, "collect_target_symbols", lambda _root: (["TESTUSDT"], {"source": "unit_synthetic"}))
+    monkeypatch.setattr(fc, "overlap_crosscheck_vs_task_cache", lambda _b, _r: {"crosscheck_skipped": True})
+    monkeypatch.setattr(fc, "compute_funding_coverage", lambda _rows: {"settlement_coverage_ratio": 1.0, "coverage_ratio_of_requested_span": 1.0})
+    fetch_calls = []
+
+    def _fake_fetch(_sess, sym):
+        fetch_calls.append(sym)
+        return {"bars_15m": [{"t": 1787200000}], "bars_1h": [{"t": 1787200000}],
+                "funding": [{"funding_time_ms": 1787200000000}], "errors": {}, "req_log": []}
+
+    monkeypatch.setattr(fc, "fetch_symbol_all", _fake_fetch)
+    for raw_bad in ("[]", "null", "5"):
+        part_dir.mkdir(parents=True, exist_ok=True)
+        (part_dir / "TESTUSDT.json").write_text(raw_bad, encoding="utf-8")
+        fetch_calls.clear()
+        assert fc.main([]) == 0
+        assert fetch_calls == ["TESTUSDT"], raw_bad
+
+    valid_part = {"cache_schema_version": "task4-pre-v2-symbol-part-v1", "symbol": "TESTUSDT",
+                  "bars_15m": [{"t": 1787200000}], "bars_1h": [{"t": 1787200000}],
+                  "funding": [{"funding_time_ms": 1787200000000}], "errors": {}, "req_log": []}
+    part_dir.mkdir(parents=True, exist_ok=True)
+    (part_dir / "TESTUSDT.json").write_text(json.dumps(valid_part), encoding="utf-8")
+    fetch_calls.clear()
+    assert fc.main([]) == 0
+    assert fetch_calls == []
 
 
 def summary_has_old_superseded_and_new_report_ids(rep_md: str) -> bool:

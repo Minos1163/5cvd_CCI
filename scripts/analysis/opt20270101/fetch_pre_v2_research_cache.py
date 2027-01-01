@@ -435,7 +435,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                     per_sym[sym] = saved
                     print(f"[{i}/{len(symbols)}] {sym} resumed from partial (15m={len(saved['bars_15m'])}, 1h={len(saved['bars_1h'])}, f={len(saved['funding'])})", flush=True)
                     continue
-            except (OSError, ValueError, KeyError, TypeError) as exc:
+            except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
                 print(f"[resume-skip] partial cache unreadable for {sym}, refetching: {type(exc).__name__}", file=sys.stderr, flush=True)
         todo.append(sym)
 
