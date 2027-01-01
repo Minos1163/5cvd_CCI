@@ -1,6 +1,6 @@
 {
   "schema_version": "task5-final-execution-receipt-v1",
-  "generated_at_utc": "2027-01-01T16:17:09.230Z",
+  "generated_at_utc": "2027-01-01T16:19:42.760Z",
   "task_book_sha256": "8c5b531e59f74c63234e47f7e1a1e7fc22b8f57c4508448b7a6659a754ad133f",
   "task_book_sha256_expected": "8c5b531e59f74c63234e47f7e1a1e7fc22b8f57c4508448b7a6659a754ad133f",
   "engineering_status": "PASS",
@@ -17,7 +17,7 @@
   "production_strategy_parameters_changed": false,
   "vps_restarted": false,
   "status_semantics": {
-    "engineering_status": "PASS 仅代表离线工程、治理与测试完整性通过（pytest 0 failed/0 skipped、passed=1666>=1434、保护路径 0 diff、criterion_hash 不变、AST 0 引用、SHA256 回读一致），不代表策略有效或可上实盘。",
+    "engineering_status": "PASS 仅代表离线工程、治理与测试完整性通过（pytest 0 failed/0 skipped、passed=1667>=1434、保护路径 0 diff、criterion_hash 不变、AST 0 引用、SHA256 回读一致），不代表策略有效或可上实盘。",
     "research_status": "NO_GO：探索候选均未建立正期望（且多呈负期望显著亏损），A1 真实 M18 负控 MISS，正式确认性 readout 未到；细标签 EXPLORATORY_CANDIDATES_NOT_ESTABLISHED_OR_NEGATIVE_EXPECTANCY_CONFIRMATORY_NOT_RUN。",
     "strategy_verdict": "NO_GO：无任何策略主张通过预注册确认与风险门槛，禁止宣布盈利或晋级。",
     "live_permission": "NO_GO：live 权限恒关闭（live_permission_bool=false）；只有正式确认性 readout 与另行独立安全审批全部通过后才可能讨论，本轮绝不放开。"
@@ -133,8 +133,8 @@
       "index": 11,
       "path": "reports/research/20270101_final_execution_report.md",
       "exists": true,
-      "size_bytes": 73630,
-      "sha256": "43093933f6faf62936a895b957dfc4fc02e64fb50877fc613b77006416b1d908",
+      "size_bytes": 73629,
+      "sha256": "fc6cd14c87d5c415e4c6c02494ea16c6d0019620df8fce873f0effd7df2e4809",
       "self_reference_excluded": false,
       "sha256_source": "INLINE_VERIFIED_AGAINST_DISK"
     },
@@ -737,7 +737,7 @@
         "QNT_snapshot_overwritten_empty_object_count": 1,
         "fix_commit_sha": "5aa9a8fb80bee2ce5f198556411ce7f5de6802db",
         "fix_summary_zh": "6 项封口后 recorded_at 混入（common.window_positions/select_window_legs/cost_headroom/cooldown 加 recorded_before_ts 过滤）；2 项移动 HEAD 基线锚定到固定 commit ce494bc；1 项 QNT catchup 快照被覆写成 {} 改用冻结 fixture（sha f72ce96a…）。",
-        "current_full_pytest_passed_n": 1666
+        "current_full_pytest_passed_n": 1667
       },
       "ledger_net_4dp": -62.7701,
       "exit_sim_baseline_net_sum_4dp": -61.397
@@ -2198,6 +2198,7 @@
       ],
       "result_status": "PASS",
       "commit_shas": [
+        "fe8601d00b3dd816b7b2484db8076e0c227a2708",
         "7e74190e2def2e54e2f76b5c01de14451d2e6fb2",
         "5e2fc54ce2a4f306977b8cd99ceffae4c7ba3907",
         "52eb39f1d9f1f8b06d77b7929eb311a943c89a8e"
@@ -2206,7 +2207,7 @@
         "scripts/analysis/opt20270101/pit_harness.py": "6690e62b0b5546bcce7c384e5fd19ad29df9934cf22b6a6053ef46a96f460698",
         "scripts/analysis/opt20270101/experiment_matrix.py": "5d2f312c909f71cf7df171f954c17a493368e74f012391068c3c91593c144009"
       },
-      "rollback_method": "git revert 7e74190e2def2e54e2f76b5c01de14451d2e6fb2（在独立分支用 revert 生成反向提交；回滚前打备份分支，禁止无备份 reset 或手工拼回参数）"
+      "rollback_method": "git revert fe8601d00b3dd816b7b2484db8076e0c227a2708（在独立分支用 revert 生成反向提交；回滚前打备份分支，禁止无备份 reset 或手工拼回参数）"
     },
     {
       "task_id": "task5_final_closure",
@@ -2243,17 +2244,17 @@
   ],
   "engineering_verification": {
     "pytest": {
-      "passed_n": 1666,
+      "passed_n": 1667,
       "failed_n": 0,
       "skipped_n": 0,
       "error_n": 0,
       "exit_code": 0,
-      "summary_line": "1666 passed in 125.94s (0:02:05)",
-      "duration_seconds": 125.94,
+      "summary_line": "1667 passed in 126.20s (0:02:06)",
+      "duration_seconds": 126.2,
       "log_sha256_note": "sha recorded by caller after file finalized",
-      "log_file_sha256": "1b554edcfd2dc991c0af07a44caa5f8ddc2f63000dfd426655856d98eeeb0ee7",
+      "log_file_sha256": "520a1638281b0a0cd6c5c63f3a73c7fcda2698fd0deda51d1592f3451981323d",
       "log_path": "reports/research/20270101_logs/pytest_final.log",
-      "passed": 1666,
+      "passed": 1667,
       "failed": 0,
       "skipped": 0,
       "pytest_ignore_file": "tests/test_verify_five_factor_orthogonality.py",
@@ -2312,7 +2313,7 @@
   },
   "git_and_push": {
     "branch": "20270101",
-    "head": "b28df8b2c9d173bc65c90dc8725e8186490c5c15",
+    "head": "fe8601d00b3dd816b7b2484db8076e0c227a2708",
     "head_is_snapshot_at_generation": true,
     "head_semantics": "本字段为回执生成时刻的本地 HEAD 快照，不断言永久等于后续动态 HEAD；推送后由主 agent 用 --refresh-push-status 核验 verified_remote_sha 为当前 HEAD 祖先。",
     "baseline_commit": "9814ae6f98b7397ffa23220470cb045bdf32fda0",
@@ -2342,17 +2343,17 @@
     "criterion_hash_matches": true,
     "pytest_ignore_note": "tests/test_verify_five_factor_orthogonality.py 因环境未安装 numpy 按 canonical 命令 --ignore 未收集（MISSING_OPTIONAL_DEP_NUMPY_NOT_INSTALLED），不计入 skipped_n，绝不 pip install。",
     "pytest": {
-      "passed_n": 1666,
+      "passed_n": 1667,
       "failed_n": 0,
       "skipped_n": 0,
       "error_n": 0,
       "exit_code": 0,
-      "summary_line": "1666 passed in 125.94s (0:02:05)",
-      "duration_seconds": 125.94,
+      "summary_line": "1667 passed in 126.20s (0:02:06)",
+      "duration_seconds": 126.2,
       "log_sha256_note": "sha recorded by caller after file finalized",
-      "log_file_sha256": "1b554edcfd2dc991c0af07a44caa5f8ddc2f63000dfd426655856d98eeeb0ee7",
+      "log_file_sha256": "520a1638281b0a0cd6c5c63f3a73c7fcda2698fd0deda51d1592f3451981323d",
       "log_path": "reports/research/20270101_logs/pytest_final.log",
-      "passed": 1666,
+      "passed": 1667,
       "failed": 0,
       "skipped": 0,
       "pytest_ignore_file": "tests/test_verify_five_factor_orthogonality.py",
@@ -2366,11 +2367,11 @@
       "push_verified": false,
       "remote_sha": "5aa9a8fb80bee2ce5f198556411ce7f5de6802db",
       "observed_remote_sha": "5aa9a8fb80bee2ce5f198556411ce7f5de6802db",
-      "local_head_at_check": "b28df8b2c9d173bc65c90dc8725e8186490c5c15",
-      "expected_remote_sha": "b28df8b2c9d173bc65c90dc8725e8186490c5c15",
+      "local_head_at_check": "fe8601d00b3dd816b7b2484db8076e0c227a2708",
+      "expected_remote_sha": "fe8601d00b3dd816b7b2484db8076e0c227a2708",
       "verified_remote_sha": null,
       "verified_against_local_head": null,
-      "checked_at_utc": "2027-01-01T16:17:07.661Z",
+      "checked_at_utc": "2027-01-01T16:19:41.174Z",
       "command": [
         "git",
         "ls-remote",
