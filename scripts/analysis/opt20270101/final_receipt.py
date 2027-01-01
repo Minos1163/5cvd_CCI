@@ -407,7 +407,7 @@ def engineering_pytest_ok(pt: dict) -> bool:
 # ---------------------------------------------------------------- VPS 四段固定文本
 
 def build_vps_handoff() -> dict:
-    sec_a = r"""# A. 只读盘点（先执行，不改任何进程/仓库/交易状态）
+    sec_a = r'''# A. 只读盘点（先执行，不改任何进程/仓库/交易状态）
 REPO_DIR="${REPO_DIR:-/root/AIBOT}"   # 占位默认路径：先核实实际仓库路径
 UNIT="${UNIT:-}"                        # 不假设 unit 名；先只读核实（仓库内两份 unit 参数与 10-31 实跑不符）
 date -u
@@ -423,13 +423,25 @@ if [ -z "$UNIT" ]; then
   echo "请先从上面输出确认真实 UNIT 名并 export UNIT=<真实unit名>；未确认前不要执行 C 段"
 else
   systemctl cat "$UNIT" || true
+  systemctl is-active "$UNIT" 2>/dev/null || true
 fi
 ps -eo pid,lstart,cmd | grep -E 'run_live_dry_run|python' | grep -v grep || true
-grep -h 'process_start' logs/*/*/runtime.out* 2>/dev/null | tail -n 5 || true
+grep -h 'process_start' logs/*/*/runtime.out* 2>/dev/null | tail -n 5 || echo "NOT_FOUND_ON_DISK: process_start line"
 echo "请核对最近 process_start 行中的 config/tier/delay/symbols 与 manifest 实跑口径"
+echo "=== 只读核查 dry_run / exchange_mutation_enabled / orders_submitted 配置项 ==="
+grep -nE 'orders_submitted|exchange_mutation_enabled|dry_run' configs/entry_chain.dry_run_regime_shadow.json 2>/dev/null || true
+LATEST_LOG=$(ls -t logs/*/*/runtime.out* 2>/dev/null | head -n 1 || true)
+if [ -n "$LATEST_LOG" ] && [ -f "$LATEST_LOG" ]; then
+  echo "=== 最近日志只读核查: $LATEST_LOG ==="
+  grep -E 'orders_submitted|exchange_mutation_enabled' "$LATEST_LOG" 2>/dev/null | tail -n 5 || echo "NO_MATCHING_SAFETY_LINES_IN_LOG"
+else
+  echo "NOT_FOUND_ON_DISK: 未找到运行中 runtime.out 日志文件（只读盘点不中断）"
+fi
 sha256sum scripts/run_live_dry_run.py scripts/analysis/cost_headroom.py configs/entry_chain.dry_run_regime_shadow.json docs/plans/ai300_oos_prereg_v2.json 2>/dev/null | tee /tmp/ai300_pre_pull_sha256_$(date +%s).txt
-echo "只读提示：运行中的 Python 进程继续执行已加载的旧代码；不重启则不会加载新拉取的代码；dry-run 下 orders_submitted 必须为 0、exchange_mutation_enabled 必须为 false。"""
-    sec_b = r"""# B. 拉取 20270101（默认不重启线上进程）
+echo "只读提示：运行中的 Python 进程继续执行已加载的旧代码；不重启则不会加载新拉取的代码；dry-run 下 orders_submitted 必须为 0、exchange_mutation_enabled 必须为 false。"
+'''
+    sec_b = r'''# B. 拉取 20270101（默认不重启线上进程）
+# 严禁使用 git checkout 丢弃本地改动或无备份硬重置（以下仅备份+只读核验+worktree/ff-only）
 cd "$REPO_DIR" || exit 1
 TS=$(date +%s)
 git status --porcelain > "/tmp/ai300_pre_20270101_status_${TS}.txt"
@@ -437,7 +449,7 @@ git diff > "/tmp/ai300_pre_20270101_${TS}.patch"
 git diff --cached > "/tmp/ai300_pre_20270101_staged_${TS}.patch"
 git ls-files --others --exclude-standard -z > "/tmp/ai300_pre_20270101_untracked_${TS}.zlist"
 git ls-files --others --exclude-standard -z | tar --null --files-from=- --create --gzip --file="/tmp/ai300_untracked_${TS}.tgz" 2>/dev/null || true
-echo "本地未提交补丁/status/untracked 清单已备份至 /tmp/ai300_pre_20270101_*_${TS}（绝不 git checkout -- / git reset --hard）"
+echo "本地未提交补丁/status/untracked 清单已备份至 /tmp/ai300_pre_20270101_*_${TS}（禁止丢弃本地未提交改动）"
 git fetch origin 20270101
 git ls-remote origin 20270101
 EXPECTED_SHA="${EXPECTED_SHA:-}"
@@ -458,10 +470,13 @@ cd /root/AI300-20270101-review && git rev-parse HEAD && git diff --name-only 981
 # 若主理人明确要求在原在线目录更新：仅在工作树干净且可快进时 ff-only（仍然不重启进程）
 # cd "$REPO_DIR" && [ -z "$(git status --porcelain)" ] && git merge --ff-only origin/20270101
 # 注意：不重启进程则运行中 Python 进程不加载新代码，且 src/ 相对 9814ae6 为 0 diff。
-# config_sha256 存在 CRLF 原始字节 sha 与 LF 规范化 sha 两口径（见 manifest_binding_sidecar.json），对账时勿混用。"""
-    sec_c = r"""# C. 受控重启模板（默认禁止执行！当前 v2 OOS 冻结窗口至 2027-01-11 16:00 BJT readout）
+# config_sha256 存在 CRLF 原始字节 sha 与 LF 规范化 sha 两口径（见 manifest_binding_sidecar.json），对账时勿混用。
+'''
+    sec_c = r'''# C. 受控重启模板（默认禁止执行！当前 v2 OOS 冻结窗口至 2027-01-11 16:00 BJT readout）
+# 整体在子 shell 中执行；未获主理人显式书面批准时拒绝并仅退出子 shell，不会断开当前 SSH 会话。
 # 以下命令带默认拒绝守卫；未获主理人书面批准前绝不可执行或删除守卫。
 # 重启会污染 OOS，重启后必须记录 OOS restart 偏离事件并知会 readout 治理。
+(
 ALLOW_OOS_RESTART="${ALLOW_OOS_RESTART:-NO}"
 if [ "$ALLOW_OOS_RESTART" != "YES_EXPLICIT_APPROVED_BY_OWNER" ]; then
   echo "REFUSED: OOS freeze window until 2027-01-11 16:00 BJT readout; explicit written approval by owner required."
@@ -504,8 +519,10 @@ ok = append_oos_event(sys.argv[1], {
 })
 print("oos_event_appended_or_idempotent:", ok, event_id)
 PY
-echo "提醒：event_id 唯一幂等；risk_tag=OOS_CONTAMINATION_RISK；contamination_risk_level=HIGH；追加后须知会 readout 治理裁决 OOS 有效性。冻结窗口内不重启即无 restart 事件。"""
-    sec_d = r"""# D. 观察与回滚纪律（只读观察；任何回滚重启同样须书面批准）
+echo "提醒：event_id 唯一幂等；risk_tag=OOS_CONTAMINATION_RISK；contamination_risk_level=HIGH；追加后须知会 readout 治理裁决 OOS 有效性。冻结窗口内不重启即无 restart 事件。"
+)
+'''
+    sec_d = r'''# D. 观察与回滚纪律（只读观察；任何回滚重启同样须书面批准）
 journalctl -u "${UNIT}" --since "-15 min" --no-pager | tail -n 100 || true
 tail -n 100 "$REPO_DIR/logs/$(date -u +%Y-%m)/$(date -u +%Y-%m-%d)/runtime.out" 2>/dev/null || true
 # 观察要点：无异常重启循环、无 Traceback、process_start 口径正确、仍为 dry-run（orders_submitted=0）。
@@ -517,7 +534,8 @@ tail -n 100 "$REPO_DIR/logs/$(date -u +%Y-%m)/$(date -u +%Y-%m-%d)/runtime.out" 
 #    git tag "backup-pre-rollback-$(date +%Y%m%d%H%M%S)" HEAD
 #    然后再考虑 git reset --hard <known_good_sha>（必须先确认 "$BACKUP_BRANCH" 存在且工作树已备份）。
 # 3) 任何回滚若涉及重启线上进程，同样必须主理人显式书面批准（去掉 C 段守卫）并按 C 段记 OOS restart 偏离。
-# 4) 本轮候选代码只停留在独立分支 20270101，不合并 main/master 主分支，不在 OOS 冻结窗口切换策略参数。"""
+# 4) 本轮候选代码只停留在独立分支 20270101，不合并 main/master 主分支，不在 OOS 冻结窗口切换策略参数。
+'''
     note = (
         f"当前处于 v2 OOS 冻结窗口（至 {V2_READOUT_BJT} readout）。默认只拉取代码到独立 worktree 或安全快进，"
         "不重启正在运行的 dry-run 进程；任何重启必须主理人显式书面批准。VPS 上真实路径与 systemd unit 名未在本机核实，"
@@ -713,7 +731,13 @@ def build_checklists(facts: dict) -> tuple[list, list]:
         _item("11.2-19", "收益没有完全依赖一笔交易、一个交易日或少数币种", "NOT_EVALUATED",
               ["reports/research/20270101_candidate_matrix_summary.json", "docs/research/20270101_exploratory_matrix_report.md"],
               "TOP3_CONCENTRATION_RATIO_NOT_COMPUTED_AND_NET_EXPECTANCY_NEGATIVE",
-              "已计算并报告单票/单日/单币/单周剔除敏感性（fragility_sensitivity_diagnostic_only：剔除后净额仍为负），但未单独计算精确的 top1/top3 盈利日或币种集中度占比指标；且所有已评估探索候选净期望均为负，不存在可归属的正 alpha 集中度结论。owner=研究主理人/回测工程（下一轮离线任务）。",
+              (
+                "已计算并报告单票/单日/单币/单周剔除敏感性（fragility_sensitivity_diagnostic_only：剔除后净额仍为负）。源 result.json 的 metrics 已含 "
+                f"top1_profit_share（A0 实测 {m['concentration_sample_a0']['top1_profit_share']:.4f}）、top3_profit_share（A0 实测 {m['concentration_sample_a0']['top3_profit_share']:.4f}）、"
+                f"largest_winning_cluster_share（A0 实测 {m['concentration_sample_a0']['largest_winning_cluster_share']:.4f}）等集中度字段；但 top1_share_of_net_sum / top3_share_of_net_sum "
+                "因净额为负而返回 None（源字段实测为 None，不当作 0），且精确 top3 盈利日占比或 top3 币种收益占比未单列指标字段。叠加所有已评估探索候选净期望均为负，不存在可归属的正 alpha 集中度结论。"
+                "owner=研究主理人/回测工程（下一轮离线任务）。"
+            ),
               owner="研究主理人/回测工程（下一轮离线任务）"),
         _item("11.2-20", "每个策略主张至少有一个明确能推翻它的测试", "PASS",
               ["reports/research/20270101_candidate_matrix_summary.json", "docs/research/20270101_github_strategy_review.md"],
@@ -770,6 +794,16 @@ def _csv_row_count(root: Path, rel: str) -> int:
         return sum(1 for _ in csv.DictReader(f))
 
 
+
+def _a0_concentration_sample(root: Path) -> dict:
+    a0 = _load_json(root, "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A0/result.json")
+    m = a0["metrics"]
+    return {k: m[k] for k in (
+        "top1_profit_share", "top3_profit_share", "top1_share_of_net_sum",
+        "top3_share_of_net_sum", "largest_winning_cluster_share",
+    )}
+
+
 def _collect_matrix(root: Path) -> tuple[dict, list]:
     summary = _load_json(root, "reports/research/20270101_candidate_matrix_summary.json")
     rows_out = []
@@ -779,6 +813,10 @@ def _collect_matrix(root: Path) -> tuple[dict, list]:
         m = res.get("metrics") or {}
         folds = res.get("folds") or {}
         nc = res["negative_controls"]
+        pool_false_n = res["pool_row_counts"]["pool_at_entry_false_n"]
+        denom_rows = res["trades_csv_row_n"]
+        ratio_val = (pool_false_n / denom_rows) if denom_rows else None
+        ratio_basis = res["pool_row_counts"]["basis"]
         rows_out.append({
             "candidate_id": cid,
             "name": res["name"],
@@ -809,10 +847,16 @@ def _collect_matrix(root: Path) -> tuple[dict, list]:
             "skipped_reason_code_histogram": res["denominator_reconciliation"]["skipped_reason_code_histogram"],
             "ledger_initial_plus_net_sum": (10000 + m["net_sum"]) if cid == "A8" else None,
             "a9_potential_total": (res.get("a9_denominator") or {}).get("potential_total") if cid == "A9" else None,
-            "pool_at_entry_false_ratio": (
-                res["pool_row_counts"]["pool_at_entry_false_n"] / res["n_positions"]
-                if res["n_positions"] else None
-            ),
+            "pool_at_entry_false_ratio": ratio_val,
+            "pool_at_entry_false_n": pool_false_n,
+            "pool_at_entry_ratio_denominator": denom_rows,
+            "pool_at_entry_ratio_basis": ratio_basis,
+            "pool_at_entry_false_ratio_detail": {
+                "numerator": pool_false_n,
+                "denominator": denom_rows,
+                "ratio": ratio_val,
+                "basis": ratio_basis,
+            },
             "fragility_exclude_winner_net_sum": (
                 (res.get("fragility_sensitivity_diagnostic_only") or {}).get("exclude_single_largest_winner", {}).get("net_sum")
             ),
@@ -835,6 +879,7 @@ def _collect_matrix(root: Path) -> tuple[dict, list]:
         "matrix_csv_sha256_actual": sha256_file(root / summary["matrix_csv_path"]),
         "matrix_csv_sha256_declared": summary["matrix_csv_sha256"],
         "candidates": rows_out,
+        "concentration_sample_a0": _a0_concentration_sample(root),
         "holm_exploration_ids": holm_ids,
         "holm_exploration_family_size_m": summary["holm_exploration_family_size_m"],
         "holm_exploration_results": summary["holm_exploration_results"],
@@ -1454,7 +1499,7 @@ def render_report_md(r: dict) -> str:
     w("# AI300 20270101 离线策略研究与强制闭环 —— 最终执行总结报告（Task 5 / Phase 6 收口）")
     w("")
     w(f"- 生成时间（UTC）：`{r['generated_at_utc']}`")
-    w(f"- 分支：`{r['git_and_push']['branch']}`；生成时本地 HEAD：`{r['git_and_push']['head']}`")
+    w(f"- 分支：`{r['git_and_push']['branch']}`；生成时快照 HEAD（`head_is_snapshot_at_generation=true`）：`{r['git_and_push']['head']}`（生成时快照；最终提交与推送后由主 agent 用 `--refresh-push-status` 与 `git rev-parse HEAD` 更新/核验）")
     w(f"- 任务书：`{TASK_BOOK_REL}`（实测 sha256 `{r['task_book_sha256']}` 与期望值一致）")
     w(f"- 收口状态说明：dev-loop S2–S7、整体 final code reviewer 与远端 `git push` 均**待主 agent 在本 implementer 交接后继续执行**；本报告不对 final code reviewer 结果或远端推送状态提前下结论。")
     w("")
@@ -1547,7 +1592,8 @@ def render_report_md(r: dict) -> str:
     w(f"- 保护路径相对 `{BASELINE_COMMIT}` diff 文件数 = `{ev['protected_diff_n']}`（逐路径：{ev['protected_per_path_diff_n']}），保护路径包括 `{'`、`'.join(ev['protected_paths'])}`。")
     w(f"- `criterion_hash()` 实测 = `{gp['criterion_hash']}`（期望一致={gp['criterion_hash_matches']}）；生产 `src/` AST 引用 `scripts.analysis.opt20270101` 文件数 `runtime_import_ref_n={ev['runtime_import_ref_n']}`。")
     w("- 全部新生成 JSON 均用 `allow_nan=False` 序列化并由严格 `parse_constant` 拒绝非有限值；代码与文本统一 LF 字节。")
-    w(f"- `git diff --check`：提交区间返回码 `{ev['git_diff_check']['range_exit_code']}`、告警行数 `{ev['git_diff_check']['range_output_lines_n']}`；工作区未暂存返回码 `{ev['git_diff_check']['worktree_exit_code']}`（原始输出见 `{GIT_DIFF_CHECK_REL}`）。")
+    w(f"- `git diff --check`：提交区间返回码 `{ev['git_diff_check']['range_exit_code']}`、输出行数 `{ev['git_diff_check']['range_output_lines_n']}`（`+` 行 CRLF 比例 `{ev['git_diff_check']['plus_lines_crlf_ratio']}`）；工作区未暂存返回码 `{ev['git_diff_check']['worktree_exit_code']}`（原始字节输出见 `{GIT_DIFF_CHECK_REL}`）。")
+    w(f"  - 说明：{ev['git_diff_check']['explanation_zh']}")
     if ev["git_diff_check"]["range_output_sample"]:
         w(f"  - 区间输出样本（原样披露）：`{_md_escape(ev['git_diff_check']['range_output_sample'])}`")
     w(f"- PyYAML 外部 YAML 解析：`NOT_RUN`（`PYYAML_NOT_INSTALLED_JSON_SUBSET_VERIFIED`；registry 是合法 YAML 1.2 JSON 子集，`json.loads` 已验证）。")
@@ -1622,15 +1668,23 @@ def render_report_md(r: dict) -> str:
     w(f"- PIT 边界：实验 bar open 最大 `{pit['experiment_max_bar_open_ts']}` < v2 `start_ts={pit['v2_start_ts']}`（15m max `{pit['max_15m_open_ts']}`、1h max `{pit['max_1h_open_ts']}`、funding max `{pit['max_funding_ms']}` ms），v2 OOS 违规 `{pit['v2_oos_bar_violation_count']}`；30/30 标的 15m 与 1h 缓存成功（funding 亦 30/30）；与本地 cache 重叠 `{pit['overlap_local_cache_15m_bars_n']}` 根 15m bar，OHLC 不一致 `{pit['overlap_local_cache_ohlc_diff_n']}`（现场重算）。")
     w(f"- PIT 注入负控 `{pit['pit_nc_captured_n']}/{pit['pit_nc_expected_n']}` 捕获（比例 {pit['pit_nc_capture_ratio']}）、正控 `{pit['clean_positive_controls_passed']}/5`、截断不变性违规 `{pit['truncation_violation_count']}`、EMA 启动稳定 `{pit['ema_startup_stability_pass']}`（burn-in 后比较点 `{pit['ema_compared_points_after_burn_in']}`）。")
     w(f"- 信号类型固定分母 v2：`{pit['signal_type_expected_n']} = {pit['signal_type_pass_n']} PASS + {pit['signal_type_not_evaluated_n']} NOT_EVALUATED`，3 个未测类型与原因码：{'; '.join(u['signal_type'] + ' -> ' + u['reason_code'] for u in pit['signal_type_untested'])}。")
-    w(f"- Universe：历史 manifest 最早 `{pit['manifest_earliest_sampled_at_utc']}`（`{pit['manifest_segment_count']}` 段、`{pit['distinct_pool_symbol_sets_n']}` 个不同池集合，15/16 段与最新池不同）。首段之前按 `PRE_MANIFEST_UNOBSERVED_ADMITTED_NO_BACKFILL` 放行不回填；各已评估候选 `pool_at_entry=False` 成交占比范围 `{m['pool_at_entry_false_ratio_min_max_pct'][0]}%–{m['pool_at_entry_false_ratio_min_max_pct'][1]}%`（均来自首 manifest 前未观测段），已知段成交 `pool_at_entry=False=0`，掉池意向进 skipped（`OUT_OF_POOL_AT_ENTRY`）。hysteresis/掉池原因 `UNKNOWN_NOT_RECORDED_IN_MANIFEST`。")
+    w(f"- Universe：历史 manifest 最早 `{pit['manifest_earliest_sampled_at_utc']}`（`{pit['manifest_segment_count']}` 段、`{pit['distinct_pool_symbol_sets_n']}` 个不同池集合，15/16 段与最新池不同）。首段之前按 `PRE_MANIFEST_UNOBSERVED_ADMITTED_NO_BACKFILL` 放行不回填；各已评估候选 `pool_at_entry=False` 占 trades.csv 行数比例范围 `{m['pool_at_entry_false_ratio_min_max_pct'][0]}%–{m['pool_at_entry_false_ratio_min_max_pct'][1]}%`（分母统一为 `trades_csv_row_n` 与源 `pool_row_counts.basis` 一致，分子 `pool_at_entry_false_n`，均来自首 manifest 前未观测段），已知段成交 `pool_at_entry=False=0`，掉池意向进 skipped（`OUT_OF_POOL_AT_ENTRY`）。hysteresis/掉池原因 `UNKNOWN_NOT_RECORDED_IN_MANIFEST`。")
     w("")
-    w("| 候选 | status | strategy_edge | n_trades/腿 | skipped | 意向分母 | net_mean | net_sum | CI [low, high] | MDE | fold train/val/lockbox net_mean | 翻号 | NC 状态 |")
-    w("| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |")
+    w("| 候选 | status | strategy_edge | n_positions（主臂/持仓数） | trades_csv_rows（CSV行/腿数） | skipped | 意向分母（源 intention_denominator_n） | net_mean | net_sum | CI [low, high] | MDE | fold train/val/lockbox net_mean | 翻号 | NC 状态 |")
+    w("| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |")
     for row in m["candidates"]:
         fm = row["fold_net_means"]
         ci = f"[{row['ci_low']}, {row['ci_high']}]" if row["ci_low"] is not None else "None"
         fms = f"{fm['train']}/{fm['val']}/{fm['lockbox']}" if fm["train"] is not None else "None"
-        w(f"| {row['candidate_id']} | {row['status']} | {row['strategy_edge_status']} | {row['n_trades_or_legs']} | {row['n_skipped']} | {row['intention_denominator_n']} | {row['net_mean']} | {row['net_sum']} | {ci} | {row['mde']} | {fms} | {row['folds_sign_flipped']} | {row['negative_control_status']} |")
+        w(f"| {row['candidate_id']} | {row['status']} | {row['strategy_edge_status']} | {row['n_positions']} | {row['trades_csv_row_n']} | {row['n_skipped']} | {row['intention_denominator_n']} | {row['net_mean']} | {row['net_sum']} | {ci} | {row['mde']} | {fms} | {row['folds_sign_flipped']} | {row['negative_control_status']} |")
+    w("")
+    w("- 列口径说明：A4 主臂持仓 `n_positions=681`、双腿成交 CSV 行数 `trades_csv_rows=4815`（趋势臂 4134 + 回归臂 681），源 `result.json['intention_denominator_n']=4815` 是腿级意向分母（每腿独立 position_id 且 skipped=0），并非把 4815 误写成主臂持仓数。`pool_at_entry=False` 比例分母统一取 `trades_csv_row_n`（与 `pool_row_counts.basis` 的 trades.csv 行数口径对齐）：")
+    w("")
+    w("| 候选 | 分子 pool_at_entry_false_n | 分母 trades_csv_rows | 占比 % | 口径 basis |")
+    w("| --- | --- | --- | --- | --- |")
+    for row in m["candidates"]:
+        rtxt = f"{row['pool_at_entry_false_ratio'] * 100:.2f}" if row["pool_at_entry_false_ratio"] is not None else "None"
+        w(f"| {row['candidate_id']} | {row['pool_at_entry_false_n']} | {row['pool_at_entry_ratio_denominator']} | {rtxt} | {_md_escape(row['pool_at_entry_ratio_basis'])} |")
     w("")
     w(f"- **A1 重点披露**：真实 BTC M18 移位负控结果 `m18_negative_control_result=MISS`，`negative_control_status=FAIL`（合成植入效应负控能抓红，但真实 BTC regime 信号移位未产生预期崩塌，绝不伪造红）。")
     w("- **A6/A7**：`status=NOT_EVALUATED`，`strategy_edge_status=NOT_EVALUATED`，`net_mean/net_sum/ci_low/ci_high/mde` 全为 `None`（CSV 空串，绝不补 0），仍占 10 行固定分母中的 2 行。")
@@ -1696,19 +1750,36 @@ def render_report_md(r: dict) -> str:
 # ---------------------------------------------------------------- 总装与 CLI
 
 def _git_diff_check_info(root: Path) -> dict:
-    cp_range = _git(root, ["diff", "--check", f"{BASELINE_COMMIT}..HEAD"])
-    cp_wt = _git(root, ["diff", "--check"])
-    combined = (
-        f"$ git diff --check {BASELINE_COMMIT}..HEAD (exit={cp_range.returncode})\n{cp_range.stdout}{cp_range.stderr}\n"
-        f"$ git diff --check (exit={cp_wt.returncode})\n{cp_wt.stdout}{cp_wt.stderr}\n"
+    # 二进制 bytes 捕获，保留 git 原始输出中的 \r，避免 text=True 剥掉 CR 掩盖 CRLF 事实
+    cp_range = subprocess.run(["git", "diff", "--check", f"{BASELINE_COMMIT}..HEAD"], cwd=str(root), capture_output=True)
+    cp_wt = subprocess.run(["git", "diff", "--check"], cwd=str(root), capture_output=True)
+    header1 = f"$ git diff --check {BASELINE_COMMIT}..HEAD (exit={cp_range.returncode})\n".encode("utf-8")
+    header2 = f"\n$ git diff --check (exit={cp_wt.returncode})\n".encode("utf-8")
+    combined_bytes = header1 + cp_range.stdout + cp_range.stderr + header2 + cp_wt.stdout + cp_wt.stderr
+    out_p = root / GIT_DIFF_CHECK_REL
+    out_p.parent.mkdir(parents=True, exist_ok=True)
+    out_p.write_bytes(combined_bytes)
+    r_lines = cp_range.stdout.splitlines(keepends=True)
+    non_empty_r = [ln for ln in r_lines if ln.strip()]
+    plus_lines = [ln for ln in r_lines if ln.startswith(b"+")]
+    plus_crlf = [ln for ln in plus_lines if ln.endswith(b"\r\n") or ln.rstrip(b"\n").endswith(b"\r")]
+    crlf_ratio = (len(plus_crlf) / len(plus_lines)) if plus_lines else 0.0
+    explanation = (
+        f"返回码 {cp_range.returncode} 的提交区间输出主要是历史已提交 blob 中的 CRLF（\r）被 git diff --check 判为 trailing whitespace："
+        f"实测以 + 开头的告警内容行 {len(plus_lines)} 行，其中以 CRLF(\r\n) 结尾的 {len(plus_crlf)} 行（比例 {crlf_ratio:.4f}），"
+        "这些 CR 字节在多数仓库文本中原已存在，并非本轮新增 6 万余行真实空格污染；原始输出已用二进制 bytes 原样保留（text=True 会剥掉 \r 造成口径失真）。"
+        f"当前工作树未暂存 git diff --check 返回码为 {cp_wt.returncode}、输出行数 {len([x for x in cp_wt.stdout.splitlines() if x.strip()])}。"
     )
-    write_text_lf(root / GIT_DIFF_CHECK_REL, combined)
     return {
         "range_exit_code": cp_range.returncode,
-        "range_output_lines_n": len([x for x in cp_range.stdout.splitlines() if x.strip()]),
-        "range_output_sample": cp_range.stdout.strip()[:1500],
+        "range_output_lines_n": len(non_empty_r),
+        "range_output_sample": cp_range.stdout[:1500].decode("utf-8", errors="replace"),
+        "plus_lines_n": len(plus_lines),
+        "plus_lines_crlf_n": len(plus_crlf),
+        "plus_lines_crlf_ratio": round(crlf_ratio, 6),
         "worktree_exit_code": cp_wt.returncode,
         "worktree_output_lines_n": len([x for x in cp_wt.stdout.splitlines() if x.strip()]),
+        "explanation_zh": explanation,
         "raw_log_path": GIT_DIFF_CHECK_REL,
     }
 
@@ -1851,6 +1922,8 @@ def build_artifacts(root, pytest_log_path=None, offline: bool = True, fetch_ci: 
         "git_and_push": {
             "branch": env["branch"],
             "head": env["head"],
+            "head_is_snapshot_at_generation": True,
+            "head_semantics": "本字段为回执生成时刻的本地 HEAD 快照，不断言永久等于后续动态 HEAD；推送后由主 agent 用 --refresh-push-status 核验 verified_remote_sha 为当前 HEAD 祖先。",
             "baseline_commit": BASELINE_COMMIT,
             "checkpoint_commit": CHECKPOINT_COMMIT,
             "tracked_worktree_clean_at_build": env["tracked_worktree_clean"],

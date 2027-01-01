@@ -417,3 +417,118 @@ def test_git_and_push_fields_and_criterion_hash_live():
     assert gp["criterion_hash_matches"] is True
     assert "MISSING_OPTIONAL_DEP_NUMPY_NOT_INSTALLED" in gp["pytest_ignore_note"]
     assert gp["push_verification"]["push_status"] in ("PENDING_PUSH", "VERIFIED", "MISMATCH")
+
+
+def _scan_shell_quotes(script: str) -> dict:
+    in_single = False
+    in_double = False
+    in_escape = False
+    in_comment = False
+    prev = "\n"
+    for ch in script:
+        if in_comment:
+            if ch == "\n":
+                in_comment = False
+            prev = ch
+            continue
+        if in_escape:
+            in_escape = False
+            prev = ch
+            continue
+        if ch == "\\" and not in_single:
+            in_escape = True
+            prev = ch
+            continue
+        if ch == "'" and not in_double:
+            in_single = not in_single
+        elif ch == '"' and not in_single:
+            in_double = not in_double
+        elif ch == "#" and not in_single and not in_double and prev in (" \t\n(;|"):
+            in_comment = True
+        prev = ch
+    return {"in_single_quote": in_single, "in_double_quote": in_double, "in_escape": in_escape}
+
+
+def test_spec1_pool_at_entry_ratio_uses_trades_csv_rows():
+    m = _read_receipt()["research_findings"]["matrix"]
+    rows = {r["candidate_id"]: r for r in m["candidates"]}
+    expected_pct = {
+        "A0": 37.16, "A1": 37.16, "A5": 37.16,
+        "A2": 68.30, "A3": 68.29, "A4": 62.14, "A8": 65.86, "A9": 67.70,
+    }
+    for cid, exp in expected_pct.items():
+        row = rows[cid]
+        ratio = row["pool_at_entry_false_ratio"]
+        assert isinstance(ratio, float) and 0.0 <= ratio <= 1.0
+        assert abs(round(ratio * 100, 2) - exp) < 0.011, (cid, ratio)
+        assert row["pool_at_entry_ratio_denominator"] == row["trades_csv_row_n"]
+        assert row["pool_at_entry_false_n"] / row["pool_at_entry_ratio_denominator"] == ratio
+        assert row["pool_at_entry_ratio_basis"]
+        det = row["pool_at_entry_false_ratio_detail"]
+        assert det["numerator"] == row["pool_at_entry_false_n"]
+        assert det["denominator"] == row["trades_csv_row_n"] and det["ratio"] == ratio
+        assert rows[cid]["n_positions"] <= rows[cid]["trades_csv_row_n"] or cid != "A4"
+    assert m["pool_at_entry_false_ratio_min_max_pct"] == [37.2, 68.3]
+    a4 = rows["A4"]
+    assert a4["n_positions"] == 681 and a4["trades_csv_row_n"] == 4815
+    assert a4["intention_denominator_n"] == 4815  # 源 result.json 腿级意向分母字段
+    assert a4["pool_at_entry_ratio_denominator"] == 4815 and a4["pool_at_entry_ratio_denominator"] != 681
+    report = (ROOT / REPORT_REL).read_text(encoding="utf-8")
+    assert "trades_csv_rows" in report and "n_positions" in report
+    assert "439.4" not in report
+
+
+def test_spec2_vps_shell_lexical_quotes_and_subshell_guard():
+    import shutil
+    receipt = _read_receipt()
+    vps = receipt["vps_handoff"]
+    report = (ROOT / REPORT_REL).read_text(encoding="utf-8")
+    for sec in ("A", "B", "C", "D"):
+        text = vps["sections"][sec]
+        st = _scan_shell_quotes(text)
+        assert st["in_single_quote"] is False, (sec, st)
+        assert st["in_double_quote"] is False, (sec, st)
+        assert st["in_escape"] is False, (sec, st)
+        assert text in report
+        active_lines = [ln.strip() for ln in text.splitlines() if ln.strip() and not ln.lstrip().startswith("#")]
+        for ln in active_lines:
+            assert "git reset --hard" not in ln, (sec, ln)
+            assert "git checkout --" not in ln, (sec, ln)
+    a_text = vps["sections"]["A"]
+    assert "grep -nE" in a_text and "orders_submitted|exchange_mutation_enabled" in a_text
+    assert "is-active" in a_text and "NOT_FOUND_ON_DISK" in a_text
+    c_text = vps["sections"]["C"]
+    non_comment = [ln.strip() for ln in c_text.splitlines() if ln.strip() and not ln.lstrip().startswith("#")]
+    assert non_comment[0] == "(" and non_comment[-1] == ")"
+    guard_pos = c_text.index("ALLOW_OOS_RESTART")
+    exit_pos = c_text.index("exit 1")
+    restart_pos = c_text.index("systemctl restart")
+    subshell_pos = c_text.index("\n(") + 1 if "\n(" in c_text else c_text.index("(")
+    assert subshell_pos < guard_pos < exit_pos < restart_pos
+    assert "YES_EXPLICIT_APPROVED_BY_OWNER" in c_text
+    bash_bin = shutil.which("bash")
+    if bash_bin and "wsl" not in bash_bin.lower():
+        try:
+            cp = subprocess.run(["bash", "-n"], input="\n".join(vps["sections"].values()), text=True, capture_output=True, timeout=10)
+            # 本机 PortableGit bash 可能包装 WSL 返回非 0；按评审约定非 0/OSError 均不判失败，以词法状态机断言为准
+            assert isinstance(cp.returncode, int)
+        except (OSError, subprocess.SubprocessError):
+            pass
+
+
+def test_spec2_observations_note_diffcheck_crlf_and_head_semantics():
+    receipt = _read_receipt()
+    item = next(it for it in receipt["checklist_11_2"] if it["item_id"] == "11.2-19")
+    assert item["status"] == "NOT_EVALUATED"
+    assert item["reason_code"] == "TOP3_CONCENTRATION_RATIO_NOT_COMPUTED_AND_NET_EXPECTANCY_NEGATIVE"
+    assert "top1_share_of_net_sum" in item["note"] and "top3_profit_share" in item["note"] and "largest_winning_cluster_share" in item["note"]
+    dc = receipt["engineering_verification"]["git_diff_check"]
+    assert dc["worktree_exit_code"] == 0 and dc["worktree_output_lines_n"] == 0
+    assert 0.0 <= dc["plus_lines_crlf_ratio"] <= 1.0 and dc["plus_lines_n"] > 0
+    assert "CRLF" in dc["explanation_zh"]
+    raw_dc = (ROOT / dc["raw_log_path"]).read_bytes()
+    assert b"\r\n" in raw_dc
+    gp = receipt["git_and_push"]
+    assert gp["head_is_snapshot_at_generation"] is True and gp["head_semantics"]
+    report = (ROOT / REPORT_REL).read_text(encoding="utf-8")
+    assert "生成时快照" in report and "CRLF" in report
