@@ -1,7 +1,7 @@
 # AI300 20270101 离线策略研究与强制闭环 —— 最终执行总结报告（Task 5 / Phase 6 收口）
 
-- 生成时间（UTC）：`2027-01-01T16:34:55.492Z`
-- 分支：`20270101`；生成时快照 HEAD（`head_is_snapshot_at_generation=true`）：`0976a9148d67a70b90de1db8e44a09a0fb90591a`（生成时快照；最终提交与推送后由主 agent 用 `--refresh-push-status` 与 `git rev-parse HEAD` 更新/核验）
+- 生成时间（UTC）：`2027-01-01T16:37:28.972Z`
+- 分支：`20270101`；生成时快照 HEAD（`head_is_snapshot_at_generation=true`）：`148ca05c563319d3db37cd19d5e74aa178c22748`（生成时快照；最终提交与推送后由主 agent 用 `--refresh-push-status` 与 `git rev-parse HEAD` 更新/核验）
 - 任务书：`docs/AI300_GitHub策略研究与强制闭环优化任务书_20270101.md`（实测 sha256 `8c5b531e59f74c63234e47f7e1a1e7fc22b8f57c4508448b7a6659a754ad133f` 与期望值一致）
 - 收口状态说明：dev-loop S2–S7、整体 final code reviewer 与远端 `git push` 均**待主 agent 在本 implementer 交接后继续执行**（本报告不对 final code reviewer 结果或远端推送状态提前下结论）。
 
@@ -9,7 +9,7 @@
 
 | 状态字段 | 当前值 | 语义说明 |
 | --- | --- | --- |
-| `engineering_status` | `FAIL` | FAIL 仅代表离线工程、治理与测试完整性通过（pytest 0 failed/0 skipped、passed=1667>=1434、保护路径 0 diff、criterion_hash 不变、AST 0 引用、SHA256 回读一致），不代表策略有效或可上实盘。 |
+| `engineering_status` | `PASS` | PASS 仅代表离线工程、治理与测试完整性通过（pytest 0 failed/0 skipped、passed=1667>=1434、保护路径 0 diff、criterion_hash 不变、AST 0 引用、SHA256 回读一致），不代表策略有效或可上实盘。 |
 | `research_status` | `NO_GO` | NO_GO：探索候选均未建立正期望（且多呈负期望显著亏损），A1 真实 M18 负控 MISS，正式确认性 readout 未到；细标签 EXPLORATORY_CANDIDATES_NOT_ESTABLISHED_OR_NEGATIVE_EXPECTANCY_CONFIRMATORY_NOT_RUN。 |
 | `strategy_verdict` | `NO_GO` | NO_GO：无任何策略主张通过预注册确认与风险门槛，禁止宣布盈利或晋级。 |
 | `live_permission` | `NO_GO` | NO_GO：live 权限恒关闭（live_permission_bool=false）；只有正式确认性 readout 与另行独立安全审批全部通过后才可能讨论，本轮绝不放开。 |
@@ -137,7 +137,7 @@ SHA256SUMS.txt 覆盖：(1) 12 必交中除 #12 自身外的 11 个文件（含 
 ## 6. 工程核验
 
 - 全量 pytest 命令：`.venv/Scripts/python.exe -m pytest tests/ -q --ignore=tests/test_verify_five_factor_orthogonality.py`（tracked 工作树干净时执行）。
-- 全量实测：`passed_n=1667`、`failed_n=0`、`skipped_n=0`、`error_n=0`、退出码 `UNKNOWN`、耗时 `126.01s`；汇总行 `1667 passed in 126.01s (0:02:06)`；完整日志 `reports/research/20270101_logs/pytest_final.log`。
+- 全量实测：`passed_n=1667`、`failed_n=0`、`skipped_n=0`、`error_n=0`、退出码 `0`、耗时 `126.01s`；汇总行 `1667 passed in 126.01s (0:02:06)`；完整日志 `reports/research/20270101_logs/pytest_final.log`。
 - pytest ignore 单独披露：`tests/test_verify_five_factor_orthogonality.py` 顶层 import numpy，本机无 numpy 且绝不 pip install，原因码 `MISSING_OPTIONAL_DEP_NUMPY_NOT_INSTALLED`（未收集文件，不计入 skipped_n）。
 - 保护路径相对 `9814ae6f98b7397ffa23220470cb045bdf32fda0` diff 文件数 = `0`（逐路径：{'src/': 0, 'scripts/run_live_dry_run.py': 0, 'scripts/vps_dry_run_healthcheck.py': 0, 'scripts/analysis/opt20261226/exit_sim.py': 0, 'configs/': 0, 'docs/plans/ai300_oos_prereg_v2.json': 0}），保护路径包括 `src/`、`scripts/run_live_dry_run.py`、`scripts/vps_dry_run_healthcheck.py`、`scripts/analysis/opt20261226/exit_sim.py`、`configs/`、`docs/plans/ai300_oos_prereg_v2.json`。
 - `criterion_hash()` 实测 = `9b3a17eff99c445b9669cd01b24603ba883ee286e2d39d1b3c6c9a97f4fa97c4`（期望一致=True）；生产 `src/` AST 引用 `scripts.analysis.opt20270101` 文件数 `runtime_import_ref_n=0`。
@@ -148,7 +148,7 @@ SHA256SUMS.txt 覆盖：(1) 12 必交中除 #12 自身外的 11 个文件（含 
 - PyYAML 外部 YAML 解析：`NOT_RUN`（`PYYAML_NOT_INSTALLED_JSON_SUBSET_VERIFIED`；registry 是合法 YAML 1.2 JSON 子集，`json.loads` 已验证）。
 - ruff：`NOT_RUN`（`RUFF_BINARY_ON_SYSTEM_PATH_BUT_NO_REPO_CONFIG_OR_GATE`，二进制在系统 PATH=True，仓库配置数=0）；mypy：`NOT_RUN`（`MYPY_NOT_INSTALLED_AND_NOT_CONFIGURED`）。
 - GitHub CI：`NOT_RUN`（`NO_GITHUB_WORKFLOWS_AND_ZERO_RUNS`；只读未认证 GET Actions API 实测 `total_count=0`，仓库 `.github/workflows` 存在=False，原始响应存 `reports/research/20270101_logs/github_actions_runs_initial.json`，绝不写绿）。
-- git / 远端：当前分支 `20270101`、生成时快照 HEAD `0976a9148d67a70b90de1db8e44a09a0fb90591a`、生成时 tracked 干净 `False`（产物生成后 commit 前短暂为 False 属正常，最终干净树由全量 pytest 与测试断言核验）；push 状态 `PENDING_PUSH`（原因码 `AWAITING_FINAL_PUSH_BY_MAIN_AGENT`，观测远端 SHA `5aa9a8fb80bee2ce5f198556411ce7f5de6802db`），未 push 远端（由主 agent 后续执行；本次观测远端 SHA `5aa9a8fb80bee2ce5f198556411ce7f5de6802db`）。
+- git / 远端：当前分支 `20270101`、生成时快照 HEAD `148ca05c563319d3db37cd19d5e74aa178c22748`、生成时 tracked 干净 `False`（产物生成后 commit 前短暂为 False 属正常，最终干净树由全量 pytest 与测试断言核验）；push 状态 `PENDING_PUSH`（原因码 `AWAITING_FINAL_PUSH_BY_MAIN_AGENT`，观测远端 SHA `5aa9a8fb80bee2ce5f198556411ce7f5de6802db`），未 push 远端（由主 agent 后续执行；本次观测远端 SHA `5aa9a8fb80bee2ce5f198556411ce7f5de6802db`）。
 
 ## 7. 基线复现、9 测试漂移根因与 F10 双 sha
 
