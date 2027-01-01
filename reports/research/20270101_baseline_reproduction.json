@@ -1,12 +1,37 @@
 {
   "report_id": "20270101_task1_baseline_reproduction",
   "baseline_status": "BASELINE_REPRODUCED",
+  "detail_status": "ALL_CORE_CHECKS_AND_ISOLATED_RERUNS_PASSED",
+  "core_pass": true,
+  "non_rerun_core_checks_pass": true,
   "orders_submitted": 0,
   "exchange_mutation_enabled": false,
   "vps_restarted": false,
   "network_access_performed": false,
   "pnl_caliber": "net_pnl_full",
   "protected_paths_zero_diff_vs_5aa9a8f": true,
+  "protected_paths_clean_including_uncommitted": true,
+  "protected_paths_check": {
+    "clean": true,
+    "protected_paths": [
+      "src/",
+      "configs/",
+      "scripts/run_live_dry_run.py",
+      "scripts/vps_dry_run_healthcheck.py",
+      "scripts/analysis/opt20261226/exit_sim.py",
+      "docs/plans/ai300_oos_prereg_v2.json",
+      "docs/plans/ai300_oos_prereg_v2.md",
+      "reports/analysis/",
+      "reports/strategy_optimization/"
+    ],
+    "base_commit": "5aa9a8fb80bee2ce5f198556411ce7f5de6802db",
+    "diff_vs_base_paths": [],
+    "unstaged_tracked_diff_paths": [],
+    "staged_tracked_diff_paths": [],
+    "untracked_nonignored_paths_in_protected_report_dirs": [],
+    "flagged_paths": [],
+    "note": "已跟踪文件覆盖全部 9 类保护路径（含 src/ configs/ 等）；configs/、docs/plans/ 下 3 个任务前已存在的历史 untracked 文件非本轮改动，不作为保护路径被改证据；reports/analysis/ 与 reports/strategy_optimization/ 另检查非忽略 untracked（尊重 .gitignore）。"
+  },
   "f01_f14_hash_checks": [
     {
       "id": "F01",
@@ -185,16 +210,16 @@
         "--root",
         "D:\\AIDCA\\AI300-fwdlib",
         "--out-json",
-        "C:\\Users\\Huang\\AppData\\Local\\Temp\\opt20270101_rerun_qqyx_ik7\\a.json",
+        "C:\\Users\\Huang\\AppData\\Local\\Temp\\opt20270101_rerun_krq63avm\\a.json",
         "--out-md",
-        "C:\\Users\\Huang\\AppData\\Local\\Temp\\opt20270101_rerun_qqyx_ik7\\a_member.md"
+        "C:\\Users\\Huang\\AppData\\Local\\Temp\\opt20270101_rerun_krq63avm\\a_member.md"
       ],
       "exit_code": 0,
-      "duration_seconds": 20.38,
+      "duration_seconds": 20.738,
       "out_json_in_tempdir": true,
       "out_md_in_tempdir": true,
-      "out_json_sha256": "c7beaf827473036d2dd17b1911a5bff187d1cf0fd3dc0eedcfaaf3fec3b0da68",
-      "out_md_sha256": "899f24150f312dd152b3acaa74e9d43f003b1e4f3d6f4f182f796260a4511a17",
+      "out_json_sha256": "2a61a2e5238290f9e5af6f40ec0f77a0b50c422de137d98904bed3e7a676a596",
+      "out_md_sha256": "dd8a880ebb0f70e74e5de11395992fbd91f5589111b9b0a6cdceb8f65ca6ed41",
       "stderr_tail": ""
     },
     "c": {
@@ -205,10 +230,10 @@
         "--root",
         "D:\\AIDCA\\AI300-fwdlib",
         "--out",
-        "C:\\Users\\Huang\\AppData\\Local\\Temp\\opt20270101_rerun_qqyx_ik7\\c.json"
+        "C:\\Users\\Huang\\AppData\\Local\\Temp\\opt20270101_rerun_krq63avm\\c.json"
       ],
       "exit_code": 0,
-      "duration_seconds": 3.675,
+      "duration_seconds": 3.791,
       "out_in_tempdir": true,
       "out_sha256": "2d27d9f57e8a4068482e05d6ce78c304b85ec9eac7998b81a10639820091e2d7",
       "expected_f02_sha256": "2d27d9f57e8a4068482e05d6ce78c304b85ec9eac7998b81a10639820091e2d7",
@@ -225,7 +250,7 @@
         {
           "path": "section1_run_and_rules_stability.git_and_working_tree.local_HEAD",
           "before": "9814ae6f98b7397ffa23220470cb045bdf32fda0",
-          "after": "5aa9a8fb80bee2ce5f198556411ce7f5de6802db",
+          "after": "90e82b9b3da7cdfbb14e115a0e209be70e959935",
           "reason": "EXPECTED_GIT_HEAD_MOVED_SINCE_F01_SEAL_VERIFIED_NO_SRC_CHANGE",
           "is_ancestor_chain": true,
           "src_diff_between_heads_empty": true,
@@ -234,7 +259,7 @@
         {
           "path": "section1_run_and_rules_stability.git_and_working_tree.local_untracked_files_count",
           "before": 28,
-          "after": 29,
+          "after": 26,
           "reason": "EXPECTED_UNTRACKED_FILE_COUNT_ENV_DIFF",
           "whitelisted": true
         }
@@ -242,7 +267,7 @@
       "spec_whitelist_path": "section1_run_and_rules_stability.git_and_working_tree.local_untracked_files_count",
       "spec_whitelist_untracked_count": {
         "before": 28,
-        "after": 29,
+        "after": 26,
         "reason": "EXPECTED_UNTRACKED_FILE_COUNT_ENV_DIFF",
         "note": "实时观测值，不作为固定整数硬判据；本轮新增脚本/产物或既有 untracked 文件变化只影响该环境计数。"
       },
@@ -256,7 +281,37 @@
       "identical_after_masking_env_git_fields": true
     },
     "temporary_directory_cleaned_up": true,
-    "protected_outputs_untouched": true
+    "protected_outputs_untouched": true,
+    "protected_output_ids_order": [
+      "F01",
+      "F02",
+      "F03"
+    ],
+    "protected_outputs_paths": {
+      "F01": "reports/analysis/weekly_20270101/attribution_20261226_20270101.json",
+      "F02": "reports/analysis/weekly_20270101/counterfactual_20261226_20270101.json",
+      "F03": "reports/analysis/weekly_20270101/attribution_member_report.md"
+    },
+    "protected_outputs_sha256_before": {
+      "F01": "ddb13026aba959018323b4486f00a2db34d377e8e8c2850faa1b6e46d44d73d4",
+      "F02": "2d27d9f57e8a4068482e05d6ce78c304b85ec9eac7998b81a10639820091e2d7",
+      "F03": "93dea74ddda651a7474ad005c25675fbc384948820ad7908cf904fcc0b32f6a1"
+    },
+    "protected_outputs_sha256_after": {
+      "F01": "ddb13026aba959018323b4486f00a2db34d377e8e8c2850faa1b6e46d44d73d4",
+      "F02": "2d27d9f57e8a4068482e05d6ce78c304b85ec9eac7998b81a10639820091e2d7",
+      "F03": "93dea74ddda651a7474ad005c25675fbc384948820ad7908cf904fcc0b32f6a1"
+    },
+    "protected_outputs_sha256_before_list": [
+      "ddb13026aba959018323b4486f00a2db34d377e8e8c2850faa1b6e46d44d73d4",
+      "2d27d9f57e8a4068482e05d6ce78c304b85ec9eac7998b81a10639820091e2d7",
+      "93dea74ddda651a7474ad005c25675fbc384948820ad7908cf904fcc0b32f6a1"
+    ],
+    "protected_outputs_sha256_after_list": [
+      "ddb13026aba959018323b4486f00a2db34d377e8e8c2850faa1b6e46d44d73d4",
+      "2d27d9f57e8a4068482e05d6ce78c304b85ec9eac7998b81a10639820091e2d7",
+      "93dea74ddda651a7474ad005c25675fbc384948820ad7908cf904fcc0b32f6a1"
+    ]
   },
   "w_all_independent_rebuild": {
     "window": {
