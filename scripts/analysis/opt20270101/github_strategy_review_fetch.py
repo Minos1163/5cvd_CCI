@@ -124,7 +124,7 @@ def sha256_bytes(b: bytes) -> str:
 def fetch_raw_public(session: requests.Session, owner_repo: str, sha: str, path: str) -> tuple[int, bytes | None, str]:
     raw_url = f"https://raw.githubusercontent.com/{owner_repo}/{sha}/{path}"
     # Explicitly no auth headers on raw.githubusercontent.com public GET
-    r = get_with_retry(session, raw_url, headers={"Authorization": ""} if False else None)
+    r = get_with_retry(session, raw_url)
     return r.status_code, (r.content if r.status_code == 200 else None), raw_url
 
 
@@ -501,9 +501,9 @@ def review_repo(
             bt_path = cand[0] if cand else None
         if want_file(bt_path):
             res = add_excerpt(excerpts, session, repo, sha, bt_path, evidence_grade="G1_CODE",
-                              summary="Backtesting engine source: trades entered at configured entry price on subsequent candle open per signal timing and stoploss/TP exit price logic.",
+                              summary="Backtesting engine source windows: reset_custom_data / OHLCV custom-data preparation region (~lines 483-517, data reset and indicator preparation, NOT next-open entry fill execution) and _get_close_rate / _get_close_rate_for_stoploss exit & stoploss pricing region (~lines 588-618).",
                               author_claim_status="VERIFIED_CODE_BEHAVIOR",
-                              patterns=[r"def get_entry_price|open_rate\s*=|stop_loss|entry_order", r"def get_exit_price"], before=4, after=26, max_windows=2)
+                              patterns=[r"def reset_custom_data|open_rate\s*=", r"def _get_close_rate\b|def _get_close_rate_for_stoploss"], before=4, after=26, max_windows=2)
     elif rl == "iterativv/nostalgiaforinfinity":
         rp = find_readme_path(paths)
         if want_file(rp):
@@ -612,13 +612,19 @@ def review_repo(
             add_excerpt(excerpts, session, repo, sha, rp, evidence_grade="G3_AUTHOR_REPORT_DOC",
                         summary="NautilusTrader README: event-driven architecture and author statements about backtest/live adapter parity and its limitations (doc statement, not alpha).",
                         author_claim_status="UNVERIFIED_AUTHOR_CLAIM", patterns=[r"backtest|live|event-driven|parity|simulation"], before=4, after=16, max_windows=2)
-        bt_cands = [p for p in paths if p.startswith("nautilus_trader/backtest/") and p.endswith((".py", ".pyx", ".rs"))]
-        bt_cands.sort(key=lambda p: (0 if p.endswith("engine.py") or "engine" in p.split("/")[-1] else 1, len(p), p))
+        bt_cands = [
+            p for p in paths
+            if p.endswith((".py", ".pyx", ".rs")) and (
+                p.startswith("nautilus_trader/backtest/")
+                or (p.startswith("crates/") and "backtest" in p.lower())
+            )
+        ]
+        bt_cands.sort(key=lambda p: (0 if ("engine" in p.split("/")[-1]) else 1, 0 if p.endswith(".py") else 1, len(p), p))
         bp = bt_cands[0] if bt_cands else None
         if want_file(bp):
             add_excerpt(excerpts, session, repo, sha, bp, evidence_grade="G1_CODE",
-                        summary="NautilusTrader backtest engine source excerpt: event-driven backtest loop / adapter boundary architecture reference only.",
-                        author_claim_status="VERIFIED_CODE_BEHAVIOR", patterns=[r"class .*Backtest|def run\b|class BacktestEngine"], before=3, after=26, max_windows=2)
+                        summary="NautilusTrader backtest engine source excerpt (Python/Cython or crates/ Rust backtest path): event-driven backtest loop / adapter boundary architecture reference only.",
+                        author_claim_status="VERIFIED_CODE_BEHAVIOR", patterns=[r"class .*Backtest|def run\b|class BacktestEngine|struct .*Engine|fn run\b"], before=3, after=26, max_windows=2)
     elif rl == "polakowo/vectorbt":
         rp = find_readme_path(paths)
         if want_file(rp):
@@ -718,6 +724,16 @@ def verify_bundle_offline(bundle: Mapping[str, Any]) -> dict[str, Any]:
     }
 
 
+def gh_auth_bundle_status_fields(gh_info: Mapping[str, Any]) -> dict[str, Any]:
+    """将 ``check_gh_auth`` 结果映射为顶层 GitHub API 鉴权状态字段（不读/不打印 token）。"""
+    authed = bool(gh_info.get("gh_authenticated"))
+    return {
+        "gh_authenticated_api_status": "AUTHENTICATED" if authed else "NOT_RUN",
+        "gh_authenticated_reason_code": None if authed else "GH_CLI_NOT_AUTHENTICATED",
+        "gh_authenticated_api_reason_code": None if authed else "GH_CLI_NOT_AUTHENTICATED",
+    }
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out-dir", default=str(ROOT / OUT_DIR_REL))
@@ -778,6 +794,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         },
         "repos": repos_out,
         "user_optional_public_repos_metadata": optional_repos,
+        **gh_auth_bundle_status_fields(gh_info),
         "strategy_verdict": "NO_GO",
         "live_permission": "NO_GO",
     }

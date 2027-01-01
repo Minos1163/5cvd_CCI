@@ -10,10 +10,10 @@
   "first_run_lock_path": "D:/AIDCA/AI300-fwdlib/research/strategy_brainstorm_20270101/first_matrix_run_lock.json",
   "first_run_lock_file_sha256": "ea662f51cc00a909be573404dab9de02a99b0c19144c432e3bb2d9583967c3e1",
   "first_run_lock_prereg_sha256_matches": true,
-  "first_run_lock_exclusively_created_now": true,
+  "first_run_lock_exclusively_created_now": false,
   "first_run_started_at_utc": "2027-01-01T13:30:03.612Z",
-  "matrix_started_at_utc": "2027-01-01T13:30:03.614Z",
-  "matrix_completed_at_utc": "2027-01-01T13:32:10.560Z",
+  "matrix_started_at_utc": "2027-01-01T14:31:53.226Z",
+  "matrix_completed_at_utc": "2027-01-01T14:33:57.761Z",
   "prereg_locked_before_first_matrix_run": true,
   "evaluation_scope": "EXPLORATORY_PRE_V2_NOT_CONFIRMATORY",
   "experiment_max_bar_open_ts": 1798271100,
@@ -51,6 +51,7 @@
       "p_for_holm": 0.001996007984031936,
       "p_holm": 0.00998003992015968,
       "holm_reject_alpha_05": true,
+      "alpha_used": 0.05,
       "used_conservative_p_one_for_non_evaluated": false
     },
     "A3": {
@@ -58,6 +59,7 @@
       "p_for_holm": 0.001996007984031936,
       "p_holm": 0.00998003992015968,
       "holm_reject_alpha_05": true,
+      "alpha_used": 0.05,
       "used_conservative_p_one_for_non_evaluated": false
     },
     "A4": {
@@ -65,6 +67,7 @@
       "p_for_holm": 0.16966067864271456,
       "p_holm": 0.16966067864271456,
       "holm_reject_alpha_05": false,
+      "alpha_used": 0.05,
       "used_conservative_p_one_for_non_evaluated": false
     },
     "A5": {
@@ -72,6 +75,7 @@
       "p_for_holm": 0.001996007984031936,
       "p_holm": 0.00998003992015968,
       "holm_reject_alpha_05": true,
+      "alpha_used": 0.05,
       "used_conservative_p_one_for_non_evaluated": false
     },
     "A9": {
@@ -79,6 +83,7 @@
       "p_for_holm": 0.001996007984031936,
       "p_holm": 0.00998003992015968,
       "holm_reject_alpha_05": true,
+      "alpha_used": 0.05,
       "used_conservative_p_one_for_non_evaluated": false
     }
   },
@@ -104,22 +109,22 @@
   "runs": [
     {
       "candidate_id": "A0",
-      "run_id": "20270101_prereg_70f2fb84d2d5_A0",
-      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A0",
-      "run_dir_abs": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_A0",
-      "result_json_sha256": "41b8bdbce79ea960af4d7954a44f22b9592889af9e6fef6a625f56e41e27842b",
-      "trades_csv_sha256": "a1b12d5beed6c4ced2436b20f133e9601ebc9c11d90ccca8191669bdddf06f1d",
+      "run_id": "20270101_prereg_70f2fb84d2d5_q1_A0",
+      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A0",
+      "run_dir_abs": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A0",
+      "result_json_sha256": "4a7f9281f035f6452beb4d4523cdfc670dfc70ff889912fc69146354f5e45482",
+      "trades_csv_sha256": "7baec4cbe69097f35d2ba4b8958833cfad808dd03f80f6d934b424a12f032d47",
       "skipped_csv_sha256": "9f15c5fed5f6aa32073a760e274e7e0f4be0d93bc1850bb80a9c3d48499ef617",
-      "readback_verification_json_path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A0/readback_verification.json",
-      "readback_verification_sha256": "7c1213b14fa799974d5096ed29d20749b32621f8fe833f9eccb1b2856ea3b8bb",
+      "readback_verification_json_path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A0/readback_verification.json",
+      "readback_verification_sha256": "8335497551ab73074dba70442fb9b876f90201ee5595010ed2a117a72428f2f3",
       "csv_readback_consistent": true,
       "csv_readback_verification": {
         "candidate_id": "A0",
-        "run_id": "20270101_prereg_70f2fb84d2d5_A0",
-        "run_dir": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_A0",
-        "trades_csv_sha256": "a1b12d5beed6c4ced2436b20f133e9601ebc9c11d90ccca8191669bdddf06f1d",
+        "run_id": "20270101_prereg_70f2fb84d2d5_q1_A0",
+        "run_dir": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A0",
+        "trades_csv_sha256": "7baec4cbe69097f35d2ba4b8958833cfad808dd03f80f6d934b424a12f032d47",
         "skipped_csv_sha256": "9f15c5fed5f6aa32073a760e274e7e0f4be0d93bc1850bb80a9c3d48499ef617",
-        "result_json_sha256": "41b8bdbce79ea960af4d7954a44f22b9592889af9e6fef6a625f56e41e27842b",
+        "result_json_sha256": "4a7f9281f035f6452beb4d4523cdfc670dfc70ff889912fc69146354f5e45482",
         "trades_csv_rows_n": 436,
         "unique_position_n": 436,
         "skipped_csv_rows_n": 2,
@@ -141,6 +146,9 @@
         "file_sha256_match": true,
         "a9_potential_denominator_ok": true,
         "potential_breakout_total_from_csv": null,
+        "pool_row_counts_match_csv": true,
+        "right_censored_count_match_csv": true,
+        "trades_csv_row_n_top_match_csv": true,
         "tolerance_abs": 1e-09,
         "csv_readback_consistent": true,
         "mismatch_fields": [],
@@ -148,29 +156,29 @@
         "live_permission": "NO_GO"
       },
       "status": "COMPLETED",
-      "candidate_run_started_at_utc": "2027-01-01T13:30:04.441Z",
-      "candidate_run_completed_at_utc": "2027-01-01T13:30:19.883Z",
+      "candidate_run_started_at_utc": "2027-01-01T14:31:54.052Z",
+      "candidate_run_completed_at_utc": "2027-01-01T14:32:09.288Z",
       "run_status": "COMPLETED",
       "result_status": "NOT_ESTABLISHED"
     },
     {
       "candidate_id": "A1",
-      "run_id": "20270101_prereg_70f2fb84d2d5_A1",
-      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A1",
-      "run_dir_abs": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_A1",
-      "result_json_sha256": "e4c7374910ce32d831d78a7c4005f59671bd61b08e5a8fc0657f331fbefc96de",
-      "trades_csv_sha256": "124c5fde95973b5100eb61e462142d1062994cc196142ea3f88eccb4c4b75a7d",
+      "run_id": "20270101_prereg_70f2fb84d2d5_q1_A1",
+      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A1",
+      "run_dir_abs": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A1",
+      "result_json_sha256": "cb64176588e3634fb56a13670372ef76e04cfca148089b7d8c7596d4ca8219e5",
+      "trades_csv_sha256": "9a5b0a6e3a5a7af4bbfec24610b61a687f90f23d14824d8ff01b143760cdf3c5",
       "skipped_csv_sha256": "6f3ec4757b6b6ecb1c220f883f695c7b1a646725f5ccd4f1913ce3a2772905ba",
-      "readback_verification_json_path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A1/readback_verification.json",
-      "readback_verification_sha256": "4fe6fbe6a7fb58324fc6bfb07076fd9a8883420250d674f27c7ab1b2cfd74dae",
+      "readback_verification_json_path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A1/readback_verification.json",
+      "readback_verification_sha256": "77f455d8c0e5893def640f9782098c5b406075a263e9c1d55ddf9b15c3bf7b6d",
       "csv_readback_consistent": true,
       "csv_readback_verification": {
         "candidate_id": "A1",
-        "run_id": "20270101_prereg_70f2fb84d2d5_A1",
-        "run_dir": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_A1",
-        "trades_csv_sha256": "124c5fde95973b5100eb61e462142d1062994cc196142ea3f88eccb4c4b75a7d",
+        "run_id": "20270101_prereg_70f2fb84d2d5_q1_A1",
+        "run_dir": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A1",
+        "trades_csv_sha256": "9a5b0a6e3a5a7af4bbfec24610b61a687f90f23d14824d8ff01b143760cdf3c5",
         "skipped_csv_sha256": "6f3ec4757b6b6ecb1c220f883f695c7b1a646725f5ccd4f1913ce3a2772905ba",
-        "result_json_sha256": "e4c7374910ce32d831d78a7c4005f59671bd61b08e5a8fc0657f331fbefc96de",
+        "result_json_sha256": "cb64176588e3634fb56a13670372ef76e04cfca148089b7d8c7596d4ca8219e5",
         "trades_csv_rows_n": 436,
         "unique_position_n": 436,
         "skipped_csv_rows_n": 2,
@@ -192,6 +200,9 @@
         "file_sha256_match": true,
         "a9_potential_denominator_ok": true,
         "potential_breakout_total_from_csv": null,
+        "pool_row_counts_match_csv": true,
+        "right_censored_count_match_csv": true,
+        "trades_csv_row_n_top_match_csv": true,
         "tolerance_abs": 1e-09,
         "csv_readback_consistent": true,
         "mismatch_fields": [],
@@ -199,29 +210,29 @@
         "live_permission": "NO_GO"
       },
       "status": "COMPLETED",
-      "candidate_run_started_at_utc": "2027-01-01T13:30:19.883Z",
-      "candidate_run_completed_at_utc": "2027-01-01T13:30:36.470Z",
+      "candidate_run_started_at_utc": "2027-01-01T14:32:09.288Z",
+      "candidate_run_completed_at_utc": "2027-01-01T14:32:25.578Z",
       "run_status": "COMPLETED",
       "result_status": "NOT_ESTABLISHED"
     },
     {
       "candidate_id": "A2",
-      "run_id": "20270101_prereg_70f2fb84d2d5_A2",
-      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A2",
-      "run_dir_abs": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_A2",
-      "result_json_sha256": "287d7a77feacc25504a317af92cab1b52bc9fe1926004acead4ea101e706a391",
-      "trades_csv_sha256": "1edbae9f5f8c8e14c13161306d028d8529a5321c4a697b015fff9850e040e8d6",
+      "run_id": "20270101_prereg_70f2fb84d2d5_q1_A2",
+      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A2",
+      "run_dir_abs": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A2",
+      "result_json_sha256": "c568b32a5423c2a88ea13553213e271073fae0d275fab08e2588b0d99420c028",
+      "trades_csv_sha256": "a969960b6c1f57a7e979686a16176fdec38a538a1df553a8e9107b2d24370cd0",
       "skipped_csv_sha256": "70108f78637e41fdf5510086e21b1d7a1a36cbbda6fa3b9d72b86eb4eff333ff",
-      "readback_verification_json_path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A2/readback_verification.json",
-      "readback_verification_sha256": "1e3013cf2ffaf43967889821dfa9bd7cd53c673af5b4c0684f1015061923de13",
+      "readback_verification_json_path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A2/readback_verification.json",
+      "readback_verification_sha256": "829c5e3ad411674e3d514d9cafd3b6c896a4df7eb75333024e4e4471851bdc62",
       "csv_readback_consistent": true,
       "csv_readback_verification": {
         "candidate_id": "A2",
-        "run_id": "20270101_prereg_70f2fb84d2d5_A2",
-        "run_dir": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_A2",
-        "trades_csv_sha256": "1edbae9f5f8c8e14c13161306d028d8529a5321c4a697b015fff9850e040e8d6",
+        "run_id": "20270101_prereg_70f2fb84d2d5_q1_A2",
+        "run_dir": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A2",
+        "trades_csv_sha256": "a969960b6c1f57a7e979686a16176fdec38a538a1df553a8e9107b2d24370cd0",
         "skipped_csv_sha256": "70108f78637e41fdf5510086e21b1d7a1a36cbbda6fa3b9d72b86eb4eff333ff",
-        "result_json_sha256": "287d7a77feacc25504a317af92cab1b52bc9fe1926004acead4ea101e706a391",
+        "result_json_sha256": "c568b32a5423c2a88ea13553213e271073fae0d275fab08e2588b0d99420c028",
         "trades_csv_rows_n": 12585,
         "unique_position_n": 12585,
         "skipped_csv_rows_n": 9838,
@@ -245,6 +256,9 @@
         "file_sha256_match": true,
         "a9_potential_denominator_ok": true,
         "potential_breakout_total_from_csv": null,
+        "pool_row_counts_match_csv": true,
+        "right_censored_count_match_csv": true,
+        "trades_csv_row_n_top_match_csv": true,
         "tolerance_abs": 1e-09,
         "csv_readback_consistent": true,
         "mismatch_fields": [],
@@ -252,29 +266,29 @@
         "live_permission": "NO_GO"
       },
       "status": "COMPLETED",
-      "candidate_run_started_at_utc": "2027-01-01T13:30:36.470Z",
-      "candidate_run_completed_at_utc": "2027-01-01T13:30:51.274Z",
+      "candidate_run_started_at_utc": "2027-01-01T14:32:25.578Z",
+      "candidate_run_completed_at_utc": "2027-01-01T14:32:39.526Z",
       "run_status": "COMPLETED",
       "result_status": "NOT_ESTABLISHED"
     },
     {
       "candidate_id": "A3",
-      "run_id": "20270101_prereg_70f2fb84d2d5_A3",
-      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A3",
-      "run_dir_abs": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_A3",
-      "result_json_sha256": "971c71be44f71e0d887bb2de532b142692e127e1a2c2523f8dfb1af14f9e1812",
-      "trades_csv_sha256": "c624f5f731e789b9cb22e33e10be3e7356247ef9ff8c2b06d62ea56e50335c90",
-      "skipped_csv_sha256": "f63946af1b9e11b15cae9deaf1d0bb6887fc4a8fb21e55e9c653502b992f4a9c",
-      "readback_verification_json_path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A3/readback_verification.json",
-      "readback_verification_sha256": "3baa555a5b161e3d2d4fa9b6f2ad304992d02d07af35e03645d469804d7d3ed2",
+      "run_id": "20270101_prereg_70f2fb84d2d5_q1_A3",
+      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A3",
+      "run_dir_abs": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A3",
+      "result_json_sha256": "096be0afdcf10fdfee84a2cae66e8f514426dbb1d49403e3866e4d3e5293ba3a",
+      "trades_csv_sha256": "aec627fb98d2e623a6d126cebf7935200be5846ef578c9e64ed2838f0ed181f4",
+      "skipped_csv_sha256": "7fee6073df2241f732757f8bae2bb38a5609bb526eac16ce95dcece301bc31d4",
+      "readback_verification_json_path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A3/readback_verification.json",
+      "readback_verification_sha256": "5b42e050c8b5b59cbb4c59934a56fc1544c13f32d518447c6f326a89d2fa2692",
       "csv_readback_consistent": true,
       "csv_readback_verification": {
         "candidate_id": "A3",
-        "run_id": "20270101_prereg_70f2fb84d2d5_A3",
-        "run_dir": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_A3",
-        "trades_csv_sha256": "c624f5f731e789b9cb22e33e10be3e7356247ef9ff8c2b06d62ea56e50335c90",
-        "skipped_csv_sha256": "f63946af1b9e11b15cae9deaf1d0bb6887fc4a8fb21e55e9c653502b992f4a9c",
-        "result_json_sha256": "971c71be44f71e0d887bb2de532b142692e127e1a2c2523f8dfb1af14f9e1812",
+        "run_id": "20270101_prereg_70f2fb84d2d5_q1_A3",
+        "run_dir": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A3",
+        "trades_csv_sha256": "aec627fb98d2e623a6d126cebf7935200be5846ef578c9e64ed2838f0ed181f4",
+        "skipped_csv_sha256": "7fee6073df2241f732757f8bae2bb38a5609bb526eac16ce95dcece301bc31d4",
+        "result_json_sha256": "096be0afdcf10fdfee84a2cae66e8f514426dbb1d49403e3866e4d3e5293ba3a",
         "trades_csv_rows_n": 9077,
         "unique_position_n": 9077,
         "skipped_csv_rows_n": 22821,
@@ -298,6 +312,9 @@
         "file_sha256_match": true,
         "a9_potential_denominator_ok": true,
         "potential_breakout_total_from_csv": null,
+        "pool_row_counts_match_csv": true,
+        "right_censored_count_match_csv": true,
+        "trades_csv_row_n_top_match_csv": true,
         "tolerance_abs": 1e-09,
         "csv_readback_consistent": true,
         "mismatch_fields": [],
@@ -305,29 +322,29 @@
         "live_permission": "NO_GO"
       },
       "status": "COMPLETED",
-      "candidate_run_started_at_utc": "2027-01-01T13:30:51.274Z",
-      "candidate_run_completed_at_utc": "2027-01-01T13:31:20.356Z",
+      "candidate_run_started_at_utc": "2027-01-01T14:32:39.526Z",
+      "candidate_run_completed_at_utc": "2027-01-01T14:33:07.680Z",
       "run_status": "COMPLETED",
       "result_status": "NOT_ESTABLISHED"
     },
     {
       "candidate_id": "A4",
-      "run_id": "20270101_prereg_70f2fb84d2d5_A4",
-      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A4",
-      "run_dir_abs": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_A4",
-      "result_json_sha256": "c50a84a90d4748bb2773a1ef14a14968c3b5ab5f9c520f8c78f3276afe31b8d2",
-      "trades_csv_sha256": "409230eca41b4992c59ddd5147de62585b250f095e968df91189eeecdb59dbac",
+      "run_id": "20270101_prereg_70f2fb84d2d5_q1_A4",
+      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A4",
+      "run_dir_abs": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A4",
+      "result_json_sha256": "095d62f81a05738224e6cee85d5277a32ee0b05a274bc0246937ca54656d7594",
+      "trades_csv_sha256": "113dd09371e520a841573e2736f4492d4b5916865e3af860f6bdfa6c937e45f9",
       "skipped_csv_sha256": "85e0a8cd5dee583e97abe086cf185044ac1be8f1b6db79c31b00cfb65ffd4568",
-      "readback_verification_json_path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A4/readback_verification.json",
-      "readback_verification_sha256": "fed7bb86f389742f4e03d0123b84897525dbfa9aae240e2cd178b8b163090bd7",
+      "readback_verification_json_path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A4/readback_verification.json",
+      "readback_verification_sha256": "cb6d2d56ad7ef18891f6d36839770086410e4b43eec29ab5df59d0375d8a0ee9",
       "csv_readback_consistent": true,
       "csv_readback_verification": {
         "candidate_id": "A4",
-        "run_id": "20270101_prereg_70f2fb84d2d5_A4",
-        "run_dir": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_A4",
-        "trades_csv_sha256": "409230eca41b4992c59ddd5147de62585b250f095e968df91189eeecdb59dbac",
+        "run_id": "20270101_prereg_70f2fb84d2d5_q1_A4",
+        "run_dir": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A4",
+        "trades_csv_sha256": "113dd09371e520a841573e2736f4492d4b5916865e3af860f6bdfa6c937e45f9",
         "skipped_csv_sha256": "85e0a8cd5dee583e97abe086cf185044ac1be8f1b6db79c31b00cfb65ffd4568",
-        "result_json_sha256": "c50a84a90d4748bb2773a1ef14a14968c3b5ab5f9c520f8c78f3276afe31b8d2",
+        "result_json_sha256": "095d62f81a05738224e6cee85d5277a32ee0b05a274bc0246937ca54656d7594",
         "trades_csv_rows_n": 4815,
         "unique_position_n": 4815,
         "skipped_csv_rows_n": 0,
@@ -350,6 +367,9 @@
         "file_sha256_match": true,
         "a9_potential_denominator_ok": true,
         "potential_breakout_total_from_csv": null,
+        "pool_row_counts_match_csv": true,
+        "right_censored_count_match_csv": true,
+        "trades_csv_row_n_top_match_csv": true,
         "tolerance_abs": 1e-09,
         "csv_readback_consistent": true,
         "mismatch_fields": [],
@@ -357,29 +377,29 @@
         "live_permission": "NO_GO"
       },
       "status": "COMPLETED",
-      "candidate_run_started_at_utc": "2027-01-01T13:31:20.356Z",
-      "candidate_run_completed_at_utc": "2027-01-01T13:31:31.311Z",
+      "candidate_run_started_at_utc": "2027-01-01T14:33:07.680Z",
+      "candidate_run_completed_at_utc": "2027-01-01T14:33:18.914Z",
       "run_status": "COMPLETED",
       "result_status": "NOT_ESTABLISHED"
     },
     {
       "candidate_id": "A5",
-      "run_id": "20270101_prereg_70f2fb84d2d5_A5",
-      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A5",
-      "run_dir_abs": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_A5",
-      "result_json_sha256": "3a16685cd2f86512f041ecbfee8fd0fea916b3d2bce639d27b40eeb80620dd0d",
-      "trades_csv_sha256": "b3cba3dcd77ee01f92a20946e9b28c1ca854e95708186112673bd0f8d88107ee",
+      "run_id": "20270101_prereg_70f2fb84d2d5_q1_A5",
+      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A5",
+      "run_dir_abs": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A5",
+      "result_json_sha256": "3b27362acb86659bb98b1dc670209499f0159ac836f38b99024aed1e05efd75b",
+      "trades_csv_sha256": "c6ba67ca80e575ae16b1173c93321238e49da64ffce5072e46f26d1237dfee0c",
       "skipped_csv_sha256": "c1672b89216b1d386151376df75bfed072f81de2bc274cda50df2e8ec83e11c7",
-      "readback_verification_json_path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A5/readback_verification.json",
-      "readback_verification_sha256": "9908651aa4cfb8b275a16331384647ce2149700c07c4747bed0bdbe18824148b",
+      "readback_verification_json_path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A5/readback_verification.json",
+      "readback_verification_sha256": "a3f1cbffad1cd5e23a5bfd82e599058bf1c73240a5a983806191836026aa2c38",
       "csv_readback_consistent": true,
       "csv_readback_verification": {
         "candidate_id": "A5",
-        "run_id": "20270101_prereg_70f2fb84d2d5_A5",
-        "run_dir": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_A5",
-        "trades_csv_sha256": "b3cba3dcd77ee01f92a20946e9b28c1ca854e95708186112673bd0f8d88107ee",
+        "run_id": "20270101_prereg_70f2fb84d2d5_q1_A5",
+        "run_dir": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A5",
+        "trades_csv_sha256": "c6ba67ca80e575ae16b1173c93321238e49da64ffce5072e46f26d1237dfee0c",
         "skipped_csv_sha256": "c1672b89216b1d386151376df75bfed072f81de2bc274cda50df2e8ec83e11c7",
-        "result_json_sha256": "3a16685cd2f86512f041ecbfee8fd0fea916b3d2bce639d27b40eeb80620dd0d",
+        "result_json_sha256": "3b27362acb86659bb98b1dc670209499f0159ac836f38b99024aed1e05efd75b",
         "trades_csv_rows_n": 436,
         "unique_position_n": 436,
         "skipped_csv_rows_n": 2,
@@ -401,6 +421,9 @@
         "file_sha256_match": true,
         "a9_potential_denominator_ok": true,
         "potential_breakout_total_from_csv": null,
+        "pool_row_counts_match_csv": true,
+        "right_censored_count_match_csv": true,
+        "trades_csv_row_n_top_match_csv": true,
         "tolerance_abs": 1e-09,
         "csv_readback_consistent": true,
         "mismatch_fields": [],
@@ -408,29 +431,29 @@
         "live_permission": "NO_GO"
       },
       "status": "COMPLETED",
-      "candidate_run_started_at_utc": "2027-01-01T13:31:31.311Z",
-      "candidate_run_completed_at_utc": "2027-01-01T13:31:46.902Z",
+      "candidate_run_started_at_utc": "2027-01-01T14:33:18.914Z",
+      "candidate_run_completed_at_utc": "2027-01-01T14:33:34.523Z",
       "run_status": "COMPLETED",
       "result_status": "NOT_ESTABLISHED"
     },
     {
       "candidate_id": "A6",
-      "run_id": "20270101_prereg_70f2fb84d2d5_A6",
-      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A6",
-      "run_dir_abs": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_A6",
-      "result_json_sha256": "c7856d6606bf0d2546058f5b280b22d66586f5600870b63a06779ccf9afd45ec",
+      "run_id": "20270101_prereg_70f2fb84d2d5_q1_A6",
+      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A6",
+      "run_dir_abs": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A6",
+      "result_json_sha256": "67ecf98b4da2a92f1dc92ce60a81d9fcdff5e2e7ac13c0dbb62ab67905cc853e",
       "trades_csv_sha256": "e1ff45c7c804eec78507cad85d7195f596ae5020cd77472e060542953dda3a26",
       "skipped_csv_sha256": "85e0a8cd5dee583e97abe086cf185044ac1be8f1b6db79c31b00cfb65ffd4568",
-      "readback_verification_json_path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A6/readback_verification.json",
-      "readback_verification_sha256": "77a2de93bbccc4d8c3662d37cb686a2de9700c610492f12d646a6a7a16a0a63e",
+      "readback_verification_json_path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A6/readback_verification.json",
+      "readback_verification_sha256": "e78f1d81686daea1e4e3f5ebc6c791d647f00fe7b4bc54d10d38a7f197b6a656",
       "csv_readback_consistent": true,
       "csv_readback_verification": {
         "candidate_id": "A6",
-        "run_id": "20270101_prereg_70f2fb84d2d5_A6",
-        "run_dir": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_A6",
+        "run_id": "20270101_prereg_70f2fb84d2d5_q1_A6",
+        "run_dir": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A6",
         "trades_csv_sha256": "e1ff45c7c804eec78507cad85d7195f596ae5020cd77472e060542953dda3a26",
         "skipped_csv_sha256": "85e0a8cd5dee583e97abe086cf185044ac1be8f1b6db79c31b00cfb65ffd4568",
-        "result_json_sha256": "c7856d6606bf0d2546058f5b280b22d66586f5600870b63a06779ccf9afd45ec",
+        "result_json_sha256": "67ecf98b4da2a92f1dc92ce60a81d9fcdff5e2e7ac13c0dbb62ab67905cc853e",
         "trades_csv_rows_n": 0,
         "unique_position_n": 0,
         "skipped_csv_rows_n": 0,
@@ -450,6 +473,9 @@
         "file_sha256_match": true,
         "a9_potential_denominator_ok": true,
         "potential_breakout_total_from_csv": null,
+        "pool_row_counts_match_csv": true,
+        "right_censored_count_match_csv": true,
+        "trades_csv_row_n_top_match_csv": true,
         "tolerance_abs": 1e-09,
         "csv_readback_consistent": true,
         "mismatch_fields": [],
@@ -457,29 +483,29 @@
         "live_permission": "NO_GO"
       },
       "status": "COMPLETED",
-      "candidate_run_started_at_utc": "2027-01-01T13:31:46.902Z",
-      "candidate_run_completed_at_utc": "2027-01-01T13:31:47.098Z",
+      "candidate_run_started_at_utc": "2027-01-01T14:33:34.523Z",
+      "candidate_run_completed_at_utc": "2027-01-01T14:33:34.720Z",
       "run_status": "COMPLETED",
       "result_status": "NOT_EVALUATED"
     },
     {
       "candidate_id": "A7",
-      "run_id": "20270101_prereg_70f2fb84d2d5_A7",
-      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A7",
-      "run_dir_abs": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_A7",
-      "result_json_sha256": "c7ab19e38bfa264338724c1db226aa05f6397f92c468b8b8cd69639d9e8300f6",
+      "run_id": "20270101_prereg_70f2fb84d2d5_q1_A7",
+      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A7",
+      "run_dir_abs": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A7",
+      "result_json_sha256": "4b19c14a3c389740d2c3cfc4bc09c43da01ed84f8b1390a62d17e7d8d453a526",
       "trades_csv_sha256": "e1ff45c7c804eec78507cad85d7195f596ae5020cd77472e060542953dda3a26",
       "skipped_csv_sha256": "85e0a8cd5dee583e97abe086cf185044ac1be8f1b6db79c31b00cfb65ffd4568",
-      "readback_verification_json_path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A7/readback_verification.json",
-      "readback_verification_sha256": "fae5eaa98dcea907d17770b412124b64283841cafecbbd50d5dce2b4dee19369",
+      "readback_verification_json_path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A7/readback_verification.json",
+      "readback_verification_sha256": "2677eb93fd28bb7126bafedd4092252a60dd92ecc2af4fb7723b15b514cd8417",
       "csv_readback_consistent": true,
       "csv_readback_verification": {
         "candidate_id": "A7",
-        "run_id": "20270101_prereg_70f2fb84d2d5_A7",
-        "run_dir": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_A7",
+        "run_id": "20270101_prereg_70f2fb84d2d5_q1_A7",
+        "run_dir": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A7",
         "trades_csv_sha256": "e1ff45c7c804eec78507cad85d7195f596ae5020cd77472e060542953dda3a26",
         "skipped_csv_sha256": "85e0a8cd5dee583e97abe086cf185044ac1be8f1b6db79c31b00cfb65ffd4568",
-        "result_json_sha256": "c7ab19e38bfa264338724c1db226aa05f6397f92c468b8b8cd69639d9e8300f6",
+        "result_json_sha256": "4b19c14a3c389740d2c3cfc4bc09c43da01ed84f8b1390a62d17e7d8d453a526",
         "trades_csv_rows_n": 0,
         "unique_position_n": 0,
         "skipped_csv_rows_n": 0,
@@ -499,6 +525,9 @@
         "file_sha256_match": true,
         "a9_potential_denominator_ok": true,
         "potential_breakout_total_from_csv": null,
+        "pool_row_counts_match_csv": true,
+        "right_censored_count_match_csv": true,
+        "trades_csv_row_n_top_match_csv": true,
         "tolerance_abs": 1e-09,
         "csv_readback_consistent": true,
         "mismatch_fields": [],
@@ -506,29 +535,29 @@
         "live_permission": "NO_GO"
       },
       "status": "COMPLETED",
-      "candidate_run_started_at_utc": "2027-01-01T13:31:47.098Z",
-      "candidate_run_completed_at_utc": "2027-01-01T13:31:47.252Z",
+      "candidate_run_started_at_utc": "2027-01-01T14:33:34.720Z",
+      "candidate_run_completed_at_utc": "2027-01-01T14:33:34.874Z",
       "run_status": "COMPLETED",
       "result_status": "NOT_EVALUATED"
     },
     {
       "candidate_id": "A8",
-      "run_id": "20270101_prereg_70f2fb84d2d5_A8",
-      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A8",
-      "run_dir_abs": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_A8",
-      "result_json_sha256": "9618d2565659e26c76f12cda25e543a9ecfd81c5837a843892c66af853d61e56",
-      "trades_csv_sha256": "8053c742bcbe1b7b3ea5574843852030828cc766c39e4be50c734212d9b46eda",
+      "run_id": "20270101_prereg_70f2fb84d2d5_q1_A8",
+      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A8",
+      "run_dir_abs": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A8",
+      "result_json_sha256": "c5265c67ba9750cf61d7d08a0ef24bbb49b6321fdc07af6edf9cd3fe09075013",
+      "trades_csv_sha256": "df8968227d2956a3d20ea6f9c87b7c45acaca6d151307546d7044bdf1c28ba7e",
       "skipped_csv_sha256": "6197bda7aeb1e3f5fc19c9f4cdf8573146da77aed7055d2f4a3d1bc0d321317d",
-      "readback_verification_json_path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A8/readback_verification.json",
-      "readback_verification_sha256": "f276e860534c4d57f2052cf27d4575bfb669fc89377c1585a5558de0933c773f",
+      "readback_verification_json_path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A8/readback_verification.json",
+      "readback_verification_sha256": "f681e071e153412ad62bb0fd54ddcca68d4dfc3933313418c4705da165e9df43",
       "csv_readback_consistent": true,
       "csv_readback_verification": {
         "candidate_id": "A8",
-        "run_id": "20270101_prereg_70f2fb84d2d5_A8",
-        "run_dir": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_A8",
-        "trades_csv_sha256": "8053c742bcbe1b7b3ea5574843852030828cc766c39e4be50c734212d9b46eda",
+        "run_id": "20270101_prereg_70f2fb84d2d5_q1_A8",
+        "run_dir": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A8",
+        "trades_csv_sha256": "df8968227d2956a3d20ea6f9c87b7c45acaca6d151307546d7044bdf1c28ba7e",
         "skipped_csv_sha256": "6197bda7aeb1e3f5fc19c9f4cdf8573146da77aed7055d2f4a3d1bc0d321317d",
-        "result_json_sha256": "9618d2565659e26c76f12cda25e543a9ecfd81c5837a843892c66af853d61e56",
+        "result_json_sha256": "c5265c67ba9750cf61d7d08a0ef24bbb49b6321fdc07af6edf9cd3fe09075013",
         "trades_csv_rows_n": 1904,
         "unique_position_n": 1904,
         "skipped_csv_rows_n": 190,
@@ -551,6 +580,9 @@
         "file_sha256_match": true,
         "a9_potential_denominator_ok": true,
         "potential_breakout_total_from_csv": null,
+        "pool_row_counts_match_csv": true,
+        "right_censored_count_match_csv": true,
+        "trades_csv_row_n_top_match_csv": true,
         "tolerance_abs": 1e-09,
         "csv_readback_consistent": true,
         "mismatch_fields": [],
@@ -558,29 +590,29 @@
         "live_permission": "NO_GO"
       },
       "status": "COMPLETED",
-      "candidate_run_started_at_utc": "2027-01-01T13:31:47.252Z",
-      "candidate_run_completed_at_utc": "2027-01-01T13:31:50.871Z",
+      "candidate_run_started_at_utc": "2027-01-01T14:33:34.874Z",
+      "candidate_run_completed_at_utc": "2027-01-01T14:33:38.532Z",
       "run_status": "COMPLETED",
       "result_status": "NOT_ESTABLISHED"
     },
     {
       "candidate_id": "A9",
-      "run_id": "20270101_prereg_70f2fb84d2d5_A9",
-      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A9",
-      "run_dir_abs": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_A9",
-      "result_json_sha256": "e660b4d0b1b9ba5c7a1a9fd16783e3cd55caae380f4465c8da03f6e51c01c9c1",
-      "trades_csv_sha256": "89fa451ecb59b3a4f171de50a2d5f50d5d4125b9cbb741aefc6adf6f12901f83",
+      "run_id": "20270101_prereg_70f2fb84d2d5_q1_A9",
+      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A9",
+      "run_dir_abs": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A9",
+      "result_json_sha256": "41451c6fdf43cc1859a19655e546106363a9c743d121889e31d46d5e173049b0",
+      "trades_csv_sha256": "ed4c8f5344015610507efdc8a14cae5193c988b5c9949e1d668bd774850d8e6b",
       "skipped_csv_sha256": "50a2eb5a16bfc9e5a6b8c90d04eb9c3b4a54ababed554dd59b62df043c88c2e3",
-      "readback_verification_json_path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A9/readback_verification.json",
-      "readback_verification_sha256": "726b91c8cc9d688927c7c57b21c3ddaf4754563388ccd54348ccb03774783ac3",
+      "readback_verification_json_path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A9/readback_verification.json",
+      "readback_verification_sha256": "915d2bc34e37caf65168b4b62a85dc6dfef2047f42a6d293c9f9b4c88fd52e32",
       "csv_readback_consistent": true,
       "csv_readback_verification": {
         "candidate_id": "A9",
-        "run_id": "20270101_prereg_70f2fb84d2d5_A9",
-        "run_dir": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_A9",
-        "trades_csv_sha256": "89fa451ecb59b3a4f171de50a2d5f50d5d4125b9cbb741aefc6adf6f12901f83",
+        "run_id": "20270101_prereg_70f2fb84d2d5_q1_A9",
+        "run_dir": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A9",
+        "trades_csv_sha256": "ed4c8f5344015610507efdc8a14cae5193c988b5c9949e1d668bd774850d8e6b",
         "skipped_csv_sha256": "50a2eb5a16bfc9e5a6b8c90d04eb9c3b4a54ababed554dd59b62df043c88c2e3",
-        "result_json_sha256": "e660b4d0b1b9ba5c7a1a9fd16783e3cd55caae380f4465c8da03f6e51c01c9c1",
+        "result_json_sha256": "41451c6fdf43cc1859a19655e546106363a9c743d121889e31d46d5e173049b0",
         "trades_csv_rows_n": 15342,
         "unique_position_n": 15342,
         "skipped_csv_rows_n": 52702,
@@ -606,6 +638,9 @@
         "file_sha256_match": true,
         "a9_potential_denominator_ok": true,
         "potential_breakout_total_from_csv": 68044,
+        "pool_row_counts_match_csv": true,
+        "right_censored_count_match_csv": true,
+        "trades_csv_row_n_top_match_csv": true,
         "tolerance_abs": 1e-09,
         "csv_readback_consistent": true,
         "mismatch_fields": [],
@@ -613,8 +648,8 @@
         "live_permission": "NO_GO"
       },
       "status": "COMPLETED",
-      "candidate_run_started_at_utc": "2027-01-01T13:31:50.871Z",
-      "candidate_run_completed_at_utc": "2027-01-01T13:32:09.759Z",
+      "candidate_run_started_at_utc": "2027-01-01T14:33:38.532Z",
+      "candidate_run_completed_at_utc": "2027-01-01T14:33:56.935Z",
       "run_status": "COMPLETED",
       "result_status": "NOT_ESTABLISHED"
     }
@@ -622,22 +657,22 @@
   "all_run_records": [
     {
       "candidate_id": "A0",
-      "run_id": "20270101_prereg_70f2fb84d2d5_A0",
-      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A0",
-      "run_dir_abs": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_A0",
-      "result_json_sha256": "41b8bdbce79ea960af4d7954a44f22b9592889af9e6fef6a625f56e41e27842b",
-      "trades_csv_sha256": "a1b12d5beed6c4ced2436b20f133e9601ebc9c11d90ccca8191669bdddf06f1d",
+      "run_id": "20270101_prereg_70f2fb84d2d5_q1_A0",
+      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A0",
+      "run_dir_abs": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A0",
+      "result_json_sha256": "4a7f9281f035f6452beb4d4523cdfc670dfc70ff889912fc69146354f5e45482",
+      "trades_csv_sha256": "7baec4cbe69097f35d2ba4b8958833cfad808dd03f80f6d934b424a12f032d47",
       "skipped_csv_sha256": "9f15c5fed5f6aa32073a760e274e7e0f4be0d93bc1850bb80a9c3d48499ef617",
-      "readback_verification_json_path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A0/readback_verification.json",
-      "readback_verification_sha256": "7c1213b14fa799974d5096ed29d20749b32621f8fe833f9eccb1b2856ea3b8bb",
+      "readback_verification_json_path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A0/readback_verification.json",
+      "readback_verification_sha256": "8335497551ab73074dba70442fb9b876f90201ee5595010ed2a117a72428f2f3",
       "csv_readback_consistent": true,
       "csv_readback_verification": {
         "candidate_id": "A0",
-        "run_id": "20270101_prereg_70f2fb84d2d5_A0",
-        "run_dir": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_A0",
-        "trades_csv_sha256": "a1b12d5beed6c4ced2436b20f133e9601ebc9c11d90ccca8191669bdddf06f1d",
+        "run_id": "20270101_prereg_70f2fb84d2d5_q1_A0",
+        "run_dir": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A0",
+        "trades_csv_sha256": "7baec4cbe69097f35d2ba4b8958833cfad808dd03f80f6d934b424a12f032d47",
         "skipped_csv_sha256": "9f15c5fed5f6aa32073a760e274e7e0f4be0d93bc1850bb80a9c3d48499ef617",
-        "result_json_sha256": "41b8bdbce79ea960af4d7954a44f22b9592889af9e6fef6a625f56e41e27842b",
+        "result_json_sha256": "4a7f9281f035f6452beb4d4523cdfc670dfc70ff889912fc69146354f5e45482",
         "trades_csv_rows_n": 436,
         "unique_position_n": 436,
         "skipped_csv_rows_n": 2,
@@ -659,6 +694,9 @@
         "file_sha256_match": true,
         "a9_potential_denominator_ok": true,
         "potential_breakout_total_from_csv": null,
+        "pool_row_counts_match_csv": true,
+        "right_censored_count_match_csv": true,
+        "trades_csv_row_n_top_match_csv": true,
         "tolerance_abs": 1e-09,
         "csv_readback_consistent": true,
         "mismatch_fields": [],
@@ -666,29 +704,29 @@
         "live_permission": "NO_GO"
       },
       "status": "COMPLETED",
-      "candidate_run_started_at_utc": "2027-01-01T13:30:04.441Z",
-      "candidate_run_completed_at_utc": "2027-01-01T13:30:19.883Z",
+      "candidate_run_started_at_utc": "2027-01-01T14:31:54.052Z",
+      "candidate_run_completed_at_utc": "2027-01-01T14:32:09.288Z",
       "run_status": "COMPLETED",
       "result_status": "NOT_ESTABLISHED"
     },
     {
       "candidate_id": "A1",
-      "run_id": "20270101_prereg_70f2fb84d2d5_A1",
-      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A1",
-      "run_dir_abs": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_A1",
-      "result_json_sha256": "e4c7374910ce32d831d78a7c4005f59671bd61b08e5a8fc0657f331fbefc96de",
-      "trades_csv_sha256": "124c5fde95973b5100eb61e462142d1062994cc196142ea3f88eccb4c4b75a7d",
+      "run_id": "20270101_prereg_70f2fb84d2d5_q1_A1",
+      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A1",
+      "run_dir_abs": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A1",
+      "result_json_sha256": "cb64176588e3634fb56a13670372ef76e04cfca148089b7d8c7596d4ca8219e5",
+      "trades_csv_sha256": "9a5b0a6e3a5a7af4bbfec24610b61a687f90f23d14824d8ff01b143760cdf3c5",
       "skipped_csv_sha256": "6f3ec4757b6b6ecb1c220f883f695c7b1a646725f5ccd4f1913ce3a2772905ba",
-      "readback_verification_json_path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A1/readback_verification.json",
-      "readback_verification_sha256": "4fe6fbe6a7fb58324fc6bfb07076fd9a8883420250d674f27c7ab1b2cfd74dae",
+      "readback_verification_json_path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A1/readback_verification.json",
+      "readback_verification_sha256": "77f455d8c0e5893def640f9782098c5b406075a263e9c1d55ddf9b15c3bf7b6d",
       "csv_readback_consistent": true,
       "csv_readback_verification": {
         "candidate_id": "A1",
-        "run_id": "20270101_prereg_70f2fb84d2d5_A1",
-        "run_dir": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_A1",
-        "trades_csv_sha256": "124c5fde95973b5100eb61e462142d1062994cc196142ea3f88eccb4c4b75a7d",
+        "run_id": "20270101_prereg_70f2fb84d2d5_q1_A1",
+        "run_dir": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A1",
+        "trades_csv_sha256": "9a5b0a6e3a5a7af4bbfec24610b61a687f90f23d14824d8ff01b143760cdf3c5",
         "skipped_csv_sha256": "6f3ec4757b6b6ecb1c220f883f695c7b1a646725f5ccd4f1913ce3a2772905ba",
-        "result_json_sha256": "e4c7374910ce32d831d78a7c4005f59671bd61b08e5a8fc0657f331fbefc96de",
+        "result_json_sha256": "cb64176588e3634fb56a13670372ef76e04cfca148089b7d8c7596d4ca8219e5",
         "trades_csv_rows_n": 436,
         "unique_position_n": 436,
         "skipped_csv_rows_n": 2,
@@ -710,6 +748,9 @@
         "file_sha256_match": true,
         "a9_potential_denominator_ok": true,
         "potential_breakout_total_from_csv": null,
+        "pool_row_counts_match_csv": true,
+        "right_censored_count_match_csv": true,
+        "trades_csv_row_n_top_match_csv": true,
         "tolerance_abs": 1e-09,
         "csv_readback_consistent": true,
         "mismatch_fields": [],
@@ -717,29 +758,29 @@
         "live_permission": "NO_GO"
       },
       "status": "COMPLETED",
-      "candidate_run_started_at_utc": "2027-01-01T13:30:19.883Z",
-      "candidate_run_completed_at_utc": "2027-01-01T13:30:36.470Z",
+      "candidate_run_started_at_utc": "2027-01-01T14:32:09.288Z",
+      "candidate_run_completed_at_utc": "2027-01-01T14:32:25.578Z",
       "run_status": "COMPLETED",
       "result_status": "NOT_ESTABLISHED"
     },
     {
       "candidate_id": "A2",
-      "run_id": "20270101_prereg_70f2fb84d2d5_A2",
-      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A2",
-      "run_dir_abs": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_A2",
-      "result_json_sha256": "287d7a77feacc25504a317af92cab1b52bc9fe1926004acead4ea101e706a391",
-      "trades_csv_sha256": "1edbae9f5f8c8e14c13161306d028d8529a5321c4a697b015fff9850e040e8d6",
+      "run_id": "20270101_prereg_70f2fb84d2d5_q1_A2",
+      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A2",
+      "run_dir_abs": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A2",
+      "result_json_sha256": "c568b32a5423c2a88ea13553213e271073fae0d275fab08e2588b0d99420c028",
+      "trades_csv_sha256": "a969960b6c1f57a7e979686a16176fdec38a538a1df553a8e9107b2d24370cd0",
       "skipped_csv_sha256": "70108f78637e41fdf5510086e21b1d7a1a36cbbda6fa3b9d72b86eb4eff333ff",
-      "readback_verification_json_path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A2/readback_verification.json",
-      "readback_verification_sha256": "1e3013cf2ffaf43967889821dfa9bd7cd53c673af5b4c0684f1015061923de13",
+      "readback_verification_json_path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A2/readback_verification.json",
+      "readback_verification_sha256": "829c5e3ad411674e3d514d9cafd3b6c896a4df7eb75333024e4e4471851bdc62",
       "csv_readback_consistent": true,
       "csv_readback_verification": {
         "candidate_id": "A2",
-        "run_id": "20270101_prereg_70f2fb84d2d5_A2",
-        "run_dir": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_A2",
-        "trades_csv_sha256": "1edbae9f5f8c8e14c13161306d028d8529a5321c4a697b015fff9850e040e8d6",
+        "run_id": "20270101_prereg_70f2fb84d2d5_q1_A2",
+        "run_dir": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A2",
+        "trades_csv_sha256": "a969960b6c1f57a7e979686a16176fdec38a538a1df553a8e9107b2d24370cd0",
         "skipped_csv_sha256": "70108f78637e41fdf5510086e21b1d7a1a36cbbda6fa3b9d72b86eb4eff333ff",
-        "result_json_sha256": "287d7a77feacc25504a317af92cab1b52bc9fe1926004acead4ea101e706a391",
+        "result_json_sha256": "c568b32a5423c2a88ea13553213e271073fae0d275fab08e2588b0d99420c028",
         "trades_csv_rows_n": 12585,
         "unique_position_n": 12585,
         "skipped_csv_rows_n": 9838,
@@ -763,6 +804,9 @@
         "file_sha256_match": true,
         "a9_potential_denominator_ok": true,
         "potential_breakout_total_from_csv": null,
+        "pool_row_counts_match_csv": true,
+        "right_censored_count_match_csv": true,
+        "trades_csv_row_n_top_match_csv": true,
         "tolerance_abs": 1e-09,
         "csv_readback_consistent": true,
         "mismatch_fields": [],
@@ -770,29 +814,29 @@
         "live_permission": "NO_GO"
       },
       "status": "COMPLETED",
-      "candidate_run_started_at_utc": "2027-01-01T13:30:36.470Z",
-      "candidate_run_completed_at_utc": "2027-01-01T13:30:51.274Z",
+      "candidate_run_started_at_utc": "2027-01-01T14:32:25.578Z",
+      "candidate_run_completed_at_utc": "2027-01-01T14:32:39.526Z",
       "run_status": "COMPLETED",
       "result_status": "NOT_ESTABLISHED"
     },
     {
       "candidate_id": "A3",
-      "run_id": "20270101_prereg_70f2fb84d2d5_A3",
-      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A3",
-      "run_dir_abs": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_A3",
-      "result_json_sha256": "971c71be44f71e0d887bb2de532b142692e127e1a2c2523f8dfb1af14f9e1812",
-      "trades_csv_sha256": "c624f5f731e789b9cb22e33e10be3e7356247ef9ff8c2b06d62ea56e50335c90",
-      "skipped_csv_sha256": "f63946af1b9e11b15cae9deaf1d0bb6887fc4a8fb21e55e9c653502b992f4a9c",
-      "readback_verification_json_path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A3/readback_verification.json",
-      "readback_verification_sha256": "3baa555a5b161e3d2d4fa9b6f2ad304992d02d07af35e03645d469804d7d3ed2",
+      "run_id": "20270101_prereg_70f2fb84d2d5_q1_A3",
+      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A3",
+      "run_dir_abs": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A3",
+      "result_json_sha256": "096be0afdcf10fdfee84a2cae66e8f514426dbb1d49403e3866e4d3e5293ba3a",
+      "trades_csv_sha256": "aec627fb98d2e623a6d126cebf7935200be5846ef578c9e64ed2838f0ed181f4",
+      "skipped_csv_sha256": "7fee6073df2241f732757f8bae2bb38a5609bb526eac16ce95dcece301bc31d4",
+      "readback_verification_json_path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A3/readback_verification.json",
+      "readback_verification_sha256": "5b42e050c8b5b59cbb4c59934a56fc1544c13f32d518447c6f326a89d2fa2692",
       "csv_readback_consistent": true,
       "csv_readback_verification": {
         "candidate_id": "A3",
-        "run_id": "20270101_prereg_70f2fb84d2d5_A3",
-        "run_dir": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_A3",
-        "trades_csv_sha256": "c624f5f731e789b9cb22e33e10be3e7356247ef9ff8c2b06d62ea56e50335c90",
-        "skipped_csv_sha256": "f63946af1b9e11b15cae9deaf1d0bb6887fc4a8fb21e55e9c653502b992f4a9c",
-        "result_json_sha256": "971c71be44f71e0d887bb2de532b142692e127e1a2c2523f8dfb1af14f9e1812",
+        "run_id": "20270101_prereg_70f2fb84d2d5_q1_A3",
+        "run_dir": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A3",
+        "trades_csv_sha256": "aec627fb98d2e623a6d126cebf7935200be5846ef578c9e64ed2838f0ed181f4",
+        "skipped_csv_sha256": "7fee6073df2241f732757f8bae2bb38a5609bb526eac16ce95dcece301bc31d4",
+        "result_json_sha256": "096be0afdcf10fdfee84a2cae66e8f514426dbb1d49403e3866e4d3e5293ba3a",
         "trades_csv_rows_n": 9077,
         "unique_position_n": 9077,
         "skipped_csv_rows_n": 22821,
@@ -816,6 +860,9 @@
         "file_sha256_match": true,
         "a9_potential_denominator_ok": true,
         "potential_breakout_total_from_csv": null,
+        "pool_row_counts_match_csv": true,
+        "right_censored_count_match_csv": true,
+        "trades_csv_row_n_top_match_csv": true,
         "tolerance_abs": 1e-09,
         "csv_readback_consistent": true,
         "mismatch_fields": [],
@@ -823,29 +870,29 @@
         "live_permission": "NO_GO"
       },
       "status": "COMPLETED",
-      "candidate_run_started_at_utc": "2027-01-01T13:30:51.274Z",
-      "candidate_run_completed_at_utc": "2027-01-01T13:31:20.356Z",
+      "candidate_run_started_at_utc": "2027-01-01T14:32:39.526Z",
+      "candidate_run_completed_at_utc": "2027-01-01T14:33:07.680Z",
       "run_status": "COMPLETED",
       "result_status": "NOT_ESTABLISHED"
     },
     {
       "candidate_id": "A4",
-      "run_id": "20270101_prereg_70f2fb84d2d5_A4",
-      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A4",
-      "run_dir_abs": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_A4",
-      "result_json_sha256": "c50a84a90d4748bb2773a1ef14a14968c3b5ab5f9c520f8c78f3276afe31b8d2",
-      "trades_csv_sha256": "409230eca41b4992c59ddd5147de62585b250f095e968df91189eeecdb59dbac",
+      "run_id": "20270101_prereg_70f2fb84d2d5_q1_A4",
+      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A4",
+      "run_dir_abs": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A4",
+      "result_json_sha256": "095d62f81a05738224e6cee85d5277a32ee0b05a274bc0246937ca54656d7594",
+      "trades_csv_sha256": "113dd09371e520a841573e2736f4492d4b5916865e3af860f6bdfa6c937e45f9",
       "skipped_csv_sha256": "85e0a8cd5dee583e97abe086cf185044ac1be8f1b6db79c31b00cfb65ffd4568",
-      "readback_verification_json_path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A4/readback_verification.json",
-      "readback_verification_sha256": "fed7bb86f389742f4e03d0123b84897525dbfa9aae240e2cd178b8b163090bd7",
+      "readback_verification_json_path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A4/readback_verification.json",
+      "readback_verification_sha256": "cb6d2d56ad7ef18891f6d36839770086410e4b43eec29ab5df59d0375d8a0ee9",
       "csv_readback_consistent": true,
       "csv_readback_verification": {
         "candidate_id": "A4",
-        "run_id": "20270101_prereg_70f2fb84d2d5_A4",
-        "run_dir": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_A4",
-        "trades_csv_sha256": "409230eca41b4992c59ddd5147de62585b250f095e968df91189eeecdb59dbac",
+        "run_id": "20270101_prereg_70f2fb84d2d5_q1_A4",
+        "run_dir": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A4",
+        "trades_csv_sha256": "113dd09371e520a841573e2736f4492d4b5916865e3af860f6bdfa6c937e45f9",
         "skipped_csv_sha256": "85e0a8cd5dee583e97abe086cf185044ac1be8f1b6db79c31b00cfb65ffd4568",
-        "result_json_sha256": "c50a84a90d4748bb2773a1ef14a14968c3b5ab5f9c520f8c78f3276afe31b8d2",
+        "result_json_sha256": "095d62f81a05738224e6cee85d5277a32ee0b05a274bc0246937ca54656d7594",
         "trades_csv_rows_n": 4815,
         "unique_position_n": 4815,
         "skipped_csv_rows_n": 0,
@@ -868,6 +915,9 @@
         "file_sha256_match": true,
         "a9_potential_denominator_ok": true,
         "potential_breakout_total_from_csv": null,
+        "pool_row_counts_match_csv": true,
+        "right_censored_count_match_csv": true,
+        "trades_csv_row_n_top_match_csv": true,
         "tolerance_abs": 1e-09,
         "csv_readback_consistent": true,
         "mismatch_fields": [],
@@ -875,29 +925,29 @@
         "live_permission": "NO_GO"
       },
       "status": "COMPLETED",
-      "candidate_run_started_at_utc": "2027-01-01T13:31:20.356Z",
-      "candidate_run_completed_at_utc": "2027-01-01T13:31:31.311Z",
+      "candidate_run_started_at_utc": "2027-01-01T14:33:07.680Z",
+      "candidate_run_completed_at_utc": "2027-01-01T14:33:18.914Z",
       "run_status": "COMPLETED",
       "result_status": "NOT_ESTABLISHED"
     },
     {
       "candidate_id": "A5",
-      "run_id": "20270101_prereg_70f2fb84d2d5_A5",
-      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A5",
-      "run_dir_abs": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_A5",
-      "result_json_sha256": "3a16685cd2f86512f041ecbfee8fd0fea916b3d2bce639d27b40eeb80620dd0d",
-      "trades_csv_sha256": "b3cba3dcd77ee01f92a20946e9b28c1ca854e95708186112673bd0f8d88107ee",
+      "run_id": "20270101_prereg_70f2fb84d2d5_q1_A5",
+      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A5",
+      "run_dir_abs": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A5",
+      "result_json_sha256": "3b27362acb86659bb98b1dc670209499f0159ac836f38b99024aed1e05efd75b",
+      "trades_csv_sha256": "c6ba67ca80e575ae16b1173c93321238e49da64ffce5072e46f26d1237dfee0c",
       "skipped_csv_sha256": "c1672b89216b1d386151376df75bfed072f81de2bc274cda50df2e8ec83e11c7",
-      "readback_verification_json_path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A5/readback_verification.json",
-      "readback_verification_sha256": "9908651aa4cfb8b275a16331384647ce2149700c07c4747bed0bdbe18824148b",
+      "readback_verification_json_path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A5/readback_verification.json",
+      "readback_verification_sha256": "a3f1cbffad1cd5e23a5bfd82e599058bf1c73240a5a983806191836026aa2c38",
       "csv_readback_consistent": true,
       "csv_readback_verification": {
         "candidate_id": "A5",
-        "run_id": "20270101_prereg_70f2fb84d2d5_A5",
-        "run_dir": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_A5",
-        "trades_csv_sha256": "b3cba3dcd77ee01f92a20946e9b28c1ca854e95708186112673bd0f8d88107ee",
+        "run_id": "20270101_prereg_70f2fb84d2d5_q1_A5",
+        "run_dir": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A5",
+        "trades_csv_sha256": "c6ba67ca80e575ae16b1173c93321238e49da64ffce5072e46f26d1237dfee0c",
         "skipped_csv_sha256": "c1672b89216b1d386151376df75bfed072f81de2bc274cda50df2e8ec83e11c7",
-        "result_json_sha256": "3a16685cd2f86512f041ecbfee8fd0fea916b3d2bce639d27b40eeb80620dd0d",
+        "result_json_sha256": "3b27362acb86659bb98b1dc670209499f0159ac836f38b99024aed1e05efd75b",
         "trades_csv_rows_n": 436,
         "unique_position_n": 436,
         "skipped_csv_rows_n": 2,
@@ -919,6 +969,9 @@
         "file_sha256_match": true,
         "a9_potential_denominator_ok": true,
         "potential_breakout_total_from_csv": null,
+        "pool_row_counts_match_csv": true,
+        "right_censored_count_match_csv": true,
+        "trades_csv_row_n_top_match_csv": true,
         "tolerance_abs": 1e-09,
         "csv_readback_consistent": true,
         "mismatch_fields": [],
@@ -926,29 +979,29 @@
         "live_permission": "NO_GO"
       },
       "status": "COMPLETED",
-      "candidate_run_started_at_utc": "2027-01-01T13:31:31.311Z",
-      "candidate_run_completed_at_utc": "2027-01-01T13:31:46.902Z",
+      "candidate_run_started_at_utc": "2027-01-01T14:33:18.914Z",
+      "candidate_run_completed_at_utc": "2027-01-01T14:33:34.523Z",
       "run_status": "COMPLETED",
       "result_status": "NOT_ESTABLISHED"
     },
     {
       "candidate_id": "A6",
-      "run_id": "20270101_prereg_70f2fb84d2d5_A6",
-      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A6",
-      "run_dir_abs": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_A6",
-      "result_json_sha256": "c7856d6606bf0d2546058f5b280b22d66586f5600870b63a06779ccf9afd45ec",
+      "run_id": "20270101_prereg_70f2fb84d2d5_q1_A6",
+      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A6",
+      "run_dir_abs": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A6",
+      "result_json_sha256": "67ecf98b4da2a92f1dc92ce60a81d9fcdff5e2e7ac13c0dbb62ab67905cc853e",
       "trades_csv_sha256": "e1ff45c7c804eec78507cad85d7195f596ae5020cd77472e060542953dda3a26",
       "skipped_csv_sha256": "85e0a8cd5dee583e97abe086cf185044ac1be8f1b6db79c31b00cfb65ffd4568",
-      "readback_verification_json_path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A6/readback_verification.json",
-      "readback_verification_sha256": "77a2de93bbccc4d8c3662d37cb686a2de9700c610492f12d646a6a7a16a0a63e",
+      "readback_verification_json_path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A6/readback_verification.json",
+      "readback_verification_sha256": "e78f1d81686daea1e4e3f5ebc6c791d647f00fe7b4bc54d10d38a7f197b6a656",
       "csv_readback_consistent": true,
       "csv_readback_verification": {
         "candidate_id": "A6",
-        "run_id": "20270101_prereg_70f2fb84d2d5_A6",
-        "run_dir": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_A6",
+        "run_id": "20270101_prereg_70f2fb84d2d5_q1_A6",
+        "run_dir": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A6",
         "trades_csv_sha256": "e1ff45c7c804eec78507cad85d7195f596ae5020cd77472e060542953dda3a26",
         "skipped_csv_sha256": "85e0a8cd5dee583e97abe086cf185044ac1be8f1b6db79c31b00cfb65ffd4568",
-        "result_json_sha256": "c7856d6606bf0d2546058f5b280b22d66586f5600870b63a06779ccf9afd45ec",
+        "result_json_sha256": "67ecf98b4da2a92f1dc92ce60a81d9fcdff5e2e7ac13c0dbb62ab67905cc853e",
         "trades_csv_rows_n": 0,
         "unique_position_n": 0,
         "skipped_csv_rows_n": 0,
@@ -968,6 +1021,9 @@
         "file_sha256_match": true,
         "a9_potential_denominator_ok": true,
         "potential_breakout_total_from_csv": null,
+        "pool_row_counts_match_csv": true,
+        "right_censored_count_match_csv": true,
+        "trades_csv_row_n_top_match_csv": true,
         "tolerance_abs": 1e-09,
         "csv_readback_consistent": true,
         "mismatch_fields": [],
@@ -975,29 +1031,29 @@
         "live_permission": "NO_GO"
       },
       "status": "COMPLETED",
-      "candidate_run_started_at_utc": "2027-01-01T13:31:46.902Z",
-      "candidate_run_completed_at_utc": "2027-01-01T13:31:47.098Z",
+      "candidate_run_started_at_utc": "2027-01-01T14:33:34.523Z",
+      "candidate_run_completed_at_utc": "2027-01-01T14:33:34.720Z",
       "run_status": "COMPLETED",
       "result_status": "NOT_EVALUATED"
     },
     {
       "candidate_id": "A7",
-      "run_id": "20270101_prereg_70f2fb84d2d5_A7",
-      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A7",
-      "run_dir_abs": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_A7",
-      "result_json_sha256": "c7ab19e38bfa264338724c1db226aa05f6397f92c468b8b8cd69639d9e8300f6",
+      "run_id": "20270101_prereg_70f2fb84d2d5_q1_A7",
+      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A7",
+      "run_dir_abs": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A7",
+      "result_json_sha256": "4b19c14a3c389740d2c3cfc4bc09c43da01ed84f8b1390a62d17e7d8d453a526",
       "trades_csv_sha256": "e1ff45c7c804eec78507cad85d7195f596ae5020cd77472e060542953dda3a26",
       "skipped_csv_sha256": "85e0a8cd5dee583e97abe086cf185044ac1be8f1b6db79c31b00cfb65ffd4568",
-      "readback_verification_json_path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A7/readback_verification.json",
-      "readback_verification_sha256": "fae5eaa98dcea907d17770b412124b64283841cafecbbd50d5dce2b4dee19369",
+      "readback_verification_json_path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A7/readback_verification.json",
+      "readback_verification_sha256": "2677eb93fd28bb7126bafedd4092252a60dd92ecc2af4fb7723b15b514cd8417",
       "csv_readback_consistent": true,
       "csv_readback_verification": {
         "candidate_id": "A7",
-        "run_id": "20270101_prereg_70f2fb84d2d5_A7",
-        "run_dir": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_A7",
+        "run_id": "20270101_prereg_70f2fb84d2d5_q1_A7",
+        "run_dir": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A7",
         "trades_csv_sha256": "e1ff45c7c804eec78507cad85d7195f596ae5020cd77472e060542953dda3a26",
         "skipped_csv_sha256": "85e0a8cd5dee583e97abe086cf185044ac1be8f1b6db79c31b00cfb65ffd4568",
-        "result_json_sha256": "c7ab19e38bfa264338724c1db226aa05f6397f92c468b8b8cd69639d9e8300f6",
+        "result_json_sha256": "4b19c14a3c389740d2c3cfc4bc09c43da01ed84f8b1390a62d17e7d8d453a526",
         "trades_csv_rows_n": 0,
         "unique_position_n": 0,
         "skipped_csv_rows_n": 0,
@@ -1017,6 +1073,9 @@
         "file_sha256_match": true,
         "a9_potential_denominator_ok": true,
         "potential_breakout_total_from_csv": null,
+        "pool_row_counts_match_csv": true,
+        "right_censored_count_match_csv": true,
+        "trades_csv_row_n_top_match_csv": true,
         "tolerance_abs": 1e-09,
         "csv_readback_consistent": true,
         "mismatch_fields": [],
@@ -1024,29 +1083,29 @@
         "live_permission": "NO_GO"
       },
       "status": "COMPLETED",
-      "candidate_run_started_at_utc": "2027-01-01T13:31:47.098Z",
-      "candidate_run_completed_at_utc": "2027-01-01T13:31:47.252Z",
+      "candidate_run_started_at_utc": "2027-01-01T14:33:34.720Z",
+      "candidate_run_completed_at_utc": "2027-01-01T14:33:34.874Z",
       "run_status": "COMPLETED",
       "result_status": "NOT_EVALUATED"
     },
     {
       "candidate_id": "A8",
-      "run_id": "20270101_prereg_70f2fb84d2d5_A8",
-      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A8",
-      "run_dir_abs": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_A8",
-      "result_json_sha256": "9618d2565659e26c76f12cda25e543a9ecfd81c5837a843892c66af853d61e56",
-      "trades_csv_sha256": "8053c742bcbe1b7b3ea5574843852030828cc766c39e4be50c734212d9b46eda",
+      "run_id": "20270101_prereg_70f2fb84d2d5_q1_A8",
+      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A8",
+      "run_dir_abs": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A8",
+      "result_json_sha256": "c5265c67ba9750cf61d7d08a0ef24bbb49b6321fdc07af6edf9cd3fe09075013",
+      "trades_csv_sha256": "df8968227d2956a3d20ea6f9c87b7c45acaca6d151307546d7044bdf1c28ba7e",
       "skipped_csv_sha256": "6197bda7aeb1e3f5fc19c9f4cdf8573146da77aed7055d2f4a3d1bc0d321317d",
-      "readback_verification_json_path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A8/readback_verification.json",
-      "readback_verification_sha256": "f276e860534c4d57f2052cf27d4575bfb669fc89377c1585a5558de0933c773f",
+      "readback_verification_json_path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A8/readback_verification.json",
+      "readback_verification_sha256": "f681e071e153412ad62bb0fd54ddcca68d4dfc3933313418c4705da165e9df43",
       "csv_readback_consistent": true,
       "csv_readback_verification": {
         "candidate_id": "A8",
-        "run_id": "20270101_prereg_70f2fb84d2d5_A8",
-        "run_dir": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_A8",
-        "trades_csv_sha256": "8053c742bcbe1b7b3ea5574843852030828cc766c39e4be50c734212d9b46eda",
+        "run_id": "20270101_prereg_70f2fb84d2d5_q1_A8",
+        "run_dir": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A8",
+        "trades_csv_sha256": "df8968227d2956a3d20ea6f9c87b7c45acaca6d151307546d7044bdf1c28ba7e",
         "skipped_csv_sha256": "6197bda7aeb1e3f5fc19c9f4cdf8573146da77aed7055d2f4a3d1bc0d321317d",
-        "result_json_sha256": "9618d2565659e26c76f12cda25e543a9ecfd81c5837a843892c66af853d61e56",
+        "result_json_sha256": "c5265c67ba9750cf61d7d08a0ef24bbb49b6321fdc07af6edf9cd3fe09075013",
         "trades_csv_rows_n": 1904,
         "unique_position_n": 1904,
         "skipped_csv_rows_n": 190,
@@ -1069,6 +1128,9 @@
         "file_sha256_match": true,
         "a9_potential_denominator_ok": true,
         "potential_breakout_total_from_csv": null,
+        "pool_row_counts_match_csv": true,
+        "right_censored_count_match_csv": true,
+        "trades_csv_row_n_top_match_csv": true,
         "tolerance_abs": 1e-09,
         "csv_readback_consistent": true,
         "mismatch_fields": [],
@@ -1076,29 +1138,29 @@
         "live_permission": "NO_GO"
       },
       "status": "COMPLETED",
-      "candidate_run_started_at_utc": "2027-01-01T13:31:47.252Z",
-      "candidate_run_completed_at_utc": "2027-01-01T13:31:50.871Z",
+      "candidate_run_started_at_utc": "2027-01-01T14:33:34.874Z",
+      "candidate_run_completed_at_utc": "2027-01-01T14:33:38.532Z",
       "run_status": "COMPLETED",
       "result_status": "NOT_ESTABLISHED"
     },
     {
       "candidate_id": "A9",
-      "run_id": "20270101_prereg_70f2fb84d2d5_A9",
-      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A9",
-      "run_dir_abs": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_A9",
-      "result_json_sha256": "e660b4d0b1b9ba5c7a1a9fd16783e3cd55caae380f4465c8da03f6e51c01c9c1",
-      "trades_csv_sha256": "89fa451ecb59b3a4f171de50a2d5f50d5d4125b9cbb741aefc6adf6f12901f83",
+      "run_id": "20270101_prereg_70f2fb84d2d5_q1_A9",
+      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A9",
+      "run_dir_abs": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A9",
+      "result_json_sha256": "41451c6fdf43cc1859a19655e546106363a9c743d121889e31d46d5e173049b0",
+      "trades_csv_sha256": "ed4c8f5344015610507efdc8a14cae5193c988b5c9949e1d668bd774850d8e6b",
       "skipped_csv_sha256": "50a2eb5a16bfc9e5a6b8c90d04eb9c3b4a54ababed554dd59b62df043c88c2e3",
-      "readback_verification_json_path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A9/readback_verification.json",
-      "readback_verification_sha256": "726b91c8cc9d688927c7c57b21c3ddaf4754563388ccd54348ccb03774783ac3",
+      "readback_verification_json_path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A9/readback_verification.json",
+      "readback_verification_sha256": "915d2bc34e37caf65168b4b62a85dc6dfef2047f42a6d293c9f9b4c88fd52e32",
       "csv_readback_consistent": true,
       "csv_readback_verification": {
         "candidate_id": "A9",
-        "run_id": "20270101_prereg_70f2fb84d2d5_A9",
-        "run_dir": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_A9",
-        "trades_csv_sha256": "89fa451ecb59b3a4f171de50a2d5f50d5d4125b9cbb741aefc6adf6f12901f83",
+        "run_id": "20270101_prereg_70f2fb84d2d5_q1_A9",
+        "run_dir": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A9",
+        "trades_csv_sha256": "ed4c8f5344015610507efdc8a14cae5193c988b5c9949e1d668bd774850d8e6b",
         "skipped_csv_sha256": "50a2eb5a16bfc9e5a6b8c90d04eb9c3b4a54ababed554dd59b62df043c88c2e3",
-        "result_json_sha256": "e660b4d0b1b9ba5c7a1a9fd16783e3cd55caae380f4465c8da03f6e51c01c9c1",
+        "result_json_sha256": "41451c6fdf43cc1859a19655e546106363a9c743d121889e31d46d5e173049b0",
         "trades_csv_rows_n": 15342,
         "unique_position_n": 15342,
         "skipped_csv_rows_n": 52702,
@@ -1124,6 +1186,9 @@
         "file_sha256_match": true,
         "a9_potential_denominator_ok": true,
         "potential_breakout_total_from_csv": 68044,
+        "pool_row_counts_match_csv": true,
+        "right_censored_count_match_csv": true,
+        "trades_csv_row_n_top_match_csv": true,
         "tolerance_abs": 1e-09,
         "csv_readback_consistent": true,
         "mismatch_fields": [],
@@ -1131,60 +1196,60 @@
         "live_permission": "NO_GO"
       },
       "status": "COMPLETED",
-      "candidate_run_started_at_utc": "2027-01-01T13:31:50.871Z",
-      "candidate_run_completed_at_utc": "2027-01-01T13:32:09.759Z",
+      "candidate_run_started_at_utc": "2027-01-01T14:33:38.532Z",
+      "candidate_run_completed_at_utc": "2027-01-01T14:33:56.935Z",
       "run_status": "COMPLETED",
       "result_status": "NOT_ESTABLISHED"
     }
   ],
   "run_attempts": [
     {
-      "run_id": "20270101_prereg_70f2fb84d2d5_A0",
+      "run_id": "20270101_prereg_70f2fb84d2d5_q1_A0",
       "candidate_id": "A0",
       "status": "COMPLETED"
     },
     {
-      "run_id": "20270101_prereg_70f2fb84d2d5_A1",
+      "run_id": "20270101_prereg_70f2fb84d2d5_q1_A1",
       "candidate_id": "A1",
       "status": "COMPLETED"
     },
     {
-      "run_id": "20270101_prereg_70f2fb84d2d5_A2",
+      "run_id": "20270101_prereg_70f2fb84d2d5_q1_A2",
       "candidate_id": "A2",
       "status": "COMPLETED"
     },
     {
-      "run_id": "20270101_prereg_70f2fb84d2d5_A3",
+      "run_id": "20270101_prereg_70f2fb84d2d5_q1_A3",
       "candidate_id": "A3",
       "status": "COMPLETED"
     },
     {
-      "run_id": "20270101_prereg_70f2fb84d2d5_A4",
+      "run_id": "20270101_prereg_70f2fb84d2d5_q1_A4",
       "candidate_id": "A4",
       "status": "COMPLETED"
     },
     {
-      "run_id": "20270101_prereg_70f2fb84d2d5_A5",
+      "run_id": "20270101_prereg_70f2fb84d2d5_q1_A5",
       "candidate_id": "A5",
       "status": "COMPLETED"
     },
     {
-      "run_id": "20270101_prereg_70f2fb84d2d5_A6",
+      "run_id": "20270101_prereg_70f2fb84d2d5_q1_A6",
       "candidate_id": "A6",
       "status": "COMPLETED"
     },
     {
-      "run_id": "20270101_prereg_70f2fb84d2d5_A7",
+      "run_id": "20270101_prereg_70f2fb84d2d5_q1_A7",
       "candidate_id": "A7",
       "status": "COMPLETED"
     },
     {
-      "run_id": "20270101_prereg_70f2fb84d2d5_A8",
+      "run_id": "20270101_prereg_70f2fb84d2d5_q1_A8",
       "candidate_id": "A8",
       "status": "COMPLETED"
     },
     {
-      "run_id": "20270101_prereg_70f2fb84d2d5_A9",
+      "run_id": "20270101_prereg_70f2fb84d2d5_q1_A9",
       "candidate_id": "A9",
       "status": "COMPLETED"
     }
@@ -1219,6 +1284,13 @@
       "PIT_ASSERT_MONOTONIC_TIMESTAMPS",
       "PIT_ASSERT_GRID_COVERAGE_NO_GAP",
       "PIT_ASSERT_BAR_PUBLICATION_LAG_BOUNDS"
+    ],
+    "pit_nc_manifest_case_assertion_ids": [
+      "PIT_ASSERT_BAR_PUBLICATION_LAG_BOUNDS",
+      "PIT_ASSERT_GRID_COVERAGE_NO_GAP",
+      "PIT_ASSERT_MONOTONIC_TIMESTAMPS",
+      "PIT_ASSERT_NO_BACKFILL_REWRITE",
+      "PIT_ASSERT_PUBLICATION_LE_CUTOFF"
     ],
     "truncation_invariance": {
       "truncation_violation_count": 0,
@@ -1261,14 +1333,18 @@
     "ema_startup_stability": {
       "ema_startup_stability_pass": true,
       "ema_stability_ok": true,
+      "reason_code": null,
       "max_abs_diff_after_burn_in": 0.0,
       "max_abs_diff_initial": 0.6641765787790064,
+      "compared_points_after_burn_in": 100,
       "abs_tol": 1e-06,
       "burn_in_bars": 300,
       "theoretical_decay_bound": 9.405228725801917e-10,
       "span": 20
     },
     "signal_type_denominator": {
+      "path": "research/strategy_brainstorm_20270101/pit_signal_type_denominator_v2.json",
+      "version": "v2",
       "expected_signal_type_n": 9,
       "evaluated_signal_type_n": 6,
       "not_evaluated_signal_type_n": 3,
@@ -1276,6 +1352,7 @@
       "fail_signal_type_n": 0,
       "not_evaluated_all_have_reason_codes": true,
       "untested_types_counted_as_unbiased_n": 0,
+      "strategy_specific_assertions_all_verified": true,
       "per_signal_type": [
         {
           "signal_type": "DONCHIAN_BREAKOUT_15M",
@@ -1283,8 +1360,17 @@
           "coverage_status": "COVERED_BY_HARNESS_ASSERTIONS",
           "assertion_id": "A3_ASSERT_BREAKOUT_SIGNAL_BAR_PAIRING",
           "not_evaluated_reason_code": null,
+          "interval_s": 900,
           "evaluation_result": "PASS",
-          "counted_as_unbiased": true
+          "counted_as_unbiased": true,
+          "strategy_specific_assertion_verified": true,
+          "strategy_assertion_function": "candidate_signals.verify_a3_signals_match_recomputed + verify_a3_channel_pit",
+          "clean_positive_control_pass": true,
+          "fault_injection_caught": true,
+          "expected_strategy_fault_code": "A3_ASSERT_BREAKOUT_SIGNAL_BAR_PAIRING",
+          "observed_fault_code": "A3_ASSERT_BREAKOUT_SIGNAL_BAR_PAIRING",
+          "envelope_pit_interval_s": 900,
+          "envelope_pit_pass_and_lag_injection_caught": true
         },
         {
           "signal_type": "DONCHIAN_REVERSE_EXIT_15M",
@@ -1292,8 +1378,17 @@
           "coverage_status": "COVERED_BY_HARNESS_ASSERTIONS",
           "assertion_id": "A3_ASSERT_REVERSE_CHANNEL_PIT",
           "not_evaluated_reason_code": null,
+          "interval_s": 900,
           "evaluation_result": "PASS",
-          "counted_as_unbiased": true
+          "counted_as_unbiased": true,
+          "strategy_specific_assertion_verified": true,
+          "strategy_assertion_function": "candidate_signals.verify_a3_reverse_channel_pit",
+          "clean_positive_control_pass": true,
+          "fault_injection_caught": true,
+          "expected_strategy_fault_code": "A3_ASSERT_REVERSE_CHANNEL_PIT",
+          "observed_fault_code": "A3_ASSERT_REVERSE_CHANNEL_PIT",
+          "envelope_pit_interval_s": 900,
+          "envelope_pit_pass_and_lag_injection_caught": true
         },
         {
           "signal_type": "PULLBACK_RECLAIM_ENTRY",
@@ -1301,8 +1396,17 @@
           "coverage_status": "COVERED_BY_HARNESS_ASSERTIONS",
           "assertion_id": "A2_ASSERT_RECLAIM_PAIRING_INTACT",
           "not_evaluated_reason_code": null,
+          "interval_s": 900,
           "evaluation_result": "PASS",
-          "counted_as_unbiased": true
+          "counted_as_unbiased": true,
+          "strategy_specific_assertion_verified": true,
+          "strategy_assertion_function": "candidate_signals.verify_a2_reclaim_pairing",
+          "clean_positive_control_pass": true,
+          "fault_injection_caught": true,
+          "expected_strategy_fault_code": "A2_ASSERT_RECLAIM_PAIRING_INTACT",
+          "observed_fault_code": "A2_ASSERT_RECLAIM_PAIRING_INTACT",
+          "envelope_pit_interval_s": 900,
+          "envelope_pit_pass_and_lag_injection_caught": true
         },
         {
           "signal_type": "BETA_RESIDUAL_SIGNAL_1H",
@@ -1310,8 +1414,17 @@
           "coverage_status": "COVERED_BY_HARNESS_ASSERTIONS",
           "assertion_id": "A4_ASSERT_BETA_WINDOW_PAST_ONLY",
           "not_evaluated_reason_code": null,
+          "interval_s": 3600,
           "evaluation_result": "PASS",
-          "counted_as_unbiased": true
+          "counted_as_unbiased": true,
+          "strategy_specific_assertion_verified": true,
+          "strategy_assertion_function": "candidate_signals.verify_a4_beta_pit (bar_interval_s=3600)",
+          "clean_positive_control_pass": true,
+          "fault_injection_caught": true,
+          "expected_strategy_fault_code": "A4_ASSERT_BETA_WINDOW_PAST_ONLY",
+          "observed_fault_code": "A4_ASSERT_BETA_WINDOW_PAST_ONLY",
+          "envelope_pit_interval_s": 3600,
+          "envelope_pit_pass_and_lag_injection_caught": true
         },
         {
           "signal_type": "FAILED_BREAKOUT_REVERSAL_ENTRY",
@@ -1319,8 +1432,17 @@
           "coverage_status": "COVERED_BY_HARNESS_ASSERTIONS",
           "assertion_id": "A9_ASSERT_EVENT_TIMESTAMP_ALIGNMENT",
           "not_evaluated_reason_code": null,
+          "interval_s": 900,
           "evaluation_result": "PASS",
-          "counted_as_unbiased": true
+          "counted_as_unbiased": true,
+          "strategy_specific_assertion_verified": true,
+          "strategy_assertion_function": "candidate_signals.verify_a9_event_timestamp_alignment",
+          "clean_positive_control_pass": true,
+          "fault_injection_caught": true,
+          "expected_strategy_fault_code": "A9_ASSERT_EVENT_TIMESTAMP_ALIGNMENT",
+          "observed_fault_code": "A9_ASSERT_EVENT_TIMESTAMP_ALIGNMENT",
+          "envelope_pit_interval_s": 900,
+          "envelope_pit_pass_and_lag_injection_caught": true
         },
         {
           "signal_type": "REGIME_CONTEXT_LABEL_1H",
@@ -1328,8 +1450,17 @@
           "coverage_status": "COVERED_BY_HARNESS_ASSERTIONS",
           "assertion_id": "PIT_ASSERT_PUBLICATION_LE_CUTOFF",
           "not_evaluated_reason_code": null,
+          "interval_s": 3600,
           "evaluation_result": "PASS",
-          "counted_as_unbiased": true
+          "counted_as_unbiased": true,
+          "strategy_specific_assertion_verified": true,
+          "strategy_assertion_function": "candidate_signals.regime_label_at_decision + closed_1h_bar(close_ts=open+3600<=decision_ts) + validate_feature_pit(interval=3600)",
+          "clean_positive_control_pass": true,
+          "fault_injection_caught": true,
+          "expected_strategy_fault_code": "PIT_ASSERT_PUBLICATION_LE_CUTOFF",
+          "observed_fault_code": "PIT_ASSERT_PUBLICATION_LE_CUTOFF",
+          "envelope_pit_interval_s": 3600,
+          "envelope_pit_pass_and_lag_injection_caught": true
         },
         {
           "signal_type": "LEGACY_AI300_FULL_SCORER_CHAIN",
@@ -1338,7 +1469,8 @@
           "assertion_id": null,
           "not_evaluated_reason_code": "LEGACY_SCORER_CHAIN_REUSED_VIA_LOGGED_DECISIONS_NOT_REIMPLEMENTED_IN_HARNESS",
           "evaluation_result": "NOT_EVALUATED",
-          "counted_as_unbiased": false
+          "counted_as_unbiased": false,
+          "strategy_specific_assertion_verified": false
         },
         {
           "signal_type": "CVD_ORDERFLOW_SIGNAL",
@@ -1347,7 +1479,8 @@
           "assertion_id": null,
           "not_evaluated_reason_code": "CVD_TICK_DATA_NOT_AVAILABLE_IN_PRE_V2_CACHE",
           "evaluation_result": "NOT_EVALUATED",
-          "counted_as_unbiased": false
+          "counted_as_unbiased": false,
+          "strategy_specific_assertion_verified": false
         },
         {
           "signal_type": "ML_FEATURE_SIGNAL",
@@ -1356,10 +1489,14 @@
           "assertion_id": null,
           "not_evaluated_reason_code": "ML_MODEL_NOT_TRAINED_NOT_AUTHORIZED",
           "evaluation_result": "NOT_EVALUATED",
-          "counted_as_unbiased": false
+          "counted_as_unbiased": false,
+          "strategy_specific_assertion_verified": false
         }
       ],
-      "manifest_file_sha256": "ac1aba25667a1f33eec74cd0872ef3c5638f02f866b91c0896c315e2abf98790",
+      "manifest_file_sha256": "ad166c6d45d5ec628a3216f409205897b484deb0d07de84f9dd5473e8eeadb79",
+      "supersedes_manifest_file_sha256": "ac1aba25667a1f33eec74cd0872ef3c5638f02f866b91c0896c315e2abf98790",
+      "v1_manifest_path": "research/strategy_brainstorm_20270101/pit_signal_type_denominator.json",
+      "v1_manifest_file_sha256": "ac1aba25667a1f33eec74cd0872ef3c5638f02f866b91c0896c315e2abf98790",
       "matches_frozen_embedded_summary": true
     },
     "pit_universe": {
@@ -1373,6 +1510,1058 @@
       "assumption_code": "POOL_ASSUMED_HELD_FROM_MANIFEST_START_UNTIL_NEXT_MANIFEST_START"
     }
   },
+  "superseded_runs": [
+    {
+      "candidate_id": "A0",
+      "run_id": "20270101_prereg_70f2fb84d2d5_A0",
+      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A0",
+      "result_json_sha256": "41b8bdbce79ea960af4d7954a44f22b9592889af9e6fef6a625f56e41e27842b",
+      "trades_csv_sha256": "a1b12d5beed6c4ced2436b20f133e9601ebc9c11d90ccca8191669bdddf06f1d",
+      "skipped_csv_sha256": "9f15c5fed5f6aa32073a760e274e7e0f4be0d93bc1850bb80a9c3d48499ef617",
+      "reason": "QUALITY_REVIEW_SUPERSEDED_PRESERVED_NOT_OVERWRITTEN"
+    },
+    {
+      "candidate_id": "A1",
+      "run_id": "20270101_prereg_70f2fb84d2d5_A1",
+      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A1",
+      "result_json_sha256": "e4c7374910ce32d831d78a7c4005f59671bd61b08e5a8fc0657f331fbefc96de",
+      "trades_csv_sha256": "124c5fde95973b5100eb61e462142d1062994cc196142ea3f88eccb4c4b75a7d",
+      "skipped_csv_sha256": "6f3ec4757b6b6ecb1c220f883f695c7b1a646725f5ccd4f1913ce3a2772905ba",
+      "reason": "QUALITY_REVIEW_SUPERSEDED_PRESERVED_NOT_OVERWRITTEN"
+    },
+    {
+      "candidate_id": "A2",
+      "run_id": "20270101_prereg_70f2fb84d2d5_A2",
+      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A2",
+      "result_json_sha256": "287d7a77feacc25504a317af92cab1b52bc9fe1926004acead4ea101e706a391",
+      "trades_csv_sha256": "1edbae9f5f8c8e14c13161306d028d8529a5321c4a697b015fff9850e040e8d6",
+      "skipped_csv_sha256": "70108f78637e41fdf5510086e21b1d7a1a36cbbda6fa3b9d72b86eb4eff333ff",
+      "reason": "QUALITY_REVIEW_SUPERSEDED_PRESERVED_NOT_OVERWRITTEN"
+    },
+    {
+      "candidate_id": "A3",
+      "run_id": "20270101_prereg_70f2fb84d2d5_A3",
+      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A3",
+      "result_json_sha256": "971c71be44f71e0d887bb2de532b142692e127e1a2c2523f8dfb1af14f9e1812",
+      "trades_csv_sha256": "c624f5f731e789b9cb22e33e10be3e7356247ef9ff8c2b06d62ea56e50335c90",
+      "skipped_csv_sha256": "f63946af1b9e11b15cae9deaf1d0bb6887fc4a8fb21e55e9c653502b992f4a9c",
+      "reason": "QUALITY_REVIEW_SUPERSEDED_PRESERVED_NOT_OVERWRITTEN"
+    },
+    {
+      "candidate_id": "A4",
+      "run_id": "20270101_prereg_70f2fb84d2d5_A4",
+      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A4",
+      "result_json_sha256": "c50a84a90d4748bb2773a1ef14a14968c3b5ab5f9c520f8c78f3276afe31b8d2",
+      "trades_csv_sha256": "409230eca41b4992c59ddd5147de62585b250f095e968df91189eeecdb59dbac",
+      "skipped_csv_sha256": "85e0a8cd5dee583e97abe086cf185044ac1be8f1b6db79c31b00cfb65ffd4568",
+      "reason": "QUALITY_REVIEW_SUPERSEDED_PRESERVED_NOT_OVERWRITTEN"
+    },
+    {
+      "candidate_id": "A5",
+      "run_id": "20270101_prereg_70f2fb84d2d5_A5",
+      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A5",
+      "result_json_sha256": "3a16685cd2f86512f041ecbfee8fd0fea916b3d2bce639d27b40eeb80620dd0d",
+      "trades_csv_sha256": "b3cba3dcd77ee01f92a20946e9b28c1ca854e95708186112673bd0f8d88107ee",
+      "skipped_csv_sha256": "c1672b89216b1d386151376df75bfed072f81de2bc274cda50df2e8ec83e11c7",
+      "reason": "QUALITY_REVIEW_SUPERSEDED_PRESERVED_NOT_OVERWRITTEN"
+    },
+    {
+      "candidate_id": "A6",
+      "run_id": "20270101_prereg_70f2fb84d2d5_A6",
+      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A6",
+      "result_json_sha256": "c7856d6606bf0d2546058f5b280b22d66586f5600870b63a06779ccf9afd45ec",
+      "trades_csv_sha256": "e1ff45c7c804eec78507cad85d7195f596ae5020cd77472e060542953dda3a26",
+      "skipped_csv_sha256": "85e0a8cd5dee583e97abe086cf185044ac1be8f1b6db79c31b00cfb65ffd4568",
+      "reason": "QUALITY_REVIEW_SUPERSEDED_PRESERVED_NOT_OVERWRITTEN"
+    },
+    {
+      "candidate_id": "A7",
+      "run_id": "20270101_prereg_70f2fb84d2d5_A7",
+      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A7",
+      "result_json_sha256": "c7ab19e38bfa264338724c1db226aa05f6397f92c468b8b8cd69639d9e8300f6",
+      "trades_csv_sha256": "e1ff45c7c804eec78507cad85d7195f596ae5020cd77472e060542953dda3a26",
+      "skipped_csv_sha256": "85e0a8cd5dee583e97abe086cf185044ac1be8f1b6db79c31b00cfb65ffd4568",
+      "reason": "QUALITY_REVIEW_SUPERSEDED_PRESERVED_NOT_OVERWRITTEN"
+    },
+    {
+      "candidate_id": "A8",
+      "run_id": "20270101_prereg_70f2fb84d2d5_A8",
+      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A8",
+      "result_json_sha256": "9618d2565659e26c76f12cda25e543a9ecfd81c5837a843892c66af853d61e56",
+      "trades_csv_sha256": "8053c742bcbe1b7b3ea5574843852030828cc766c39e4be50c734212d9b46eda",
+      "skipped_csv_sha256": "6197bda7aeb1e3f5fc19c9f4cdf8573146da77aed7055d2f4a3d1bc0d321317d",
+      "reason": "QUALITY_REVIEW_SUPERSEDED_PRESERVED_NOT_OVERWRITTEN"
+    },
+    {
+      "candidate_id": "A9",
+      "run_id": "20270101_prereg_70f2fb84d2d5_A9",
+      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A9",
+      "result_json_sha256": "e660b4d0b1b9ba5c7a1a9fd16783e3cd55caae380f4465c8da03f6e51c01c9c1",
+      "trades_csv_sha256": "89fa451ecb59b3a4f171de50a2d5f50d5d4125b9cbb741aefc6adf6f12901f83",
+      "skipped_csv_sha256": "50a2eb5a16bfc9e5a6b8c90d04eb9c3b4a54ababed554dd59b62df043c88c2e3",
+      "reason": "QUALITY_REVIEW_SUPERSEDED_PRESERVED_NOT_OVERWRITTEN"
+    }
+  ],
+  "param_wiring_audit": {
+    "A0": {
+      "candidate_id": "A0",
+      "prereg_sha256": "70f2fb84d2d52a7d6d95ceb699a08c1e20aef74e27a3a59a7d0b5367a491c76f",
+      "rule_parameters": [
+        {
+          "prereg_key_path": "candidate_definitions.A0.profile",
+          "value_from_prereg": "legacy",
+          "code_reader": "build_a0 / candidate signal builder reads a0p['profile']",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A0.fill_assumption",
+          "value_from_prereg": "paper_stop_exact_legacy_order",
+          "code_reader": "build_a0 / candidate signal builder reads a0p['fill_assumption']",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A0.admin_benchmark_fill_assumption",
+          "value_from_prereg": "paper_stop_exact_legacy_order",
+          "code_reader": "build_a0 / candidate signal builder reads a0p['admin_benchmark_fill_assumption']",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A0.primary_mode",
+          "value_from_prereg": "natural_legacy_exit",
+          "code_reader": "build_a0 / candidate signal builder reads a0p['primary_mode']",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A0.admin_followup_bars_benchmark",
+          "value_from_prereg": 32,
+          "code_reader": "build_a0 / candidate signal builder reads a0p['admin_followup_bars_benchmark']",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A0.fee_bps_per_side",
+          "value_from_prereg": 5.0,
+          "code_reader": "build_a0 / candidate signal builder reads a0p['fee_bps_per_side']",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A0.slippage_bps_per_side",
+          "value_from_prereg": 5.0,
+          "code_reader": "build_a0 / candidate signal builder reads a0p['slippage_bps_per_side']",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A0.notional_usdt",
+          "value_from_prereg": 200.0,
+          "code_reader": "build_a0 / candidate signal builder reads a0p['notional_usdt']",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A0.leverage_ref",
+          "value_from_prereg": 5.0,
+          "code_reader": "_run_a3_param_set / _position_trade_row_from_legs: lev_ref = float(aXp['leverage_ref']); margin_usdt = notional / lev_ref",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A0.stop_pct_source_priority",
+          "value_from_prereg": [
+            "decision.entry_context.stop_pct"
+          ],
+          "code_reader": "build_a0 neighbor/arm parameter iteration over stop_pct_source_priority",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A0.stop_pct_fallback",
+          "value_from_prereg": 0.011216014466850308,
+          "code_reader": "build_a0 / candidate signal builder reads a0p['stop_pct_fallback']",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A0.exclude_entry_channels",
+          "value_from_prereg": [
+            "mirror_ab_sample"
+          ],
+          "code_reader": "build_a0 neighbor/arm parameter iteration over exclude_entry_channels",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A0.exclude_mirror_flags",
+          "value_from_prereg": true,
+          "code_reader": "build_a0 / candidate signal builder reads a0p['exclude_mirror_flags']",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A0.dedupe_key",
+          "value_from_prereg": [
+            "symbol",
+            "side",
+            "kline.timestamp",
+            "action"
+          ],
+          "code_reader": "build_a0 neighbor/arm parameter iteration over dedupe_key",
+          "status": "WIRED"
+        }
+      ],
+      "rule_formula_text_keys_not_numeric_params": [
+        "candidate_definitions.A0.stop_pct_fallback_reason_code",
+        "candidate_definitions.A0.dedupe_rule",
+        "candidate_definitions.A0.signal_bar_rule",
+        "candidate_definitions.A0.pool_gate_rule",
+        "candidate_definitions.A0.w_all_bridge_label"
+      ],
+      "non_rule_metadata_keys": [],
+      "non_rule_metadata_key_notes": {},
+      "reference_alias_keys": {},
+      "locked_prereg_note_aliases": {
+        "pool_gate_status_label": "locked prereg universe.pool_gate_rule_detail 文本写作 PRE_MANIFEST_UNOBSERVED_ADMITTED；代码 _pool_info 与 trades CSV 统一标签为 PRE_MANIFEST_UNOBSERVED_ADMITTED_NO_BACKFILL（同一放行不回填语义，别名对应，prereg 原文不动）。",
+        "A9_risk_budget_rule_text": "locked prereg A9 risk_budget_rule 字符串中的 /entry_price 量纲位置为文本笔误，代码实际 qty = min(max_notional_usdt/entry_price, (equity_ref*risk_pct)/stop_dist) 两个币单位项取小；locked 字符串保持原字节不改。"
+      },
+      "code_line_reference_basis": "按模块函数名与精确读取表达式定位（行号随修订移动，函数名与表达式为稳定锚点）。"
+    },
+    "A1": {
+      "candidate_id": "A1",
+      "prereg_sha256": "70f2fb84d2d52a7d6d95ceb699a08c1e20aef74e27a3a59a7d0b5367a491c76f",
+      "rule_parameters": [
+        {
+          "prereg_key_path": "candidate_definitions.A1.ema_fast",
+          "value_from_prereg": 20,
+          "code_reader": "build_a1 / candidate signal builder reads a1p['ema_fast']",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A1.ema_slow",
+          "value_from_prereg": 50,
+          "code_reader": "build_a1 / candidate signal builder reads a1p['ema_slow']",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A1.atr_period",
+          "value_from_prereg": 14,
+          "code_reader": "build_a1 / candidate signal builder reads a1p['atr_period']",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A1.regime_atr_band",
+          "value_from_prereg": 0.5,
+          "code_reader": "build_a1 / candidate signal builder reads a1p['regime_atr_band']",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A1.interval_s",
+          "value_from_prereg": 3600,
+          "code_reader": "build_a1 / candidate signal builder reads a1p['interval_s']",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A1.m18.shift_bars",
+          "value_from_prereg": 4,
+          "code_reader": "build_a1 / rule helper reads candidate_definitions.A1.m18.shift_bars",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A1.m18.n_null",
+          "value_from_prereg": 500,
+          "code_reader": "build_a1 / rule helper reads candidate_definitions.A1.m18.n_null",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A1.m18.seed",
+          "value_from_prereg": 20270101,
+          "code_reader": "build_a1 / rule helper reads candidate_definitions.A1.m18.seed",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A1.m18.kappa",
+          "value_from_prereg": 1.0,
+          "code_reader": "build_a1 / rule helper reads candidate_definitions.A1.m18.kappa",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A1.m18.delta_floor",
+          "value_from_prereg": 0.0005,
+          "code_reader": "build_a1 / rule helper reads candidate_definitions.A1.m18.delta_floor",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A1.m18.null_block_size",
+          "value_from_prereg": 8,
+          "code_reader": "build_a1 / rule helper reads candidate_definitions.A1.m18.null_block_size",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A1.synthetic_m18.shift_bars",
+          "value_from_prereg": 2,
+          "code_reader": "build_a1 / rule helper reads candidate_definitions.A1.synthetic_m18.shift_bars",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A1.synthetic_m18.n_null",
+          "value_from_prereg": 500,
+          "code_reader": "build_a1 / rule helper reads candidate_definitions.A1.synthetic_m18.n_null",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A1.synthetic_m18.seed",
+          "value_from_prereg": 20270101,
+          "code_reader": "build_a1 / rule helper reads candidate_definitions.A1.synthetic_m18.seed",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A1.synthetic_m18.kappa",
+          "value_from_prereg": 1.0,
+          "code_reader": "build_a1 / rule helper reads candidate_definitions.A1.synthetic_m18.kappa",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A1.synthetic_m18.delta_floor",
+          "value_from_prereg": 0.0005,
+          "code_reader": "build_a1 / rule helper reads candidate_definitions.A1.synthetic_m18.delta_floor",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A1.min_bucket_cluster_n_for_power",
+          "value_from_prereg": 10,
+          "code_reader": "build_a1 / candidate signal builder reads a1p['min_bucket_cluster_n_for_power']",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A1.positive_control_expected_match_rate",
+          "value_from_prereg": 1.0,
+          "code_reader": "build_a1 / candidate signal builder reads a1p['positive_control_expected_match_rate']",
+          "status": "WIRED"
+        }
+      ],
+      "rule_formula_text_keys_not_numeric_params": [],
+      "non_rule_metadata_keys": [],
+      "non_rule_metadata_key_notes": {},
+      "reference_alias_keys": {},
+      "locked_prereg_note_aliases": {
+        "pool_gate_status_label": "locked prereg universe.pool_gate_rule_detail 文本写作 PRE_MANIFEST_UNOBSERVED_ADMITTED；代码 _pool_info 与 trades CSV 统一标签为 PRE_MANIFEST_UNOBSERVED_ADMITTED_NO_BACKFILL（同一放行不回填语义，别名对应，prereg 原文不动）。",
+        "A9_risk_budget_rule_text": "locked prereg A9 risk_budget_rule 字符串中的 /entry_price 量纲位置为文本笔误，代码实际 qty = min(max_notional_usdt/entry_price, (equity_ref*risk_pct)/stop_dist) 两个币单位项取小；locked 字符串保持原字节不改。"
+      },
+      "code_line_reference_basis": "按模块函数名与精确读取表达式定位（行号随修订移动，函数名与表达式为稳定锚点）。"
+    },
+    "A2": {
+      "candidate_id": "A2",
+      "prereg_sha256": "70f2fb84d2d52a7d6d95ceb699a08c1e20aef74e27a3a59a7d0b5367a491c76f",
+      "rule_parameters": [
+        {
+          "prereg_key_path": "candidate_definitions.A2.ema_trend_fast_1h",
+          "value_from_prereg": 20,
+          "code_reader": "build_a2 / candidate signal builder reads a2p['ema_trend_fast_1h']",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A2.ema_trend_slow_1h",
+          "value_from_prereg": 50,
+          "code_reader": "build_a2 / candidate signal builder reads a2p['ema_trend_slow_1h']",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A2.pullback_ema_15m",
+          "value_from_prereg": 20,
+          "code_reader": "build_a2 / candidate signal builder reads a2p['pullback_ema_15m']",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A2.atr_period_15m",
+          "value_from_prereg": 14,
+          "code_reader": "build_a2 / candidate signal builder reads a2p['atr_period_15m']",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A2.pullback_touch_tol_atr_mult",
+          "value_from_prereg": 0.5,
+          "code_reader": "build_a2 / candidate signal builder reads a2p['pullback_touch_tol_atr_mult']",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A2.pullback_lookback_bars",
+          "value_from_prereg": 4,
+          "code_reader": "build_a2 / candidate signal builder reads a2p['pullback_lookback_bars']",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A2.stop_pct_fixed",
+          "value_from_prereg": 0.011216014466850308,
+          "code_reader": "build_a2 / candidate signal builder reads a2p['stop_pct_fixed']",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A2.non_overlap_per_symbol",
+          "value_from_prereg": true,
+          "code_reader": "_run_a3_param_set: non_overlap_cfg = bool(a3_cfg['non_overlap_per_symbol']); if non_overlap_cfg and fill_ts < busy_until: skip POSITION_ALREADY_OPEN",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A2.notional_usdt",
+          "value_from_prereg": 200.0,
+          "code_reader": "build_a2 / candidate signal builder reads a2p['notional_usdt']",
+          "status": "WIRED"
+        }
+      ],
+      "rule_formula_text_keys_not_numeric_params": [
+        "candidate_definitions.A2.stop_pct_fixed_rule",
+        "candidate_definitions.A2.position_open_filter_rule"
+      ],
+      "non_rule_metadata_keys": [],
+      "non_rule_metadata_key_notes": {},
+      "reference_alias_keys": {},
+      "locked_prereg_note_aliases": {
+        "pool_gate_status_label": "locked prereg universe.pool_gate_rule_detail 文本写作 PRE_MANIFEST_UNOBSERVED_ADMITTED；代码 _pool_info 与 trades CSV 统一标签为 PRE_MANIFEST_UNOBSERVED_ADMITTED_NO_BACKFILL（同一放行不回填语义，别名对应，prereg 原文不动）。",
+        "A9_risk_budget_rule_text": "locked prereg A9 risk_budget_rule 字符串中的 /entry_price 量纲位置为文本笔误，代码实际 qty = min(max_notional_usdt/entry_price, (equity_ref*risk_pct)/stop_dist) 两个币单位项取小；locked 字符串保持原字节不改。"
+      },
+      "code_line_reference_basis": "按模块函数名与精确读取表达式定位（行号随修订移动，函数名与表达式为稳定锚点）。"
+    },
+    "A3": {
+      "candidate_id": "A3",
+      "prereg_sha256": "70f2fb84d2d52a7d6d95ceb699a08c1e20aef74e27a3a59a7d0b5367a491c76f",
+      "rule_parameters": [
+        {
+          "prereg_key_path": "candidate_definitions.A3.entry_lookback",
+          "value_from_prereg": 20,
+          "code_reader": "build_a3 / candidate signal builder reads a3p['entry_lookback']",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A3.exit_lookback",
+          "value_from_prereg": 10,
+          "code_reader": "build_a3 / candidate signal builder reads a3p['exit_lookback']",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A3.stop_atr_mult",
+          "value_from_prereg": 2.0,
+          "code_reader": "build_a3 / candidate signal builder reads a3p['stop_atr_mult']",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A3.atr_period",
+          "value_from_prereg": 14,
+          "code_reader": "build_a3 / candidate signal builder reads a3p['atr_period']",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A3.base_params.entry_lookback",
+          "value_from_prereg": 20,
+          "code_reader": "_run_a3_param_set: lb = int(params['entry_lookback']) for Donchian entry AND atr_pct_rank window length atr_rank_lookback = int(params['entry_lookback']) (descriptive ATR percentile column only, never borrows A9 keys)",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A3.base_params.exit_lookback",
+          "value_from_prereg": 10,
+          "code_reader": "build_a3 / rule helper reads candidate_definitions.A3.base_params.exit_lookback",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A3.base_params.stop_atr_mult",
+          "value_from_prereg": 2.0,
+          "code_reader": "build_a3 / rule helper reads candidate_definitions.A3.base_params.stop_atr_mult",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A3.base_params.atr_period",
+          "value_from_prereg": 14,
+          "code_reader": "build_a3 / rule helper reads candidate_definitions.A3.base_params.atr_period",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A3.neighbor_param_sets",
+          "value_from_prereg": [
+            {
+              "entry_lookback": 20,
+              "exit_lookback": 10,
+              "stop_atr_mult": 1.5,
+              "atr_period": 14
+            },
+            {
+              "entry_lookback": 20,
+              "exit_lookback": 10,
+              "stop_atr_mult": 2.5,
+              "atr_period": 14
+            }
+          ],
+          "code_reader": "build_a3 neighbor/arm parameter iteration over neighbor_param_sets",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A3.notional_usdt",
+          "value_from_prereg": 200.0,
+          "code_reader": "build_a3 / candidate signal builder reads a3p['notional_usdt']",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A3.leverage_ref",
+          "value_from_prereg": 5.0,
+          "code_reader": "_run_a3_param_set / _position_trade_row_from_legs: lev_ref = float(aXp['leverage_ref']); margin_usdt = notional / lev_ref",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A3.non_overlap_per_symbol",
+          "value_from_prereg": true,
+          "code_reader": "_run_a3_param_set: non_overlap_cfg = bool(a3_cfg['non_overlap_per_symbol']); if non_overlap_cfg and fill_ts < busy_until: skip POSITION_ALREADY_OPEN",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A3.whipsaw_max_bars",
+          "value_from_prereg": 4,
+          "code_reader": "build_a3 / candidate signal builder reads a3p['whipsaw_max_bars']",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A3.regime_breakdown_btc_1h",
+          "value_from_prereg": true,
+          "code_reader": "build_a3 / candidate signal builder reads a3p['regime_breakdown_btc_1h']",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A3.sanity_check_selection_allowed",
+          "value_from_prereg": false,
+          "code_reader": "build_a3 / candidate signal builder reads a3p['sanity_check_selection_allowed']",
+          "status": "WIRED"
+        }
+      ],
+      "rule_formula_text_keys_not_numeric_params": [
+        "candidate_definitions.A3.stop_fill_rule_primary"
+      ],
+      "non_rule_metadata_keys": [],
+      "non_rule_metadata_key_notes": {},
+      "reference_alias_keys": {},
+      "locked_prereg_note_aliases": {
+        "pool_gate_status_label": "locked prereg universe.pool_gate_rule_detail 文本写作 PRE_MANIFEST_UNOBSERVED_ADMITTED；代码 _pool_info 与 trades CSV 统一标签为 PRE_MANIFEST_UNOBSERVED_ADMITTED_NO_BACKFILL（同一放行不回填语义，别名对应，prereg 原文不动）。",
+        "A9_risk_budget_rule_text": "locked prereg A9 risk_budget_rule 字符串中的 /entry_price 量纲位置为文本笔误，代码实际 qty = min(max_notional_usdt/entry_price, (equity_ref*risk_pct)/stop_dist) 两个币单位项取小；locked 字符串保持原字节不改。"
+      },
+      "code_line_reference_basis": "按模块函数名与精确读取表达式定位（行号随修订移动，函数名与表达式为稳定锚点）。"
+    },
+    "A4": {
+      "candidate_id": "A4",
+      "prereg_sha256": "70f2fb84d2d52a7d6d95ceb699a08c1e20aef74e27a3a59a7d0b5367a491c76f",
+      "rule_parameters": [
+        {
+          "prereg_key_path": "candidate_definitions.A4.ledger_id",
+          "value_from_prereg": "A4_RESIDUAL_LS_LEDGER",
+          "code_reader": "build_a4 / candidate signal builder reads a4p['ledger_id']",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A4.initial_equity",
+          "value_from_prereg": 10000.0,
+          "code_reader": "build_a4 / candidate signal builder reads a4p['initial_equity']",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A4.beta_window",
+          "value_from_prereg": 96,
+          "code_reader": "build_a4 / candidate signal builder reads a4p['beta_window']",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A4.ret_clip",
+          "value_from_prereg": 0.25,
+          "code_reader": "build_a4 / candidate signal builder reads a4p['ret_clip']",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A4.resid_lookback_L",
+          "value_from_prereg": 24,
+          "code_reader": "build_a4 / candidate signal builder reads a4p['resid_lookback_L']",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A4.mean_reversion_z_entry",
+          "value_from_prereg": 1.5,
+          "code_reader": "build_a4 / candidate signal builder reads a4p['mean_reversion_z_entry']",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A4.top_bottom_K",
+          "value_from_prereg": 3,
+          "code_reader": "build_a4 / candidate signal builder reads a4p['top_bottom_K']",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A4.rebalance_every_bars",
+          "value_from_prereg": 4,
+          "code_reader": "build_a4 / candidate signal builder reads a4p['rebalance_every_bars']",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A4.holding_H_bars",
+          "value_from_prereg": 12,
+          "code_reader": "build_a4 / candidate signal builder reads a4p['holding_H_bars']",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A4.notional_per_leg_usdt",
+          "value_from_prereg": 100.0,
+          "code_reader": "build_a4 / build_a8: notional_target / notional_per_leg = float(aXp['notional_per_leg_usdt'])",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A4.participation_cap",
+          "value_from_prereg": 0.01,
+          "code_reader": "build_a4 / candidate signal builder reads a4p['participation_cap']",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A4.min_leg_notional_usdt",
+          "value_from_prereg": 5.0,
+          "code_reader": "build_a4 / candidate signal builder reads a4p['min_leg_notional_usdt']",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A4.leverage_ref",
+          "value_from_prereg": 5.0,
+          "code_reader": "_run_a3_param_set / _position_trade_row_from_legs: lev_ref = float(aXp['leverage_ref']); margin_usdt = notional / lev_ref",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A4.primary_arm",
+          "value_from_prereg": "residual_mean_reversion",
+          "code_reader": "build_a4 / candidate signal builder reads a4p['primary_arm']",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A4.arms",
+          "value_from_prereg": [
+            "residual_trend_continuation",
+            "residual_mean_reversion"
+          ],
+          "code_reader": "build_a4 / candidate signal builder reads a4p['arms']",
+          "status": "WIRED"
+        }
+      ],
+      "rule_formula_text_keys_not_numeric_params": [
+        "candidate_definitions.A4.rebalance_grid_rule",
+        "candidate_definitions.A4.residual_formula",
+        "candidate_definitions.A4.tc_rule",
+        "candidate_definitions.A4.mr_rule",
+        "candidate_definitions.A4.dollar_neutral_rule"
+      ],
+      "non_rule_metadata_keys": [],
+      "non_rule_metadata_key_notes": {},
+      "reference_alias_keys": {
+        "candidate_definitions.A4.notional_target_usdt": {
+          "effective_prereg_key": "candidate_definitions.A4.notional_per_leg_usdt",
+          "effective_value": 100.0,
+          "alias_value": 100.0,
+          "status": "REFERENCE_ALIAS_SAME_VALUE_UNUSED_BY_CODE",
+          "note": "A4 实际生效键为 notional_per_leg_usdt（build_a4: notional_target = float(a4p['notional_per_leg_usdt'])）"
+        }
+      },
+      "locked_prereg_note_aliases": {
+        "pool_gate_status_label": "locked prereg universe.pool_gate_rule_detail 文本写作 PRE_MANIFEST_UNOBSERVED_ADMITTED；代码 _pool_info 与 trades CSV 统一标签为 PRE_MANIFEST_UNOBSERVED_ADMITTED_NO_BACKFILL（同一放行不回填语义，别名对应，prereg 原文不动）。",
+        "A9_risk_budget_rule_text": "locked prereg A9 risk_budget_rule 字符串中的 /entry_price 量纲位置为文本笔误，代码实际 qty = min(max_notional_usdt/entry_price, (equity_ref*risk_pct)/stop_dist) 两个币单位项取小；locked 字符串保持原字节不改。"
+      },
+      "code_line_reference_basis": "按模块函数名与精确读取表达式定位（行号随修订移动，函数名与表达式为稳定锚点）。"
+    },
+    "A5": {
+      "candidate_id": "A5",
+      "prereg_sha256": "70f2fb84d2d52a7d6d95ceb699a08c1e20aef74e27a3a59a7d0b5367a491c76f",
+      "rule_parameters": [
+        {
+          "prereg_key_path": "candidate_definitions.A5.primary_cost_scenario",
+          "value_from_prereg": "P90",
+          "code_reader": "build_a8 / build_a5: primary_scen = str(aXp['primary_cost_scenario']); override_primary_scenario=primary_scen and _cost_scenarios_summary_from_rows(trade_rows, primary_scen, ...)",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A5.fee_tier",
+          "value_from_prereg": "UNKNOWN",
+          "code_reader": "build_a5 / candidate signal builder reads a5p['fee_tier']",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A5.notional_usdt",
+          "value_from_prereg": 200.0,
+          "code_reader": "build_a5 / candidate signal builder reads a5p['notional_usdt']",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A5.leverage_ref",
+          "value_from_prereg": 5.0,
+          "code_reader": "_run_a3_param_set / _position_trade_row_from_legs: lev_ref = float(aXp['leverage_ref']); margin_usdt = notional / lev_ref",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A5.tradeability_rule.bar_interval_s",
+          "value_from_prereg": 900,
+          "code_reader": "build_a5 / rule helper reads candidate_definitions.A5.tradeability_rule.bar_interval_s",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A5.tradeability_rule.use_prior_closed_15m_bar",
+          "value_from_prereg": true,
+          "code_reader": "build_a5 / rule helper reads candidate_definitions.A5.tradeability_rule.use_prior_closed_15m_bar",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A5.tradeability_rule.min_entry_15m_quote_volume_usdt",
+          "value_from_prereg": 50000.0,
+          "code_reader": "build_a5 / rule helper reads candidate_definitions.A5.tradeability_rule.min_entry_15m_quote_volume_usdt",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A5.tradeability_rule.max_entry_15m_range_bps_for_tradable",
+          "value_from_prereg": 80.0,
+          "code_reader": "build_a5 / rule helper reads candidate_definitions.A5.tradeability_rule.max_entry_15m_range_bps_for_tradable",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A5.tradeability_rule.reason_code_prefix",
+          "value_from_prereg": "UNTRADEABLE",
+          "code_reader": "build_a5 / rule helper reads candidate_definitions.A5.tradeability_rule.reason_code_prefix",
+          "status": "WIRED"
+        }
+      ],
+      "rule_formula_text_keys_not_numeric_params": [
+        "candidate_definitions.A5.task3_cost_prereg_path",
+        "candidate_definitions.A5.task3_cost_prereg_sha256",
+        "candidate_definitions.A5.task3_cost_prereg_file_sha256",
+        "candidate_definitions.A5.cost_headroom_negative_control_rule"
+      ],
+      "non_rule_metadata_keys": [],
+      "non_rule_metadata_key_notes": {},
+      "reference_alias_keys": {},
+      "locked_prereg_note_aliases": {
+        "pool_gate_status_label": "locked prereg universe.pool_gate_rule_detail 文本写作 PRE_MANIFEST_UNOBSERVED_ADMITTED；代码 _pool_info 与 trades CSV 统一标签为 PRE_MANIFEST_UNOBSERVED_ADMITTED_NO_BACKFILL（同一放行不回填语义，别名对应，prereg 原文不动）。",
+        "A9_risk_budget_rule_text": "locked prereg A9 risk_budget_rule 字符串中的 /entry_price 量纲位置为文本笔误，代码实际 qty = min(max_notional_usdt/entry_price, (equity_ref*risk_pct)/stop_dist) 两个币单位项取小；locked 字符串保持原字节不改。"
+      },
+      "code_line_reference_basis": "按模块函数名与精确读取表达式定位（行号随修订移动，函数名与表达式为稳定锚点）。"
+    },
+    "A6": {
+      "candidate_id": "A6",
+      "prereg_sha256": "70f2fb84d2d52a7d6d95ceb699a08c1e20aef74e27a3a59a7d0b5367a491c76f",
+      "rule_parameters": [
+        {
+          "prereg_key_path": "candidate_definitions.A6.status",
+          "value_from_prereg": "NOT_EVALUATED",
+          "code_reader": "build_a6 / candidate signal builder reads a6p['status']",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A6.confirmatory_status",
+          "value_from_prereg": "NOT_EVALUATED",
+          "code_reader": "build_a6 / candidate signal builder reads a6p['confirmatory_status']",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A6.v2_member",
+          "value_from_prereg": "H5",
+          "code_reader": "build_a6 / candidate signal builder reads a6p['v2_member']",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A6.r_pct",
+          "value_from_prereg": 0.006,
+          "code_reader": "build_a6 / candidate signal builder reads a6p['r_pct']",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A6.leverage_max_margin_cap",
+          "value_from_prereg": 4.0,
+          "code_reader": "build_a6 / candidate signal builder reads a6p['leverage_max_margin_cap']",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A6.synthetic_audit_symbols",
+          "value_from_prereg": [
+            "BTCUSDT",
+            "BCHUSDT",
+            "ETHUSDT"
+          ],
+          "code_reader": "build_a6 neighbor/arm parameter iteration over synthetic_audit_symbols",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A6.synthetic_equity_ref",
+          "value_from_prereg": 10000.0,
+          "code_reader": "build_a6 / candidate signal builder reads a6p['synthetic_equity_ref']",
+          "status": "WIRED"
+        }
+      ],
+      "rule_formula_text_keys_not_numeric_params": [
+        "candidate_definitions.A6.synthetic_prices_source"
+      ],
+      "non_rule_metadata_keys": [],
+      "non_rule_metadata_key_notes": {},
+      "reference_alias_keys": {},
+      "locked_prereg_note_aliases": {
+        "pool_gate_status_label": "locked prereg universe.pool_gate_rule_detail 文本写作 PRE_MANIFEST_UNOBSERVED_ADMITTED；代码 _pool_info 与 trades CSV 统一标签为 PRE_MANIFEST_UNOBSERVED_ADMITTED_NO_BACKFILL（同一放行不回填语义，别名对应，prereg 原文不动）。",
+        "A9_risk_budget_rule_text": "locked prereg A9 risk_budget_rule 字符串中的 /entry_price 量纲位置为文本笔误，代码实际 qty = min(max_notional_usdt/entry_price, (equity_ref*risk_pct)/stop_dist) 两个币单位项取小；locked 字符串保持原字节不改。"
+      },
+      "code_line_reference_basis": "按模块函数名与精确读取表达式定位（行号随修订移动，函数名与表达式为稳定锚点）。"
+    },
+    "A7": {
+      "candidate_id": "A7",
+      "prereg_sha256": "70f2fb84d2d52a7d6d95ceb699a08c1e20aef74e27a3a59a7d0b5367a491c76f",
+      "rule_parameters": [
+        {
+          "prereg_key_path": "candidate_definitions.A7.status",
+          "value_from_prereg": "NOT_EVALUATED",
+          "code_reader": "build_a7 / candidate signal builder reads a7p['status']",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A7.confirmatory_status",
+          "value_from_prereg": "NOT_EVALUATED",
+          "code_reader": "build_a7 / candidate signal builder reads a7p['confirmatory_status']",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A7.v2_member",
+          "value_from_prereg": "H4",
+          "code_reader": "build_a7 / candidate signal builder reads a7p['v2_member']",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A7.candidate_profile_label",
+          "value_from_prereg": "early_be_1r",
+          "code_reader": "build_a7 / candidate signal builder reads a7p['candidate_profile_label']",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A7.trigger_r",
+          "value_from_prereg": 1.0,
+          "code_reader": "build_a7 / candidate signal builder reads a7p['trigger_r']",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A7.early_breakeven_enabled",
+          "value_from_prereg": true,
+          "code_reader": "build_a7 / candidate signal builder reads a7p['early_breakeven_enabled']",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A7.control_profile",
+          "value_from_prereg": "legacy",
+          "code_reader": "build_a7 / candidate signal builder reads a7p['control_profile']",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A7.admin_bars",
+          "value_from_prereg": 32,
+          "code_reader": "build_a7 / candidate signal builder reads a7p['admin_bars']",
+          "status": "WIRED"
+        }
+      ],
+      "rule_formula_text_keys_not_numeric_params": [],
+      "non_rule_metadata_keys": [],
+      "non_rule_metadata_key_notes": {},
+      "reference_alias_keys": {},
+      "locked_prereg_note_aliases": {
+        "pool_gate_status_label": "locked prereg universe.pool_gate_rule_detail 文本写作 PRE_MANIFEST_UNOBSERVED_ADMITTED；代码 _pool_info 与 trades CSV 统一标签为 PRE_MANIFEST_UNOBSERVED_ADMITTED_NO_BACKFILL（同一放行不回填语义，别名对应，prereg 原文不动）。",
+        "A9_risk_budget_rule_text": "locked prereg A9 risk_budget_rule 字符串中的 /entry_price 量纲位置为文本笔误，代码实际 qty = min(max_notional_usdt/entry_price, (equity_ref*risk_pct)/stop_dist) 两个币单位项取小；locked 字符串保持原字节不改。"
+      },
+      "code_line_reference_basis": "按模块函数名与精确读取表达式定位（行号随修订移动，函数名与表达式为稳定锚点）。"
+    },
+    "A8": {
+      "candidate_id": "A8",
+      "prereg_sha256": "70f2fb84d2d52a7d6d95ceb699a08c1e20aef74e27a3a59a7d0b5367a491c76f",
+      "rule_parameters": [
+        {
+          "prereg_key_path": "candidate_definitions.A8.ledger_id",
+          "value_from_prereg": "FUNDING_CARRY_RESEARCH",
+          "code_reader": "build_a8 / candidate signal builder reads a8p['ledger_id']",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A8.initial_equity",
+          "value_from_prereg": 10000.0,
+          "code_reader": "build_a8 / candidate signal builder reads a8p['initial_equity']",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A8.min_symbol_coverage_ratio",
+          "value_from_prereg": 0.9,
+          "code_reader": "build_a8 / candidate signal builder reads a8p['min_symbol_coverage_ratio']",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A8.min_settlement_coverage_ratio",
+          "value_from_prereg": 0.95,
+          "code_reader": "build_a8 / candidate signal builder reads a8p['min_settlement_coverage_ratio']",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A8.min_per_symbol_settlement_coverage_ratio",
+          "value_from_prereg": 0.9,
+          "code_reader": "build_a8 / candidate signal builder reads a8p['min_per_symbol_settlement_coverage_ratio']",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A8.rebalance_every_hours",
+          "value_from_prereg": 8,
+          "code_reader": "build_a8: a8p['rebalance_every_hours'] -> build_a8_rebalance_grid(rebalance_every_hours, ...) grid_all",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A8.K",
+          "value_from_prereg": 3,
+          "code_reader": "build_a8 / candidate signal builder reads a8p['K']",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A8.max_staleness_s",
+          "value_from_prereg": 28800,
+          "code_reader": "build_a8 / candidate signal builder reads a8p['max_staleness_s']",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A8.holding_H_hours",
+          "value_from_prereg": 24,
+          "code_reader": "build_a8 / candidate signal builder reads a8p['holding_H_hours']",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A8.notional_per_leg_usdt",
+          "value_from_prereg": 200.0,
+          "code_reader": "build_a4 / build_a8: notional_target / notional_per_leg = float(aXp['notional_per_leg_usdt'])",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A8.leverage_ref",
+          "value_from_prereg": 5.0,
+          "code_reader": "_run_a3_param_set / _position_trade_row_from_legs: lev_ref = float(aXp['leverage_ref']); margin_usdt = notional / lev_ref",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A8.primary_cost_scenario",
+          "value_from_prereg": "base",
+          "code_reader": "build_a8 / build_a5: primary_scen = str(aXp['primary_cost_scenario']); override_primary_scenario=primary_scen and _cost_scenarios_summary_from_rows(trade_rows, primary_scen, ...)",
+          "status": "WIRED"
+        }
+      ],
+      "rule_formula_text_keys_not_numeric_params": [
+        "candidate_definitions.A8.signal_grid_rule",
+        "candidate_definitions.A8.fill_rule",
+        "candidate_definitions.A8.funding_cf_rule"
+      ],
+      "non_rule_metadata_keys": [],
+      "non_rule_metadata_key_notes": {},
+      "reference_alias_keys": {},
+      "locked_prereg_note_aliases": {
+        "pool_gate_status_label": "locked prereg universe.pool_gate_rule_detail 文本写作 PRE_MANIFEST_UNOBSERVED_ADMITTED；代码 _pool_info 与 trades CSV 统一标签为 PRE_MANIFEST_UNOBSERVED_ADMITTED_NO_BACKFILL（同一放行不回填语义，别名对应，prereg 原文不动）。",
+        "A9_risk_budget_rule_text": "locked prereg A9 risk_budget_rule 字符串中的 /entry_price 量纲位置为文本笔误，代码实际 qty = min(max_notional_usdt/entry_price, (equity_ref*risk_pct)/stop_dist) 两个币单位项取小；locked 字符串保持原字节不改。"
+      },
+      "code_line_reference_basis": "按模块函数名与精确读取表达式定位（行号随修订移动，函数名与表达式为稳定锚点）。"
+    },
+    "A9": {
+      "candidate_id": "A9",
+      "prereg_sha256": "70f2fb84d2d52a7d6d95ceb699a08c1e20aef74e27a3a59a7d0b5367a491c76f",
+      "rule_parameters": [
+        {
+          "prereg_key_path": "candidate_definitions.A9.N",
+          "value_from_prereg": 20,
+          "code_reader": "build_a9 / candidate signal builder reads a9p['N']",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A9.K",
+          "value_from_prereg": 3,
+          "code_reader": "build_a9 / candidate signal builder reads a9p['K']",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A9.vol_lookback",
+          "value_from_prereg": 20,
+          "code_reader": "build_a9 / candidate signal builder reads a9p['vol_lookback']",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A9.vol_ratio_min",
+          "value_from_prereg": 1.2,
+          "code_reader": "build_a9 / candidate signal builder reads a9p['vol_ratio_min']",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A9.cooldown_bars",
+          "value_from_prereg": 8,
+          "code_reader": "build_a9 / candidate signal builder reads a9p['cooldown_bars']",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A9.H_exit_bars",
+          "value_from_prereg": 16,
+          "code_reader": "build_a9 / candidate signal builder reads a9p['H_exit_bars']",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A9.stop_buffer_bps",
+          "value_from_prereg": 10.0,
+          "code_reader": "build_a9 / candidate signal builder reads a9p['stop_buffer_bps']",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A9.min_stop_dist_bps",
+          "value_from_prereg": 25.0,
+          "code_reader": "build_a9 / candidate signal builder reads a9p['min_stop_dist_bps']",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A9.equity_ref",
+          "value_from_prereg": 10000.0,
+          "code_reader": "build_a9 / candidate signal builder reads a9p['equity_ref']",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A9.risk_pct",
+          "value_from_prereg": 0.003,
+          "code_reader": "build_a9 / candidate signal builder reads a9p['risk_pct']",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A9.max_notional_usdt",
+          "value_from_prereg": 500.0,
+          "code_reader": "_simulate_a9_reversal_position: max_notional = float(a9p['max_notional_usdt']); qty_notional_cap = max_notional / ep",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A9.leverage_ref",
+          "value_from_prereg": 5.0,
+          "code_reader": "_run_a3_param_set / _position_trade_row_from_legs: lev_ref = float(aXp['leverage_ref']); margin_usdt = notional / lev_ref",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A9.atr_pct_lookback_bars",
+          "value_from_prereg": 96,
+          "code_reader": "build_a9 / candidate signal builder reads a9p['atr_pct_lookback_bars']",
+          "status": "WIRED"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A3.atr_period",
+          "value_from_prereg": 14,
+          "code_reader": "_simulate_a9_reversal_position: atr_period_resolved, atr_period_source_key = resolve_a9_atr_period(a9p, ctx.prereg); atr_arr = ctx.atr15_cached(sym, atr_period_resolved)",
+          "status": "WIRED",
+          "param_source_key_note": "Locked A9 prereg has NO own numeric atr_period key (only atr_pct_lookback_bars=96 and non-rule atr_pct_quantile); canonical resolves shared locked 15m ATR period key candidate_definitions.A3.atr_period (=14), and explicit candidate_definitions.A9.atr_period override takes precedence in tests."
+        }
+      ],
+      "rule_formula_text_keys_not_numeric_params": [
+        "candidate_definitions.A9.risk_budget_rule"
+      ],
+      "non_rule_metadata_keys": [
+        "candidate_definitions.A9.atr_pct_quantile"
+      ],
+      "non_rule_metadata_key_notes": {
+        "candidate_definitions.A9.atr_pct_quantile": "预注册非规则说明键（锁定值 0.5）：不参与信号过滤、分位过滤、仓位计算或任何输出过滤；代码与 MD 均声明为非规则元数据，locked prereg 键不删改。"
+      },
+      "reference_alias_keys": {
+        "candidate_definitions.A9.notional_usdt_cap_ref": {
+          "effective_prereg_key": "candidate_definitions.A9.max_notional_usdt",
+          "effective_value": 500.0,
+          "alias_value": 500.0,
+          "status": "REFERENCE_ALIAS_SAME_VALUE_UNUSED_BY_CODE",
+          "note": "A9 实际生效名义上限键为 max_notional_usdt（_simulate_a9_reversal_position: max_notional = float(a9p['max_notional_usdt'])）"
+        }
+      },
+      "locked_prereg_note_aliases": {
+        "pool_gate_status_label": "locked prereg universe.pool_gate_rule_detail 文本写作 PRE_MANIFEST_UNOBSERVED_ADMITTED；代码 _pool_info 与 trades CSV 统一标签为 PRE_MANIFEST_UNOBSERVED_ADMITTED_NO_BACKFILL（同一放行不回填语义，别名对应，prereg 原文不动）。",
+        "A9_risk_budget_rule_text": "locked prereg A9 risk_budget_rule 字符串中的 /entry_price 量纲位置为文本笔误，代码实际 qty = min(max_notional_usdt/entry_price, (equity_ref*risk_pct)/stop_dist) 两个币单位项取小；locked 字符串保持原字节不改。"
+      },
+      "code_line_reference_basis": "按模块函数名与精确读取表达式定位（行号随修订移动，函数名与表达式为稳定锚点）。"
+    }
+  },
+  "pool_gate_label_note": "代码与 CSV 统一标签 PRE_MANIFEST_UNOBSERVED_ADMITTED_NO_BACKFILL 对应 locked prereg 文本 PRE_MANIFEST_UNOBSERVED_ADMITTED（锁定 prereg 字节不动）；首 manifest 前无历史池证据，pool_at_entry=False 仅代表空池未观测而非拒入，已知 manifest 段内 pool_at_entry!=True 成交 = 0。",
+  "power_reference_status_whitelist_note": "power_reference_status and bucket_power_status main fields use PASS/UNDERPOWERED only; PASS label semantics is POWER_REFERENCES_MET_EXPLORATORY_ONLY (stored in power_reference_detail_label) and NEVER means strategy PASS (strategy_edge_status stays UNDERPOWERED or NOT_ESTABLISHED).",
   "strategy_verdict": "NO_GO",
   "live_permission": "NO_GO",
   "formal_h1_h4_h5_status": "NOT_RUN",
@@ -1391,6 +2580,10 @@
     "n_positions",
     "n_skipped",
     "intention_denominator_n",
+    "trades_csv_row_n",
+    "pool_at_entry_true_n",
+    "pool_at_entry_false_n",
+    "pre_manifest_admitted_n",
     "cluster_n",
     "kish_n_eff",
     "cluster_kish_n_eff",
@@ -1419,6 +2612,7 @@
     "cost_P90_net_mean",
     "cost_severe_stress_net_mean",
     "cost_gap_net_mean",
+    "cost_gap_net_mean_source",
     "fold_train_net_mean",
     "fold_val_net_mean",
     "fold_lockbox_net_mean",
@@ -1444,9 +2638,15 @@
     "status": "NOT_EVALUATED for A6/A7; for computed exploratory rows strategy_edge_status label UNDERPOWERED or NOT_ESTABLISHED (never strategy PASS).",
     "execution_integrity_status": "PASS/FAIL engineering & negative-control completeness only (semantics in status_semantics column).",
     "cost_*_net_mean": "net mean per scenario column cost_base_net/cost_P75_net/cost_P90_net/cost_severe_stress_net/cost_gap_net over primary metrics rows (A4 = locked primary arm; A5 net_pnl_full = P90).",
+    "cost_gap_net_mean": "When gap_open_stress scenario mean is defined (e.g. A3/A9 cost_gap_net values present), fills gap_open_stress mean with cost_gap_net_mean_source='gap_open_stress'; otherwise ALIAS-maps to cost_severe_stress_net_mean with cost_gap_net_mean_source='severe_stress_alias' (A6/A7 without cost scenarios are empty).",
+    "cost_gap_net_mean_source": "Source label for cost_gap_net_mean: gap_open_stress | severe_stress_alias | not_applicable_no_cost_scenarios.",
+    "trades_csv_row_n": "Actual row count of run_dir/trades.csv on disk (A4 = 4815 leg rows across both arms; A4 primary arm n_positions = 681).",
+    "pool_at_entry_true_n": "Count of trades.csv rows with pool_at_entry=True (pool membership verified in known manifest segment).",
+    "pool_at_entry_false_n": "Count of trades.csv rows with pool_at_entry=False; under locked pre-manifest admission rule these are pre-manifest unobserved-pool admitted rows (pool_version=NO_MANIFEST_SEGMENT_YET), NOT known-segment OUT_OF_POOL executions.",
+    "pre_manifest_admitted_n": "Count of trades.csv rows with pool_version=NO_MANIFEST_SEGMENT_YET (pool_gate_status=PRE_MANIFEST_UNOBSERVED_ADMITTED_NO_BACKFILL); pre-manifest unlocked pool evidence admitted without backfill. A4 counted per leg row.",
     "fold_*": "train/val/lockbox folds by entry_time in [start_ts, end_ts) from locked prereg time_splits (lockbox end 1798271100 < 1798272000).",
     "p_holm_exploration": "present ONLY for locked exploration_family member_ids; non-members empty; v2 H1/H4/H5 never entered holm_adjust."
   },
-  "matrix_csv_path": "D:/AIDCA/AI300-fwdlib/reports/research/20270101_candidate_matrix.csv",
-  "matrix_csv_sha256": "bd1f48b79e1bc0de24e990216dd917b9a0d390a212407ecea8b7b7261c0b0d39"
+  "matrix_csv_path": "reports/research/20270101_candidate_matrix.csv",
+  "matrix_csv_sha256": "72fdceb83181685d91228724134ead8b1f550eb8f3af259b44c8ec830675169a"
 }

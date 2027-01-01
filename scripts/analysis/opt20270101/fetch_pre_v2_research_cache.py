@@ -40,7 +40,7 @@ assert V2_START_TS == 1798272000, V2_START_TS
 assert EXPERIMENT_START_TS == 1788220800, EXPERIMENT_START_TS
 assert WARMUP_START_TS == 1787184000, WARMUP_START_TS
 
-TIMEOUT = (8, 30)
+TIMEOUT = (5, 20)
 MAX_EXTRA_RETRIES = 3
 PARTIAL_DIR_NAME = "_pre_v2_partial_cache"
 CACHE_DIR_REL = "research/strategy_brainstorm_20270101/market_cache"
@@ -122,9 +122,11 @@ def api_get(session: requests.Session, url: str, params: Mapping[str, Any], req_
             except Exception:
                 pass
             if 400 <= r.status_code < 500 and r.status_code != 429:
-                if code == -1121 or code == -1122 or r.status_code == 400:
-                    rc = "BINANCE_SYMBOL_INVALID_OR_DELISTED" if (code == -1121 or r.status_code == 400) else "BINANCE_HTTP_4XX_CLIENT_ERROR"
-                    raise BinanceSymbolSkip(rc, f"HTTP {r.status_code} code={code} msg={msg}")
+                # 仅 Binance 业务码 -1121 (invalid symbol) 判 symbol 无效/退市；其余 HTTP 400 记参数/客户端错误码
+                if r.status_code == 400 and code == -1121:
+                    raise BinanceSymbolSkip("BINANCE_SYMBOL_INVALID_OR_DELISTED", f"HTTP {r.status_code} code={code} msg={msg}")
+                if r.status_code == 400:
+                    raise RuntimeError(f"BINANCE_HTTP_400_CLIENT_OR_PARAM_ERROR code={code} msg={msg}")
                 raise RuntimeError(f"Binance non-retryable HTTP {r.status_code} code={code}: {msg}")
             last_err = RuntimeError(f"HTTP {r.status_code} {msg}")
         except BinanceSymbolSkip:

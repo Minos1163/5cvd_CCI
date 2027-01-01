@@ -24,7 +24,8 @@ research/strategy_brainstorm_20270101/
 ├── m18_denominator_manifest.json    # M18 分母清单（只读引用）
 ├── pit_universe_manifest.json       # PIT 历史池分段冻结清单（16 段）
 ├── pit_nc_manifest.json             # PIT 5 类注入负控期望清单
-├── pit_signal_type_denominator.json # 信号类型固定分母（9 类）
+├── pit_signal_type_denominator.json # 信号类型固定分母 v1（历史保留，sha 不变）
+├── pit_signal_type_denominator_v2.json # 信号类型固定分母 v2（当前 canonical：策略级断言分派 + interval 分型）
 ├── oos_deviation_log.jsonl          # append-only OOS 偏差日志
 ├── market_cache/                    # 冻结 K 线 / 资金费缓存（本任务 pre_v2_* + Task 2/3 缓存）
 └── github_review_cache/             # GitHub 公开元数据/源码摘录冻结包（bundle + 9 个单仓 JSON）
@@ -35,7 +36,8 @@ docs/research/20270101_github_strategy_review.md        # GitHub 9+ 仓源码/�
 docs/research/20270101_exploratory_matrix_report.md     # pre-v2 探索矩阵中文报告
 reports/research/20270101_candidate_matrix.csv          # 固定 10 行矩阵 CSV
 reports/research/20270101_candidate_matrix_summary.json # 矩阵汇总（含 run_id/run_dir/sha256）
-reports/research/runs/20270101_prereg_70f2fb84d2d5_A{0..9}/  # 10 个 canonical run 目录
+reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A{0..9}/  # 当前 10 个 canonical run 目录（质量审查修复后重跑）
+reports/research/runs/20270101_prereg_70f2fb84d2d5_A{0..9}/     # 首批 10 个旧 run 目录（superseded_runs 登记，逐字节保留未覆盖）
 scripts/analysis/opt20270101/                           # pit_harness / candidate_* / performance_metrics / experiment_matrix 等模块
 ```
 
@@ -63,7 +65,8 @@ scripts/analysis/opt20270101/                           # pit_harness / candidat
 | 成本场景预注册（Task 3 锁定，只读） | `research/strategy_brainstorm_20270101/cost_scenarios_prereg.json` | `20f484f65fca7ebe980185cee8cd8cff94a17f33b34c1b2e259da171fa2d05d6` | 2027-01-01T11:58:15.470Z |
 | PIT universe 分段冻结清单（历史 manifest 只读派生） | `research/strategy_brainstorm_20270101/pit_universe_manifest.json` | `b8786fe24ac87f8007905d29e39d2b90f5e98e7669a3cb24bf8c4b28bae8676b` | 2027-01-01T13:09:26.942Z |
 | PIT 五类注入负控期望清单 | `research/strategy_brainstorm_20270101/pit_nc_manifest.json` | `b01456d0612404e82278e1e14bbcd9a520e24642584bb571eb77ad59703d6309` | 2027-01-01T13:09:26.946Z |
-| PIT 信号类型固定分母清单（9 类） | `research/strategy_brainstorm_20270101/pit_signal_type_denominator.json` | `ac1aba25667a1f33eec74cd0872ef3c5638f02f866b91c0896c315e2abf98790` | 2027-01-01T13:09:26.949Z |
+| PIT 信号类型固定分母清单 v1（9 类，历史保留原字节不改） | `research/strategy_brainstorm_20270101/pit_signal_type_denominator.json` | `ac1aba25667a1f33eec74cd0872ef3c5638f02f866b91c0896c315e2abf98790` | 2027-01-01T13:09:26.949Z |
+| PIT 信号类型固定分母清单 v2（当前 canonical，含 `supersedes_manifest_file_sha256` 指向 v1） | `research/strategy_brainstorm_20270101/pit_signal_type_denominator_v2.json` | `ad166c6d45d5ec628a3216f409205897b484deb0d07de84f9dd5473e8eeadb79` | 质量审查 I-1 修复轮生成（继承 v1 锁定时间戳） |
 | pre-v2 15m/1h K 线缓存（30 symbol） | `research/strategy_brainstorm_20270101/market_cache/pre_v2_bars_20270101.json` | `c2b09317b454ca822440a010dd95d68bf6cb2cba2874a32f49011a69c7fee40f` | 2027-01-01T13:03:17Z |
 | pre-v2 资金费缓存（30 symbol） | `research/strategy_brainstorm_20270101/market_cache/pre_v2_funding_20270101.json` | `75332968f0cf5956dc3b52567329400483303d039d2b7edf0a557f8a7682db9c` | 2027-01-01T13:03:19Z |
 | GitHub 离线证据总包（9 仓 + 3 可选仓元数据） | `research/strategy_brainstorm_20270101/github_review_cache/github_evidence_bundle.json` | `9c5295039d6eb8e2a4af6016a9bb7447678141864c07b2cfb064e0b150e79ee7` | 2027-01-01T12:59:16Z |
@@ -78,8 +81,8 @@ scripts/analysis/opt20270101/                           # pit_harness / candidat
 | C-JSON 反事实报告（只读引用来源） | `reports/analysis/weekly_20270101/counterfactual_20261226_20270101.json` | `2d27d9f57e8a4068482e05d6ce78c304b85ec9eac7998b81a10639820091e2d7` | 只读 |
 | Task 1/3 基线复现 JSON（只读 W_all 桥接来源） | `reports/research/20270101_baseline_reproduction.json` | `6559a08a93ee5a98186bd49e01548f9897ff6515db9604e51607a5568cd3d73e` | Task 1/3 冻结 |
 | Task 3 成交压力测试 JSON（只读 W_all 桥接来源） | `reports/research/20270101_fill_model_stress.json` | `223de5ef576db71e751baebdcbdcb6a631d90ef18ccafb9157f53ea1d0a49516` | Task 3 冻结 |
-| 本任务矩阵 summary JSON（冻结，不重写） | `reports/research/20270101_candidate_matrix_summary.json` | `7b6d4448d051c89f4c0381b9651b308372538717ff1c13d238e9f079462f1643` | 2027-01-01T13:32:10.560Z |
-| 本任务矩阵 CSV（固定 10 行 A0–A9，冻结） | `reports/research/20270101_candidate_matrix.csv` | `bd1f48b79e1bc0de24e990216dd917b9a0d390a212407ecea8b7b7261c0b0d39` | 2027-01-01T13:32:10.560Z |
+| 本任务矩阵 summary JSON（当前 canonical，指向 `_q1_` 新 run 并含 `superseded_runs`） | `reports/research/20270101_candidate_matrix_summary.json` | `71deb133c978ef8f36c0b2c9fb20d922b9375015c4b7f81d7aa7c04fce840de3` | 质量审查修复轮原子提升（首跑锁只读引用不变） |
+| 本任务矩阵 CSV（当前 canonical 固定 10 行 A0–A9，指向 `_q1_` 新 run） | `reports/research/20270101_candidate_matrix.csv` | `72fdceb83181685d91228724134ead8b1f550eb8f3af259b44c8ec830675169a` | 质量审查修复轮原子提升 |
 
 ### 4.1 缓存 bar 总量与 HTTP GET 计数
 
@@ -90,7 +93,7 @@ scripts/analysis/opt20270101/                           # pit_harness / candidat
 ### 4.2 历史 `logs/` manifest 与运行目录只读规则
 
 - PIT universe 从 `logs/**/run_manifest-*.json` **只读**解析：扫描 16 个，使用 16 个，`skipped_manifest_count=0`；每个分段记录 `manifest_file_sha256` 与 `source_manifest_paths`。绝不在 `logs/` 下写任何文件。
-- 矩阵 canonical run 目录全部位于 `reports/research/runs/<run_id>/`（`run_id` 为 `20270101_prereg_70f2fb84d2d5_A0` … `_A9`）。每个目录含 `result.json`、`trades.csv`、`skipped_opportunities.csv`、`readback_verification.json`（A5 另有 `tradeability_untradeable_skipped.csv`，A9 另有 `potential_breakout_events.csv`）。
+- 矩阵当前 canonical run 目录全部位于 `reports/research/runs/<run_id>/`（`run_id` 为 `20270101_prereg_70f2fb84d2d5_q1_A0` … `20270101_prereg_70f2fb84d2d5_q1_A9`）。每个目录含 `result.json`、`trades.csv`、`skipped_opportunities.csv`、`readback_verification.json`（A5 另有 `tradeability_untradeable_skipped.csv`，A9 另有 `potential_breakout_events.csv`）。旧首批 `20270101_prereg_70f2fb84d2d5_A0` … `_A9` 目录逐字节保留未改，在 summary 的 `superseded_runs` 中登记（`reason="QUALITY_REVIEW_SUPERSEDED_PRESERVED_NOT_OVERWRITTEN"`）。
 - **绝不**把任何 `result.json` 写到 `reports/research/runs/<run_id>/` 之外；绝不覆盖 `reports/research/` 下 Task 1/2/3 既有 JSON。
 
 ## 5. 角色与职责分工
@@ -141,7 +144,7 @@ GitHub 证据抓取同理：`github_strategy_review_fetch.py`（`--out-dir` 参�
 ### 6.4 离线验证 run 目录 / 注册表 / PIT 证据与测试
 
 ```bash
-.venv/Scripts/python.exe scripts/analysis/opt20270101/experiment_matrix.py --verify-run-dir reports/research/runs/20270101_prereg_70f2fb84d2d5_A0
+.venv/Scripts/python.exe scripts/analysis/opt20270101/experiment_matrix.py --verify-run-dir reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A0
 .venv/Scripts/python.exe scripts/analysis/opt20270101/experiment_matrix.py --validate-registry
 .venv/Scripts/python.exe scripts/analysis/opt20270101/experiment_matrix.py --pit-evidence-summary
 .venv/Scripts/python.exe -m pytest tests/test_opt20270101_pit_matrix.py -q
@@ -149,7 +152,7 @@ GitHub 证据抓取同理：`github_strategy_review_fetch.py`（`--out-dir` 参�
 
 ## 7. 不可修改与不可覆盖清单（再次强调）
 
-1. `prereg.json`、`prereg_lock_receipt.json`、`first_matrix_run_lock.json` 一旦锁定/创建，任何人（含后续 agent）不得修改。若发现代码 bug，只能修代码并在**新 `run_id`** 下运行，保留旧 run 目录不动并记录代码版本差异（本轮正式运行一次通过，无 superseded run 目录）。
+1. `prereg.json`、`prereg_lock_receipt.json`、`first_matrix_run_lock.json` 一旦锁定/创建，任何人（含后续 agent）不得修改。若发现代码 bug，只能修代码并在**新 `run_id`** 下运行，保留旧 run 目录不动并记录代码版本差异（首批 `20270101_prereg_70f2fb84d2d5_A{0..9}` 在代码质量审查后作为 `superseded_runs` 原样保留；当前 canonical 为新 `run_id_prefix` 生成的 `20270101_prereg_70f2fb84d2d5_q1_A{0..9}`，旧目录与 v1 denominator JSON 均 0 字节改动）。
 2. `reports/research/runs/<run_id>/` 由 `safe_execute_candidate` 排他 `mkdir` 创建：同名 `run_id` 直接抛 `FileExistsError` 且原目录 0 字节改动；运行中途失败的目录保留在磁盘并写 `FAILED_RUN.json`，绝不删除或覆盖。
 3. `oos_deviation_log.jsonl` 只能通过 `manifest_binding_sidecar.append_oos_event` 追加，前 4407 字节与 BASE 完全一致。
 4. 全局 `strategy_verdict="NO_GO"`、`live_permission="NO_GO"`。

@@ -10,6 +10,7 @@
 3. **fold 翻号如实暴露**：A4（主臂 MR 与备选臂 TC 均翻号）与 A8 的 `train/val/lockbox` 净均值出现正负翻号，报告显式标注 `folds_sign_flip_flag=True`，不做池化掩盖。
 4. **A1 负控如实报 `MISS`**：A1 真实 pre-v2 BTC regime 指标平移负控结果为 `MISS`（`m18_negative_control_result="MISS"`、`negative_controls.status="FAIL"`），未伪造 red；但合成植入强效应正控捕获成功、六字段 PIT 时间戳验证与 CSV 独立回读全部通过，因此工程完整性 `execution_integrity_status="PASS"` 与策略/负控结论分列。
 5. **工程与数据边界全部闭合**：实验 bar 最大 open 时间戳 `1798271100 < 1798272000`，v2 OOS bar 违规数 `0`；PIT 5 类注入负控捕获 `5/5`（`ratio=1.0`）；10/10 run 目录磁盘 CSV 独立回读重算一致（`metrics_max_abs_diff=0.0`）；`failed_run_overwrite_n=0`、`overwrites_performed_n=0`。
+6. **质量审查修复后的 canonical run 目录与 superseded 保留声明**：当前顶层 `20270101_candidate_matrix.csv` 与 `20270101_candidate_matrix_summary.json` 指向新一轮 **`20270101_prereg_70f2fb84d2d5_q1_A0` … `20270101_prereg_70f2fb84d2d5_q1_A9`**（目录 `reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A{0..9}/`）。旧首批 10 个 canonical run **`20270101_prereg_70f2fb84d2d5_A0` … `20270101_prereg_70f2fb84d2d5_A9`**（目录 `reports/research/runs/20270101_prereg_70f2fb84d2d5_A{0..9}/`）**逐字节原样保留**，已在 summary 的 `superseded_runs`（10 条，含旧 `run_id`/`run_dir`/CSV/result sha256）登记 `reason="QUALITY_REVIEW_SUPERSEDED_PRESERVED_NOT_OVERWRITTEN"`；`git diff 146d6f8` 对旧 10 目录为空。修复前后全部 10 个候选 `n_positions`、`net_mean`、`net_sum` 差异均为 `0.0`（详见 §12.4）。
 
 ## 2. 数据窗口、pre-v2 边界与缓存核验
 
@@ -19,12 +20,25 @@
 - **重叠 OHLC 交叉核对**：与受保护只读 `reports/strategy_optimization/20261226_study_cache/cache.json`（sha256 `5acb685d792a804582513ebf534a87419809f81edf9454ab15177fe2b1d8cb05`）重叠 `14880` 根 15m bar，OHLC 不一致数 `0`、最大绝对差 `0.0`。
 - **资金费缓存**：`market_cache/pre_v2_funding_20270101.json`，`fetched_at_utc=2027-01-01T13:03:19Z`，文件 sha256 `75332968f0cf5956dc3b52567329400483303d039d2b7edf0a557f8a7682db9c`；30/30 symbol 有记录，`max funding_time_ms = 1798268400000`（`< 1798272000000`）。总 GET 请求数 `requests_total_count = 423`（其中 `klines` 端点 362 次 + `fundingRate` 端点 61 次；funding 缓存中的 61 条 `requests_provenance_funding_only` 正是同一批 funding GET 记录，已包含在 423 内，绝不重复相加为 484）。`--verify-only` 实测 `verify_ok=true`。
 - **成交价与右删失规则**：信号在 bar 收盘后决策、下一根 bar open 成交（`fill_anchor="next_bar_open"`）；持仓到 cutoff 仍未自然闭合的仓位在最后 pre-v2 bar close 行政 MTM，并扣除不利方向 10bps 假设平仓成本，标 `right_censored=True`（建模假设，非真实平仓成交，见 §12 限制清单）。主 PnL 字段为 `net_pnl_full`（含费用+滑点），close-only 桥接单独列示。
+  - **右删失保守成本叠加披露**：行政 MTM 价已含不利方向 10bps 折让，成本场景重定价（`cost_scenarios` 各场景 `net_pnl_full` 重算）又在该 MTM 出场价基础上另加退出 fee+slippage，属**保守叠加假设（压低净额、方向保守）**，并非重复计费 bug 的隐藏修正；公式本身不改，已在代码注释、`result.json['right_censored_cost_rule']` 与 MD 同步声明。各 run 实测 `right_censored_row_n`（按 trades CSV 行计，A4 为腿行）：A0=`0`、A1=`0`、A2=`5`、A3=`4033`、A4=`22`（腿行）、A5=`0`、A6=`0`、A7=`0`、A8=`0`、A9=`4`（A9 主 horizon 右删失在漂移子样本另计，见 §7）。
 
 ## 3. PIT universe 构建、池假设与生存偏差边界
 
 - **来源与算法**：只读扫描 `logs/**/run_manifest-*.json` 共 16 个（全部采用，跳过 0 个），按 `started_at_utc` 转 epoch `start_ts` 排序；同一 `start_ts` 多 manifest 采用并集规则 `UNION_AT_IDENTICAL_START_TS`。分段为左闭右开 `[start_ts_i, start_ts_(i+1))`，末段开区间。`pool_members_at(ts)` 用 `bisect_right` 返回 `(frozenset_symbols, pool_version, manifest_sha256, segment_start_ts)`。
 - **分段统计**：`segment_count = 16`，`min_segment_start_ts = 1794228871`，`max_segment_start_ts = 1798271536`；`distinct_pool_symbol_sets_n = 11`（>2 个不同集合），历史并集去重 symbol `29` 个；最新段池大小 17 个 symbol，**与最新段不同的历史段数量 = 15/16**，证明没有把今天的池回填进历史。
-- **池保持假设**：`POOL_ASSUMED_HELD_FROM_MANIFEST_START_UNTIL_NEXT_MANIFEST_START` —— manifest 间隔内的实际换池/调仓未被历史日志记录，池被视为在相邻两次 manifest 之间保持不变。`pre_first_segment_policy = NO_MANIFEST_SEGMENT_YET_EMPTY_POOL_NO_BACKFILL_OF_LATEST_POOL`：首个 manifest 之前不拿最新池回填，`pool_members_at` 返回空集与版本 `NO_MANIFEST_SEGMENT_YET`。本轮 A0/A3 等入场池规则为：当存在 manifest 分段时要求 `symbol ∈ pool_members_at(entry_ts)` 否则记入 skipped（`OUT_OF_POOL_AT_ENTRY`）；首段之前的未观测期准入但显式标 `pool_at_entry=False` 与 `pool_gate_status=PRE_MANIFEST_UNOBSERVED_ADMITTED`，避免 train fold 被缺失 manifest 人为抽空（详见各 `result.json` 的 `pool_filter_rule` 原文）。
+- **池保持假设**：`POOL_ASSUMED_HELD_FROM_MANIFEST_START_UNTIL_NEXT_MANIFEST_START` —— manifest 间隔内的实际换池/调仓未被历史日志记录，池被视为在相邻两次 manifest 之间保持不变。`pre_first_segment_policy = NO_MANIFEST_SEGMENT_YET_EMPTY_POOL_NO_BACKFILL_OF_LATEST_POOL`：首个 manifest 之前不拿最新池回填，`pool_members_at` 返回空集与版本 `NO_MANIFEST_SEGMENT_YET`。本轮 A0/A3 等入场池规则为：当存在 manifest 分段时要求 `symbol ∈ pool_members_at(entry_ts)` 否则记入 skipped（`OUT_OF_POOL_AT_ENTRY`）；首段之前的未观测期准入但显式标 `pool_at_entry=False` 与统一 `pool_gate_status=PRE_MANIFEST_UNOBSERVED_ADMITTED_NO_BACKFILL`，避免 train fold 被缺失 manifest 人为抽空（详见各 `result.json` 的 `pool_filter_rule` 原文）。锁定 `prereg.json` 的 `universe.pool_gate_rule_detail` 原文写作 `PRE_MANIFEST_UNOBSERVED_ADMITTED`（不带 `_NO_BACKFILL` 后缀），二者为**同一放行不回填语义的别名对应**，prereg 原文字节不改，代码 `_pool_info` 与 CSV/summary 统一输出带 `_NO_BACKFILL` 后缀的标签并在 `pool_gate_label_note` 与 `param_wiring_audit.locked_prereg_note_aliases` 记录别名关系。
+
+  **首 manifest 前准入占比与已知段拒入核对（Obs 1）**：首 manifest `min_segment_start_ts=1794228871`（约 2026-11-08）之前的 train 早段无历史 manifest 池证据，该段信号按锁定规则放行但 `pool_at_entry=False`。这部分**属于「首 manifest 前（9/1–11/8）无历史池证据时的锁定放行规则，非 PIT 池已验证样本」**，绝不计入已验证池成员；在已知 manifest 段内，池外信号全部拒入 `skipped_opportunities.csv`（`OUT_OF_POOL_AT_ENTRY`），已知段内 `pool_at_entry=False` 成交数为 **0**（`pool_row_counts.known_segment_pool_at_entry_false_n=0`，全部 10 个 run 实测为 0）。matrix CSV 新增 `pool_at_entry_true_n`、`pool_at_entry_false_n`、`pre_manifest_admitted_n` 三列并与 `trades.csv` 逐行核对一致（`trades_csv_row_n` 同为真实磁盘行数）：
+
+  | 候选 | trades CSV 行数 `trades_csv_row_n` | `pool_at_entry=True` 行数 | 首 manifest 前放行数 `pre_manifest_admitted_n`（=`pool_at_entry=False`） | 首 manifest 前放行占比 | 已知段 `pool_at_entry=False` 成交 |
+  |---|---|---|---|---|---|
+  | A0 / A1 / A5 | 436 | 274 | 162 | 37.16% | 0 |
+  | A2 | 12585 | 3989 | 8596 | 68.30% | 0 |
+  | A3 | 9077 | 2878 | 6199 | 68.29% | 0 |
+  | A4（腿行） | 4815 | 1823 | 2992 | 62.14% | 0 |
+  | A6 / A7 | 0 | 0 | 0 | — | 0 |
+  | A8 | 1904 | 650 | 1254 | 65.86% | 0 |
+  | A9 | 15342 | 4956 | 10386 | 67.70% | 0 |
 - **掉池与生命周期**：`pool_at_entry` 与 `pool_at_exit`（按实际出场或 cutoff 时间戳计算）两列分别记录；以 `pool_at_entry` 定义入场队列；若持仓期间币种掉出池，**仍正常平仓闭合、绝不从分母删除**。A0 冻结 `trades.csv` 中存在 1 笔 `pool_at_entry=True` 且 `pool_at_exit=False` 的真实平仓样本（全样本逐行重算 `pool_members_at` 与 CSV 布尔值 mismatch = 0）。
 - **诚实标注的未记录字段**：每段 `hysteresis_before_after = "NOT_RECORDED_IN_MANIFEST"`，掉池原因 `underlying_exchange_drop_cause = "UNKNOWN_NOT_RECORDED_IN_MANIFEST"`（manifest 只记录 `resolved_symbols` 结果，未记录换池触发阈值/迟滞状态或交易所下架原因，绝不编造）；`volume_24h_quote` 仅用 `start_ts` 前已收盘 15m bar 的 `qv` 之和，warmup 窗口不足时标 `NO_PRE_V2_BARS_IN_WARMUP_WINDOW`（值 `None`）。
 - **生存偏差（survival bias）边界讨论**：好的一面是池来自当时运行的历史 `run_manifest.resolved_symbols` 而非当前池回填，避免了「用今天还活着的币种回测过去」的典型前视型生存偏差；坏的一面是样本池仍受限于「当时被生产运行器选入 manifest」的条件——从未进入 manifest 的币种、manifest 覆盖空白期内的池变化、以及历史上下架但未触发任何 manifest 记录的标的无法被还原。本轮抓取的 29 个历史并集 symbol + BTC 在公网端点 30/30 全部返回数据、退市抓取失败为 0，但 **30/30 抓取成功 ≠ 池成员选择无偏**。因此所有结果只做探索性描述。
@@ -35,7 +49,7 @@
 - **时间先后证明**：`prereg.locked_at_utc = 2027-01-01T13:09:27.045Z` **严格早于** `first_matrix_run_lock.json` 的 `first_run_started_at_utc = 2027-01-01T13:30:03.612Z`（相差 20 分 36.567 秒），且早于 10 个候选各自的 `candidate_run_started_at_utc`。`first_matrix_run_lock.json` 以 `"x"` 排他创建，文件 sha256 `ea662f51cc00a909be573404dab9de02a99b0c19144c432e3bb2d9583967c3e1`，`first_run_lock_prereg_sha256_matches = True`。`run_matrix` 在创建任何 run 目录或 summary/CSV 之前先校验 canonical hash 与 receipt，篡改即抛含 `PREREG_HASH_MISMATCH` 的 `CostPreregMismatchError`。
 - **锁定参数不可改**：`prereg.json` 覆盖全部 §6.5 块与 A0–A9 锁定数值（train `[2026-09-01, 2026-11-01)`、val `[2026-11-01, 2026-12-01)`、lockbox `[2026-12-01, 1798272000)`，按 `entry_time` 划分、`no_random_shuffle=True`，lockbox 类型标签 `PRE_V2_HISTORICAL_HOLDOUT_NOT_V2_CONFIRMATORY_OOS`）。所有规则事前锁定，未做任何参数选择或择优。
 - **家族分离**：探索 Holm 家族 `task4_pre_v2_exploration_family` = `['A2', 'A3', 'A4', 'A5', 'A9']`，`m = 5`，`alpha = 0.05`。v2 确认家族 `v2_confirmatory_family` = `['H1', 'H4', 'H5']`，`m = 3`，`status = "NOT_RUN"`，`holm_called_on_v2_family = False`，`v2_holm_p_adj` 全为 `None`。矩阵 summary `exploration_vs_v2_holm_separated = True`。未进入探索家族的候选在 CSV 标 `holm_family = not_in_exploration_holm_family`，A6/A7 标 `holm_family = v2_confirmatory_family` 且 `p_holm_exploration` 为空。
-- **非评估成员不缩分母**：`holm_adjust` 对 `None` 的 p 值以 `p_for_holm = 1.0` 参与排序但保留原 `m`（且 `p_raw` 仍为 `None`），绝不通过把 `NOT_EVALUATED` 成员踢出家族来缩小分母。
+- **非评估成员不缩分母**：`holm_adjust` 对 `None` 的 p 值以 `p_for_holm = 1.0` 参与排序但保留原 `m`（且 `p_raw` 仍为 `None`），绝不通过把 `NOT_EVALUATED` 成员踢出家族来缩小分母。输入防御加固：非 `None` 的 p 值若为非数值/bool/NaN/inf 或不在 `[0,1]`、`alpha` 若为非有限/bool 或不在 `(0,1)` 均抛 `ValueError`；每项输出记录实际阈值 `alpha_used`（历史键名 `holm_reject_alpha_05` 保留兼容但判定阈值以传入 `alpha` 为准，docstring 已注明）。
 
 ## 5. A0–A9 总矩阵（中文可读表）
 
@@ -79,14 +93,14 @@
 
 ### 6.2 A1（MEASUREMENT）regime 上下文与 M18 负控诚实结果
 
-- A1 不修改入场许可（`entry_allow_deny_changed=False`、`rejected_opportunities_n=0`），在 A0 的 436 笔交易上标注 BTC 1h 收盘已确认的三态 regime。状态覆盖率：`TREND_UP=0.2170`、`TREND_DOWN=0.4234`、`CHOP=0.3596`；regime 切换率 `1.0233` 次/天；持仓期发生 regime 切换的交易 `44` 笔。
+- A1 不修改入场许可（`entry_allow_deny_changed=False`；A1 **自身拒绝数** `rejected_opportunities_n=0`，但继承 A0 源信号去重的 **2 条 `DUPLICATE_DECISION_DEDUPED` skipped**，故 `skipped_opportunities.csv` 实际 **2 行**、`n_skipped=2`、`intention_denominator_n = 436 + 2 = 438`，`denominator_basis` 与 note 已按此更正，与 CSV 行数一致），在 A0 的 436 笔交易上标注 BTC 1h 收盘已确认的三态 regime。状态覆盖率：`TREND_UP=0.2170`、`TREND_DOWN=0.4234`、`CHOP=0.3596`；regime 切换率 `1.0233` 次/天；持仓期发生 regime 切换的交易 `44` 笔。
   - 桶 `TREND_UP`：`n=108`、`cluster_n=86`、`net_mean=-0.545523`、CI `[-1.071681, -0.030473]`、`lt5=-3.583581`（三个桶净均值同样全部为负，仅作上下文描述，不作入场过滤建议）。
   - 桶 `TREND_DOWN`：`n=180`、`cluster_n=139`、`net_mean=-0.532984`、CI `[-0.939148, -0.083072]`、`lt5=-4.123287`（三个桶净均值同样全部为负，仅作上下文描述，不作入场过滤建议）。
   - 桶 `CHOP`：`n=148`、`cluster_n=126`、`net_mean=-0.851784`、CI `[-1.330086, -0.354447]`、`lt5=-3.427193`（三个桶净均值同样全部为负，仅作上下文描述，不作入场过滤建议）。
   - `UNKNOWN_LABEL` 桶单独列出（`n_trades=0`，`counted_without_fabricated_label=True`），不编造标签。
 - **正控**：合成 BTC 植入 regime 序列标签匹配率 `1.0`（精确时间戳匹配 `True`）。
 - **负控（M18）**：合成植入强效应测试得到 `m18_verdict=FAIL_EXPECTED_NEGATIVE_CONTROL`（`collapse_amount=0.023918 >= delta_min=0.001402`，`negative_control_caught=True`）。但**真实 pre-v2 BTC**（指标 `spread_next4h`，shift=4 根 1h bar）：`metric_clean=2.31522127e-05`、`metric_shifted=-6.27254136e-04`、`collapse_amount=-6.04101923e-04`（负值，方向未向零坍缩）< `delta_min=0.0005`，故 `m18_verdict = MISS`；shift+1 sidecar 同样 `MISS`。
-- **含义与外部参照**：真实数据上干净 regime 指标本身已极微弱（2.3e-5），平移后并未比噪声更塌缩，说明该 regime 价差指标对时间配对不敏感、M18 判据在此指标上未能区分——这是判据/指标局限的诚实信号，绝不粉饰。外部 Nate `nateemma/strategies` 的 `regime/VERDICT.md` 同样给出 `VERDICT: FAIL`（见 GitHub 审查报告 §3.4，标 `UNVERIFIED_AUTHOR_CLAIM` / G1 文档内容观察），两边独立指向 regime 择时过滤缺乏稳健增量。A1 的 skipped CSV 中 2 条继承自 A0 源级重复去重，已在 `denominator_basis` 中披露。
+- **含义与外部参照**：真实数据上干净 regime 指标本身已极微弱（2.3e-5），平移后并未比噪声更塌缩，说明该 regime 价差指标对时间配对不敏感、M18 判据在此指标上未能区分——这是判据/指标局限的诚实信号，绝不粉饰。外部 Nate `nateemma/strategies` 的 `regime/VERDICT.md` 同样给出 `VERDICT: FAIL`（见 GitHub 审查报告 §3.4，标 `UNVERIFIED_AUTHOR_CLAIM` / G1 文档内容观察），两边独立指向 regime 择时过滤缺乏稳健增量。A1 的 skipped CSV 中 2 条继承自 A0 源级重复去重，已在 `denominator_basis` 中披露。A1 `by_regime` 各桶 `bucket_power_status` 仅取白名单值 `PASS`/`UNDERPOWERED`（原说明串移至 `bucket_power_detail_label`）；同理全矩阵 `metrics.power_reference_status` 仅取 `PASS`/`UNDERPOWERED`，原说明串移至 `power_reference_detail_label`（`POWER_REFERENCES_MET_EXPLORATORY_ONLY` / `UNDER_POWERED_CLUSTER_OR_MDE_REFERENCE_NOT_MET`），不改变任何 power 判定结果。
 
 ## 7. A2 回撤收回、A3 通道突破基准（非择优）
 
@@ -113,7 +127,8 @@ A4 在 1h 网格（`decision_ts = t_sig + 3600`）计算 PIT beta（窗口 W=96 
 | `residual_mean_reversion`（z 分数回归，主臂） | 主臂（进矩阵主 metrics） | 681 | 620 | -0.253902 | -172.9070 | [-0.615587, 0.093726] | 0.543779 | -5.848598 | -0.360488 / 0.542606 / -0.750202 | **True** |
 | `residual_trend_continuation`（残差动量延续，备选臂） | 备选臂（独立结果） | 4134 | 1513 | -0.167021 | -690.4653 | [-0.427011, 0.104283] | 0.374906 | -7.410126 | -0.267342 / -0.220176 / 0.146132 | **True** |
 
-- **分母与腿粒度约定**：`trades.csv` 共 4815 行腿（MR 681 + TC 4134 = 4815，每腿唯一 `position_id`、共享批次 `pair_id` 与 `arm`/`leg_role` 列）；`n_skipped=0`；`intention_denominator_n` 按全臂唯一腿口径为 4815（已在 `denominator_reconciliation.convention` 说明），而主矩阵行 `n_positions=681`、`metrics` 只统计主臂 MR（`metrics_row_filter={"arm": "residual_mean_reversion"}`）。备选臂 `metrics_by_arm` 用独立 seed 重算并与按 `arm` 过滤磁盘 CSV 完全一致。
+- **分母与腿粒度约定**：`trades.csv` 共 4815 行腿（MR 681 + TC 4134 = 4815，每腿唯一 `position_id`、共享批次 `pair_id` 与 `arm`/`leg_role` 列）；`n_skipped=0`；`intention_denominator_n` 按全臂唯一腿口径为 4815（已在 `denominator_reconciliation.convention` 说明），而主矩阵行 `n_positions=681`、`metrics` 只统计主臂 MR（`metrics_row_filter={"arm": "residual_mean_reversion"}`）。备选臂 `metrics_by_arm` 用独立 seed 重算并与按 `arm` 过滤磁盘 CSV 完全一致。CSV 新增 `trades_csv_row_n=4815`（真实磁盘 CSV 数据行数），A4 的 CSV `reason_code_summary` 为 `LEG_ROW_CSV_N_4815_PRIMARY_ARM_N_681_UNSELECTED_CANDIDATES_IN_AGGREGATE_COUNTS`（明确指出 4815 是双臂腿行 CSV 数、主臂仓位 681，未选候选在聚合计数中而非 skipped CSV）。
+  - **聚合未选/排除候选计数 `unselected_candidate_aggregate`**：`symbol_grid_points_total_n=20242` = 互斥漏斗排除 `2017`（全部为首 manifest 已知/可判段中的 `excluded_out_of_pool_at_entry`）+ `valid_residual_symbol_grid_points_n=18225`（其余 5 个排除类均为 `0`）；双臂候选维度未选计数 `arm_signal_eligible_exceeding_topk_unselected=14782` + `arm_topk_chosen_but_dropped_by_side_imbalance=838` = `15620`；`total_unselected_or_excluded_n = sum(categories.values()) = 17637`（注意前 6 项按 `symbol×grid` 去重、后 2 项按 `arm×batch` 候选计数，单位口径已在 `unit_note` 声明，且 `excluded_or_unselected_breakdown_sum_check=True`、`arm_selected_leg_intentions_before_leg_gates_n=4815`）。
 - **腿成本与 funding 桥**：`leg_cost = entry_fee+exit_fee+entry_slippage+exit_slippage+spread+impact`（主 base 场景），主行 `gross_pnl - fees_total - slippage_cost_total = net_pnl_full`（ex-funding）；资金费以 `funding_cashflow` 与 `net_incl_funding_overlay` 单独桥接，不掩盖主口径成本。
 - **容量与敞口**：单腿容量上限 `min(100 USDT, 0.01 × 前 24 根 1h quote_volume 之和)`（严格 PIT），低于 5 USDT 记 skip；本轮 698 个调仓网格、1396 条批次记录（507 批无信号跳过），`capacity_truncated_leg_rows_n = 0`、`capacity_excess_notional_usdt_total = 0.0`。腿间 `net_dollar_exposure_mean_abs ≈ 26.21` USDT（多/空桶名义近似等额的美元中性目标，但 beta 加权敞口 `portfolio_beta_exposure_mean_abs ≈ 181.08` 非零——说明美元中性不等于 beta 中性，组合层面仍暴露方向性 beta 风险，这也是 flip/亏损来源之一）。
 - **beta PIT 与负控**：合成 `r_asset = 2*r_btc` 正控 `max_abs_err = 0.0`；未来 beta 窗口与乱序 beta 分别精确抛 `A4_ASSERT_BETA_WINDOW_PAST_ONLY` 和 `A4_ASSERT_BETA_TIMESTAMP_ALIGNMENT`；横截面 beta 洗牌描述性 IC 对比 clean `0.008214` vs permuted `-0.024042`。`max_beta_source_close_minus_decision_s = 0`（无未来数据）。
@@ -147,6 +162,7 @@ A6（H5 sizing）与 A7（H4 `early_be_1r`）属于 `v2_confirmatory_family`，�
 ### 11.1 A8（资金费截面多空，不在探索 Holm 家族）
 
 - **覆盖审计**：池 29 个历史 symbol 全部有 funding 记录（`symbol_coverage_ratio = 1.0`，`29/29`），跨 symbol `settlement_coverage_ratio` min/median 均为 `1.0`，span 覆盖率 min `0.997135`（阈值 0.9，过阈值 `coverage_thresholds_passed=True`）。覆盖率分母与数值均由冻结 funding 缓存逐 symbol 重算。
+  - **预期结算次数两公式差异说明（只披露、不改冻结缓存 JSON）**：冻结缓存内嵌 `expected_count_from_cache`（如 `AAVEUSDT` 为 `349`）与本矩阵 `coverage_audit.per_symbol[*].expected_count_formula` 的 `floor((requested_end_ts - requested_start_ts)/median_interval_s) + 1`（同例 `formula_expected_count = 350`，含左端点的整数商估计）相差至多 1 次边界结算（由窗口端点与首笔结算相位造成）；因此 `settlement_coverage_ratio_from_cache`（分母 `349` → `1.0`）与 `coverage_ratio_of_requested_span`（分母 `350` → `min 0.997134670487106`）并存报告，二者均通过 `0.9` 阈值，冻结缓存 JSON 原字节不动。
 - **PIT 时间纪律**：8h 网格 `t_grid`（8h 整数倍），`published_at = funding_time_s <= t_grid` 且 staleness `<= 28800s`，特征六字段 `validate_feature_pit` 全过（`feature_pit_validation.passed_n/checked_n = 10470/10470`）。最低 funding rate K=3 LONG、最高 K=3 SHORT，每腿 200 USDT，下一 15m open 入场、24h 后下一 15m open 出场（超 cutoff 行政 MTM±10bps）。
 - **结果与 10000 账本桥**：执行 `1904` 条腿（聚类 `1113`），skipped `190` 腿（含池外跳过 `175` 与 funding 非 `MEASURED_OK`/`NOT_APPLICABLE_PROVEN` 跳过 `15` 腿，**缺失 funding 绝不按 0 填补**：`funding_zero_fill_on_missing_count = 0`），意图分母 `2094`。
 - **独立账本恒等式**：`ledger_initial_equity = 10000.0`，`ledger_final_equity = 9669.72145608432`，`net_sum = -330.27854391567934`，`ledger_final_equity - (10000 + net_sum)` 在 `<1e-9` 内成立（`ledger_net_sum_bridge_ok = True`）。主口径把核心 funding 现金流折入 `gross_pnl`/`net_pnl_full`：价格毛 PnL `-123.3598` + funding 现金流 `555.4138` = 含 funding 毛 PnL `432.0540`，再扣成本后净和 `-330.2785`，净均值 `-0.173466`，CI `[-1.071160, 0.592141]`（跨 0）。
@@ -171,17 +187,30 @@ A6（H5 sizing）与 A7（H4 `early_be_1r`）属于 `v2_confirmatory_family`，�
   - `PIT_ASSERT_GRID_COVERAGE_NO_GAP`
   - `PIT_ASSERT_BAR_PUBLICATION_LAG_BOUNDS`
 - **截断不变性**：在真实冻结 BTC 15m 前 `1500` 根 bar 上对 EMA20、ATR14、20 根 rolling quantile 做前缀截断重算，`truncation_violation_count = 0`（截断后前缀序列逐点相等，无未来数据渗入历史指标）；`check_no_backfill_rewrite` 对历史回填篡改抛 `PIT_ASSERT_NO_BACKFILL_REWRITE`。
-- **EMA 启动长度稳定性**：`ema_stability_ok = True`（`ema_startup_stability_pass = True`），`burn_in_bars = 300` 后 `max_abs_diff_after_burn_in = 0.0`（`<= abs_tol = 1e-06`；初始未预热最大差 `0.664177`，说明 EMA 预热长度不足会造成显著启动偏差，burn-in 后收敛）。
-- **信号类型固定分母（`pit_signal_type_denominator.json`，文件 sha256 `ac1aba25667a1f33eec74cd0872ef3c5638f02f866b91c0896c315e2abf98790`）**：`expected_signal_type_n = 9` = `evaluated (6)` + `not_evaluated (3)`（`6 + 3 = 9`）。已评估 6 类（Donchian 突破/反向出场、回撤收回、beta 残差、假突破反转、regime 标签）全部 PASS；**未测试 3 类全部 `NOT_EVALUATED` 且有非空 reason code，`counted_as_unbiased=False`**（绝不把未测类型算作无偏通过），`covered_pass_over_expected = 6/9 ≈ 0.6667`（另列 `pass_over_evaluated_labeled_only = 1.0` 但绝不单独宣传为全覆盖）：
-  - `LEGACY_AI300_FULL_SCORER_CHAIN` → `NOT_EVALUATED`，reason = `LEGACY_SCORER_CHAIN_REUSED_VIA_LOGGED_DECISIONS_NOT_REIMPLEMENTED_IN_HARNESS`
-  - `CVD_ORDERFLOW_SIGNAL` → `NOT_EVALUATED`，reason = `CVD_TICK_DATA_NOT_AVAILABLE_IN_PRE_V2_CACHE`
-  - `ML_FEATURE_SIGNAL` → `NOT_EVALUATED`，reason = `ML_MODEL_NOT_TRAINED_NOT_AUTHORIZED`
+- **EMA 启动长度稳定性**：`ema_stability_ok = True`（`ema_startup_stability_pass = True`），`burn_in_bars = 300` 后 `compared_points_after_burn_in = 100 > 0`、`max_abs_diff_after_burn_in = 0.0`（`<= abs_tol = 1e-06`；初始未预热最大差 `0.664177`，说明 EMA 预热长度不足会造成显著启动偏差，burn-in 后收敛）。新增防空泛通过防御：若 burn-in 后非空可比对点数为 `0`，`check_ema_startup_stability` 返回 `ok=False`（`ema_stability_ok=False`）并标 `reason_code="INSUFFICIENT_TAIL_AFTER_BURN_IN"` 与 `compared_points_after_burn_in=0`；全点有值但超容差时标 `MAX_DIFF_EXCEEDS_ABS_TOL`。
+- **负控清单匹配加固**：`pit_nc_manifest_match`（summary 字段 `pit_nc_manifest_matches_expected_5`）不再只数 code 个数，而是逐 case 比对 `(case_id, assertion_id, expected_failure_reason)` 三元组与清单期望完全一致、且 `expected_failure_reason` 排序列表与实际捕获 `observed_assertion_code` 排序列表一致；summary 同时列出 `pit_nc_manifest_case_assertion_ids` 供审计。
+- **信号类型固定分母 v2（新文件 `research/strategy_brainstorm_20270101/pit_signal_type_denominator_v2.json`，文件 sha256 `ad166c6d45d5ec628a3216f409205897b484deb0d07de84f9dd5473e8eeadb79`）**：v2 取代 v1 作为当前评估清单，通过 `supersedes_manifest_file_sha256 = ac1aba25667a1f33eec74cd0872ef3c5638f02f866b91c0896c315e2abf98790` 显式引用 v1；旧文件 `pit_signal_type_denominator.json` **逐字节保留未改**（sha 仍为 `ac1aba25…`）。summary `pit_evidence.signal_type_denominator` 指向 v2 路径与 sha，记录 `version="v2"`、`matches_frozen_embedded_summary=True`、`strategy_specific_assertions_all_verified=True`。
+  - 分母不变：`expected_signal_type_n = 9`（v2 同时写 `expected_n = 9`）= `evaluated (6)` + `not_evaluated (3)`（`6 + 3 = 9`），已评估 6 类全部 PASS，未测 3 类全部 `NOT_EVALUATED` 且 `counted_as_unbiased=False`、`strategy_specific_assertion_verified=False`（原 reason code 保持）：
+    - `LEGACY_AI300_FULL_SCORER_CHAIN` → `NOT_EVALUATED`，reason = `LEGACY_SCORER_CHAIN_REUSED_VIA_LOGGED_DECISIONS_NOT_REIMPLEMENTED_IN_HARNESS`
+    - `CVD_ORDERFLOW_SIGNAL` → `NOT_EVALUATED`，reason = `CVD_TICK_DATA_NOT_AVAILABLE_IN_PRE_V2_CACHE`
+    - `ML_FEATURE_SIGNAL` → `NOT_EVALUATED`，reason = `ML_MODEL_NOT_TRAINED_NOT_AUTHORIZED`
+  - **I-1 按 `signal_type` 取 interval 与策略级断言分派**：interval 不再一刀切 900s，而按类型区分 `1h = 3600s`、`15m = 900s`。`evaluate_signal_type_denominator` 先按 `(signal_type, assertion_id)` 白名单映射表 `_SIGNAL_TYPE_ASSERT_DISPATCH` 匹配：**伪造/未知 `assertion_id`（如 `TOTALLY_FAKE_ASSERTION_ID`）或跨候选错配 `assertion_id` 一律输出 `evaluation_result="FAIL"`、`counted_as_unbiased=False`、`strategy_specific_assertion_verified=False`、`failure_reason_code="UNKNOWN_OR_UNAUTHORIZED_ASSERTION_ID_FOR_SIGNAL_TYPE"`**，绝不落入通用 PIT 检查冒称策略断言通过。命中白名单的 6 类各自执行真实策略级断言函数 + 干净正控 + 专属故障注入（捕获 `PITAssertionError`/`MatrixNegativeControlError` 的 `.code` 精确比对），并在六字段信封上以对应 `interval_s` 验证（含 future lag 注入捕获 `PIT_ASSERT_PUBLICATION_LE_CUTOFF`）：
+
+  | signal_type | interval_s | `assertion_id`（策略专属码） | 分派的策略断言/校验函数 | 干净正控 | 注入专属故障实测 `.code`（`observed_fault_code`） | `strategy_specific_assertion_verified` |
+  |---|---|---|---|---|---|---|
+  | `DONCHIAN_BREAKOUT_15M` | 900 | `A3_ASSERT_BREAKOUT_SIGNAL_BAR_PAIRING` | `verify_a3_signals_match_recomputed` + `verify_a3_channel_pit` | PASS | `A3_ASSERT_BREAKOUT_SIGNAL_BAR_PAIRING` | `True` |
+  | `DONCHIAN_REVERSE_EXIT_15M` | 900 | `A3_ASSERT_REVERSE_CHANNEL_PIT` | `verify_a3_reverse_channel_pit`（反向通道排除当根 low） | PASS | `A3_ASSERT_REVERSE_CHANNEL_PIT`（当根插针 low 注入） | `True` |
+  | `PULLBACK_RECLAIM_ENTRY` | 900 | `A2_ASSERT_RECLAIM_PAIRING_INTACT` | `verify_a2_reclaim_pairing`（锁定 A2 参数合成信号） | PASS | `A2_ASSERT_RECLAIM_PAIRING_INTACT`（翻转 side 配对） | `True` |
+  | `BETA_RESIDUAL_SIGNAL_1H` | 3600 | `A4_ASSERT_BETA_WINDOW_PAST_ONLY` | `verify_a4_beta_pit`（1h bar 收盘 `t+3600` 对齐 beta 源时点） | PASS | `A4_ASSERT_BETA_WINDOW_PAST_ONLY`（未来窗口 beta） | `True` |
+  | `FAILED_BREAKOUT_REVERSAL_ENTRY` | 900 | `A9_ASSERT_EVENT_TIMESTAMP_ALIGNMENT` | `verify_a9_event_timestamp_alignment`（锁定 A9 参数合成事件） | PASS | `A9_ASSERT_EVENT_TIMESTAMP_ALIGNMENT`（`breakout_bar_ts - interval` 平移） | `True` |
+  | `REGIME_CONTEXT_LABEL_1H` | 3600 | `PIT_ASSERT_PUBLICATION_LE_CUTOFF` | `compute_btc_regime_series` + `regime_label_at_decision(interval_s=3600)` 收盘时戳 `close_ts == src+3600 <= decision_ts` + `validate_feature_pit` | PASS | `PIT_ASSERT_PUBLICATION_LE_CUTOFF`（未收盘 1h bar cutoff=`close_ts-1`） | `True` |
 
 ### 12.2 CSV 独立回读与防覆盖验证
 
 - **10/10 独立磁盘回读一致**：`verify_run_dir` 对每个 canonical run 目录用全新 `open` + `csv.DictReader` 从磁盘读取 `trades.csv` 与 `skipped_opportunities.csv`（绝不复用 builder 内存对象），按列类型解析（int/bool/str 列显式转换、数值列 float、空串 `None`），并用 `result.json` 内的 `metrics_computation_params` 与 `fold_time_splits` 重新调用 `compute_all_derived_metrics` / fold / fragility / cost_scenarios 计算。全部 10 个目录 `csv_readback_consistent = True`，`metrics_max_abs_diff` 全为 `0.0`（容差 `<1e-9`）；A4 额外按 `arm` 过滤重算 `metrics_by_arm` 也全部一致；每个 `readback_verification.json` 落盘且记录三个文件 sha256。
 - **summary 汇总**：`all_csv_readback_consistent = True`、`csv_readback_all_ok = True`、`fixed_matrix_row_denominator_n = 10`（CSV 表头+严格 10 行数据）、`not_evaluated_matrix_row_n = 2`、`evaluated_matrix_row_n = 8`。
-- **run 目录非覆盖**：`safe_execute_candidate` 先排他 `mkdir`，同名 `run_id` 抛 `FileExistsError` 且原目录字节完全不变；builder 中途异常保留目录并写入排他 `FAILED_RUN.json`。本轮 `failed_run_overwrite_n = 0`、`overwrites_performed_n = 0`、`overwrite_attempts_refused_n = 0`（canonical 首次正式运行无重跑、无覆盖、无 superseded 目录）。
+- **run 目录非覆盖**：`safe_execute_candidate` 先排他 `mkdir`，同名 `run_id` 抛 `FileExistsError` 且原目录字节完全不变；builder 中途异常保留目录并写入排他 `FAILED_RUN.json`。本轮 `failed_run_overwrite_n = 0`、`overwrites_performed_n = 0`、`overwrite_attempts_refused_n = 0`：质量审查修复未重跑或覆盖首批 10 个 `20270101_prereg_70f2fb84d2d5_A{0..9}` 目录，而是以新 `run_id_prefix = 20270101_prereg_70f2fb84d2d5_q1` 排他生成 10 个全新目录并提升顶层 CSV/summary；旧 10 目录登记于 `superseded_runs`（`reason="QUALITY_REVIEW_SUPERSEDED_PRESERVED_NOT_OVERWRITTEN"`），`first_matrix_run_lock.json` 已存在故只读引用（`first_run_lock_exclusively_created_now=False` 如实记录，首跑锁字节与时间 `2027-01-01T13:30:03.612Z` 不变）。
+- **CSV 新增列与字段映射说明**：新增 `trades_csv_row_n`（trades CSV 真实数据行数，A4=4815、A9=15342 等）、`pool_at_entry_true_n`、`pool_at_entry_false_n`、`pre_manifest_admitted_n`（首 manifest 前放行数，恒等于本批 `pool_at_entry_false_n`）；`cost_gap_net_mean` 列在存在 `gap_open_stress` 场景时取其净均值（`cost_gap_net_mean_source = "gap_open_stress"`），无单独 gap 变体时（如 A4、A8）映射 `severe_stress` 值（`cost_gap_net_mean_source = "severe_stress_alias"`，A4 `-2.9803009510341676`、A8 `-6.621812837462903`），A6/A7 无成本场景时为空串（source `not_applicable_no_cost_scenarios`）；映射关系同时写入 summary `csv_column_notes`。
 
 ### 12.3 UNKNOWN / NOT_RUN / NOT_EVALUATED / MODELLED_NOT_OBSERVED 限制项与下一责任方
 
@@ -196,6 +225,42 @@ A6（H5 sizing）与 A7（H4 `early_be_1r`）属于 `v2_confirmatory_family`，�
 | A1 真实 BTC M18 负控 | `negative_control_status=FAIL`（`m18_verdict=MISS`） | 干净指标本身极微弱，平移未向 0 坍缩；判据在该指标上区分力不足 | 研究主理人（不得通过调指标/调平移参数事后凑 red；如需新判据须新预注册） |
 | 行政 MTM 出场价、建模滑点/冲击/点差 | `MODELLED_NOT_OBSERVED` | 右删失仓位按最后 pre-v2 close ±10bps 行政 MTM 而非真实市场平仓成交；滑点/冲击为预注册成本模型而非逐笔盘口实测成交 | 全体研究者解释结果时保留此限制；A5 成本压力场景仅作敏感性上界参考 |
 | A8 组合 funding 毛收益集中度与翻号 | 探索性风险提示（非独立状态词） | 剔除 top1/top3 极端正 funding print 后净和仍负；val fold 净均值微正造成 fold 翻号 | 主理人（不进入探索 Holm，不据此追加参数微调） |
+
+### 12.4 参数接线审计（I-2）、新旧 run 核心指标对比与质量审查修复核验
+
+- **Prereg 参数接线（`param_wiring_audit`）**：所有规则参数均由代码读取锁定 `prereg.json` 现有键，锁定 prereg 未改一字节。每个候选的 `result.json` 均写入 `param_wiring_audit`（含 `prereg_key_path`、`value_from_prereg`、`code_reader`（精确函数名与读取表达式锚点）、`status="WIRED"`），matrix summary 汇总 `param_wiring_audit` 供交叉审计：
+  - **A8 `rebalance_every_hours`**：读 `a8p["rebalance_every_hours"]`（锁定值 `8`，乘 3600 = `28800s`），经 `build_a8_rebalance_grid` 生成调仓网格（旧代码写死 8h 常量，锁定值下结果不变；敏感性测试改 4h 网格点数增加）。
+  - **A8 `primary_cost_scenario`**：读 `primary_scen = str(a8p["primary_cost_scenario"])`（锁定值实测 `"base"`），替换硬编码 `"base"`，行构造与 `cost_scenarios` 汇总均使用该变量；`result.json['primary_cost_scenario']` 如实汇报 `"base"`。
+  - **A3 `non_overlap_per_symbol`**：读 `non_overlap_cfg = bool(a3_cfg["non_overlap_per_symbol"])`（锁定 `True`）控制 `fill_ts < busy_until` 的 `POSITION_ALREADY_OPEN` 拒绝；内存敏感性测试中 `True` 时 `POSITION_ALREADY_OPEN` 拒绝 1808 次，改 `False` 后降为 0、仓位显著增多，证明参数真实生效。
+  - **A3 `leverage_ref`**：读 `lev_ref_cfg = float(a3_cfg["leverage_ref"])`（锁定 `5.0`），与 `a0p_lev(ctx) = 5.0` **相等**，故主样本 `margin_usdt = notional / lev_ref`（200/5 = 40 USDT）完全不变；敏感性测试改 `10.0` 时保证金减半。
+  - **A3 `atr_pct_rank` 窗口**：改用 A3 自身 `base_params.entry_lookback`（`param_source_key="candidate_definitions.A3.base_params.entry_lookback"`，值 `20`），不再借用 A9 的 `atr_pct_lookback_bars=96`。该列仅为描述列（不进信号、止损或出场规则），故新 A3 `trades.csv` 中 `atr_pct_rank` 列值随窗口更正变化，但 `n_positions`/`net_mean`/`net_sum` 与全部绩效指标与旧 run 完全一致（`result.json['a3_rule_param_sources']` 记录来源键）。
+  - **A9 `atr15_cached` 周期**：A9 锁定 prereg 中**无独立数值 `atr_period` 键**（只有 `atr_pct_lookback_bars=96` 与非规则 `atr_pct_quantile=0.5`），如实记录而不编造。`resolve_a9_atr_period(a9p, prereg)` 优先读 `candidate_definitions.A9.atr_period`（若存在覆盖则生效，`param_source_key="candidate_definitions.A9.atr_period"`），当前正式运行显式回退共享锁定 15m ATR 周期键 `candidate_definitions.A3.atr_period`（值 `14`，`param_source_key="candidate_definitions.A3.atr_period"`，resolution 说明写入 `param_wiring_audit` 与 A9 `independence_and_signature_audit.atr_period_resolution`）；`_simulate_a9_reversal_position` 改调 `ctx.atr15_cached(sym, atr_period_resolved)`。敏感性测试验证显式注入 `A9.atr_period=21` 时读取的 ATR 序列周期与数值随之改变。
+  - **非规则元数据键声明**：`candidate_definitions.A9.atr_pct_quantile = 0.5` 为**非规则说明键**——不参与信号过滤、分位过滤、仓位计算或任何输出过滤。已在代码注释、`result.json` 顶层 `non_rule_metadata_keys`（`["candidate_definitions.A9.atr_pct_quantile"]`）与 `param_wiring_audit.non_rule_metadata_keys`、A9 `non_rule_metadata_keys_declaration` 及本 MD 同步声明；locked prereg 键不删改。
+  - **参考别名对照（`reference_alias_keys`）**：A4 `notional_target_usdt` 对照实际生效键 `notional_per_leg_usdt`（值一致，状态 `REFERENCE_ALIAS_SAME_VALUE_UNUSED_BY_CODE`）；A9 `notional_usdt_cap_ref` 对照实际生效键 `max_notional_usdt`（均为 `500.0`，代码读 `max_notional_usdt`）。
+  - **locked prereg 文本说明**：`risk_budget_rule` 字符串中 `/entry_price` 量纲位置笔误与 `pool_gate_rule_detail` 中 `PRE_MANIFEST_UNOBSERVED_ADMITTED` 标签别名仅在代码注释、`locked_prereg_note_aliases` 与 MD 解释，`prereg.json` 字节 sha256 `b5939a06…`、canonical `prereg_sha256=70f2fb84…` 不变。
+- **I-2 参数敏感性测试（纯内存合成，离线）**：`tests/test_opt20270101_pit_matrix.py::test_quality_i2_prereg_param_wiring_and_sensitivity` 覆盖 A8 `rebalance_every_hours`（8h vs 4h 网格长度与步长 `28800` vs `14400`s）、A3 `non_overlap_per_symbol`（True/False）与 `leverage_ref`（5/10）以及 A9 ATR 周期（14 默认 / 21 显式 override）对实际模拟输出的影响，并核对 summary 与全部新 run `result.json` 的 `param_wiring_audit` 及 A3 不引用 A9 键。
+
+**新旧 run 核心指标逐候选对比**（来源 `q1_old_new_metric_comparison.json` 与新旧 `result.json` 实测；旧 10 目录逐字节未动）：
+
+| 候选 | 旧 `n_positions` → 新 `n_positions` | 旧 `net_mean` | 新 `net_mean` | 旧 `net_sum` | 新 `net_sum` | `abs(diff)`（n / mean / sum） | 差异原因说明 |
+|---|---|---|---|---|---|---|---|
+| A0 | 436 → 436 | -0.6443066925270253 | -0.6443066925270253 | -280.91771794178305 | -280.91771794178305 | 0 / 0.0 / 0.0 | 无（仅 `pool_gate_status` 标签字符串与新增审计/元数据字段） |
+| A1 | 436 → 436 | -0.6443066925270253 | -0.6443066925270253 | -280.91771794178305 | -280.91771794178305 | 0 / 0.0 / 0.0 | 无（仅 A1 skipped note/`denominator_basis` 文字更正与桶状态白名单拆分） |
+| A2 | 12585 → 12585 | -0.380617285213136 | -0.380617285213136 | -4790.068534407316 | -4790.068534407316 | 0 / 0.0 / 0.0 | 无（仅池标签字符串） |
+| A3 | 9077 → 9077 | -0.38744031210735924 | -0.38744031210735924 | -3516.7957129984998 | -3516.7957129984998 | 0 / 0.0 / 0.0 | 绩效零差异；仅描述列 `atr_pct_rank` 窗口改 A3 `entry_lookback=20` 与池标签字符串变化 |
+| A4 | 681 → 681 | -0.2539016662510501 | -0.2539016662510501 | -172.90703471696511 | -172.90703471696511 | 0 / 0.0 / 0.0 | 无（新增聚合未选计数与 `reason_code_summary`/`trades_csv_row_n` 列值；`verify_a4_beta_pit` 去重复算不改结果） |
+| A5 | 436 → 436 | -3.322153737918018 | -3.322153737918018 | -1448.4590297322559 | -1448.4590297322559 | 0 / 0.0 / 0.0 | 无（仅池标签字符串） |
+| A6 | `None` → `None` | —（`None`） | —（`None`） | —（`None`） | —（`None`） | 不变（均 `NOT_EVALUATED`） | 无（v2 确认家族禁跑） |
+| A7 | `None` → `None` | —（`None`） | —（`None`） | —（`None`） | —（`None`） | 不变（均 `NOT_EVALUATED`） | 无（v2 确认家族禁跑） |
+| A8 | 1904 → 1904 | -0.17346562180445343 | -0.17346562180445343 | -330.27854391567934 | -330.27854391567934 | 0 / 0.0 / 0.0 | 无（`rebalance_every_hours=8`/`primary_cost_scenario="base"` 读出值与原硬编码一致） |
+| A9 | 15342 → 15342 | -1.0644045695904634 | -1.0644045695904634 | -16330.094906656888 | -16330.094906656888 | 0 / 0.0 / 0.0 | 无（`resolve_a9_atr_period` 回退值 `14` 与原硬编码周期一致） |
+
+- **Minor 修复汇总锚点**：
+  - Obs 1：统一池标签 + 3 个池 CSV 列 + `trades_csv_row_n` + `pool_row_counts` 写入 `result.json` 并在 `verify_run_dir` 独立磁盘核对（`pool_row_counts_match` 等键纳入 `readback_verification.json` 与 `denominator_reconciliation_ok`）；A0≈37.16%、A2≈68.30%、A3≈68.29% 首 manifest 前放行占比已在上文披露。
+  - Obs 2：A1 `n_skipped=2`、2 行 skipped CSV、自身拒绝 0 与继承 2 条去重 skipped、意图分母 438，测试断言 `n_skipped == 2`。
+  - Obs 3：`docs/research/20270101_github_strategy_review.md:68` 收窄为 483–517 `reset_custom_data`/OHLCV 准备、588–618 `_get_close_rate`/`_get_close_rate_for_stoploss` 出场/止损定价；`github_strategy_review_fetch.py` 删除 `if False else None`、nautilus 候选路径支持 `crates/`（`.py/.pyx/.rs`）、未来重跑 bundle 顶层含 `gh_authenticated_api_status`/`gh_authenticated_reason_code`（经 `gh_auth_bundle_status_fields`），**冻结 bundle 与 per-repo JSON 字节不动**（bundle `bundle_payload_sha256` 恒为 `165266f8e6716a956f03c3bfb28a8975dec2c447a2c4ffb356ae1aa2d331e605`）。
+  - Obs 4：右删失保守叠加公式不改，代码注释 + `result.json.right_censored_cost_rule` + MD 披露与实测行数（见 §2）。
+  - Obs 5 / Minor 8 / Minor 7 / Minor 9 / Minor 10：`trades_csv_row_n`、A4 `reason_code_summary` 与聚合未选分类计数；`power_reference_status`/`bucket_power_status` 白名单 `PASS`/`UNDERPOWERED` 与 detail label；`cost_gap_net_mean` `severe_stress` 别名映射及 `cost_gap_net_mean_source` 列与 `csv_column_notes`；`holm_adjust` 非 bool/有限/`[0,1]` p 值与 `(0,1)` alpha 校验并写 `alpha_used`、`quantile_linear` 与 `ema_series` 拒绝 NaN/inf、`_group_rows_by_position` 缺/非有限 `net_pnl_full` 抛 `ValueError`（并注释同 position 多行时 risk 求和、margin 取首行的规则）、`check_ema_startup_stability` burn-in 后 0 点返回失败与 `INSUFFICIENT_TAIL_AFTER_BURN_IN`；测试中原 4 处恒真断言全部改为时间戳索引/open 查表价格、`tie_merged_count`、beta NC 字段与 OOS log 事件字段的实质断言；`fetch_pre_v2_research_cache.py` `TIMEOUT=(5,20)` 且 HTTP 400 仅 `code==-1121` 判 symbol 无效/退市、其余 400 抛含错误码的客户端/参数错误；`run_matrix` 的 `8`/`2` 改用 `evaluated_row_n`/`not_evaluated_row_n`；`pit_nc_manifest_match` 完整比对 case/assertion/reason 三元组；预期结算次数两公式差异已在上文说明（不改缓存 JSON）。
 
 ## 13. 最终声明
 

@@ -1,0 +1,1 @@
+skip_id,candidate_id,symbol,side,signal_bar_open_ts,decision_time,expected_fill_time,reason_code,detail,pool_at_entry,pool_version,entry_channel,event_id,triggered_reversal

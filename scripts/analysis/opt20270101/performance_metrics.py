@@ -34,10 +34,14 @@ def _i(v: Any) -> int | None:
 
 
 def quantile_linear(values: Sequence[float], q: float) -> float | None:
-    xs = sorted(float(v) for v in values)
+    raw = list(values)
+    for v in raw:
+        if isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(float(v)):
+            raise ValueError(f"quantile_linear requires finite numeric values, got {v!r}")
+    xs = sorted(float(v) for v in raw)
     if not xs:
         return None
-    if not (0.0 <= float(q) <= 1.0):
+    if isinstance(q, bool) or not math.isfinite(float(q)) or not (0.0 <= float(q) <= 1.0):
         raise ValueError(f"q out of [0,1]: {q}")
     if len(xs) == 1:
         return xs[0]
@@ -117,8 +121,17 @@ def _group_rows_by_position(rows: Sequence[Mapping[str, Any]]) -> list[dict[str,
     positions = []
     for pid in sorted(groups):
         g = groups[pid]
-        nets = [_f(r.get("net_pnl_full")) for r in g]
-        net = sum(v for v in nets if v is not None) if any(v is not None for v in nets) else None
+        # net_pnl_full 缺失/非有限绝不静默当 0：抛 ValueError 暴露数据缺口（canonical CSV 实测 0 缺失）
+        nets = []
+        for r in g:
+            nv = _f(r.get("net_pnl_full"))
+            if nv is None:
+                raise ValueError(f"missing or non-finite net_pnl_full for position_id={pid}: {r.get('net_pnl_full')!r}")
+            nets.append(nv)
+        net = sum(nets)
+        # 多行同一 position_id（如分腿出场合并行）时 initial_risk_usdt 按行求和、margin_usdt 取首行（避免保证金重复累加）；
+        # canonical 每个 position_id 恰 1 行，求和与取首行均等价于该行原值，行为不变。
+        risk_vals_pre = [_f(r.get("initial_risk_usdt")) for r in g]
         gross_vals = [_f(r.get("gross_pnl")) for r in g]
         fees_vals = [_f(r.get("fees_total")) for r in g]
         slip_vals = [_f(r.get("slippage_cost_total")) for r in g]
@@ -129,7 +142,7 @@ def _group_rows_by_position(rows: Sequence[Mapping[str, Any]]) -> list[dict[str,
         entry_t = min(entries) if entries else 0
         exit_t = max(exits) if exits else entry_t
         symbol = str(g[0].get("symbol") or "UNKNOWN")
-        risk_vals = [_f(r.get("initial_risk_usdt")) for r in g]
+        risk_vals = risk_vals_pre
         init_risk = sum(v for v in risk_vals if v is not None) if any(v is not None for v in risk_vals) else None
         mfe_vals = [v for v in (_f(r.get("mfe")) for r in g) if v is not None]
         mae_vals = [v for v in (_f(r.get("mae")) for r in g) if v is not None]
@@ -140,8 +153,8 @@ def _group_rows_by_position(rows: Sequence[Mapping[str, Any]]) -> list[dict[str,
         touched = 1 if any(str(r.get("touched_tp")) in ("1", "1.0", "True") for r in g) else 0
         positions.append({
             "position_id": pid,
-            "net": net if net is not None else 0.0,
-            "net_missing": net is None,
+            "net": net,
+            "net_missing": False,
             "gross": sum(v for v in gross_vals if v is not None) if any(v is not None for v in gross_vals) else None,
             "fees": sum(v for v in fees_vals if v is not None) if any(v is not None for v in fees_vals) else None,
             "slippage": sum(v for v in slip_vals if v is not None) if any(v is not None for v in slip_vals) else None,
@@ -248,7 +261,7 @@ def compute_metrics_from_csv_rows(
         "ci_low": None, "ci_high": None,
         "market_day_bootstrap_ci_low": None, "market_day_bootstrap_ci_high": None,
         "cluster_se": None, "mde": None, "mde_formula": MDE_FORMULA_TEXT, "n_blocks": 0,
-        "power_reference_status": "UNDERPOWERED", "underpowered_by_cluster_n": True, "underpowered_by_mde": None,
+        "power_reference_status": "UNDERPOWERED", "power_reference_detail_label": "UNDER_POWERED_CLUSTER_OR_MDE_REFERENCE_NOT_MET", "underpowered_by_cluster_n": True, "underpowered_by_mde": None,
         "p_raw": None, "p_two_sided_cluster_bootstrap": None,
         "funding_status_counts": {},
         "funding_measured_positions_n": 0, "funding_none_positions_n": 0,
@@ -326,7 +339,7 @@ def compute_metrics_from_csv_rows(
         mclusters[p["market_cluster_id"]].append(p)
     cluster_sizes = [len(v) for v in clusters.values()]
     c_n = len(clusters)
-    kish = ((c_n * sum(p["net"] for p in positions) * 0 + sum(cluster_sizes) ** 2) / sum(s * s for s in cluster_sizes)) if c_n and sum(s * s for s in cluster_sizes) > 0 else None
+    kish = ((sum(cluster_sizes) ** 2) / sum(s * s for s in cluster_sizes)) if c_n and sum(s * s for s in cluster_sizes) > 0 else None
 
     cluster_sums = {k: sum(p["net"] for p in v) for k, v in clusters.items()}
     cluster_cnts = {k: len(v) for k, v in clusters.items()}
@@ -342,10 +355,10 @@ def compute_metrics_from_csv_rows(
     mde = cb["mde"]
     u_cn = bool(c_n < int(min_n_blocks_reference))
     u_mde = bool(mde is not None and mde > float(mde_max_reference)) if mde is not None else None
-    power_status = "UNDERPOWERED" if (u_cn or u_mde is not True and mde is None or u_mde) else "NOT_ESTABLISHED"
-    # Explicit non-strategy label when power references met:
-    if not u_cn and mde is not None and mde <= float(mde_max_reference):
-        power_status = "POWER_REFERENCES_MET_EXPLORATORY_ONLY"
+    power_met = bool(not u_cn and mde is not None and mde <= float(mde_max_reference))
+    power_status = "PASS" if power_met else "UNDERPOWERED"
+    # Descriptive label preserved separately so main status stays in whitelist {"PASS", "UNDERPOWERED"} and never means strategy PASS
+    power_detail_label = "POWER_REFERENCES_MET_EXPLORATORY_ONLY" if power_met else "UNDER_POWERED_CLUSTER_OR_MDE_REFERENCE_NOT_MET"
 
     mfe_vals = [p["mfe"] for p in positions if p["mfe"] is not None]
     mae_vals = [p["mae"] for p in positions if p["mae"] is not None]
@@ -400,6 +413,7 @@ def compute_metrics_from_csv_rows(
         "market_day_bootstrap_ci_low": mcb["ci_low"], "market_day_bootstrap_ci_high": mcb["ci_high"],
         "cluster_se": cb["se"], "mde": mde, "n_blocks": c_n,
         "power_reference_status": power_status,
+        "power_reference_detail_label": power_detail_label,
         "underpowered_by_cluster_n": u_cn, "underpowered_by_mde": u_mde,
         "p_raw": cb["p_two_sided"], "p_two_sided_cluster_bootstrap": cb["p_two_sided"],
         **cap,
@@ -416,7 +430,6 @@ def compute_fold_metrics(
     mde_max_reference: float = 1.4048,
 ) -> dict[str, Any]:
     """按 ``entry_time`` 落入 ``[start_ts, end_ts)`` 划分 train/val/lockbox，报告各 fold 独立指标与反号标记。"""
-    positions = _group_rows_by_position(rows)
     folds: dict[str, Any] = {}
     for idx, name in enumerate(("train", "val", "lockbox")):
         sp = time_splits[name]
@@ -544,7 +557,13 @@ def holm_adjust(
     family_member_ids: Sequence[str],
     alpha: float = 0.05,
 ) -> dict[str, dict[str, Any]]:
-    """Holm step-down：固定分母 ``m = len(family_member_ids)``，None（NOT_EVALUATED 等）保守赋 ``p_for_holm=1.0``。"""
+    """Holm step-down：固定分母 ``m = len(family_member_ids)``，None（NOT_EVALUATED 等）保守赋 ``p_for_holm=1.0``。
+
+    数值防御：非 None 的 p 必须为非 bool、有限且在 [0,1] 内，否则抛 ValueError。
+    注意 ``holm_reject_alpha_05`` 键名为历史兼容保留，实际判定阈值以传入 ``alpha`` 参数为准（同步见 ``alpha_used``）。
+    """
+    if isinstance(alpha, bool) or not math.isfinite(float(alpha)) or not (0.0 < float(alpha) < 1.0):
+        raise ValueError(f"alpha must be finite in (0,1): {alpha!r}")
     members = list(family_member_ids)
     if len(set(members)) != len(members):
         raise ValueError("family_member_ids must be unique")
@@ -555,7 +574,12 @@ def holm_adjust(
     p_raw_map: dict[str, float | None] = {}
     for mid in members:
         pr = p_values_by_id.get(mid)
-        p_raw_map[mid] = (float(pr) if pr is not None else None)
+        if pr is not None:
+            if isinstance(pr, bool) or not isinstance(pr, (int, float)) or not math.isfinite(float(pr)) or not (0.0 <= float(pr) <= 1.0):
+                raise ValueError(f"invalid p-value for {mid}: {pr!r} (must be finite in [0,1] or None)")
+            p_raw_map[mid] = float(pr)
+        else:
+            p_raw_map[mid] = None
         p_used[mid] = 1.0 if pr is None else float(pr)
     ordered = sorted(members, key=lambda mid: (p_used[mid], mid))
     prev_adj = 0.0
@@ -569,6 +593,7 @@ def holm_adjust(
             "p_for_holm": p_used[mid],
             "p_holm": adj,
             "holm_reject_alpha_05": bool(adj <= float(alpha) and pr is not None),
+            "alpha_used": float(alpha),
             "used_conservative_p_one_for_non_evaluated": (pr is None),
         }
     # Also include any unexpected keys? Never shrink denominator: ignore extras, return exact family members.

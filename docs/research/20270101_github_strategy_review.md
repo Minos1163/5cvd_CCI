@@ -65,7 +65,7 @@
   - `docs/lookahead-analysis.md` 1–115（`G1_OFFICIAL_DOC`，excerpt sha 前缀 `f40af5df7f1b`）：官方 lookahead-analysis 文档指出整段 dataframe 一次性计算指标与信号可能引入未来函数，需递归分析与 lookahead 分析工具核查；官方文档同时提示偏移/位移函数误用会引入前视。
   - `docs/stoploss.md` 19–136 与 173–195（`G1_OFFICIAL_DOC`）：说明 stop-market 与 stop-limit 在跳空/滑点下的成交差异——limit 止损在急跌跳空时可能无法成交，实际止损滑点风险由交易者承担【官方文档事实】。
   - `docs/strategy-customization.md` 39–61、91–113（`G1_OFFICIAL_DOC`）：指标与入场信号应在已收盘 K 线上计算、基于 dataframe 索引使用历史位置。
-  - `freqtrade/optimize/backtesting.py` 483–517、588–618（`G1_CODE`，`VERIFIED_CODE_BEHAVIOR`，sha 前缀 `dc20cc56dddb` / `7427558a8151`）：回测引擎按信号时序在后续 candle open 以配置入场价成交（entry 定价与信号 K 线时点分离），并处理出场价格与成交细节【代码事实】。
+  - `freqtrade/optimize/backtesting.py` 483–517、588–618（`G1_CODE`，`VERIFIED_CODE_BEHAVIOR`，sha 前缀 `dc20cc56dddb` / `7427558a8151`，行号按冻结 bundle 摘录窗口原样引用）【代码事实，此处收窄更正】：483–517 段为 `reset_custom_data` / OHLCV 自定义数据重置与指标准备代码（不含 next-open 入场成交定价本身）；588–618 段 `_get_close_rate` / `_get_close_rate_for_stoploss` 才是回测出场与止损 close-rate 定价 G1 代码。先前 handoff 把 483–517 一并描述为「下一根 open 入场定价成交」表述过宽，现按实际行段内容更正（冻结 bundle 与 excerpt sha 不动；「信号 K 线 close 决策、下一根 bar open 成交」在本 Task 4 内部由 A2/A3/A9 合成正控独立验证）。
 - **作者数值/示例声明（`UNVERIFIED_AUTHOR_CLAIM`）**：`docs/stoploss.md:174`（`"For example, your default stop loss is -10%..."`）与 `docs/strategy-customization.md:432`（`"- Exit whenever 4% profit was reached"`）为说明性数字，非可迁移 alpha，标 `G3_AUTHOR_REPORT_DOC` / `UNVERIFIED_AUTHOR_CLAIM`。
 - **License 与复制边界**：GPL-3.0（API 与 LICENSE 双核验 MATCH），仅借鉴“信号 close 决策、下一根 open 成交”与 lookahead 分析纪律，不复制代码与默认参数。
 - **借鉴与拒绝**：借鉴 → A2/A3/A9 的下一根 bar open 成交锚点、lookahead/truncation 检查；拒绝 → 直接搬用其 ROI/stoploss 默认阈值、把 4%/10% 示例当参数。

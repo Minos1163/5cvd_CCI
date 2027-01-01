@@ -10,6 +10,7 @@ import hashlib
 import json
 import math
 import socket
+import ssl  # pre-import before _block_network patches socket.socket (offline import only)
 from pathlib import Path
 
 import pytest
@@ -185,6 +186,7 @@ def test_atr_donchian_ema_truncation_and_startup_stability():
     wl = [base_tail_prev - 0.05 * (330 - i) for i in range(330)]
     st = ph.check_ema_startup_stability(tail, ws, wl, span=20, burn_in_bars=200, abs_tol=1e-6)
     assert st["ema_startup_stability_pass"] is True and st["max_abs_diff_after_burn_in"] <= 1e-6
+    assert st["compared_points_after_burn_in"] == len(tail) - 200 == 100 > 0
     assert st["theoretical_decay_bound"] < 1e-5
 
     # backfill rewrite detection
@@ -319,8 +321,11 @@ def test_a2_pullback_reclaim_positive_and_pairing_nc():
     s = next(s for s in sigs if s["signal_bar_open_ts"] == t_target)
     assert s["side"] == "LONG"
     assert s["expected_fill_time"] == bars[78]["t"] + 900
-    fill_idx = 78 + 1
-    assert bars[fill_idx]["o"] == pytest.approx(s["signal_close"] + (bars[79]["o"] - s["signal_close"]))
+    fill_idx = next(i for i, b in enumerate(bars) if b["t"] == s["expected_fill_time"])
+    open_by_ts = {b["t"]: b["o"] for b in bars}
+    fill_price = open_by_ts[s["expected_fill_time"]]
+    assert fill_idx == 79 and bars[fill_idx]["t"] == t_target + 900
+    assert fill_price == bars[79]["o"] and fill_price == pytest.approx(bars[79]["o"], rel=0, abs=0)
     assert cs.verify_a2_reclaim_pairing(bars, h1, [s], params) is True
     bad = [dict(s, signal_bar_open_ts=bars[77]["t"])]
     with pytest.raises(cs.MatrixNegativeControlError) as ei:
@@ -754,6 +759,7 @@ def test_pit_harness_extra_guards_and_real_btc_truncation():
     warm_long = closes[900:1300]   # 400-bar warmup (different history before same tail level)
     st = ph.check_ema_startup_stability(tail, warm_short, warm_long, span=20, burn_in_bars=200, abs_tol=1e-6)
     assert st["ema_startup_stability_pass"] is True and st["max_abs_diff_after_burn_in"] <= st["abs_tol"]
+    assert st["compared_points_after_burn_in"] == 100 > 0
 
     # Fresh PIT NC run matches frozen pit_nc_manifest expected cases and hashes
     nc = _pit_nc_fresh()
@@ -770,21 +776,30 @@ def test_pit_harness_extra_guards_and_real_btc_truncation():
     for c in cases_out:
         assert c["assertion_matched"] is True and c["clean_positive_control_pass"] is True
 
-    # Fixed signal type denominator 9 = 6 + 3 with reason codes and sha recorded
-    sd = _jload(f"{_SB}/pit_signal_type_denominator.json")
+    # Fixed signal type denominator v2 9 = 6 + 3 (v1 preserved byte-identical as history)
+    sd_v1 = _jload(f"{_SB}/pit_signal_type_denominator.json")
     assert _sha_file(f"{_SB}/pit_signal_type_denominator.json") == "ac1aba25667a1f33eec74cd0872ef3c5638f02f866b91c0896c315e2abf98790"
+    sd = _jload(f"{_SB}/pit_signal_type_denominator_v2.json")
+    assert sd["supersedes_manifest_file_sha256"] == "ac1aba25667a1f33eec74cd0872ef3c5638f02f866b91c0896c315e2abf98790"
     esum = sd["evaluation_summary"]
     expected_n = sd["expected_signal_type_n"]
     evaluated_n = esum["evaluated_signal_type_n"]
     ne_n = esum["not_evaluated_signal_type_n"]
-    assert expected_n == evaluated_n + ne_n == 9 and len(sd["signal_types"]) == 9
-    assert esum["untested_types_counted_as_unbiased_n"] == 0
+    assert expected_n == evaluated_n + ne_n == 9 and len(sd["signal_types"]) == 9 and sd["expected_n"] == 9
+    assert esum["untested_types_counted_as_unbiased_n"] == 0 and esum["pass_signal_type_n"] == 6 and esum["fail_signal_type_n"] == 0
+    assert [s["signal_type"] for s in sd["signal_types"]] == [s["signal_type"] for s in sd_v1["signal_types"]]
     for item in esum["per_signal_type"]:
         if item["coverage_status"] == "NOT_EVALUATED":
             assert item["evaluation_result"] == "NOT_EVALUATED" and item["not_evaluated_reason_code"] and item["counted_as_unbiased"] is False
         else:
-            assert item["evaluation_result"] == "PASS"
-    assert ph.evaluate_signal_type_denominator(sd)["expected_signal_type_n"] == 9
+            assert item["evaluation_result"] == "PASS" and item["counted_as_unbiased"] is True
+            assert item["strategy_specific_assertion_verified"] is True and item["clean_positive_control_pass"] is True
+            assert item["fault_injection_caught"] is True and item["observed_fault_code"] == item["expected_strategy_fault_code"]
+    iv = {x["signal_type"]: x["interval_s"] for x in esum["per_signal_type"] if x["coverage_status"] != "NOT_EVALUATED"}
+    assert iv["BETA_RESIDUAL_SIGNAL_1H"] == 3600 and iv["REGIME_CONTEXT_LABEL_1H"] == 3600
+    assert all(v == 900 for k, v in iv.items() if not k.endswith("_1H"))
+    fresh_sd = ph.evaluate_signal_type_denominator(sd)
+    assert fresh_sd["expected_signal_type_n"] == 9 and fresh_sd["pass_signal_type_n"] == 6 and fresh_sd["fail_signal_type_n"] == 0
 
 
 def test_pit_universe_spotcheck_and_pool_lifecycle():
@@ -815,7 +830,8 @@ def test_pit_universe_spotcheck_and_pool_lifecycle():
             assert hashlib.sha256(raw).hexdigest() in (seg["source_manifest_file_sha256s"] if seg.get("source_manifest_file_sha256s") else [seg["manifest_file_sha256"]]) or hashlib.sha256(raw).hexdigest() == seg["manifest_file_sha256"]
             union_syms |= set(doc["resolved_symbols"])
         assert union_syms == set(seg["symbols"])
-        assert seg["start_ts"] == ph.parse_iso_to_epoch(json.loads((ROOT / paths[0]).read_text(encoding="utf-8"))["started_at_utc"]) or seg["tie_merged_count"] >= 1
+        assert seg["start_ts"] == ph.parse_iso_to_epoch(json.loads((ROOT / paths[0]).read_text(encoding="utf-8"))["started_at_utc"])
+        assert seg["tie_merged_count"] == len(paths) == 1
 
     # Trade-level pool_at_entry / pool_at_exit recomputation on A0 & A3 CSV
     pool = _pit_pool()
@@ -1044,7 +1060,9 @@ def test_a3_a4_rules_and_frozen_metrics():
     rb4 = _readback_map()["A4"]
     assert rb4["metrics_by_arm_equal_after_csv_readback"] is True and rb4["csv_readback_consistent"] is True
     bnc = r4["beta_pit_and_negative_controls"]
-    assert bnc.get("all_nc_ok", True) is True
+    assert bnc["synthetic_beta_2_ok"] is True and bnc["clean_beta_pit_ok"] is True and bnc["clean_beta_alignment_ok"] is True
+    assert bnc["future_beta_nc"]["code_matched"] is True and bnc["shuffled_beta_alignment_nc"]["code_matched"] is True
+    assert r4["negative_controls"]["negative_control_red"] is True and r4["negative_controls"]["status"] == "PASS"
 
     # Direct synthetic beta=2 check on fresh series (independent from JSON)
     params = {"beta_window": 96, "ret_clip": 0.25}
@@ -1371,11 +1389,429 @@ def test_protected_paths_criterion_hash_and_oos_log(tmp_path):
     t4 = [e for e in events if str(e.get("event_id", "")).startswith("task4_")]
     assert len(t4) == 1 and t4[0]["event_id"] == "task4_pre_v2_pit_matrix_github_20270101"
     assert t4[0]["risk_tag"] == "OOS_CONTAMINATION_RISK" and t4[0]["vps_restarted"] is False
-    assert t4[0]["strategy_verdict"] == "NO_GO" if "strategy_verdict" in t4[0] else True
+    assert t4[0]["event_type"] and isinstance(t4[0]["summary"], str)
+    assert "strategy_verdict=NO_GO" in t4[0]["summary"] and "live_permission=NO_GO" in t4[0]["summary"]
 
     # Idempotent append proven on a tmp copy (never mutates real log)
     tmp_log = tmp_path / "oos_copy.jsonl"
     tmp_log.write_bytes(raw)
     added_again = mbs.append_oos_event(tmp_log, dict(t4[0]))
     assert added_again is False and tmp_log.read_bytes() == raw
+
+
+# ---------------------------------------------------------------------------
+# 9. Quality-review round 2 fixes: I-1, I-2, Obs 1-5, Minor 7-10
+# ---------------------------------------------------------------------------
+
+def test_quality_i1_signal_denominator_v2_dispatch_and_tamper():
+    from scripts.analysis.opt20270101 import pit_harness as ph
+
+    sd = copy.deepcopy(_jload(f"{_SB}/pit_signal_type_denominator_v2.json"))
+    fresh = ph.evaluate_signal_type_denominator(sd)
+    assert fresh["pass_signal_type_n"] == 6 and fresh["fail_signal_type_n"] == 0
+    covered = [x for x in fresh["per_signal_type"] if x["coverage_status"] != "NOT_EVALUATED"]
+    assert len(covered) == 6
+    for x in covered:
+        assert x["strategy_specific_assertion_verified"] is True
+        assert x["clean_positive_control_pass"] is True and x["fault_injection_caught"] is True
+        assert x["observed_fault_code"] == x["expected_strategy_fault_code"]
+    by_st = {x["signal_type"]: x for x in fresh["per_signal_type"]}
+    assert by_st["BETA_RESIDUAL_SIGNAL_1H"]["interval_s"] == 3600
+    assert by_st["REGIME_CONTEXT_LABEL_1H"]["interval_s"] == 3600
+    assert by_st["DONCHIAN_BREAKOUT_15M"]["interval_s"] == 900
+
+    # Unknown / forged assertion_id on a COVERED entry must NEVER pass
+    bad = copy.deepcopy(sd)
+    for e in bad["signal_types"]:
+        if e["signal_type"] == "DONCHIAN_BREAKOUT_15M":
+            e["assertion_id"] = "TOTALLY_FAKE_ASSERTION_ID"
+    res_bad = ph.evaluate_signal_type_denominator(bad)
+    row_bad = next(x for x in res_bad["per_signal_type"] if x["signal_type"] == "DONCHIAN_BREAKOUT_15M")
+    assert row_bad["evaluation_result"] == "FAIL" and row_bad["counted_as_unbiased"] is False
+    assert row_bad["strategy_specific_assertion_verified"] is False
+    assert res_bad["pass_signal_type_n"] == 5 and res_bad["fail_signal_type_n"] == 1 and res_bad["expected_signal_type_n"] == 9
+
+    # Cross-candidate mismatched assertion_id (valid elsewhere, wrong for this signal_type) must also FAIL
+    bad2 = copy.deepcopy(sd)
+    for e in bad2["signal_types"]:
+        if e["signal_type"] == "BETA_RESIDUAL_SIGNAL_1H":
+            e["assertion_id"] = "A3_ASSERT_BREAKOUT_SIGNAL_BAR_PAIRING"
+    res_bad2 = ph.evaluate_signal_type_denominator(bad2)
+    rb2 = next(x for x in res_bad2["per_signal_type"] if x["signal_type"] == "BETA_RESIDUAL_SIGNAL_1H")
+    assert rb2["evaluation_result"] == "FAIL" and rb2["counted_as_unbiased"] is False
+
+    # Summary pit_evidence must reference v2 sha and preserve old v1 sha file untouched
+    pe_sd = _jload(_SUMMARY_REL)["pit_evidence"]["signal_type_denominator"]
+    assert pe_sd["manifest_file_sha256"] == _sha_file(f"{_SB}/pit_signal_type_denominator_v2.json")
+    assert pe_sd["expected_signal_type_n"] == 9 and pe_sd["pass_signal_type_n"] == 6 and pe_sd["fail_signal_type_n"] == 0
+    assert _sha_file(f"{_SB}/pit_signal_type_denominator.json") == "ac1aba25667a1f33eec74cd0872ef3c5638f02f866b91c0896c315e2abf98790"
+
+
+def test_quality_minor7_numeric_guards_and_ema_tail():
+    from scripts.analysis.opt20270101 import pit_harness as ph, performance_metrics as pm
+
+    for bad_p in (float("nan"), float("inf"), -0.1, 1.2, True):
+        with pytest.raises(ValueError):
+            pm.holm_adjust({"H1": bad_p}, ["H1", "H2"])
+    hr = pm.holm_adjust({"H1": 0.02, "H2": None}, ["H1", "H2"], alpha=0.05)
+    assert hr["H1"]["holm_reject_alpha_05"] is True and hr["H1"]["alpha_used"] == 0.05
+    assert hr["H2"]["holm_reject_alpha_05"] is False and hr["H2"]["used_conservative_p_one_for_non_evaluated"] is True
+    hr2 = pm.holm_adjust({"H1": 0.08}, ["H1"], alpha=0.1)
+    assert hr2["H1"]["holm_reject_alpha_05"] is True and hr2["H1"]["alpha_used"] == 0.1
+
+    for fn in (ph.quantile_linear, pm.quantile_linear):
+        for bad_vals in ([1.0, float("nan")], [1.0, float("inf")]):
+            with pytest.raises(ValueError):
+                fn(bad_vals, 0.5)
+        assert fn([], 0.5) is None and fn([3.0], 0.5) == 3.0
+
+    base_row = {"position_id": "P1", "symbol": "AAA", "entry_time": 1700001000, "exit_time": 1700002000,
+                "net_pnl_full": 10.0, "initial_risk_usdt": 5.0, "margin_usdt": 20.0}
+    grouped = pm._group_rows_by_position([base_row, dict(base_row, net_pnl_full=5.0, initial_risk_usdt=3.0)])
+    assert len(grouped) == 1 and grouped[0]["net"] == 15.0 and grouped[0]["initial_risk_usdt"] == 8.0 and grouped[0]["margin_usdt"] == 20.0
+    for bad_row in ({"position_id": "P1"}, dict(base_row, net_pnl_full=None), dict(base_row, net_pnl_full=float("nan"))):
+        with pytest.raises(ValueError):
+            pm._group_rows_by_position([bad_row])
+
+    for bad_v in (float("nan"), float("inf"), -float("inf")):
+        with pytest.raises(ValueError):
+            ph.ema_series([100.0, bad_v, 102.0], 14)
+    ok_ema = ph.ema_series([100.0, None, 102.0], 14)
+    assert ok_ema[0] == 100.0 and ok_ema[1] == 100.0 and ok_ema[2] is not None
+
+    # Zero comparison points after burn-in must NOT vacuously pass
+    tail = [100.0 + math.sin(i) for i in range(50)]
+    zero_tail = ph.check_ema_startup_stability(tail, [99.0] * 30, [98.0] * 200, span=20, burn_in_bars=50, abs_tol=1e-6)
+    assert zero_tail["ema_stability_ok"] is False and zero_tail["ema_startup_stability_pass"] is False
+    assert zero_tail["reason_code"] == "INSUFFICIENT_TAIL_AFTER_BURN_IN" and zero_tail["compared_points_after_burn_in"] == 0
+    ok_tail = ph.check_ema_startup_stability(tail, [99.0] * 30, [98.0] * 200, span=20, burn_in_bars=40, abs_tol=1.0)
+    assert ok_tail["compared_points_after_burn_in"] == 10 and ok_tail["ema_stability_ok"] is True
+    canon_ema = _jload(_SUMMARY_REL)["pit_evidence"]["ema_startup_stability"]
+    assert canon_ema["compared_points_after_burn_in"] == 100 > 0 and canon_ema["ema_stability_ok"] is True
+
+    # Minor 10: NC manifest match must compare assertion_id and expected codes per case
+    pe = _jload(_SUMMARY_REL)["pit_evidence"]
+    assert pe["pit_nc_manifest_matches_expected_5"] is True
+    assert len(pe["pit_nc_manifest_case_assertion_ids"]) == 5
+
+
+class _QualityA3StubPool:
+    def __init__(self, symbols):
+        self.symbols = set(symbols)
+
+    def pool_members_at(self, ts):
+        return (set(self.symbols), "PV_SYNTH", "0" * 64, int(ts) - 100000)
+
+
+class _QualityA3StubCtx:
+    def __init__(self, prereg, bars_by_sym):
+        self.prereg = prereg
+        self.bars15 = bars_by_sym
+        self._atr_cache = {}
+        self._t_idx = {s: {b["t"]: i for i, b in enumerate(bs)} for s, bs in bars_by_sym.items()}
+        self.pool = _QualityA3StubPool(list(bars_by_sym.keys()))
+        self.lockbox_entry_end = max(bs[-1]["t"] for bs in bars_by_sym.values()) + 900
+        from scripts.analysis.opt20270101 import experiment_matrix as em
+        if "scen_specs" not in _CACHE:
+            _CACHE["scen_specs"] = em._scenario_specs_from_task3(em._load_json(em.COST_PREREG_PATH))
+        self.scen_specs = _CACHE["scen_specs"]
+
+    def sym_slip(self, symbol):
+        return {"P75": 6.0, "P90": 10.0, "base": 5.0}
+
+    def pool_entry_flags(self, symbol, entry_ts):
+        from scripts.analysis.opt20270101 import experiment_matrix as em
+        s_set, pv, _m, _st = self.pool.pool_members_at(entry_ts)
+        pv_s = pv or "NO_MANIFEST_SEGMENT_YET"
+        return (symbol in s_set, pv_s, em._pool_gate_status_label(symbol in s_set, pv_s))
+
+    def regime_rows_1h(self):
+        return []
+
+    def atr15_cached(self, sym, period):
+        key = (sym, int(period))
+        if key not in self._atr_cache:
+            from scripts.analysis.opt20270101 import pit_harness as ph
+            self._atr_cache[key] = ph.atr_series(self.bars15[sym], period=int(period))
+        return self._atr_cache[key]
+
+    def touch_bar(self, t, interval_s):
+        return None
+
+    def fill_bar_idx_15m(self, sym, t):
+        return self._t_idx[sym].get(int(t))
+
+    def funding_sched_for(self, sym):
+        return {"ts_list": [], "median_interval_s": 28800.0, "row_by_ts": {}}
+
+    def regime_at_decision(self, ts):
+        return None
+
+
+def test_quality_i2_prereg_param_wiring_and_sensitivity(monkeypatch):
+    from scripts.analysis.opt20270101 import experiment_matrix as em, pit_harness as ph
+
+    prereg = _jload(f"{_SB}/prereg.json")
+    # 1) A8 rebalance_every_hours grid wiring (8h -> 4h changes grid count and spacing)
+    g8 = em.build_a8_rebalance_grid(8, start_ts=1788220800, end_ts=1788220800 + 10 * 86400)
+    g4 = em.build_a8_rebalance_grid(4, start_ts=1788220800, end_ts=1788220800 + 10 * 86400)
+    assert len(g8) > 0 and all(g8[i + 1] - g8[i] == 8 * 3600 for i in range(len(g8) - 1))
+    assert len(g4) > len(g8) and all(g4[i + 1] - g4[i] == 4 * 3600 for i in range(len(g4) - 1))
+
+    # 2) A3 non_overlap_per_symbol & leverage_ref wiring on synthetic in-memory bars
+    t0 = em.EXP_START_TS - 300 * 900
+    closes = [100.0 + 8.0 * math.sin(i / 40.0) + 2.0 * math.sin(i / 7.0) for i in range(2400)]
+    bars_a = _mk_bars(closes, start_t=t0, step=900, spreads=0.001)
+    bars_b = _mk_bars([c * 1.01 for c in closes], start_t=t0, step=900, spreads=0.001)
+    p_true = copy.deepcopy(prereg)
+    ctx_t = _QualityA3StubCtx(p_true, {"SYN_A": bars_a, "SYN_B": bars_b})
+    a3p = p_true["candidate_definitions"]["A3"]
+    rows_true, sk_true, _ = em._run_a3_param_set(ctx_t, a3p["base_params"], 200.0, 4, "SYN_A3")
+    assert len(rows_true) > 20
+
+    p_false = copy.deepcopy(p_true)
+    p_false["candidate_definitions"]["A3"]["non_overlap_per_symbol"] = False
+    ctx_f = _QualityA3StubCtx(p_false, {"SYN_A": bars_a, "SYN_B": bars_b})
+    rows_false, sk_false, _ = em._run_a3_param_set(ctx_f, a3p["base_params"], 200.0, 4, "SYN_A3")
+    n_pos_sk_true = sum(1 for s in sk_true if s["reason_code"] == "POSITION_ALREADY_OPEN")
+    n_pos_sk_false = sum(1 for s in sk_false if s["reason_code"] == "POSITION_ALREADY_OPEN")
+    assert n_pos_sk_true > 0 and n_pos_sk_false == 0 and len(rows_false) > len(rows_true)
+    assert abs(float(rows_true[0]["margin_usdt"]) - float(rows_true[0]["notional_usdt"]) / 5.0) < 1e-9
+
+    p_lev = copy.deepcopy(p_false)
+    p_lev["candidate_definitions"]["A3"]["leverage_ref"] = 10.0
+    ctx_lev = _QualityA3StubCtx(p_lev, {"SYN_A": bars_a, "SYN_B": bars_b})
+    rows_lev, _, _ = em._run_a3_param_set(ctx_lev, a3p["base_params"], 200.0, 4, "SYN_A3")
+    assert abs(float(rows_lev[0]["margin_usdt"]) - float(rows_lev[0]["notional_usdt"]) / 10.0) < 1e-9
+    assert abs(float(rows_lev[0]["margin_usdt"]) - float(rows_false[0]["margin_usdt"]) * 0.5) < 1e-9
+
+    # 3) A9 ATR period wiring (default resolves existing locked key=14; explicit A9 atr_period override takes effect)
+    a9p = copy.deepcopy(prereg["candidate_definitions"]["A9"])
+    per_default, src_default = em.resolve_a9_atr_period(a9p, prereg)
+    assert per_default == 14 and src_default and src_default != "hardcoded_14"
+    per_ov, src_ov = em.resolve_a9_atr_period(dict(a9p, atr_period=21), prereg)
+    assert per_ov == 21 and src_ov == "candidate_definitions.A9.atr_period"
+
+    rows15 = _mk_bars([100.0 + 5.0 * math.sin(i / 6.0) + 0.5 * ((i % 4) - 1) for i in range(200)], start_t=1788200000, step=900)
+    t_trig = rows15[100]["t"]
+    sig = {"side": "LONG", "trigger_bar_ts": t_trig, "decision_time": t_trig + 900, "expected_fill_time": t_trig + 900,
+           "stop_extreme_price": float(rows15[100]["l"]), "event_id": "SYN:1:LONG"}
+
+    class _A9Ctx:
+        def __init__(self):
+            self.prereg = prereg
+            self.lockbox_entry_end = 1898272000
+            self.periods_seen = []
+
+        def fill_bar_idx_15m(self, sym, t):
+            return next((i for i, b in enumerate(rows15) if b["t"] == t), None)
+
+        def atr15_cached(self, sym, period):
+            self.periods_seen.append(int(period))
+            return ph.atr_series(rows15, period=int(period))
+
+        def touch_bar(self, t, interval_s):
+            return None
+
+        def funding_sched_for(self, sym):
+            return {"ts_list": [], "median_interval_s": 28800.0, "row_by_ts": {}}
+
+        def regime_at_decision(self, ts):
+            return None
+
+    captured = {}
+
+    def fake_row(**kwargs):
+        captured.update(kwargs["extra"])
+        out = dict(kwargs["extra"])
+        out.update({"fees_total": 1.0, "slippage_cost_total": 1.0})
+        return out
+
+    monkeypatch.setattr(em, "_position_trade_row_from_legs", fake_row)
+    c14 = _A9Ctx()
+    r14, _ = em._simulate_a9_reversal_position(c14, "SYN", rows15, sig, a9p, "P14")
+    c21 = _A9Ctx()
+    r21, _ = em._simulate_a9_reversal_position(c21, "SYN", rows15, sig, dict(a9p, atr_period=21), "P21")
+    assert c14.periods_seen == [14] and c21.periods_seen == [21]
+    assert r14["atr_at_signal"] != r21["atr_at_signal"] and captured["atr_at_signal"] == r21["atr_at_signal"]
+
+    # 4) param_wiring_audit + non-rule metadata keys + reference alias keys in result.json and matrix summary
+    summary = _jload(_SUMMARY_REL)
+    assert set(summary["param_wiring_audit"].keys()) == {f"A{i}" for i in range(10)}
+    for i in range(10):
+        r = _result(f"A{i}")
+        pwa = r["param_wiring_audit"]
+        assert pwa and pwa == summary["param_wiring_audit"][f"A{i}"]
+        for rp in pwa["rule_parameters"]:
+            assert rp["status"] == "WIRED" and rp["prereg_key_path"] and rp["code_reader"]
+    a3_wiring_keys = {rp["prereg_key_path"] for r3p in [_result("A3")] for rp in r3p["param_wiring_audit"]["rule_parameters"]}
+    assert all(".A9." not in k for k in a3_wiring_keys)
+    a9_res = _result("A9")
+    assert "candidate_definitions.A9.atr_pct_quantile" in a9_res["non_rule_metadata_keys"]
+    assert a9_res["param_wiring_audit"]["reference_alias_keys"]["candidate_definitions.A9.notional_usdt_cap_ref"]["effective_prereg_key"] == "candidate_definitions.A9.max_notional_usdt"
+    a4_res = _result("A4")
+    assert a4_res["param_wiring_audit"]["reference_alias_keys"]["candidate_definitions.A4.notional_target_usdt"]["effective_prereg_key"] == "candidate_definitions.A4.notional_per_leg_usdt"
+
+
+def test_quality_obs1_2_4_5_8_csv_columns_status_and_run_integrity():
+    summary = _jload(_SUMMARY_REL)
+    mrows = {r["candidate_id"]: r for r in _matrix_rows()}
+    new_cols = ("trades_csv_row_n", "pool_at_entry_true_n", "pool_at_entry_false_n", "pre_manifest_admitted_n", "cost_gap_net_mean_source")
+    for c in new_cols:
+        assert c in summary["csv_columns"] and all(c in mrows[cid] for cid in mrows)
+    assert summary["csv_column_notes"]["cost_gap_net_mean"]
+
+    # superseded_runs records the old 10 preserved runs; new runs have distinct run_ids
+    sup = summary["superseded_runs"]
+    assert len(sup) == 10 and {s["candidate_id"] for s in sup} == {f"A{i}" for i in range(10)}
+    for s in sup:
+        assert s["reason"] == "QUALITY_REVIEW_SUPERSEDED_PRESERVED_NOT_OVERWRITTEN"
+        assert (ROOT / s["run_dir"]).is_dir()
+        old_id = f"20270101_prereg_70f2fb84d2d5_{s['candidate_id']}"
+        assert s["run_id"] == old_id
+    cur_ids = {r["run_id"] for r in summary["runs"]}
+    assert cur_ids.isdisjoint({s["run_id"] for s in sup}) and len(cur_ids) == 10
+    assert summary["failed_run_overwrite_n"] == 0 and summary["overwrites_performed_n"] == 0
+
+    for r in summary["runs"]:
+        cid = r["candidate_id"]
+        rd = Path(r["run_dir"])
+        if not rd.is_absolute():
+            rd = ROOT / rd
+        trows = _csv_rows(str((rd / "trades.csv").relative_to(ROOT)))
+        skrows = _csv_rows(str((rd / "skipped_opportunities.csv").relative_to(ROOT)))
+        res = _result(cid)
+        assert r["result_json_sha256"] == _sha_file(str((rd / "result.json").relative_to(ROOT)))
+        assert r["trades_csv_sha256"] == _sha_file(str((rd / "trades.csv").relative_to(ROOT)))
+        assert r["skipped_csv_sha256"] == _sha_file(str((rd / "skipped_opportunities.csv").relative_to(ROOT)))
+        assert r["readback_verification_sha256"] == _sha_file(str((rd / "readback_verification.json").relative_to(ROOT)))
+        assert r["csv_readback_consistent"] is True
+        mr = mrows[cid]
+        assert mr["run_id"] == r["run_id"] and mr["run_dir"] == r["run_dir"]
+        assert mr["result_json_sha256"] == r["result_json_sha256"]
+        assert int(mr["trades_csv_row_n"]) == len(trows)
+        t_cnt = sum(1 for x in trows if x["pool_at_entry"] == "True")
+        f_cnt = sum(1 for x in trows if x["pool_at_entry"] == "False")
+        pre_n = sum(1 for x in trows if x["pool_version"] == "NO_MANIFEST_SEGMENT_YET")
+        assert int(mr["pool_at_entry_true_n"]) == t_cnt
+        assert int(mr["pool_at_entry_false_n"]) == f_cnt
+        assert int(mr["pre_manifest_admitted_n"]) == pre_n
+        assert t_cnt + f_cnt == len(trows)
+        for x in trows:
+            if x["pool_version"] != "NO_MANIFEST_SEGMENT_YET":
+                assert x["pool_at_entry"] == "True"  # OUT_OF_POOL rejected in known manifest segment
+            else:
+                assert x["pool_gate_status"] == "PRE_MANIFEST_UNOBSERVED_ADMITTED_NO_BACKFILL"
+        assert res["right_censored_cost_rule"]["right_censored_row_n"] == sum(1 for x in trows if x["right_censored"] == "True")
+        assert "right_censored_cost_rule" in res and "保守叠加" in res["right_censored_cost_rule"]["disclosure_zh"]
+
+        # Minor 8 whitelist status
+        if res.get("metrics"):
+            assert res["metrics"]["power_reference_status"] in ("PASS", "UNDERPOWERED")
+            assert res["power_reference_status"] in ("PASS", "UNDERPOWERED")
+            if res["metrics"]["power_reference_status"] == "PASS":
+                assert res["metrics"]["power_reference_detail_label"] == "POWER_REFERENCES_MET_EXPLORATORY_ONLY"
+        assert res["strategy_edge_status"] in ("UNDERPOWERED", "NOT_ESTABLISHED", "NOT_EVALUATED")
+        if cid in ("A6", "A7"):
+            assert res["strategy_edge_status"] == "NOT_EVALUATED"
+
+        # cost_gap_net_mean alias mapping to severe_stress when no separate gap scenario mean
+        if mr["cost_gap_net_mean_source"] == "severe_stress_alias":
+            assert mr["cost_gap_net_mean"] == mr["cost_severe_stress_net_mean"]
+        if cid in ("A6", "A7"):
+            assert mr["cost_gap_net_mean"] == "" or mr["cost_gap_net_mean"] is None
+
+    assert summary["matrix_csv_sha256"] == _sha_file(_MATRIX_CSV_REL)
+    # Obs 2: A1 skipped 2 rows inherited from A0 dedup
+    r1 = _result("A1")
+    assert r1["n_skipped"] == 2 and len(_csv_rows(str(_canonical_run_dir("A1").relative_to(ROOT) / "skipped_opportunities.csv"))) == 2
+    assert r1["intention_denominator_n"] == 438 and r1["rejected_opportunities_n"] == 0
+    assert "2" in r1["denominator_reconciliation"]["denominator_basis"] and r1["a0_signal_source_skipped_summary"]["rejected_opportunities_n"] == 0
+    assert mrows["A1"]["n_skipped"] == "2"
+
+    # Obs 5: A4 leg-row CSV semantics and aggregate unselected candidate counts
+    r4 = _result("A4")
+    assert int(mrows["A4"]["trades_csv_row_n"]) == 4815 and r4["n_positions"] == 681
+    assert mrows["A4"]["reason_code_summary"] == "LEG_ROW_CSV_N_4815_PRIMARY_ARM_N_681_UNSELECTED_CANDIDATES_IN_AGGREGATE_COUNTS"
+    uca = r4["unselected_candidate_aggregate"]
+    assert uca["total_unselected_or_excluded_n"] == sum(uca["categories"].values()) and uca["total_unselected_or_excluded_n"] > 0
+    assert uca["symbol_grid_points_total_n"] > uca["valid_residual_symbol_grid_points_n"] > 0
+    assert uca["excluded_or_unselected_breakdown_sum_check"] is True
+
+    # A1 bucket power status whitelist
+    for k, b in r1["regime_analysis"]["by_regime"].items():
+        if k != "UNKNOWN_LABEL":
+            assert b["bucket_power_status"] in ("PASS", "UNDERPOWERED")
+            assert b["bucket_power_detail_label"]
+
+    # Locked files and old run dirs byte-identical guarantees
+    assert _sha_file(f"{_SB}/prereg.json") == "b5939a065a80e0d3aaefe603afb0fc27fd178b4a45f01b8add764cde7b7ed172"
+    assert _sha_file(f"{_SB}/first_matrix_run_lock.json") == "ea662f51cc00a909be573404dab9de02a99b0c19144c432e3bb2d9583967c3e1"
+    assert _sha_file(f"{_SB}/github_review_cache/github_evidence_bundle.json") and _jload(f"{_SB}/github_review_cache/github_evidence_bundle.json")["bundle_payload_sha256"] == "165266f8e6716a956f03c3bfb28a8975dec2c447a2c4ffb356ae1aa2d331e605"
+
+
+def test_quality_obs3_minor10_github_fetch_and_cache_scripts():
+    import inspect
+    from scripts.analysis.opt20270101 import github_strategy_review_fetch as gsf, fetch_pre_v2_research_cache as fc
+
+    src = inspect.getsource(gsf)
+    assert "if False else None" not in src
+    assert '"crates/' in src or "'crates/" in src or "crates/" in src
+    assert "gh_authenticated_api_status" in src and "gh_authenticated_reason_code" in src
+    fsrc = inspect.getsource(fc)
+    assert '"if False' not in fsrc
+    assert fc.TIMEOUT == (5, 20)
+
+    f_un = gsf.gh_auth_bundle_status_fields({"gh_authenticated": False})
+    assert f_un["gh_authenticated_api_status"] == "NOT_RUN" and f_un["gh_authenticated_reason_code"] == "GH_CLI_NOT_AUTHENTICATED"
+    f_au = gsf.gh_auth_bundle_status_fields({"gh_authenticated": True})
+    assert f_au["gh_authenticated_api_status"] == "AUTHENTICATED" and f_au["gh_authenticated_reason_code"] is None
+
+    class _Resp:
+        def __init__(self, status, payload):
+            self.status_code = status
+            import json as _json
+            self.content = _json.dumps(payload).encode("utf-8")
+            self.text = self.content.decode("utf-8")
+            self._payload = payload
+
+        def json(self):
+            return self._payload
+
+    class _Sess:
+        def __init__(self, resp):
+            self.resp = resp
+            self.timeouts = []
+
+        def get(self, url, params=None, timeout=None):
+            self.timeouts.append(timeout)
+            return self.resp
+
+    s1 = _Sess(_Resp(400, {"code": -1121, "msg": "Invalid symbol"}))
+    with pytest.raises(fc.BinanceSymbolSkip) as e1:
+        fc.api_get(s1, "https://example.invalid/klines", {"symbol": "BAD"}, [], nonretry_client_error_ok=True)
+    assert "BINANCE_SYMBOL_INVALID_OR_DELISTED" in str(e1.value) and s1.timeouts[0] == (5, 20)
+
+    s2 = _Sess(_Resp(400, {"code": -1102, "msg": "Mandatory parameter missing"}))
+    with pytest.raises(Exception) as e2:
+        fc.api_get(s2, "https://example.invalid/klines", {}, [], nonretry_client_error_ok=True)
+    assert not isinstance(e2.value, fc.BinanceSymbolSkip) and "-1102" in str(e2.value)
+
+    # Review MD line ~68 narrowed freqtrade description
+    md = (ROOT / "docs/research/20270101_github_strategy_review.md").read_text(encoding="utf-8")
+    line_ft = next(l for l in md.splitlines() if "backtesting.py` 483–517" in l)
+    assert "reset_custom_data" in line_ft and "588–618" in line_ft and "_get_close_rate" in line_ft
+    assert "回测引擎按信号时序在后续 candle open 以配置入场价成交（entry 定价与信号 K 线时点分离），并处理出场价格与成交细节" not in line_ft
+
+    # MD report updated to v2 denominator and new run_ids
+    rep_md = (ROOT / "docs/research/20270101_exploratory_matrix_report.md").read_text(encoding="utf-8")
+    assert "pit_signal_type_denominator_v2.json" in rep_md and "strategy_specific_assertion_verified" in rep_md
+    assert "PRE_MANIFEST_UNOBSERVED_ADMITTED_NO_BACKFILL" in rep_md and "PRE_MANIFEST_UNOBSERVED_ADMITTED" in rep_md
+    assert summary_has_old_superseded_and_new_report_ids(rep_md)
+
+
+def summary_has_old_superseded_and_new_report_ids(rep_md: str) -> bool:
+    s = _jload(_SUMMARY_REL)
+    return all(r["run_id"] in rep_md for r in s["runs"] if r["candidate_id"] in ("A0", "A9"))
+
 

@@ -55,10 +55,14 @@ def _is_num(v: Any) -> bool:
 
 
 def quantile_linear(values: Sequence[float], q: float) -> float | None:
-    xs = sorted(float(v) for v in values)
+    raw = list(values)
+    for v in raw:
+        if isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(float(v)):
+            raise ValueError(f"quantile_linear requires finite numeric values, got {v!r}")
+    xs = sorted(float(v) for v in raw)
     if not xs:
         return None
-    if not (0.0 <= float(q) <= 1.0):
+    if isinstance(q, bool) or not math.isfinite(float(q)) or not (0.0 <= float(q) <= 1.0):
         raise ValueError(f"q out of [0,1]: {q}")
     if len(xs) == 1:
         return xs[0]
@@ -268,6 +272,8 @@ def ema_series(values: Sequence[float | None], span: int) -> list[float | None]:
     out: list[float | None] = []
     for v in values:
         if v is not None:
+            if isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(float(v)):
+                raise ValueError(f"ema_series requires finite values or None, got {v!r}")
             x = float(v)
             ema = x if ema is None else alpha * x + (1.0 - alpha) * ema
         out.append(ema)
@@ -378,6 +384,7 @@ def check_ema_startup_stability(
     tail_n = len(values_common_tail)
     max_after = 0.0
     max_init = 0.0
+    compared_after = 0
     for j in range(tail_n):
         va = ea[start_a + j]
         vb = eb[start_b + j]
@@ -386,18 +393,23 @@ def check_ema_startup_stability(
         d = abs(float(va) - float(vb))
         if j >= burn_in_bars:
             max_after = max(max_after, d)
+            compared_after += 1
         else:
             max_init = max(max_init, d)
     alpha = 2.0 / (float(span) + 1.0)
     pool = list(warmup_series_a) + list(warmup_series_b)
     price_span = (max(pool) - min(pool)) if pool else 1.0
     decay_bound = ((1.0 - alpha) ** burn_in_bars) * max(price_span, 1.0)
-    ok = bool(max_after <= float(abs_tol))
+    # Burn-in 后比较点数必须为 >0，杜绝公共尾长 <= burn_in_bars 时空泛通过
+    enough_tail = compared_after > 0
+    ok = bool(enough_tail and max_after <= float(abs_tol))
     return {
         "ema_startup_stability_pass": ok,
         "ema_stability_ok": ok,
+        "reason_code": (None if ok else ("INSUFFICIENT_TAIL_AFTER_BURN_IN" if not enough_tail else "MAX_DIFF_EXCEEDS_ABS_TOL")),
         "max_abs_diff_after_burn_in": max_after,
         "max_abs_diff_initial": max_init,
+        "compared_points_after_burn_in": int(compared_after),
         "abs_tol": float(abs_tol),
         "burn_in_bars": int(burn_in_bars),
         "theoretical_decay_bound": decay_bound,
@@ -597,8 +609,198 @@ def signal_type_manifest_entries() -> list[dict[str, Any]]:
     return out
 
 
+SIGNAL_TYPE_INTERVAL_S = {
+    "DONCHIAN_BREAKOUT_15M": 900,
+    "DONCHIAN_REVERSE_EXIT_15M": 900,
+    "PULLBACK_RECLAIM_ENTRY": 900,
+    "BETA_RESIDUAL_SIGNAL_1H": 3600,
+    "FAILED_BREAKOUT_REVERSAL_ENTRY": 900,
+    "REGIME_CONTEXT_LABEL_1H": 3600,
+}
+
+
+def _synth_signal_bars(closes: Sequence[float], start_t: int, step: int, spread: float = 0.0005) -> list[dict[str, Any]]:
+    out = []
+    for i, c in enumerate(closes):
+        o = closes[i - 1] if i > 0 else c * 0.999
+        h = max(o, c) * (1.0 + spread)
+        l = min(o, c) * (1.0 - spread)
+        out.append({"t": int(start_t + i * step), "o": float(o), "h": float(h), "l": float(l), "c": float(c), "v": 100.0 + i, "qv": (100.0 + i) * c})
+    return out
+
+
+def _locked_cd_params(cid: str) -> dict[str, Any]:
+    p = json.loads((ROOT / "research/strategy_brainstorm_20270101/prereg.json").read_text(encoding="utf-8"))
+    return p["candidate_definitions"][cid]
+
+
+def _case_donchian_breakout(interval_s: int) -> dict[str, Any]:
+    from scripts.analysis.opt20270101 import candidate_signals as cs
+    params = dict(_locked_cd_params("A3")["base_params"])
+    closes = [100.0 + (i % 5) * 0.1 for i in range(60)] + [110.0, 111.0] + [105.0 + (i % 5) * 0.1 for i in range(40)]
+    bars = _synth_signal_bars(closes, 1700000000, interval_s, spread=0.0002)
+    sigs = cs.generate_a3_signals(bars, params, "SYNTH15")
+    clean_sigs = [s for s in sigs if s["signal_bar_open_ts"] == bars[60]["t"]][:1] or sigs[:1]
+
+    def clean():
+        return bool(clean_sigs) and cs.verify_a3_signals_match_recomputed(bars, clean_sigs, params) and cs.verify_a3_channel_pit(bars, clean_sigs[0], int(params["entry_lookback"]))
+
+    s0 = clean_sigs[0] if clean_sigs else {"signal_bar_open_ts": bars[60]["t"]}
+    bad = dict(s0, upper_channel=float(s0.get("upper_channel", 0.0)) + 3.0)
+    return {
+        "clean": clean,
+        "fault": lambda: cs.verify_a3_signals_match_recomputed(bars, [bad], params),
+        "expected_fault_code": "A3_ASSERT_BREAKOUT_SIGNAL_BAR_PAIRING",
+        "strategy_function": "candidate_signals.verify_a3_signals_match_recomputed + verify_a3_channel_pit",
+    }
+
+
+def _case_donchian_reverse_exit(interval_s: int) -> dict[str, Any]:
+    from scripts.analysis.opt20270101 import candidate_signals as cs
+    bars = [{"t": 1700000000 + i * interval_s, "o": 100.0, "h": 105.0, "l": 95.0, "c": 100.0, "v": 10.0, "qv": 1000.0} for i in range(40)]
+    j, elb = 25, 10
+    u, lo = donchian_prior_channel(bars, j, elb)
+
+    def clean():
+        return cs.verify_a3_reverse_channel_pit(bars, j, elb, u, lo)
+
+    def fault():
+        bars_mut = [dict(b) for b in bars]
+        bars_mut[j]["l"] = 50.0  # current bar plunges; reverse channel must exclude current bar low 50.0
+        return cs.verify_a3_reverse_channel_pit(bars_mut, j, elb, u, 50.0)
+
+    return {
+        "clean": clean, "fault": fault,
+        "expected_fault_code": "A3_ASSERT_REVERSE_CHANNEL_PIT",
+        "strategy_function": "candidate_signals.verify_a3_reverse_channel_pit",
+    }
+
+
+def _case_pullback_reclaim(interval_s: int) -> dict[str, Any]:
+    from scripts.analysis.opt20270101 import candidate_signals as cs
+    a2p = _locked_cd_params("A2")
+    h1 = _synth_signal_bars([100.0 + 0.5 * i for i in range(200)], 1699900000, 3600)
+    base = [100.0 + 0.3 * i for i in range(80)]
+    tmp = _synth_signal_bars(base, 1699900000 + 72000, interval_s)
+    e20 = ema_series([b["c"] for b in tmp], int(a2p["pullback_ema_15m"]))
+    base[77] = float(e20[76]) - 1.5
+    base[78] = float(e20[77]) + 1.5
+    bars = _synth_signal_bars(base, int(tmp[0]["t"]), interval_s)
+    sigs = cs.generate_a2_signals(bars, h1, "SYNTH_A2", a2p)
+
+    def clean():
+        return bool(sigs) and cs.verify_a2_reclaim_pairing(bars, h1, sigs, a2p)
+
+    s0 = sigs[0] if sigs else {"signal_bar_open_ts": bars[78]["t"], "side": "LONG"}
+    wrong_side = "SHORT" if s0.get("side") == "LONG" else "LONG"
+    bad_sigs = [dict(s0, side=wrong_side)] + [dict(s, side=s["side"]) for s in sigs[1:]]
+
+    return {
+        "clean": clean,
+        "fault": lambda: cs.verify_a2_reclaim_pairing(bars, h1, bad_sigs, a2p),
+        "expected_fault_code": "A2_ASSERT_RECLAIM_PAIRING_INTACT",
+        "strategy_function": "candidate_signals.verify_a2_reclaim_pairing",
+    }
+
+
+def _case_beta_residual_1h(interval_s: int) -> dict[str, Any]:
+    from scripts.analysis.opt20270101 import candidate_signals as cs
+    t_open = 1700000000
+    # Explicit 1h interval: bar close = t_open + 3600; decision at that close
+    brec = {"t": t_open, "beta": 1.25, "max_source_close_ts": t_open + interval_s}
+    decision_ts = t_open + interval_s
+    fut_brec = {"t": t_open + interval_s, "beta": 1.25, "max_source_close_ts": t_open + 2 * interval_s}
+    return {
+        "clean": lambda: (int(brec["max_source_close_ts"]) - int(brec["t"]) == 3600 and cs.verify_a4_beta_pit(brec, decision_ts)),
+        "fault": lambda: cs.verify_a4_beta_pit(fut_brec, decision_ts),
+        "expected_fault_code": "A4_ASSERT_BETA_WINDOW_PAST_ONLY",
+        "strategy_function": "candidate_signals.verify_a4_beta_pit (bar_interval_s=3600)",
+    }
+
+
+def _case_failed_breakout_reversal(interval_s: int) -> dict[str, Any]:
+    from scripts.analysis.opt20270101 import candidate_signals as cs
+    a9p = _locked_cd_params("A9")
+    closes = [100.0 + 0.05 * ((i % 3) - 1) for i in range(40)]
+    bars = _synth_signal_bars(closes, 1700000000, interval_s, spread=0.0002)
+    b = 30
+    bars[b]["h"] = bars[b]["o"] * 1.02
+    prior_high = max(x["h"] for x in bars[b - 20:b])
+    bars[b]["c"] = prior_high * 0.995
+    bars[b]["o"] = prior_high * 0.998
+    bars[b]["v"] = 500.0
+    _ev, sigs = cs.generate_a9_signals(bars, "SYNTH_A9", a9p)
+    shifted = [dict(s, breakout_bar_ts=int(s["breakout_bar_ts"]) - interval_s) for s in sigs]
+    return {
+        "clean": lambda: bool(sigs) and cs.verify_a9_event_timestamp_alignment(bars, sigs, a9p),
+        "fault": lambda: cs.verify_a9_event_timestamp_alignment(bars, shifted, a9p),
+        "expected_fault_code": "A9_ASSERT_EVENT_TIMESTAMP_ALIGNMENT",
+        "strategy_function": "candidate_signals.verify_a9_event_timestamp_alignment",
+    }
+
+
+def _case_regime_closed_1h(interval_s: int) -> dict[str, Any]:
+    from scripts.analysis.opt20270101 import candidate_signals as cs
+    rp = _locked_cd_params("A1")
+    closes = [200.0] * 260 + [200.0 + 2.0 * (i + 1) for i in range(200)] + [600.0 - 2.0 * (i + 1) for i in range(200)]
+    bars_1h = [{"t": 1700000000 + i * interval_s, "o": c, "h": c + 0.2, "l": c - 0.2, "c": c, "v": 10.0} for i, c in enumerate(closes)]
+    rrows = cs.compute_btc_regime_series(bars_1h, rp)
+    decision_ts = 1700000000 + 459 * interval_s + interval_s
+
+    def clean():
+        lbl, fmeta = cs.regime_label_at_decision(rrows, decision_ts, interval_s=interval_s)
+        if lbl is None or fmeta is None or lbl not in cs.REGIME_LABELS:
+            return False
+        src = int(fmeta["feature"]["source_timestamp"])
+        close_ts = int(fmeta["regime_bar_close_ts"])
+        # regime bar must be a completed 1h bar (close == open + 3600 <= decision_ts) and label non-fabricated
+        return bool(close_ts == src + 3600 and close_ts <= decision_ts and interval_s == 3600 and validate_feature_pit(fmeta["feature"], bar_interval_s=interval_s, as_of_cutoff=decision_ts))
+
+    def fault():
+        # Inject an UNCLOSED 1h bar label at decision_ts = close_ts - 1s (bar not yet closed)
+        lbl, fmeta = cs.regime_label_at_decision(rrows, decision_ts, interval_s=interval_s)
+        src = int(fmeta["feature"]["source_timestamp"])
+        close_ts = src + interval_s
+        unclosed_cutoff = close_ts - 1
+        unclosed_feat = make_feature(lbl, src, close_ts, close_ts, close_ts, unclosed_cutoff)
+        return validate_feature_pit(unclosed_feat, bar_interval_s=interval_s, as_of_cutoff=unclosed_cutoff)
+
+    return {
+        "clean": clean, "fault": fault,
+        "expected_fault_code": "PIT_ASSERT_PUBLICATION_LE_CUTOFF",
+        "strategy_function": "candidate_signals.regime_label_at_decision + closed_1h_bar(close_ts=open+3600<=decision_ts) + validate_feature_pit(interval=3600)",
+    }
+
+
+_SIGNAL_TYPE_ASSERT_DISPATCH: dict[tuple[str, str], Callable[[int], dict[str, Any]]] = {
+    ("DONCHIAN_BREAKOUT_15M", "A3_ASSERT_BREAKOUT_SIGNAL_BAR_PAIRING"): _case_donchian_breakout,
+    ("DONCHIAN_REVERSE_EXIT_15M", "A3_ASSERT_REVERSE_CHANNEL_PIT"): _case_donchian_reverse_exit,
+    ("PULLBACK_RECLAIM_ENTRY", "A2_ASSERT_RECLAIM_PAIRING_INTACT"): _case_pullback_reclaim,
+    ("BETA_RESIDUAL_SIGNAL_1H", "A4_ASSERT_BETA_WINDOW_PAST_ONLY"): _case_beta_residual_1h,
+    ("FAILED_BREAKOUT_REVERSAL_ENTRY", "A9_ASSERT_EVENT_TIMESTAMP_ALIGNMENT"): _case_failed_breakout_reversal,
+    ("REGIME_CONTEXT_LABEL_1H", "PIT_ASSERT_PUBLICATION_LE_CUTOFF"): _case_regime_closed_1h,
+}
+
+
+def _capture_domain_code(fn: Callable[[], Any]) -> tuple[bool, str | None]:
+    from scripts.analysis.opt20270101.candidate_signals import MatrixNegativeControlError
+    try:
+        out = fn()
+        return bool(out is True), None
+    except (PITAssertionError, MatrixNegativeControlError) as exc:
+        return False, str(exc.code)
+    except Exception:
+        return False, "UNEXPECTED_NON_DOMAIN_EXCEPTION"
+
+
 def evaluate_signal_type_denominator(manifest_obj: Mapping[str, Any]) -> dict[str, Any]:
-    """对 COVERED 类型实跑对应纯断言检查（干净通过），NOT_EVALUATED 类型保留固定分母不计无偏。"""
+    """对 COVERED 类型按 ``(signal_type, assertion_id)`` 白名单显式分派策略级 PIT 断言。
+
+    - interval 由 ``signal_type`` 决定（1h 类型 3600s，15m 类型 900s），不再误用 coverage_status；
+    - 未知/伪造 assertion_id 或跨候选错配 assertion_id 一律 ``FAIL`` 且 ``counted_as_unbiased=False``；
+    - 每个类型实测干净正控通过 + 该策略断言专属故障注入被对应 ``.code`` 捕获 + 六字段信封以对应 interval 校验；
+    - NOT_EVALUATED 类型保留固定分母 9、原 reason code，绝不计无偏。
+    """
     entries = manifest_obj["signal_types"]
     expected_n = int(manifest_obj["expected_signal_type_n"])
     results = []
@@ -606,30 +808,70 @@ def evaluate_signal_type_denominator(manifest_obj: Mapping[str, Any]) -> dict[st
     pass_n = 0
     ne_n = 0
     for e in entries:
-        st = e["coverage_status"]
-        if st == "NOT_EVALUATED":
+        cov = e["coverage_status"]
+        stype = e.get("signal_type")
+        aid = e.get("assertion_id")
+        if cov == "NOT_EVALUATED":
             ne_n += 1
-            results.append({**e, "evaluation_result": "NOT_EVALUATED", "counted_as_unbiased": False})
-        else:
-            evaluated_n += 1
-            # live deterministic PIT check per covered type: synthetic clean causal features + future injection check
-            ok = False
-            try:
-                interval = 3600 if st.startswith("BETA_") or st.startswith("REGIME_") else 900
-                base_t = 100000
-                f = make_feature(1.0, base_t, base_t + interval, base_t + interval + 1, base_t + interval + 2, base_t + interval + 5)
-                validate_feature_pit(f, bar_interval_s=interval)
-                try:
-                    ff = dict(f, published_at=base_t + interval + 100, observed_at=base_t + interval + 100, computed_at=base_t + interval + 100)
-                    validate_feature_pit(ff, bar_interval_s=interval, max_publish_lag_s=120)
-                    ok = False
-                except PITAssertionError:
-                    ok = True
-            except Exception:
-                ok = False
-            if ok:
-                pass_n += 1
-            results.append({**e, "evaluation_result": "PASS" if ok else "FAIL", "counted_as_unbiased": bool(ok)})
+            results.append({**e, "evaluation_result": "NOT_EVALUATED", "counted_as_unbiased": False, "strategy_specific_assertion_verified": False})
+            continue
+        evaluated_n += 1
+        interval = SIGNAL_TYPE_INTERVAL_S.get(str(stype))
+        dispatch_key = (str(stype), str(aid))
+        handler = _SIGNAL_TYPE_ASSERT_DISPATCH.get(dispatch_key) if interval is not None else None
+        if handler is None or interval is None:
+            results.append({
+                **e,
+                "interval_s": interval,
+                "evaluation_result": "FAIL",
+                "counted_as_unbiased": False,
+                "strategy_specific_assertion_verified": False,
+                "clean_positive_control_pass": False,
+                "fault_injection_caught": False,
+                "expected_strategy_fault_code": None,
+                "observed_fault_code": None,
+                "failure_reason_code": "UNKNOWN_OR_UNAUTHORIZED_ASSERTION_ID_FOR_SIGNAL_TYPE",
+            })
+            continue
+        case = handler(interval)
+        clean_ok = False
+        try:
+            clean_ok = bool(case["clean"]()) is True
+        except Exception:
+            clean_ok = False
+        fault_ok, obs_code = _capture_domain_code(case["fault"])
+        expected_code = str(case["expected_fault_code"])
+        fault_caught_matched = bool((not fault_ok) and obs_code == expected_code)
+
+        # Envelope six-field PIT check using the signal_type-specific interval (3600 for 1h, 900 for 15m)
+        envelope_ok = False
+        try:
+            base_t = 1700000000
+            f = make_feature(1.0, base_t, base_t + interval, base_t + interval + 1, base_t + interval + 2, base_t + interval + 5)
+            validate_feature_pit(f, bar_interval_s=interval, as_of_cutoff=base_t + interval + 5)
+            ff = dict(f, published_at=base_t + interval + 100, observed_at=base_t + interval + 100, computed_at=base_t + interval + 100)
+            _, env_fault_code = _capture_domain_code(lambda: validate_feature_pit(ff, bar_interval_s=interval, max_publish_lag_s=120, as_of_cutoff=base_t + interval + 5))
+            envelope_ok = bool(env_fault_code == PIT_ASSERT_PUBLICATION_LE_CUTOFF)
+        except Exception:
+            envelope_ok = False
+
+        verified = bool(clean_ok and fault_caught_matched and envelope_ok)
+        if verified:
+            pass_n += 1
+        results.append({
+            **e,
+            "interval_s": int(interval),
+            "evaluation_result": "PASS" if verified else "FAIL",
+            "counted_as_unbiased": bool(verified),
+            "strategy_specific_assertion_verified": bool(verified),
+            "strategy_assertion_function": case["strategy_function"],
+            "clean_positive_control_pass": bool(clean_ok),
+            "fault_injection_caught": fault_caught_matched,
+            "expected_strategy_fault_code": expected_code,
+            "observed_fault_code": obs_code,
+            "envelope_pit_interval_s": int(interval),
+            "envelope_pit_pass_and_lag_injection_caught": bool(envelope_ok),
+        })
     return {
         "expected_signal_type_n": expected_n,
         "evaluated_signal_type_n": evaluated_n,
@@ -639,6 +881,7 @@ def evaluate_signal_type_denominator(manifest_obj: Mapping[str, Any]) -> dict[st
         "covered_pass_over_expected": (pass_n / expected_n) if expected_n else None,
         "pass_over_evaluated_labeled_only": (pass_n / evaluated_n) if evaluated_n else None,
         "untested_types_counted_as_unbiased_n": 0,
+        "strategy_specific_dispatch_enforced": True,
         "per_signal_type": results,
     }
 

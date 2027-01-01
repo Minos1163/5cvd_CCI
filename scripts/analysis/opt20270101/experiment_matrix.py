@@ -78,7 +78,8 @@ SUMMARY_DEFAULT = ROOT / "reports/research/20270101_candidate_matrix_summary.jso
 MATRIX_CSV_DEFAULT = ROOT / "reports/research/20270101_candidate_matrix.csv"
 UNIVERSE_MANIFEST_PATH = ROOT / RES_DIR_REL / "pit_universe_manifest.json"
 PIT_NC_MANIFEST_PATH = ROOT / RES_DIR_REL / "pit_nc_manifest.json"
-SIGNAL_DENOM_PATH = ROOT / RES_DIR_REL / "pit_signal_type_denominator.json"
+SIGNAL_DENOM_V1_PATH = ROOT / RES_DIR_REL / "pit_signal_type_denominator.json"
+SIGNAL_DENOM_PATH = ROOT / RES_DIR_REL / "pit_signal_type_denominator_v2.json"
 REGISTRY_PATH = ROOT / "docs/research/20270101_candidate_registry.yaml"
 BARS_CACHE_PATH = ROOT / RES_DIR_REL / "market_cache/pre_v2_bars_20270101.json"
 FUNDING_CACHE_PATH = ROOT / RES_DIR_REL / "market_cache/pre_v2_funding_20270101.json"
@@ -120,11 +121,12 @@ SKIPPED_FIELDS = [
 MATRIX_CSV_COLUMNS = [
     "candidate_id", "name", "experiment_tier", "status", "strategy_edge_status", "execution_integrity_status", "execution_status",
     "confirmatory_status", "evaluation_scope", "primary_variable", "status_semantics",
-    "n_positions", "n_skipped", "intention_denominator_n", "cluster_n", "kish_n_eff", "cluster_kish_n_eff",
+    "n_positions", "n_skipped", "intention_denominator_n", "trades_csv_row_n",
+    "pool_at_entry_true_n", "pool_at_entry_false_n", "pre_manifest_admitted_n", "cluster_n", "kish_n_eff", "cluster_kish_n_eff",
     "net_mean", "net_median", "net_sum", "win_rate", "payoff", "profit_factor", "max_drawdown", "left_tail_5pct", "cvar_5pct",
     "ci_low", "ci_high", "mde", "p_raw", "holm_family", "holm_family_size_m", "p_holm_exploration", "holm_reject_alpha_05",
     "r_multiple_mean", "gross_to_cost_ratio", "funding_status_summary",
-    "cost_base_net_mean", "cost_P75_net_mean", "cost_P90_net_mean", "cost_severe_stress_net_mean", "cost_gap_net_mean",
+    "cost_base_net_mean", "cost_P75_net_mean", "cost_P90_net_mean", "cost_severe_stress_net_mean", "cost_gap_net_mean", "cost_gap_net_mean_source",
     "fold_train_net_mean", "fold_val_net_mean", "fold_lockbox_net_mean",
     "fold_train_cluster_n", "fold_val_cluster_n", "fold_lockbox_cluster_n",
     "folds_sign_flipped", "fold_sign_flip_vs_positive", "fold_sign_warning",
@@ -213,6 +215,132 @@ def write_candidate_run_files(
     return rb
 
 
+def resolve_a9_atr_period(a9p: Mapping[str, Any], prereg: Mapping[str, Any]) -> tuple[int, str]:
+    """解析 A9 ATR 周期：优先 A9 自有 ``atr_period``；锁定 prereg 中 A9 无独立数值键时显式回退到共享 ATR 周期键
+    ``candidate_definitions.A3.atr_period``（锁定值 14），并返回实际 ``param_source_key`` 供落盘审计，绝不静默硬编码 14。
+    """
+    if a9p.get("atr_period") is not None:
+        return int(a9p["atr_period"]), "candidate_definitions.A9.atr_period"
+    return int(prereg["candidate_definitions"]["A3"]["atr_period"]), "candidate_definitions.A3.atr_period"
+
+
+def build_a8_rebalance_grid(
+    rebalance_every_hours: float | int,
+    start_ts: int = EXP_START_TS,
+    end_ts: int | None = None,
+) -> list[int]:
+    """按 ``rebalance_every_hours`` 生成对齐 UTC 的调仓时间网格 ``t_grid % (hours*3600) == 0``。"""
+    step_s = int(round(float(rebalance_every_hours) * 3600.0))
+    if step_s <= 0 or end_ts is None:
+        raise ValueError(f"invalid rebalance_every_hours={rebalance_every_hours} or end_ts={end_ts}")
+    first = int(math.ceil(float(start_ts) / float(step_s))) * step_s
+    return [int(t) for t in range(first, int(end_ts), step_s)]
+
+
+_PREREG_AUDIT_CACHE: dict[str, Any] = {}
+_TEXT_FORMULA_PREREG_KEYS = {
+    "risk_budget_rule", "rebalance_grid_rule", "residual_formula", "tc_rule", "mr_rule", "dollar_neutral_rule",
+    "signal_grid_rule", "fill_rule", "funding_cf_rule", "stop_fill_rule_primary", "qty_formula_exact_dimension_units",
+}
+_NON_RULE_META_KEYS_BY_CID = {"A9": ["candidate_definitions.A9.atr_pct_quantile"]}
+_REFERENCE_ALIAS_SPECS = {
+    "A4": {"candidate_definitions.A4.notional_target_usdt": ("candidate_definitions.A4.notional_per_leg_usdt", "A4 实际生效键为 notional_per_leg_usdt（build_a4: notional_target = float(a4p['notional_per_leg_usdt'])）")},
+    "A9": {"candidate_definitions.A9.notional_usdt_cap_ref": ("candidate_definitions.A9.max_notional_usdt", "A9 实际生效名义上限键为 max_notional_usdt（_simulate_a9_reversal_position: max_notional = float(a9p['max_notional_usdt'])）")},
+}
+
+
+def _prereg_value_at_path(prereg: Mapping[str, Any], key_path: str) -> Any:
+    cur: Any = prereg
+    for part in key_path.split("."):
+        cur = cur[part]
+    return cur
+
+
+def build_param_wiring_audit(cid: str, prereg: Mapping[str, Any] | None = None) -> dict[str, Any]:
+    """生成指定候选的参数接线审计：列明每个规则键实际读取代码位置、非规则说明键与参考别名键。"""
+    if prereg is None:
+        if "prereg" not in _PREREG_AUDIT_CACHE:
+            _PREREG_AUDIT_CACHE["prereg"] = _load_json(PREREG_DEFAULT)
+        prereg = _PREREG_AUDIT_CACHE["prereg"]
+    cid_def = prereg["candidate_definitions"][cid]
+    prefix = f"candidate_definitions.{cid}"
+    non_rule_keys = list(_NON_RULE_META_KEYS_BY_CID.get(cid, []))
+    alias_spec = _REFERENCE_ALIAS_SPECS.get(cid, {})
+    special_readers = {
+        f"{prefix}.rebalance_every_hours": "build_a8: a8p['rebalance_every_hours'] -> build_a8_rebalance_grid(rebalance_every_hours, ...) grid_all",
+        f"{prefix}.primary_cost_scenario": "build_a8 / build_a5: primary_scen = str(aXp['primary_cost_scenario']); override_primary_scenario=primary_scen and _cost_scenarios_summary_from_rows(trade_rows, primary_scen, ...)",
+        f"{prefix}.non_overlap_per_symbol": "_run_a3_param_set: non_overlap_cfg = bool(a3_cfg['non_overlap_per_symbol']); if non_overlap_cfg and fill_ts < busy_until: skip POSITION_ALREADY_OPEN",
+        f"{prefix}.leverage_ref": "_run_a3_param_set / _position_trade_row_from_legs: lev_ref = float(aXp['leverage_ref']); margin_usdt = notional / lev_ref",
+        f"{prefix}.notional_per_leg_usdt": "build_a4 / build_a8: notional_target / notional_per_leg = float(aXp['notional_per_leg_usdt'])",
+        f"{prefix}.max_notional_usdt": "_simulate_a9_reversal_position: max_notional = float(a9p['max_notional_usdt']); qty_notional_cap = max_notional / ep",
+        f"{prefix}.base_params.entry_lookback": "_run_a3_param_set: lb = int(params['entry_lookback']) for Donchian entry AND atr_pct_rank window length atr_rank_lookback = int(params['entry_lookback']) (descriptive ATR percentile column only, never borrows A9 keys)",
+    }
+    rule_parameters: list[dict[str, Any]] = []
+    formula_text_keys: list[str] = []
+    for k, v in cid_def.items():
+        kpath = f"{prefix}.{k}"
+        if k in _TEXT_FORMULA_PREREG_KEYS or (isinstance(v, str) and len(v) > 45):
+            formula_text_keys.append(kpath)
+            continue
+        if kpath in non_rule_keys or kpath in alias_spec:
+            continue
+        if isinstance(v, Mapping):
+            for sk, sv in v.items():
+                spath = f"{kpath}.{sk}"
+                if isinstance(sv, (dict, list)):
+                    continue
+                rule_parameters.append({
+                    "prereg_key_path": spath, "value_from_prereg": sv,
+                    "code_reader": special_readers.get(spath, f"build_{cid.lower()} / rule helper reads {spath}"),
+                    "status": "WIRED",
+                })
+        elif isinstance(v, list) and k != "arms":
+            rule_parameters.append({
+                "prereg_key_path": kpath, "value_from_prereg": v,
+                "code_reader": special_readers.get(kpath, f"build_{cid.lower()} neighbor/arm parameter iteration over {k}"),
+                "status": "WIRED",
+            })
+        else:
+            rule_parameters.append({
+                "prereg_key_path": kpath, "value_from_prereg": v,
+                "code_reader": special_readers.get(kpath, f"build_{cid.lower()} / candidate signal builder reads a{cid[1:].lower()}p['{k}']"),
+                "status": "WIRED",
+            })
+    if cid == "A9":
+        per_val, per_src = resolve_a9_atr_period(a9p=cid_def, prereg=prereg)
+        rule_parameters.append({
+            "prereg_key_path": per_src, "value_from_prereg": per_val,
+            "code_reader": "_simulate_a9_reversal_position: atr_period_resolved, atr_period_source_key = resolve_a9_atr_period(a9p, ctx.prereg); atr_arr = ctx.atr15_cached(sym, atr_period_resolved)",
+            "status": "WIRED",
+            "param_source_key_note": "Locked A9 prereg has NO own numeric atr_period key (only atr_pct_lookback_bars=96 and non-rule atr_pct_quantile); canonical resolves shared locked 15m ATR period key candidate_definitions.A3.atr_period (=14), and explicit candidate_definitions.A9.atr_period override takes precedence in tests.",
+        })
+    reference_alias_keys: dict[str, Any] = {}
+    for apath, (eff_path, note) in alias_spec.items():
+        av = _prereg_value_at_path(prereg, apath)
+        ev = _prereg_value_at_path(prereg, eff_path)
+        reference_alias_keys[apath] = {
+            "effective_prereg_key": eff_path, "effective_value": ev, "alias_value": av,
+            "status": ("REFERENCE_ALIAS_SAME_VALUE_UNUSED_BY_CODE" if av == ev else "REFERENCE_ALIAS_VALUE_DIFFERS_EFFECTIVE_KEY_GOVERNS"),
+            "note": note,
+        }
+    return {
+        "candidate_id": cid,
+        "prereg_sha256": prereg.get("prereg_sha256"),
+        "rule_parameters": rule_parameters,
+        "rule_formula_text_keys_not_numeric_params": formula_text_keys,
+        "non_rule_metadata_keys": non_rule_keys,
+        "non_rule_metadata_key_notes": {
+            "candidate_definitions.A9.atr_pct_quantile": "预注册非规则说明键（锁定值 0.5）：不参与信号过滤、分位过滤、仓位计算或任何输出过滤；代码与 MD 均声明为非规则元数据，locked prereg 键不删改。",
+        }.copy() if non_rule_keys else {},
+        "reference_alias_keys": reference_alias_keys,
+        "locked_prereg_note_aliases": {
+            "pool_gate_status_label": f"locked prereg universe.pool_gate_rule_detail 文本写作 PRE_MANIFEST_UNOBSERVED_ADMITTED；代码 _pool_info 与 trades CSV 统一标签为 {PRE_MANIFEST_POOL_GATE_LABEL}（同一放行不回填语义，别名对应，prereg 原文不动）。",
+            "A9_risk_budget_rule_text": "locked prereg A9 risk_budget_rule 字符串中的 /entry_price 量纲位置为文本笔误，代码实际 qty = min(max_notional_usdt/entry_price, (equity_ref*risk_pct)/stop_dist) 两个币单位项取小；locked 字符串保持原字节不改。",
+        },
+        "code_line_reference_basis": "按模块函数名与精确读取表达式定位（行号随修订移动，函数名与表达式为稳定锚点）。",
+    }
+
+
 def safe_execute_candidate(
     base_dir: Path | str,
     run_id: str,
@@ -230,6 +358,30 @@ def safe_execute_candidate(
         result_obj, trade_rows, skipped_rows, extra_csv = builder_fn()
         result_obj = dict(result_obj)
         result_obj["run_id"] = run_id
+        # 落盘前统一附加可从 CSV 独立核对的行口径元数据（保证 summary 中 result_json_sha256 与磁盘一致）
+        result_obj["trades_csv_row_n"] = len(trade_rows)
+        t_p_true = sum(1 for r in trade_rows if r.get("pool_at_entry") in (True, "True"))
+        t_p_false = sum(1 for r in trade_rows if r.get("pool_at_entry") in (False, "False"))
+        t_pre = sum(1 for r in trade_rows if str(r.get("pool_version") or "") == "NO_MANIFEST_SEGMENT_YET")
+        t_known_false = sum(1 for r in trade_rows if str(r.get("pool_version") or "") not in ("", "NO_MANIFEST_SEGMENT_YET") and r.get("pool_at_entry") in (False, "False"))
+        result_obj["pool_row_counts"] = {
+            "pool_at_entry_true_n": t_p_true, "pool_at_entry_false_n": t_p_false,
+            "pre_manifest_admitted_n": t_pre, "known_segment_pool_at_entry_false_n": t_known_false,
+            "basis": ("trades.csv row count (A4 = leg rows across both arms)" if result_obj.get("candidate_id") == "A4" else "trades.csv row count"),
+        }
+        rc_row_n = sum(1 for r in trade_rows if r.get("right_censored") in (True, "True"))
+        result_obj["right_censored_cost_rule"] = {
+            "admin_mtm_price_haircut": "10bps (price * (1 - 0.001) LONG / (1 + 0.001) SHORT)",
+            "right_censored_row_n": rc_row_n,
+            "row_basis": ("trades.csv leg rows across all arms" if result_obj.get("candidate_id") == "A4" else "trades.csv rows"),
+            "disclosure_zh": "行政 MTM 价格已含 10bps 折让（1∓0.001），成本场景重定价另加退出 fee+slippage，属保守叠加假设（压低净额、方向保守）；为保持锁定后不改数值公式，仅披露不调整。",
+            "disclosure_en": "Admin MTM price already includes a 10bps haircut; cost-scenario repricing adds exit fee+slippage on top (conservative stacking that biases net downward). Formula unchanged post-lock.",
+        }
+        cid_meta = str(result_obj.get("candidate_id") or "")
+        if cid_meta in {f"A{i}" for i in range(10)}:
+            pwa = build_param_wiring_audit(cid_meta)
+            result_obj["param_wiring_audit"] = pwa
+            result_obj["non_rule_metadata_keys"] = list(pwa["non_rule_metadata_keys"])
         result_obj["run_dir"] = str(rd).replace("\\", "/")
         rb = write_candidate_run_files(rd, result_obj, trade_rows, skipped_rows, extra_csv)
         return rd, rb
@@ -304,6 +456,16 @@ def _gross(side: str, entry: float, exit_p: float, qty: float) -> float:
     return (exit_p - entry) * qty if side == "LONG" else (entry - exit_p) * qty
 
 
+PRE_MANIFEST_POOL_GATE_LABEL = "PRE_MANIFEST_UNOBSERVED_ADMITTED_NO_BACKFILL"
+
+
+def _pool_gate_status_label(p_in: bool, pv_in: str) -> str:
+    if pv_in == "NO_MANIFEST_SEGMENT_YET":
+        # 与 locked prereg pool_gate_rule_detail 中 PRE_MANIFEST_UNOBSERVED_ADMITTED 同一语义（代码统一标签加 _NO_BACKFILL 后缀，prereg 原文不改）
+        return PRE_MANIFEST_POOL_GATE_LABEL
+    return "IN_KNOWN_MANIFEST_POOL" if p_in else "OUT_OF_KNOWN_MANIFEST_POOL"
+
+
 def _pool_info(pool: ph.PITPool, symbol: str, entry_ts: int, exit_ts: int, pool_gate_mode: str) -> dict[str, Any]:
     s_set, pv, msha, seg_start = pool.pool_members_at(entry_ts)
     known_seg = pv != "NO_MANIFEST_SEGMENT_YET"
@@ -320,7 +482,8 @@ def _pool_info(pool: ph.PITPool, symbol: str, entry_ts: int, exit_ts: int, pool_
     return {
         "pool_at_entry": bool(in_entry), "pool_at_exit": bool(in_exit),
         "pool_version": pv or "NO_MANIFEST_SEGMENT_YET", "pool_version_exit": pv_out or "NO_MANIFEST_SEGMENT_YET",
-        "pool_manifest_sha256": msha, "pool_gate_ok": gate_ok, "pool_gate_status": gate_status,
+        "pool_manifest_sha256": msha, "pool_gate_ok": gate_ok,
+        "pool_gate_status": (_pool_gate_status_label(in_entry, pv or "NO_MANIFEST_SEGMENT_YET") if known_seg else gate_status),
         "segment_start_ts": seg_start,
     }
 
@@ -600,7 +763,8 @@ class _Context:
 
     def pool_entry_flags(self, symbol: str, entry_ts: int) -> tuple[bool, str, str]:
         s_set, pv, _m, _st = self.pool.pool_members_at(entry_ts)
-        return (symbol in s_set, pv or "NO_MANIFEST_SEGMENT_YET", "IN_KNOWN_POOL" if pv != "NO_MANIFEST_SEGMENT_YET" and symbol in s_set else ("OUT_OF_KNOWN_POOL" if pv != "NO_MANIFEST_SEGMENT_YET" else "NO_MANIFEST_SEGMENT_YET"))
+        pv_s = pv or "NO_MANIFEST_SEGMENT_YET"
+        return (symbol in s_set, pv_s, _pool_gate_status_label(symbol in s_set, pv_s))
 
 
 def _base_result(cid: str, prereg: Mapping[str, Any], prereg_file_sha: str) -> dict[str, Any]:
@@ -737,7 +901,11 @@ def _position_trade_row_from_legs(
     compute_gap_net: float | None = None,
     override_primary_scenario: str | None = None,
 ) -> dict[str, Any]:
-    """构造 1 行/position 的 CSV 行（多腿价格数量加权平均 exit_price，保证毛盈亏/换手精确桥接）。"""
+    """构造 1 行/position 的 CSV 行（多腿价格数量加权平均 exit_price，保证毛盈亏/换手精确桥接）。
+
+    右删失（ADMIN_PRE_V2_CUTOFF_MTM）口径说明：行政 MTM 价已含 10bps 折让（``1∓0.001``），成本场景重定价
+    另加退出 fee+slippage，属保守叠加假设（压低净额、方向保守）；为保持预注册后不改数值公式，仅披露不调整。
+    """
     tot_q = sum(q for q, _p, _r in exit_legs)
     exit_notional_sum = sum(q * p for q, p, _r in exit_legs)
     exit_price_avg = exit_notional_sum / tot_q if tot_q > 0 else entry_price
@@ -792,7 +960,7 @@ def _position_trade_row_from_legs(
         "cluster_id": cluster_id, "market_cluster_id": utc_day, "utc_day": utc_day,
         "pool_at_entry": p_in, "pool_at_exit": p_out, "pool_version": pv_in, "pool_version_exit": pv_out,
         "pool_manifest_sha256": ctx.pool.pool_members_at(entry_t)[2] or "",
-        "pool_gate_status": pool_in[2] if pool_in[1] == "NO_MANIFEST_SEGMENT_YET" else pool_in[2],
+        "pool_gate_status": _pool_gate_status_label(p_in, pv_in),
         "exit_reason": exit_reason_last, "right_censored": bool(right_censored), "holding_bars": int(holding_bars),
         "entry_regime": (extra or {}).get("entry_regime"),
         "holding_regime_change_count": (extra or {}).get("holding_regime_change_count"),
@@ -806,8 +974,7 @@ def _position_trade_row_from_legs(
         "spread_cost": prim["spread_cost"], "impact_cost": prim["impact_cost"],
         "price_gross_pnl_ex_funding": prim["gross"],
     }
-    pv_known = ctx.pool.pool_members_at(entry_t)[1] != "NO_MANIFEST_SEGMENT_YET"
-    row["pool_gate_status"] = (("IN_KNOWN_MANIFEST_POOL" if p_in else "OUT_OF_KNOWN_MANIFEST_POOL") if pv_known else "PRE_MANIFEST_UNOBSERVED_NO_BACKFILL")
+    row["pool_gate_status"] = _pool_gate_status_label(p_in, pv_in)
     row["net_incl_funding_overlay"] = row["net_pnl_full"] if inc_f else ((row["net_pnl_full"] + funding_cf) if funding_cf is not None else None)
     row["r_multiple"] = (row["net_pnl_full"] / init_risk) if (init_risk and init_risk > 0) else None
     return row
@@ -1187,14 +1354,15 @@ def build_a0(
     res["primary_cost_scenario"] = primary_cost_scenario
     res["cost_scenarios"] = _cost_scenarios_summary_from_rows(trade_rows, primary_cost_scenario, "UNKNOWN")
     if cid == "A1":
-        # MEASUREMENT 不拒单：A1 自身 skipped CSV = 0 行，分母 = 标注的 A0 已执行交易数；A0 信号源跳过情况单列说明
+        # MEASUREMENT 不拒单：A1 自身 entry-filter 拒绝 0，但继承 A0 的重复决策去重 skipped 行（skipped CSV 2 行、意向分母 438）
         res["a0_signal_source_skipped_summary"] = {
             "a0_signal_source_skipped_n": len(a0_internal_skipped),
+            "inherited_a0_dedup_skipped_rows_n": len(a0_internal_skipped),
             "a0_signal_source_reason_code_histogram": dict(sorted(Counter(str(r["reason_code"]) for r in a0_internal_skipped).items())),
-            "note": "A1 is MEASUREMENT on A0 executed trades only: A1 rejects 0 of A0 executed trades (skipped_opportunities.csv for A1 = 0 rows); A0's own unexecuted intentions were already skipped at A0 baseline level and are summarized here without double counting A1's position denominator.",
+            "note": f"A1 is MEASUREMENT on A0 executed trades: A1's own entry-filter rejects 0 of A0 executed trades (rejected_opportunities_n=0), but A1 inherits A0's skipped CSV rows ({len(a0_internal_skipped)} duplicate-decision dedup rows from logged A0 baseline), so A1 skipped_opportunities.csv has {len(a0_internal_skipped)} rows, n_skipped={len(a0_internal_skipped)} and intention_denominator_n = 436 + {len(a0_internal_skipped)} = {436 + len(a0_internal_skipped)}.",
             "entry_allow_deny_changed": False, "rejected_opportunities_n": 0,
         }
-        res["denominator_reconciliation"]["denominator_basis"] = "A1_ANNOTATED_A0_EXECUTED_TRADES_PLUS_ZERO_A1_REJECTIONS (A0 source skips reported separately)"
+        res["denominator_reconciliation"]["denominator_basis"] = f"A1_ANNOTATED_A0_EXECUTED_TRADES_436_PLUS_{len(a0_internal_skipped)}_INHERITED_A0_DEDUP_SKIPPED_ROWS_TOTAL_{436 + len(a0_internal_skipped)} (A1 own entry-filter rejections = 0; inherited A0 dedup skipped rows = {len(a0_internal_skipped)})"
     return res, trade_rows, skipped_rows, {}
 
 
@@ -1274,7 +1442,8 @@ def build_a1(root: Path, ctx: _Context, prereg: Mapping[str, Any], prereg_file_s
             "coverage_of_trades": (m["n_positions"] / len(trade_rows)) if trade_rows else None,
             "net_expectancy": m["net_mean"], "net_mean": m["net_mean"], "net_sum": m["net_sum"],
             "ci_low": m["ci_low"], "ci_high": m["ci_high"], "mde": m["mde"], "left_tail_5pct": m["left_tail_5pct"],
-            "bucket_power_status": ("UNDERPOWERED" if m["cluster_n"] < int(a1p["min_bucket_cluster_n_for_power"]) else "POWER_REFERENCES_MET_EXPLORATORY_ONLY"),
+            "bucket_power_status": ("UNDERPOWERED" if m["cluster_n"] < int(a1p["min_bucket_cluster_n_for_power"]) else "PASS"),
+            "bucket_power_detail_label": ("UNDER_POWERED_BUCKET_CLUSTER_N_BELOW_MIN" if m["cluster_n"] < int(a1p["min_bucket_cluster_n_for_power"]) else "POWER_REFERENCES_MET_EXPLORATORY_ONLY"),
         }
     other_bucket = [r for r in trade_rows if r.get("entry_regime") not in cs.REGIME_LABELS]
     buckets["UNKNOWN_LABEL"] = {"n_trades": len(other_bucket), "n_positions": len(other_bucket), "counted_without_fabricated_label": True}
@@ -1361,12 +1530,6 @@ def build_a2(root: Path, ctx: _Context, prereg: Mapping[str, Any], prereg_file_s
     skipped_rows: list[dict[str, Any]] = []
     seq = 0
     raw_signal_n = 0
-    sample_clean_rows_for_nc: list[dict[str, Any]] = []
-    sample_clean_sigs: list[dict[str, Any]] = []
-    nc_symbol = None
-    nc_bars15 = None
-    nc_bars1h = None
-    nc_raw_sigs = None
     for sym in sorted(ctx.bars15.keys()):
         rows15 = ctx.bars15[sym]
         rows1h = ctx.bars1h.get(sym, ctx.btc1h)
@@ -1446,7 +1609,6 @@ def build_a2(root: Path, ctx: _Context, prereg: Mapping[str, Any], prereg_file_s
             s_clean = s
             s_shuf_ts = base_sample_sigs[(k + 17) % n_sp]["signal_bar_open_ts"]
             # simulate shuffled pairing: keep signal side, assign mismatched bar's open/fill timestamps
-            q_c = float(a2p["notional_usdt"]) / max(1e-12, float(s_clean["signal_close"]))
             rc_row, _ = _legacy_exit_and_row(
                 position_id=f"A2PClean-{k}", symbol=nc_sym, side=s_clean["side"],
                 signal_bar_open_ts=int(s_clean["signal_bar_open_ts"]), decision_ts=int(s_clean["signal_bar_open_ts"]) + 900,
@@ -1558,7 +1720,10 @@ def _run_a3_param_set(
     elb = int(params["exit_lookback"])
     mult = float(params["stop_atr_mult"])
     aper = int(params["atr_period"])
-    regime_rows = ctx.regime_rows_1h()
+    a3_cfg = ctx.prereg["candidate_definitions"]["A3"]
+    non_overlap_cfg = bool(a3_cfg["non_overlap_per_symbol"])
+    lev_ref_cfg = float(a3_cfg["leverage_ref"])
+    atr_rank_lookback = int(params["entry_lookback"])
     for sym in sorted(ctx.bars15.keys()):
         rows15 = ctx.bars15[sym]
         sigs = cs.generate_a3_signals(rows15, params, sym)
@@ -1586,9 +1751,9 @@ def _run_a3_param_set(
                 seq += 1
                 skipped_rows.append(_pool_skip_dict(cid_prefix, seq, sym, s["side"], pinfo, t_sig, fill_ts, "OUT_OF_POOL_AT_ENTRY", "not in manifest pool at entry"))
                 continue
-            if fill_ts < busy_until:
+            if non_overlap_cfg and fill_ts < busy_until:
                 seq += 1
-                skipped_rows.append(_pool_skip_dict(cid_prefix, seq, sym, s["side"], pinfo, t_sig, fill_ts, "POSITION_ALREADY_OPEN", f"fill_ts {fill_ts} < busy_until {busy_until}"))
+                skipped_rows.append(_pool_skip_dict(cid_prefix, seq, sym, s["side"], pinfo, t_sig, fill_ts, "POSITION_ALREADY_OPEN", f"fill_ts {fill_ts} < busy_until {busy_until} (non_overlap_per_symbol={non_overlap_cfg})"))
                 continue
             qty = float(notional_usdt) / float(rows15[fi]["o"])
             sim = cs.simulate_a3_position(
@@ -1616,8 +1781,9 @@ def _run_a3_param_set(
                 gap_through_stop=True, atr_value_at_signal=float(s["atr_at_signal"]),
             )
             ctx.touch_bar(int(sim_gap["last_bar_open_ts_used"]), 900)
-            # compute ATR percentile rank in prior window (PIT excludes current signal bar)
-            prior_vals = [v for v in atr_arr[max(0, fi - 1 - int(ctx.prereg["candidate_definitions"]["A9"]["atr_pct_lookback_bars"])):fi - 1] if v is not None]
+            # Descriptive ATR percentile rank window uses A3's OWN entry_lookback key (never borrows A9 atr_pct_lookback_bars);
+            # window ends at signal bar index (fi-1) exclusive, i.e. strictly prior bars only. Not used for filtering.
+            prior_vals = [v for v in atr_arr[max(0, fi - 1 - atr_rank_lookback):fi - 1] if v is not None]
             cur_atr = float(sim["atr_at_signal"])
             atr_rank = (sum(1 for v in prior_vals if v < cur_atr) / len(prior_vals)) if prior_vals else None
             row = _position_trade_row_from_legs(
@@ -1634,7 +1800,7 @@ def _run_a3_param_set(
                     "initial_risk_usdt": float(sim["initial_risk_usdt"]), "stop_price": float(sim["stop_price"]),
                     "funding_cashflow": fov["funding_cashflow"], "funding_status": fov["funding_status"],
                     "funding_settlement_count": fov["funding_settlement_count"], "entry_regime": ereg,
-                    "atr_at_signal": cur_atr, "atr_pct_rank": atr_rank, "leverage_ref": a0p_lev(ctx),
+                    "atr_at_signal": cur_atr, "atr_pct_rank": atr_rank, "leverage_ref": lev_ref_cfg,
                 },
             )
             # compute gap stress net directly on base fees/slip from sim_gap exit price
@@ -1656,6 +1822,7 @@ def build_a3(root: Path, ctx: _Context, prereg: Mapping[str, Any], prereg_file_s
     neighbors = [dict(x) for x in a3p["neighbor_param_sets"]]
     whipsaw_max = int(a3p["whipsaw_max_bars"])
     base_rows, base_skips, _ = _run_a3_param_set(ctx, base_params, float(a3p["notional_usdt"]), whipsaw_max, "A3")
+    # 注：A3 atr_pct_rank 仅描述性附加列（窗口改用 A3 自身 base_params.entry_lookback，来源写入 result），不影响过滤/成交/绩效
 
     sanity_sets = []
     seed_base = int(prereg["bootstrap"]["candidate_seeds"]["A3"])
@@ -1726,6 +1893,13 @@ def build_a3(root: Path, ctx: _Context, prereg: Mapping[str, Any], prereg_file_s
     res["total_param_sets_n"] = 3
     res["parameter_role"] = "SANITY_CHECK_NOT_FOR_SELECTION"
     res["selection_from_sanity_checks_performed"] = False
+    res["a3_rule_param_sources"] = {
+        "non_overlap_per_symbol": "candidate_definitions.A3.non_overlap_per_symbol",
+        "leverage_ref": "candidate_definitions.A3.leverage_ref",
+        "atr_period": "candidate_definitions.A3.base_params.atr_period (neighbor sets use their own params.atr_period)",
+        "atr_pct_rank_lookback": "candidate_definitions.A3.base_params.entry_lookback",
+        "atr_pct_rank_note": "atr_pct_rank is a descriptive CSV column only (prior A3 entry_lookback ATR values excluding signal bar); not used for entry filtering, position sizing, or metrics, and no longer borrows A9 atr_pct_lookback_bars.",
+    }
     res["a3_specific_diagnostics"] = {
         "trade_frequency_per_day": (len(base_rows) / days_span if days_span > 0 else None),
         "mean_holding_bars": _mean_or_none([float(r["holding_bars"]) for r in base_rows]),
@@ -1860,6 +2034,19 @@ def build_a4(root: Path, ctx: _Context, prereg: Mapping[str, Any], prereg_file_s
     resid_std_zero_skips = 0
     leg_cap_excess_total = 0.0
     max_beta_close_minus_decision = None
+    # Aggregate candidate funnel counters (Obs 5): disjoint symbol-grid exclusions + arm-level unselected breakdown
+    grid_excl_counts = {
+        "excluded_missing_signal_bar_or_warmup": 0,
+        "excluded_fill_bar_unavailable_or_post_v2": 0,
+        "excluded_out_of_pool_at_entry": 0,
+        "excluded_beta_unavailable": 0,
+        "excluded_residual_window_incomplete": 0,
+        "excluded_residual_std_zero": 0,
+    }
+    valid_residual_sym_grid_n = 0
+    arm_topk_excess_unselected_n = 0
+    arm_side_imbalance_dropped_n = 0
+    arm_selected_leg_intentions_n = 0
 
     for i, decision_ts in grids:
         t_sig = int(btc_t1h[i])
@@ -1873,17 +2060,21 @@ def build_a4(root: Path, ctx: _Context, prereg: Mapping[str, Any], prereg_file_s
             ts1h = ctx.t1h[sym]
             j_sig = bisect.bisect_left(ts1h, t_sig)
             if j_sig >= len(rows1h) or int(rows1h[j_sig]["t"]) != t_sig or j_sig < L:
+                grid_excl_counts["excluded_missing_signal_bar_or_warmup"] += 1
                 continue
             ctx.touch_bar(int(rows1h[j_sig]["t"]), 3600)
             fi1h = bisect.bisect_left(ts1h, fill_ts)
             if fi1h >= len(rows1h) or int(rows1h[fi1h]["t"]) != fill_ts or fi1h + 3600 > V2_START_TS:
+                grid_excl_counts["excluded_fill_bar_unavailable_or_post_v2"] += 1
                 continue
             ctx.touch_bar(int(rows1h[fi1h]["t"]), 3600)
             pinfo = _pool_info(ctx.pool, sym, fill_ts, fill_ts, "GATE")
             if not pinfo["pool_gate_ok"]:
+                grid_excl_counts["excluded_out_of_pool_at_entry"] += 1
                 continue
             brec = beta_maps[sym].get(t_sig)
             if brec is None or brec.get("beta") is None:
+                grid_excl_counts["excluded_beta_unavailable"] += 1
                 continue
             # PIT beta check at decision_ts
             cs.verify_a4_beta_pit(brec, decision_ts)
@@ -1897,12 +2088,15 @@ def build_a4(root: Path, ctx: _Context, prereg: Mapping[str, Any], prereg_file_s
             # residual window [j_sig-L+1 .. j_sig]
             r_win = [resid_by_sym[sym].get(int(rows1h[k]["t"])) for k in range(j_sig - L + 1, j_sig + 1)]
             if any(v is None for v in r_win):
+                grid_excl_counts["excluded_residual_window_incomplete"] += 1
                 continue
             r_vals = [float(v) for v in r_win]
             sd = statistics.pstdev(r_vals)
             if sd <= 0 or not math.isfinite(sd):
                 resid_std_zero_skips += 1
+                grid_excl_counts["excluded_residual_std_zero"] += 1
                 continue
+            valid_residual_sym_grid_n += 1
             mean_r = sum(r_vals) / L
             z = (r_vals[-1] - mean_r) / sd
             tc_sum = sum(r_vals)
@@ -1929,13 +2123,19 @@ def build_a4(root: Path, ctx: _Context, prereg: Mapping[str, Any], prereg_file_s
                         selected_by_arm[arm].append((direction, sym, abs(z), info_entry))  # type: ignore[arg-type]
 
         for arm in arms:
-            longs = sorted([x for x in selected_by_arm[arm] if x[0] == "LONG"], key=lambda x: (-x[2], x[1]))[:K]  # type: ignore[index]
-            shorts = sorted([x for x in selected_by_arm[arm] if x[0] == "SHORT"], key=lambda x: (-x[2], x[1]))[:K]  # type: ignore[index]
+            all_longs = sorted([x for x in selected_by_arm[arm] if x[0] == "LONG"], key=lambda x: (-x[2], x[1]))
+            all_shorts = sorted([x for x in selected_by_arm[arm] if x[0] == "SHORT"], key=lambda x: (-x[2], x[1]))
+            longs = all_longs[:K]
+            shorts = all_shorts[:K]
+            arm_topk_excess_unselected_n += (len(all_longs) - len(longs)) + (len(all_shorts) - len(shorts))
             pair_id = f"A4-{arm}-T{fill_ts}"
             batch_leg_pairs: list[tuple[str, str, float]] = []
             if not longs or not shorts:
-                batch_records.append({"pair_id": pair_id, "arm": arm, "fill_ts": fill_ts, "status": "NO_SIGNAL_NO_TRADE", "long_candidates": len(longs), "short_candidates": len(shorts)})
+                dropped_imb = len(longs) + len(shorts)
+                arm_side_imbalance_dropped_n += dropped_imb
+                batch_records.append({"pair_id": pair_id, "arm": arm, "fill_ts": fill_ts, "status": "NO_SIGNAL_NO_TRADE", "long_candidates": len(longs), "short_candidates": len(shorts), "arm_side_imbalance_dropped_legs": dropped_imb})
                 continue
+            arm_selected_leg_intentions_n += len(longs) + len(shorts)
             chosen = [("LONG", x) for x in longs] + [("SHORT", x) for x in shorts]
             chosen_leg_summary = []
             for side, tup in chosen:
@@ -2030,8 +2230,7 @@ def build_a4(root: Path, ctx: _Context, prereg: Mapping[str, Any], prereg_file_s
     ts_sample = [t for t, _ in sample_beta]
     vals_sample = [float(v) for _, v in sample_beta]
     for t, v in sample_beta:
-        cs.verify_a4_beta_pit(clean_beta_map[t], int(clean_beta_map[t]["max_source_close_ts"]))
-        cs.verify_a4_beta_pit(clean_beta_map[t], int(clean_beta_map[t]["max_source_close_ts"]))
+        clean_pit_ok = bool(clean_pit_ok and cs.verify_a4_beta_pit(clean_beta_map[t], int(clean_beta_map[t]["max_source_close_ts"])))
     expected_map = {t: float(clean_beta_map[t]["beta"]) for t in ts_sample}
     clean_align_ok = cs.verify_a4_beta_alignment(ts_sample, vals_sample, expected_map)
     # Future beta record: pretend bar t's beta came from future window ending at t+W*3600 (max_source_close_ts > decision_ts)
@@ -2163,6 +2362,24 @@ def build_a4(root: Path, ctx: _Context, prereg: Mapping[str, Any], prereg_file_s
         "max_beta_source_close_minus_decision_s": max_beta_close_minus_decision,
         "leg_cost_column_note": "leg_cost = entry_fee+exit_fee+entry_slippage+exit_slippage+spread+impact (primary base scenario); funding_cashflow separate overlay column (ex-funding net_pnl_full, net_incl_funding_overlay bridge).",
         "alt_arm_summary_for_matrix_note": {arm: {"net_mean": metrics_by_arm[arm]["net_mean"], "net_sum": metrics_by_arm[arm]["net_sum"], "n_positions": metrics_by_arm[arm]["n_positions"], "p_raw": metrics_by_arm[arm]["p_raw"]} for arm in arms},
+    }
+    sym_grid_excl_sum = sum(grid_excl_counts.values())
+    grid_identity_ok = (sym_grid_excl_sum + valid_residual_sym_grid_n == int(len(grids) * len(symbols)))
+    arm_unsel_cats = {
+        "arm_signal_eligible_exceeding_topk_unselected": int(arm_topk_excess_unselected_n),
+        "arm_topk_chosen_but_dropped_by_side_imbalance": int(arm_side_imbalance_dropped_n),
+    }
+    all_cats = {**grid_excl_counts, **arm_unsel_cats}
+    res["unselected_candidate_aggregate"] = {
+        "unit_note": "categories 前 6 项按 symbol×rebalance_grid 去重计数（互斥漏斗，合计 + valid_residual_symbol_grid_points_n == grids*symbols）；后 2 项按 arm×batch 候选计数（同一 symbol 可同时属于两个 arm 的候选）。total_unselected_or_excluded_n 为 categories 各项算术和。",
+        "symbol_grid_points_total_n": int(len(grids) * len(symbols)),
+        "valid_residual_symbol_grid_points_n": int(valid_residual_sym_grid_n),
+        "categories": {k: int(v) for k, v in all_cats.items()},
+        "symbol_grid_excluded_subtotal_n": int(sym_grid_excl_sum),
+        "arm_unselected_subtotal_n": int(arm_topk_excess_unselected_n + arm_side_imbalance_dropped_n),
+        "arm_selected_leg_intentions_before_leg_gates_n": int(arm_selected_leg_intentions_n),
+        "total_unselected_or_excluded_n": int(sum(all_cats.values())),
+        "excluded_or_unselected_breakdown_sum_check": bool(grid_identity_ok and int(sum(all_cats.values())) == int(sym_grid_excl_sum + arm_topk_excess_unselected_n + arm_side_imbalance_dropped_n)),
     }
     res["beta_pit_and_negative_controls"] = {
         "synthetic_beta_2_max_abs_err": beta_2_max_err,
@@ -2695,11 +2912,19 @@ def build_a8(root: Path, ctx: _Context, prereg: Mapping[str, Any], prereg_file_s
     res["primary_variable"] = "last settled realized funding rate cross-section (short top-K high rate, long bottom-K low rate), holding 24h"
     res["ledger_id"] = a8p["ledger_id"]
     res["coverage_audit"] = coverage_audit
-    res["primary_cost_scenario"] = str(a8p.get("primary_cost_scenario", "base"))
+    primary_scen = str(a8p["primary_cost_scenario"])
+    rebalance_every_hours = float(a8p["rebalance_every_hours"])
+    res["primary_cost_scenario"] = primary_scen
 
     # A8 NC runs regardless of coverage outcome (pure schedule function on real BTCUSDT funding rows)
+    # Grid step wired from locked prereg rebalance_every_hours (locked = 8 -> 28800s; NOT hardcoded)
     btc_f_rows = f_by_sym["BTCUSDT"]
-    grid_all = [int(t) for t in range(int(math.ceil(EXP_START_TS / 28800.0)) * 28800, ctx.lockbox_entry_end, 8 * 3600)]
+    grid_all = build_a8_rebalance_grid(rebalance_every_hours, EXP_START_TS, ctx.lockbox_entry_end)
+    res["a8_rebalance_grid_rule_wired"] = {
+        "prereg_key": "candidate_definitions.A8.rebalance_every_hours", "rebalance_every_hours": rebalance_every_hours,
+        "step_s": int(round(rebalance_every_hours * 3600.0)), "grid_points_n": len(grid_all),
+        "prereg_max_staleness_s": float(a8p["max_staleness_s"]),
+    }
     a8_nc = run_a8_funding_timestamp_shift_nc(btc_f_rows, grid_all[10:40])
 
     if not coverage_passed:
@@ -2838,7 +3063,7 @@ def build_a8(root: Path, ctx: _Context, prereg: Mapping[str, Any], prereg_file_s
                 position_id=pos_id, symbol=sym, side=side, qty=qty, entry_price=ep, entry_t=entry_t, exit_t=exit_t,
                 exit_legs=[(qty, p_exit, exit_reason)], exit_reason_last=exit_reason, right_censored=right_cens,
                 holding_bars=H_h * 4, initial_stop_price=None, mfe=max(0.0, mfe_p * qty), mae=max(0.0, mae_p * qty), touched_tp=0,
-                ctx=ctx, fee_tier="UNKNOWN",
+                ctx=ctx, fee_tier="UNKNOWN", override_primary_scenario=primary_scen,
                 extra={
                     "arm": "funding_carry_ls", "pair_id": pair_id,
                     "leg_role": ("SHORT_BUCKET" if side == "SHORT" else "LONG_BUCKET"),
@@ -2871,8 +3096,8 @@ def build_a8(root: Path, ctx: _Context, prereg: Mapping[str, Any], prereg_file_s
         "min_n_blocks_reference": ctx.min_n_blocks_ref, "mde_max_reference": ctx.mde_max_ref, "primary_metrics_rows_basis": "all_trades_csv_rows",
     }
     res["p_raw"] = metrics.get("p_raw")
-    res["primary_cost_scenario"] = "base"
-    res["cost_scenarios"] = _cost_scenarios_summary_from_rows(trade_rows, "base", "UNKNOWN")
+    res["primary_cost_scenario"] = primary_scen
+    res["cost_scenarios"] = _cost_scenarios_summary_from_rows(trade_rows, primary_scen, "UNKNOWN")
     edge_status = "UNDERPOWERED" if metrics["power_reference_status"] == "UNDERPOWERED" else "NOT_ESTABLISHED"
     res["status"] = edge_status
     res["strategy_edge_status"] = edge_status
@@ -2973,7 +3198,11 @@ def _simulate_a9_reversal_position(
     qty = min(qty_notional_cap, qty_risk)
     H_exit = int(a9p["H_exit_bars"])
     h_look = int(a9p["atr_pct_lookback_bars"])
-    atr_arr = ctx.atr15_cached(sym, 14)
+    # A9 ATR period wired via resolve_a9_atr_period (A9 locked prereg has no own numeric atr_period key;
+    # falls back explicitly to shared candidate_definitions.A3.atr_period = 14 and records param_source_key in result/audit).
+    # Note: a9p['atr_pct_quantile'] (0.5) is pre-registered NON-RULE metadata and is intentionally NOT applied as a filter.
+    atr_period_resolved, _atr_period_src = resolve_a9_atr_period(a9p, ctx.prereg)
+    atr_arr = ctx.atr15_cached(sym, atr_period_resolved)
     sig_idx = fi - 1  # trigger bar index
     cur_atr = atr_arr[sig_idx] if 0 <= sig_idx < len(atr_arr) else None
     prior_atrs = [v for v in atr_arr[max(0, sig_idx - h_look):sig_idx] if v is not None] if cur_atr is not None else []
@@ -3183,7 +3412,9 @@ def build_a9(root: Path, ctx: _Context, prereg: Mapping[str, Any], prereg_file_s
         "generate_a9_signals_signature_params": sig_params,
         "signature_has_no_position_or_stop_history_param": all(p not in " ".join(sig_params).lower() for p in ("position", "history", "stop_history", "prior_trade")),
         "uses_main_ledger_stop_or_loss_conditioning": False, "uses_post_stop_future_rebound": False,
-        "atr_pct_rank_rule": "fraction of prior atr_pct_lookback_bars ATR14 values strictly below current ATR, window EXCLUDES signal/trigger bar itself",
+        "atr_pct_rank_rule": "fraction of prior atr_pct_lookback_bars ATR values (ATR period resolved by resolve_a9_atr_period; locked value = 14 via candidate_definitions.A3.atr_period) strictly below current ATR, window EXCLUDES signal/trigger bar itself",
+        "atr_period_resolution": {"resolved_period": resolve_a9_atr_period(a9p, prereg)[0], "param_source_key": resolve_a9_atr_period(a9p, prereg)[1], "note": "A9 prereg has no own numeric atr_period key; shared locked ATR period key explicitly recorded"},
+        "non_rule_metadata_keys_declaration": "candidate_definitions.A9.atr_pct_quantile (0.5) is pre-registered non-rule descriptive metadata: NOT used as a quantile filter or any rule parameter. candidate_definitions.A9.notional_usdt_cap_ref is a reference alias of effective key max_notional_usdt.",
     }
     res["a9_negative_controls"] = {
         "clean_sample_n": len(clean_sigs), "clean_timestamp_alignment_ok": clean_a9_ok,
@@ -3336,7 +3567,16 @@ def verify_run_dir(run_dir: Path | str) -> dict[str, Any]:
             min_n_blocks_reference=int(mcp["min_n_blocks_reference"]), mde_max_reference=float(mcp["mde_max_reference"]),
             time_splits=result.get("fold_time_splits"),
         )
-        _compare_trees(derived["metrics"], metrics_obj, "metrics", mismatches, metrics_max_diff_box)
+        def _legacy_metric_view(m_cmp: Mapping[str, Any], stored_m: Mapping[str, Any]) -> dict[str, Any]:
+            # Backward compatibility for reading pre-fix run dirs (never rewrites them): map whitelist PASS back to legacy detail label
+            out_m = dict(m_cmp)
+            if "power_reference_detail_label" not in stored_m:
+                out_m.pop("power_reference_detail_label", None)
+                if out_m.get("power_reference_status") == "PASS":
+                    out_m["power_reference_status"] = "POWER_REFERENCES_MET_EXPLORATORY_ONLY"
+            return out_m
+
+        _compare_trees(_legacy_metric_view(derived["metrics"], metrics_obj), metrics_obj, "metrics", mismatches, metrics_max_diff_box)
         metrics_equal = not mismatches
         recomputed_n_positions = int(derived["metrics"]["n_positions"])
 
@@ -3349,7 +3589,7 @@ def verify_run_dir(run_dir: Path | str) -> dict[str, Any]:
                     sub, n_boot=int(mcp["n_boot"]), seed=seed_arm,
                     min_n_blocks_reference=int(mcp["min_n_blocks_reference"]), mde_max_reference=float(mcp["mde_max_reference"]),
                 )
-                derived_by_arm[arm] = am
+                derived_by_arm[arm] = _legacy_metric_view(am, result["metrics_by_arm"][arm])
             _compare_trees(derived_by_arm, result["metrics_by_arm"], "metrics_by_arm", arms_mismatches, metrics_max_diff_box)
         arms_equal = not arms_mismatches
 
@@ -3399,7 +3639,32 @@ def verify_run_dir(run_dir: Path | str) -> dict[str, Any]:
         if not a9_potential_ok:
             mismatches.append(f"A9_potential_denominator_closure_failed: pot={potential_total_disk} trades={trades_row_n} skips={skipped_row_n}")
 
-    denominator_reconciliation_ok = bool(denom_formula_ok and n_positions_field_ok and a9_potential_ok)
+    # New quality-round fields: verify against disk CSV row counts when present (optional for legacy/test dirs)
+    prc_disk = {
+        "pool_at_entry_true_n": sum(1 for r in trade_rows if r.get("pool_at_entry") in (True, "True")),
+        "pool_at_entry_false_n": sum(1 for r in trade_rows if r.get("pool_at_entry") in (False, "False")),
+        "pre_manifest_admitted_n": sum(1 for r in trade_rows if str(r.get("pool_version") or "") == "NO_MANIFEST_SEGMENT_YET"),
+        "known_segment_pool_at_entry_false_n": sum(1 for r in trade_rows if str(r.get("pool_version") or "") not in ("", "NO_MANIFEST_SEGMENT_YET") and r.get("pool_at_entry") in (False, "False")),
+    }
+    pool_counts_ok = True
+    if result.get("pool_row_counts") is not None:
+        stored_prc = result["pool_row_counts"]
+        pool_counts_ok = all(int(stored_prc.get(k, -1)) == v for k, v in prc_disk.items())
+        if not pool_counts_ok:
+            mismatches.append("pool_row_counts_mismatch_disk_trades_csv")
+    rc_disk_n = sum(1 for r in trade_rows if r.get("right_censored") in (True, "True"))
+    rc_rule_ok = True
+    if result.get("right_censored_cost_rule") is not None:
+        rc_rule_ok = int(result["right_censored_cost_rule"].get("right_censored_row_n", -1)) == rc_disk_n
+        if not rc_rule_ok:
+            mismatches.append("right_censored_row_n_mismatch_disk_trades_csv")
+    trades_csv_row_n_top_ok = True
+    if result.get("trades_csv_row_n") is not None:
+        trades_csv_row_n_top_ok = int(result.get("trades_csv_row_n", -1)) == trades_row_n
+        if not trades_csv_row_n_top_ok:
+            mismatches.append("top_level_trades_csv_row_n_mismatch")
+
+    denominator_reconciliation_ok = bool(denom_formula_ok and n_positions_field_ok and a9_potential_ok and pool_counts_ok and rc_rule_ok and trades_csv_row_n_top_ok)
 
     trades_sha = sha256_file(rd / "trades.csv")
     skipped_sha = sha256_file(rd / "skipped_opportunities.csv")
@@ -3446,6 +3711,9 @@ def verify_run_dir(run_dir: Path | str) -> dict[str, Any]:
         "file_sha256_match": bool(file_sha_ok),
         "a9_potential_denominator_ok": bool(a9_potential_ok),
         "potential_breakout_total_from_csv": potential_total_disk,
+        "pool_row_counts_match_csv": bool(pool_counts_ok),
+        "right_censored_count_match_csv": bool(rc_rule_ok),
+        "trades_csv_row_n_top_match_csv": bool(trades_csv_row_n_top_ok),
         "tolerance_abs": 1e-9,
         "csv_readback_consistent": bool(csv_readback_consistent),
         "mismatch_fields": combined_mismatches,
@@ -3463,10 +3731,18 @@ def build_pit_evidence_summary(root: Path, prereg: Mapping[str, Any]) -> dict[st
     pit_nc = ph.run_pit_negative_controls()
     nc_manifest_path = root / RES_DIR_REL / "pit_nc_manifest.json"
     nc_manifest = _load_json(nc_manifest_path)
-    nc_manifest_codes = sorted(str(c.get("expected_failure_reason")) for c in nc_manifest["cases"])
-    nc_outcome_codes = sorted(str(c.get("assertion_id")) for c in pit_nc["cases"] if c.get("assertion_matched") or c.get("code_matched"))
-    # robust: compare expected failure reasons from frozen NC manifest with captured case assertion ids
-    pit_nc_manifest_match = (int(nc_manifest["expected_n"]) == int(pit_nc["pit_nc_expected_n"]) and len(nc_manifest["cases"]) == 5)
+    # Compare full per-case (case_id, assertion_id, expected_failure_reason) tuples AND observed assertion codes vs expected codes
+    man_triples = sorted((str(c.get("case_id")), str(c.get("assertion_id")), str(c.get("expected_failure_reason"))) for c in nc_manifest["cases"])
+    run_triples = sorted((str(c.get("case_id")), str(c.get("assertion_id")), str(c.get("expected_failure_reason"))) for c in pit_nc["cases"])
+    man_expected_codes = sorted(str(c.get("expected_failure_reason")) for c in nc_manifest["cases"])
+    run_observed_codes = sorted(str(c.get("observed_assertion_code")) for c in pit_nc["cases"])
+    pit_nc_manifest_match = bool(
+        int(nc_manifest["expected_n"]) == int(pit_nc["pit_nc_expected_n"])
+        and len(nc_manifest["cases"]) == 5
+        and man_triples == run_triples
+        and man_expected_codes == run_observed_codes
+    )
+    nc_manifest_codes = man_expected_codes
 
     bars_btc = _load_json(root / prereg["data"]["bars_cache_path"])["bars_15m"]["BTCUSDT"][:1500]
     closes = [float(b["c"]) for b in bars_btc]
@@ -3476,11 +3752,25 @@ def build_pit_evidence_summary(root: Path, prereg: Mapping[str, Any]) -> dict[st
     trunc_viol = int(t1["truncation_violation_count"]) + int(t2["truncation_violation_count"]) + int(t3["truncation_violation_count"])
     ema_stab = ph.check_ema_startup_stability(closes[400:800], closes[350:400], closes[:400], span=20, burn_in_bars=300, abs_tol=1e-6)
 
-    sd_path = root / RES_DIR_REL / "pit_signal_type_denominator.json"
+    sd_path = root / RES_DIR_REL / "pit_signal_type_denominator_v2.json"
     sd_doc = _load_json(sd_path)
     sd_eval = ph.evaluate_signal_type_denominator(sd_doc)
-    per_st = sd_eval.get("per_signal_type") or sd_doc["evaluation_summary"].get("per_signal_type") or []
+    per_st = sd_eval["per_signal_type"]
     ne_reason_ok = all(str(x.get("not_evaluated_reason_code") or "").strip() for x in per_st if x.get("coverage_status") != "COVERED_BY_HARNESS_ASSERTIONS")
+    emb = sd_doc["evaluation_summary"]
+    embedded_match = (
+        int(emb["evaluated_signal_type_n"]) == int(sd_eval["evaluated_signal_type_n"])
+        and int(emb["not_evaluated_signal_type_n"]) == int(sd_eval["not_evaluated_signal_type_n"])
+        and int(emb["pass_signal_type_n"]) == int(sd_eval["pass_signal_type_n"])
+        and int(emb["fail_signal_type_n"]) == int(sd_eval["fail_signal_type_n"])
+        and [x.get("evaluation_result") for x in emb["per_signal_type"]] == [x.get("evaluation_result") for x in per_st]
+        and [x.get("observed_fault_code") for x in emb["per_signal_type"] if x.get("coverage_status") != "NOT_EVALUATED"] == [x.get("observed_fault_code") for x in per_st if x.get("coverage_status") != "NOT_EVALUATED"]
+    )
+    covered_st = [x for x in per_st if x.get("coverage_status") != "NOT_EVALUATED"]
+    all_strategy_assert_verified = all(
+        x.get("strategy_specific_assertion_verified") is True and x.get("clean_positive_control_pass") is True and x.get("fault_injection_caught") is True
+        for x in covered_st
+    ) and len(covered_st) == 6
 
     um_path = root / RES_DIR_REL / "pit_universe_manifest.json"
     um = _load_json(um_path)
@@ -3489,6 +3779,7 @@ def build_pit_evidence_summary(root: Path, prereg: Mapping[str, Any]) -> dict[st
         "pit_nc_capture_ratio": float(pit_nc["pit_nc_capture_ratio"]), "clean_positive_controls_passed": int(pit_nc["clean_positive_controls_passed"]),
         "all_assertion_ids_matched": bool(pit_nc["all_assertion_ids_matched"]), "pit_nc_manifest_matches_expected_5": pit_nc_manifest_match,
         "pit_nc_manifest_file_sha256": sha256_file(nc_manifest_path), "pit_nc_assertion_ids": [c.get("assertion_id") or c.get("injection_type") for c in pit_nc["cases"]],
+        "pit_nc_manifest_case_assertion_ids": sorted(str(c.get("assertion_id")) for c in nc_manifest["cases"]),
         "truncation_invariance": {
             "truncation_violation_count": trunc_viol, "ema_span20": t1, "atr14": t2, "rolling_quantile_20": t3,
             "btc_15m_bars_sample_n": len(bars_btc),
@@ -3496,6 +3787,8 @@ def build_pit_evidence_summary(root: Path, prereg: Mapping[str, Any]) -> dict[st
         "truncation_violation_count": trunc_viol,
         "ema_startup_stability": ema_stab,
         "signal_type_denominator": {
+            "path": f"{RES_DIR_REL}/pit_signal_type_denominator_v2.json",
+            "version": "v2",
             "expected_signal_type_n": int(sd_doc["expected_signal_type_n"]),
             "evaluated_signal_type_n": int(sd_eval["evaluated_signal_type_n"]),
             "not_evaluated_signal_type_n": int(sd_eval["not_evaluated_signal_type_n"]),
@@ -3503,9 +3796,13 @@ def build_pit_evidence_summary(root: Path, prereg: Mapping[str, Any]) -> dict[st
             "fail_signal_type_n": int(sd_eval.get("fail_signal_type_n", 0)),
             "not_evaluated_all_have_reason_codes": ne_reason_ok,
             "untested_types_counted_as_unbiased_n": int(sd_eval.get("untested_types_counted_as_unbiased_n", 0)),
+            "strategy_specific_assertions_all_verified": bool(all_strategy_assert_verified),
             "per_signal_type": per_st,
             "manifest_file_sha256": sha256_file(sd_path),
-            "matches_frozen_embedded_summary": sd_eval.get("evaluated_signal_type_n") == sd_doc["evaluation_summary"]["evaluated_signal_type_n"] and sd_eval.get("not_evaluated_signal_type_n") == sd_doc["evaluation_summary"]["not_evaluated_signal_type_n"],
+            "supersedes_manifest_file_sha256": sd_doc.get("supersedes_manifest_file_sha256"),
+            "v1_manifest_path": f"{RES_DIR_REL}/pit_signal_type_denominator.json",
+            "v1_manifest_file_sha256": sha256_file(root / RES_DIR_REL / "pit_signal_type_denominator.json"),
+            "matches_frozen_embedded_summary": bool(embedded_match),
         },
         "pit_universe": {
             "manifest_file_sha256": sha256_file(um_path), "segment_count": int(um["segment_count"]),
@@ -3588,9 +3885,25 @@ def _matrix_csv_row_from_result(cid: str, res: Mapping[str, Any], run_rec: Mappi
     hr = holm_res.get(cid) or {}
     primary_variable = res.get("primary_variable")
     reason_summary = res.get("reason_code") if in_v2_family else None
+    trades_csv_row_n_val = res.get("trades_csv_row_n")
+    if trades_csv_row_n_val is None:
+        trades_csv_row_n_val = (res.get("denominator_reconciliation") or {}).get("trades_csv_row_n")
+    prc = res.get("pool_row_counts") or {}
     if reason_summary is None:
-        top_skips = list((res.get("denominator_reconciliation") or {}).get("skipped_reason_code_histogram", {}).items())[:3]
-        reason_summary = ";".join(f"{k}:{v}" for k, v in top_skips) or "ALL_INTENTIONS_EXECUTED_OR_NONE_SKIPPED"
+        if cid == "A4" and trades_csv_row_n_val is not None:
+            reason_summary = f"LEG_ROW_CSV_N_{int(trades_csv_row_n_val)}_PRIMARY_ARM_N_{int(res.get('n_positions') or 0)}_UNSELECTED_CANDIDATES_IN_AGGREGATE_COUNTS"
+        else:
+            top_skips = list((res.get("denominator_reconciliation") or {}).get("skipped_reason_code_histogram", {}).items())[:3]
+            reason_summary = ";".join(f"{k}:{v}" for k, v in top_skips) or "ALL_INTENTIONS_EXECUTED_OR_NONE_SKIPPED"
+    severe_mean = (cs_sum.get("severe_stress") or {}).get("net_mean")
+    gap_mean = (cs_sum.get("gap_open_stress") or {}).get("net_mean")
+    if gap_mean is not None:
+        cost_gap_val, cost_gap_src = gap_mean, "gap_open_stress"
+    elif severe_mean is not None:
+        # Alias mapping per review Obs/Minor 8: candidates without separate gap variant map cost_gap_net_mean -> severe_stress
+        cost_gap_val, cost_gap_src = severe_mean, "severe_stress_alias"
+    else:
+        cost_gap_val, cost_gap_src = None, "not_applicable_no_cost_scenarios"
     return {
         "candidate_id": cid, "name": res.get("name"), "experiment_tier": res.get("experiment_tier"),
         "status": res.get("status"), "strategy_edge_status": res.get("strategy_edge_status", res.get("status")),
@@ -3598,6 +3911,9 @@ def _matrix_csv_row_from_result(cid: str, res: Mapping[str, Any], run_rec: Mappi
         "confirmatory_status": res.get("confirmatory_status"), "evaluation_scope": res.get("evaluation_scope"),
         "primary_variable": primary_variable, "status_semantics": res.get("status_semantics"),
         "n_positions": res.get("n_positions"), "n_skipped": res.get("n_skipped"), "intention_denominator_n": res.get("intention_denominator_n"),
+        "trades_csv_row_n": trades_csv_row_n_val,
+        "pool_at_entry_true_n": prc.get("pool_at_entry_true_n"), "pool_at_entry_false_n": prc.get("pool_at_entry_false_n"),
+        "pre_manifest_admitted_n": prc.get("pre_manifest_admitted_n"),
         "cluster_n": m.get("cluster_n"), "kish_n_eff": m.get("kish_n_eff"), "cluster_kish_n_eff": m.get("cluster_kish_n_eff"),
         "net_mean": m.get("net_mean"), "net_median": m.get("median_trade"), "net_sum": m.get("net_sum"),
         "win_rate": m.get("win_rate"), "payoff": m.get("payoff"), "profit_factor": m.get("profit_factor"),
@@ -3612,7 +3928,7 @@ def _matrix_csv_row_from_result(cid: str, res: Mapping[str, Any], run_rec: Mappi
         "cost_P75_net_mean": (cs_sum.get("P75") or {}).get("net_mean"),
         "cost_P90_net_mean": (cs_sum.get("P90") or {}).get("net_mean"),
         "cost_severe_stress_net_mean": (cs_sum.get("severe_stress") or {}).get("net_mean"),
-        "cost_gap_net_mean": (cs_sum.get("gap_open_stress") or {}).get("net_mean"),
+        "cost_gap_net_mean": cost_gap_val, "cost_gap_net_mean_source": cost_gap_src,
         "fold_train_net_mean": (folds.get("train") or {}).get("net_mean"),
         "fold_val_net_mean": (folds.get("val") or {}).get("net_mean"),
         "fold_lockbox_net_mean": (folds.get("lockbox") or {}).get("net_mean"),
@@ -3643,6 +3959,7 @@ def run_matrix(
     allow_unlocked_test_prereg: bool = False,
     candidate_ids: Sequence[str] | None = None,
     run_id_prefix: str | None = None,
+    superseded_runs: Sequence[Mapping[str, Any]] | None = None,
 ) -> dict[str, Any]:
     """执行 A0–A9 探索矩阵（正式默认全 10 行；测试可指定 tmp_path 路径与 `allow_unlocked_test_prereg=True`）。
 
@@ -3789,8 +4106,8 @@ def run_matrix(
         "v2_oos_bar_violation_count": int(ctx.v2_violations),
         "data_sources": data_sources,
         "fixed_matrix_row_denominator_n": 10,
-        "evaluated_matrix_row_n": (8 if candidate_ids is None else evaluated_row_n),
-        "not_evaluated_matrix_row_n": (2 if candidate_ids is None else not_evaluated_row_n),
+        "evaluated_matrix_row_n": int(evaluated_row_n),
+        "not_evaluated_matrix_row_n": int(not_evaluated_row_n),
         "matrix_rows_written_n": len(run_records),
         "exploration_vs_v2_holm_separated": True, "exploration_holm_vs_v2_family_separated": True,
         "holm_exploration_ids": exploration_ids,
@@ -3804,6 +4121,10 @@ def run_matrix(
         "csv_readback_all_ok": bool(all_readback_ok),
         "registry_validation": reg_val_summary,
         "pit_evidence": pit_evidence,
+        "superseded_runs": [dict(x) for x in (superseded_runs or [])],
+        "param_wiring_audit": {cid: results_by_cid[cid]["param_wiring_audit"] for cid in sorted(results_by_cid) if "param_wiring_audit" in results_by_cid[cid]},
+        "pool_gate_label_note": f"代码与 CSV 统一标签 {PRE_MANIFEST_POOL_GATE_LABEL} 对应 locked prereg 文本 PRE_MANIFEST_UNOBSERVED_ADMITTED（锁定 prereg 字节不动）；首 manifest 前无历史池证据，pool_at_entry=False 仅代表空池未观测而非拒入，已知 manifest 段内 pool_at_entry!=True 成交 = 0。",
+        "power_reference_status_whitelist_note": "power_reference_status and bucket_power_status main fields use PASS/UNDERPOWERED only; PASS label semantics is POWER_REFERENCES_MET_EXPLORATORY_ONLY (stored in power_reference_detail_label) and NEVER means strategy PASS (strategy_edge_status stays UNDERPOWERED or NOT_ESTABLISHED).",
         "strategy_verdict": "NO_GO", "live_permission": "NO_GO",
         "formal_h1_h4_h5_status": "NOT_RUN",
     }
@@ -3812,6 +4133,12 @@ def run_matrix(
         "status": "NOT_EVALUATED for A6/A7; for computed exploratory rows strategy_edge_status label UNDERPOWERED or NOT_ESTABLISHED (never strategy PASS).",
         "execution_integrity_status": "PASS/FAIL engineering & negative-control completeness only (semantics in status_semantics column).",
         "cost_*_net_mean": "net mean per scenario column cost_base_net/cost_P75_net/cost_P90_net/cost_severe_stress_net/cost_gap_net over primary metrics rows (A4 = locked primary arm; A5 net_pnl_full = P90).",
+        "cost_gap_net_mean": "When gap_open_stress scenario mean is defined (e.g. A3/A9 cost_gap_net values present), fills gap_open_stress mean with cost_gap_net_mean_source='gap_open_stress'; otherwise ALIAS-maps to cost_severe_stress_net_mean with cost_gap_net_mean_source='severe_stress_alias' (A6/A7 without cost scenarios are empty).",
+        "cost_gap_net_mean_source": "Source label for cost_gap_net_mean: gap_open_stress | severe_stress_alias | not_applicable_no_cost_scenarios.",
+        "trades_csv_row_n": "Actual row count of run_dir/trades.csv on disk (A4 = 4815 leg rows across both arms; A4 primary arm n_positions = 681).",
+        "pool_at_entry_true_n": "Count of trades.csv rows with pool_at_entry=True (pool membership verified in known manifest segment).",
+        "pool_at_entry_false_n": "Count of trades.csv rows with pool_at_entry=False; under locked pre-manifest admission rule these are pre-manifest unobserved-pool admitted rows (pool_version=NO_MANIFEST_SEGMENT_YET), NOT known-segment OUT_OF_POOL executions.",
+        "pre_manifest_admitted_n": f"Count of trades.csv rows with pool_version=NO_MANIFEST_SEGMENT_YET (pool_gate_status={PRE_MANIFEST_POOL_GATE_LABEL}); pre-manifest unlocked pool evidence admitted without backfill. A4 counted per leg row.",
         "fold_*": "train/val/lockbox folds by entry_time in [start_ts, end_ts) from locked prereg time_splits (lockbox end 1798271100 < 1798272000).",
         "p_holm_exploration": "present ONLY for locked exploration_family member_ids; non-members empty; v2 H1/H4/H5 never entered holm_adjust.",
     }

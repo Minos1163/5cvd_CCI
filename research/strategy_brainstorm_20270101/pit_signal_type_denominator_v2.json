@@ -1,0 +1,232 @@
+{
+  "artifact_version": "pit-signal-type-denominator-v2",
+  "version": "v2",
+  "expected_signal_type_n": 9,
+  "expected_n": 9,
+  "created_at_utc": "2027-01-01T13:09:26.949Z",
+  "locked_at_utc": "2027-01-01T13:09:26.949Z",
+  "v2_generated_reason": "Code quality review I-1 fix: strategy-specific PIT assertion dispatch by (signal_type, assertion_id) with signal_type-driven interval (1h=3600, 15m=900), fault-code capture per strategy, and unknown assertion_id FAIL enforcement. v1 preserved byte-identical.",
+  "denominator_rule": "FIXED_DENOMINATOR_NOT_EVALUATED_STAY_IN_DENOMINATOR_NEVER_COUNTED_UNBIASED",
+  "supersedes_manifest_file_sha256": "ac1aba25667a1f33eec74cd0872ef3c5638f02f866b91c0896c315e2abf98790",
+  "supersedes_manifest_path": "research/strategy_brainstorm_20270101/pit_signal_type_denominator.json",
+  "prereg_sha256": "70f2fb84d2d52a7d6d95ceb699a08c1e20aef74e27a3a59a7d0b5367a491c76f",
+  "signal_types": [
+    {
+      "signal_type": "DONCHIAN_BREAKOUT_15M",
+      "role": "A3 entry",
+      "coverage_status": "COVERED_BY_HARNESS_ASSERTIONS",
+      "assertion_id": "A3_ASSERT_BREAKOUT_SIGNAL_BAR_PAIRING",
+      "not_evaluated_reason_code": null
+    },
+    {
+      "signal_type": "DONCHIAN_REVERSE_EXIT_15M",
+      "role": "A3 exit",
+      "coverage_status": "COVERED_BY_HARNESS_ASSERTIONS",
+      "assertion_id": "A3_ASSERT_REVERSE_CHANNEL_PIT",
+      "not_evaluated_reason_code": null
+    },
+    {
+      "signal_type": "PULLBACK_RECLAIM_ENTRY",
+      "role": "A2",
+      "coverage_status": "COVERED_BY_HARNESS_ASSERTIONS",
+      "assertion_id": "A2_ASSERT_RECLAIM_PAIRING_INTACT",
+      "not_evaluated_reason_code": null
+    },
+    {
+      "signal_type": "BETA_RESIDUAL_SIGNAL_1H",
+      "role": "A4",
+      "coverage_status": "COVERED_BY_HARNESS_ASSERTIONS",
+      "assertion_id": "A4_ASSERT_BETA_WINDOW_PAST_ONLY",
+      "not_evaluated_reason_code": null
+    },
+    {
+      "signal_type": "FAILED_BREAKOUT_REVERSAL_ENTRY",
+      "role": "A9",
+      "coverage_status": "COVERED_BY_HARNESS_ASSERTIONS",
+      "assertion_id": "A9_ASSERT_EVENT_TIMESTAMP_ALIGNMENT",
+      "not_evaluated_reason_code": null
+    },
+    {
+      "signal_type": "REGIME_CONTEXT_LABEL_1H",
+      "role": "A1",
+      "coverage_status": "COVERED_BY_HARNESS_ASSERTIONS",
+      "assertion_id": "PIT_ASSERT_PUBLICATION_LE_CUTOFF",
+      "not_evaluated_reason_code": null
+    },
+    {
+      "signal_type": "LEGACY_AI300_FULL_SCORER_CHAIN",
+      "role": "NOT_COVERED_FIXED_DENOMINATOR_MEMBER",
+      "coverage_status": "NOT_EVALUATED",
+      "assertion_id": null,
+      "not_evaluated_reason_code": "LEGACY_SCORER_CHAIN_REUSED_VIA_LOGGED_DECISIONS_NOT_REIMPLEMENTED_IN_HARNESS"
+    },
+    {
+      "signal_type": "CVD_ORDERFLOW_SIGNAL",
+      "role": "NOT_COVERED_FIXED_DENOMINATOR_MEMBER",
+      "coverage_status": "NOT_EVALUATED",
+      "assertion_id": null,
+      "not_evaluated_reason_code": "CVD_TICK_DATA_NOT_AVAILABLE_IN_PRE_V2_CACHE"
+    },
+    {
+      "signal_type": "ML_FEATURE_SIGNAL",
+      "role": "NOT_COVERED_FIXED_DENOMINATOR_MEMBER",
+      "coverage_status": "NOT_EVALUATED",
+      "assertion_id": null,
+      "not_evaluated_reason_code": "ML_MODEL_NOT_TRAINED_NOT_AUTHORIZED"
+    }
+  ],
+  "strategy_verdict": "NO_GO",
+  "live_permission": "NO_GO",
+  "evaluation_summary": {
+    "expected_signal_type_n": 9,
+    "evaluated_signal_type_n": 6,
+    "pass_signal_type_n": 6,
+    "fail_signal_type_n": 0,
+    "not_evaluated_signal_type_n": 3,
+    "covered_pass_over_expected": 0.6666666666666666,
+    "pass_over_evaluated_labeled_only": 1.0,
+    "untested_types_counted_as_unbiased_n": 0,
+    "strategy_specific_dispatch_enforced": true,
+    "per_signal_type": [
+      {
+        "signal_type": "DONCHIAN_BREAKOUT_15M",
+        "role": "A3 entry",
+        "coverage_status": "COVERED_BY_HARNESS_ASSERTIONS",
+        "assertion_id": "A3_ASSERT_BREAKOUT_SIGNAL_BAR_PAIRING",
+        "not_evaluated_reason_code": null,
+        "interval_s": 900,
+        "evaluation_result": "PASS",
+        "counted_as_unbiased": true,
+        "strategy_specific_assertion_verified": true,
+        "strategy_assertion_function": "candidate_signals.verify_a3_signals_match_recomputed + verify_a3_channel_pit",
+        "clean_positive_control_pass": true,
+        "fault_injection_caught": true,
+        "expected_strategy_fault_code": "A3_ASSERT_BREAKOUT_SIGNAL_BAR_PAIRING",
+        "observed_fault_code": "A3_ASSERT_BREAKOUT_SIGNAL_BAR_PAIRING",
+        "envelope_pit_interval_s": 900,
+        "envelope_pit_pass_and_lag_injection_caught": true
+      },
+      {
+        "signal_type": "DONCHIAN_REVERSE_EXIT_15M",
+        "role": "A3 exit",
+        "coverage_status": "COVERED_BY_HARNESS_ASSERTIONS",
+        "assertion_id": "A3_ASSERT_REVERSE_CHANNEL_PIT",
+        "not_evaluated_reason_code": null,
+        "interval_s": 900,
+        "evaluation_result": "PASS",
+        "counted_as_unbiased": true,
+        "strategy_specific_assertion_verified": true,
+        "strategy_assertion_function": "candidate_signals.verify_a3_reverse_channel_pit",
+        "clean_positive_control_pass": true,
+        "fault_injection_caught": true,
+        "expected_strategy_fault_code": "A3_ASSERT_REVERSE_CHANNEL_PIT",
+        "observed_fault_code": "A3_ASSERT_REVERSE_CHANNEL_PIT",
+        "envelope_pit_interval_s": 900,
+        "envelope_pit_pass_and_lag_injection_caught": true
+      },
+      {
+        "signal_type": "PULLBACK_RECLAIM_ENTRY",
+        "role": "A2",
+        "coverage_status": "COVERED_BY_HARNESS_ASSERTIONS",
+        "assertion_id": "A2_ASSERT_RECLAIM_PAIRING_INTACT",
+        "not_evaluated_reason_code": null,
+        "interval_s": 900,
+        "evaluation_result": "PASS",
+        "counted_as_unbiased": true,
+        "strategy_specific_assertion_verified": true,
+        "strategy_assertion_function": "candidate_signals.verify_a2_reclaim_pairing",
+        "clean_positive_control_pass": true,
+        "fault_injection_caught": true,
+        "expected_strategy_fault_code": "A2_ASSERT_RECLAIM_PAIRING_INTACT",
+        "observed_fault_code": "A2_ASSERT_RECLAIM_PAIRING_INTACT",
+        "envelope_pit_interval_s": 900,
+        "envelope_pit_pass_and_lag_injection_caught": true
+      },
+      {
+        "signal_type": "BETA_RESIDUAL_SIGNAL_1H",
+        "role": "A4",
+        "coverage_status": "COVERED_BY_HARNESS_ASSERTIONS",
+        "assertion_id": "A4_ASSERT_BETA_WINDOW_PAST_ONLY",
+        "not_evaluated_reason_code": null,
+        "interval_s": 3600,
+        "evaluation_result": "PASS",
+        "counted_as_unbiased": true,
+        "strategy_specific_assertion_verified": true,
+        "strategy_assertion_function": "candidate_signals.verify_a4_beta_pit (bar_interval_s=3600)",
+        "clean_positive_control_pass": true,
+        "fault_injection_caught": true,
+        "expected_strategy_fault_code": "A4_ASSERT_BETA_WINDOW_PAST_ONLY",
+        "observed_fault_code": "A4_ASSERT_BETA_WINDOW_PAST_ONLY",
+        "envelope_pit_interval_s": 3600,
+        "envelope_pit_pass_and_lag_injection_caught": true
+      },
+      {
+        "signal_type": "FAILED_BREAKOUT_REVERSAL_ENTRY",
+        "role": "A9",
+        "coverage_status": "COVERED_BY_HARNESS_ASSERTIONS",
+        "assertion_id": "A9_ASSERT_EVENT_TIMESTAMP_ALIGNMENT",
+        "not_evaluated_reason_code": null,
+        "interval_s": 900,
+        "evaluation_result": "PASS",
+        "counted_as_unbiased": true,
+        "strategy_specific_assertion_verified": true,
+        "strategy_assertion_function": "candidate_signals.verify_a9_event_timestamp_alignment",
+        "clean_positive_control_pass": true,
+        "fault_injection_caught": true,
+        "expected_strategy_fault_code": "A9_ASSERT_EVENT_TIMESTAMP_ALIGNMENT",
+        "observed_fault_code": "A9_ASSERT_EVENT_TIMESTAMP_ALIGNMENT",
+        "envelope_pit_interval_s": 900,
+        "envelope_pit_pass_and_lag_injection_caught": true
+      },
+      {
+        "signal_type": "REGIME_CONTEXT_LABEL_1H",
+        "role": "A1",
+        "coverage_status": "COVERED_BY_HARNESS_ASSERTIONS",
+        "assertion_id": "PIT_ASSERT_PUBLICATION_LE_CUTOFF",
+        "not_evaluated_reason_code": null,
+        "interval_s": 3600,
+        "evaluation_result": "PASS",
+        "counted_as_unbiased": true,
+        "strategy_specific_assertion_verified": true,
+        "strategy_assertion_function": "candidate_signals.regime_label_at_decision + closed_1h_bar(close_ts=open+3600<=decision_ts) + validate_feature_pit(interval=3600)",
+        "clean_positive_control_pass": true,
+        "fault_injection_caught": true,
+        "expected_strategy_fault_code": "PIT_ASSERT_PUBLICATION_LE_CUTOFF",
+        "observed_fault_code": "PIT_ASSERT_PUBLICATION_LE_CUTOFF",
+        "envelope_pit_interval_s": 3600,
+        "envelope_pit_pass_and_lag_injection_caught": true
+      },
+      {
+        "signal_type": "LEGACY_AI300_FULL_SCORER_CHAIN",
+        "role": "NOT_COVERED_FIXED_DENOMINATOR_MEMBER",
+        "coverage_status": "NOT_EVALUATED",
+        "assertion_id": null,
+        "not_evaluated_reason_code": "LEGACY_SCORER_CHAIN_REUSED_VIA_LOGGED_DECISIONS_NOT_REIMPLEMENTED_IN_HARNESS",
+        "evaluation_result": "NOT_EVALUATED",
+        "counted_as_unbiased": false,
+        "strategy_specific_assertion_verified": false
+      },
+      {
+        "signal_type": "CVD_ORDERFLOW_SIGNAL",
+        "role": "NOT_COVERED_FIXED_DENOMINATOR_MEMBER",
+        "coverage_status": "NOT_EVALUATED",
+        "assertion_id": null,
+        "not_evaluated_reason_code": "CVD_TICK_DATA_NOT_AVAILABLE_IN_PRE_V2_CACHE",
+        "evaluation_result": "NOT_EVALUATED",
+        "counted_as_unbiased": false,
+        "strategy_specific_assertion_verified": false
+      },
+      {
+        "signal_type": "ML_FEATURE_SIGNAL",
+        "role": "NOT_COVERED_FIXED_DENOMINATOR_MEMBER",
+        "coverage_status": "NOT_EVALUATED",
+        "assertion_id": null,
+        "not_evaluated_reason_code": "ML_MODEL_NOT_TRAINED_NOT_AUTHORIZED",
+        "evaluation_result": "NOT_EVALUATED",
+        "counted_as_unbiased": false,
+        "strategy_specific_assertion_verified": false
+      }
+    ]
+  },
+  "manifest_payload_sha256": "1ff1af66c776f42fb6e701da83a572b9615b268069bce5a44a96658b1ad6fc73"
+}
