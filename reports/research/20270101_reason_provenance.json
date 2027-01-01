@@ -1,0 +1,210 @@
+{
+  "audit_id": "20270101_reason_provenance_s5_4",
+  "classification_version": "stop-provenance-v2-20270101",
+  "orders_submitted": 0,
+  "exchange_mutation_enabled": false,
+  "vps_restarted": false,
+  "pnl_caliber": "net_pnl_full",
+  "allowed_corrected_classes": [
+    "COST_BREAKEVEN_TIMEOUT",
+    "MAX_HOLD_EXIT",
+    "OTHER_EXIT_REASON",
+    "POST_TP_BE_STOP",
+    "PRE_TP_PROTECTIVE_STOP",
+    "Q4_DEFENSIVE_EXIT",
+    "TP1_HIT",
+    "TP2_HIT",
+    "TP3_HIT",
+    "TRUE_INITIAL_STOP"
+  ],
+  "required_six_classes_present": true,
+  "csv_fields": [
+    "position_id",
+    "ledger_id",
+    "symbol",
+    "side",
+    "entry_time",
+    "exit_recorded_at",
+    "entry_price",
+    "initial_stop_price",
+    "final_stop_price",
+    "exit_fill_price",
+    "stop_move_pct",
+    "stop_move_price_diff",
+    "quantity",
+    "initial_notional",
+    "entry_cost",
+    "cost",
+    "gross",
+    "net_pnl_full",
+    "reason_raw",
+    "corrected_reason",
+    "loss_engine",
+    "stop_provenance",
+    "stop_class_v2",
+    "classification_version",
+    "classification_confidence",
+    "is_true_initial_stop",
+    "dual_track_note",
+    "stop_provenance_effective",
+    "ledger_stop_class_v2_raw",
+    "a_corrected_reason",
+    "a_corrected_reason_match",
+    "is_winner",
+    "entry_utc_day"
+  ],
+  "window": {
+    "name": "W_all",
+    "lo": 1798214400,
+    "hi": 1798787700,
+    "rule": "entry_time ∈ [lo, hi)，closed at CUTOFF，主账本 position_id 聚合"
+  },
+  "total_rows": 23,
+  "load_meta": {
+    "files_count": 62,
+    "raw_rows_selected": 693,
+    "unique_rows": 693,
+    "duplicates_removed": 0,
+    "bad_json_lines": 0,
+    "dedupe_key": "(ledger_id, position_id, event, recorded_at, fraction, reason)",
+    "cutoff_filter": "recorded_at <= 1798787700"
+  },
+  "reason_raw_unchanged_verified": true,
+  "production_is_true_initial_stop_close_agreement_on_provenance_v2_n": 19,
+  "classification_confidence_counts": {
+    "LEGACY_FALLBACK": 4,
+    "PROVENANCE_V2": 19
+  },
+  "stop_class_v2_counts": {
+    "COST_BREAKEVEN_TIMEOUT": 2,
+    "MAX_HOLD_EXIT": 2,
+    "POST_TP_BE_STOP": 3,
+    "PRE_TP_PROTECTIVE_STOP": 1,
+    "Q4_DEFENSIVE_EXIT": 3,
+    "TP2_HIT": 1,
+    "TP3_HIT": 2,
+    "TRUE_INITIAL_STOP": 9
+  },
+  "corrected_reason_counts": {
+    "COST_BREAKEVEN_TIMEOUT": 2,
+    "MAX_HOLD_EXIT": 2,
+    "POST_TP_BE_STOP": 3,
+    "PRE_TP_BE_STOP_MISLABELLED_AS_INITIAL": 1,
+    "Q4_DEFENSIVE_EXIT": 3,
+    "TP2_HIT": 1,
+    "TP3_HIT": 2,
+    "TRUE_INITIAL_STOP": 9
+  },
+  "raw_reason_counts": {
+    "BREAKEVEN_STOP_HIT": 3,
+    "COST_BREAKEVEN_TIMEOUT": 2,
+    "INITIAL_STOP_HIT": 10,
+    "MAX_HOLD_EXIT": 2,
+    "Q4_DEFENSIVE_EXIT": 3,
+    "TP2_HIT": 1,
+    "TP3_HIT": 2
+  },
+  "a_corrected_reason_match_count": 23,
+  "a_corrected_reason_match_rate": 1.0,
+  "a_loss_engine_match_count": 23,
+  "a_loss_engine_match_rate": 1.0,
+  "net_pnl_full_sum_exact": -62.77005875151046,
+  "net_pnl_full_sum_4dp": -62.7701,
+  "baseline_net_4dp": -62.7701,
+  "net_within_baseline_tolerance": true,
+  "column_caliber_notes": {
+    "stop_move_pct": "顺向止损位置相对入场价百分比 sign*(final_stop_price-entry_price)/entry_price（正数=最终止损在入场价盈利侧，与 A final_stop_move_pct 同定义）",
+    "stop_move_price_diff": "止损价相对初始止损价的顺向位移 sign*(final_stop_price-initial_stop_price)（正数=向锁利方向收紧）",
+    "entry_cost_and_cost": "entry_cost=Σ平仓腿按平仓比例摊分的建仓成本份额；cost=entry_cost+Σ平仓腿 fee+Σ平仓腿 slippage（双边总成本）；net_pnl_full=gross-cost",
+    "stop_provenance_and_stop_class_v2": "stop_provenance 列保留 close 腿原始 stop_provenance（无值留空字符串）；修正后受控枚举放 stop_class_v2 列，账本原 stop_class_v2 另存 ledger_stop_class_v2_raw；未知值绝不填 0。"
+  },
+  "provenance_v2_standard_doc": "PROVENANCE_V2 仅用于 close 腿显式携带非空 stop_provenance 或 stop_class_v2 的行（本窗 19/19 重启后新仓全部满足）；非止损出场原因按业务原因归类，不被 close 腿携带的仓位当前 stop_provenance（如 POST_TP_BE）误归为保本止损。",
+  "legacy_fallback_rule_doc": "LEGACY_FALLBACK 用于 close 腿无 stop_provenance 且无 stop_class_v2 的 4 笔重启前历史行；回退结合完整腿 TP 减仓证据、最终止损相对入场价顺向位移与原始 reason，其中 BNB（INITIAL_STOP_HIT 但 stop_move_pct=+0.001>0 且无 TP 减仓）判为 PRE_TP_PROTECTIVE_STOP。",
+  "new_positions_check": {
+    "basis": "采用重启后新入场口径（entry_time >= start_ts=1798272000，即 A 的 V2_OOS_INTERIM 窗口），而非上期报告 cutoff 起的 W_new（W_new 含 2 笔重启前旧仓、n=21）；实测与 entry_time >= v2_restart_process_start_unix=1798271536 的集合完全一致",
+    "entry_time_lo_start_ts": 1798272000,
+    "entry_time_lo_restart_epoch": 1798271536,
+    "both_definitions_same_position_set": true,
+    "a_V2_OOS_INTERIM_n_reference": 19,
+    "n": 19,
+    "provenance_v2_n": 19,
+    "legacy_fallback_n": 0,
+    "all_19_have_explicit_stop_provenance": true,
+    "new_mislabel_n": 0,
+    "new_mislabel_definition": "原始 reason=INITIAL_STOP_HIT 被校正为非真初始止损（如 PRE_TP_PROTECTIVE_STOP / PRE_TP_BE_STOP_MISLABELLED_AS_INITIAL）；不含 v1 BREAKEVEN_STOP_HIT 细化为 POST_TP_BE_STOP 的正常标签规范",
+    "v1_be_label_refined_to_post_tp_count_not_mislabel": 3,
+    "mislabel_position_ids": [],
+    "scope_caveat": "19/19 仅说明重启后新 schema 新仓未出现本类误标，不外推为全历史或未来永久修复。"
+  },
+  "bnb_mislabel_row": {
+    "position_id": "BNBUSDT:1798239600:LONG",
+    "symbol": "BNBUSDT",
+    "reason_raw": "INITIAL_STOP_HIT",
+    "corrected_reason": "PRE_TP_BE_STOP_MISLABELLED_AS_INITIAL",
+    "stop_class_v2": "PRE_TP_PROTECTIVE_STOP",
+    "is_true_initial_stop": false,
+    "classification_confidence": "LEGACY_FALLBACK",
+    "net_pnl_full_exact": -0.059852292500007176,
+    "net_pnl_full_4dp": -0.0599,
+    "dual_track_note": "原始 reason 原样保留不改写（reason_raw=INITIAL_STOP_HIT）；修正归因独立成列（corrected_reason=PRE_TP_BE_STOP_MISLABELLED_AS_INITIAL, stop_class_v2=PRE_TP_PROTECTIVE_STOP, loss_engine=PRE_TP_BE_PROTECTOR, is_true_initial_stop=False）；证据：历史 v1 腿无 provenance、无 TP 减仓腿；最终止损顺向位移 stop_move_pct=0.001000 > 0 （止损已推至入场价盈利侧保本区）→ PRE_TP_PROTECTIVE_STOP。 注：生产 is_true_initial_stop_close 对无 provenance 的 v1 原始腿按 reason=='INITIAL_STOP_HIT' 回退会误判 True，本离线校正 is_true_initial_stop=False 仅写入 sidecar，不回写账本。",
+    "present_and_dual_track_complete": true
+  },
+  "cooldown_and_circuit_input": {
+    "rule": "离线校正后冷却/熔断真初始止损输入只认 is_true_initial_stop=True（即 stop_class_v2=TRUE_INITIAL_STOP），共 9 笔；其中纯 PROVENANCE_V2 7 笔与 LEGACY_FALLBACK 判出的 2 笔并列分列（若只取纯 provenance 则严格输入为 7，显式并列提供不混淆）",
+    "cooldown_input_true_initial_stop_n": 9,
+    "cooldown_input_provenance_v2_true_initial_stop_n": 7,
+    "provenance_v2_only_true_initial_stop_n": 7,
+    "cooldown_input_legacy_fallback_n": 2,
+    "legacy_fallback_true_initial_stop_n": 2,
+    "legacy_fallback_rows_total_n": 4,
+    "legacy_fallback_non_true_initial_rows_n": 2,
+    "legacy_fallback_all_rows_note": "4 笔 LEGACY_FALLBACK 中 NEAR、TAO 2 笔回退判为真初始止损进入 legacy fallback 冷却计数；BNB（PRE_TP_PROTECTIVE_STOP）与 UNI（Q4 非止损）不计入。",
+    "by_symbol_true_initial_stop_counts": {
+      "BNBUSDT": 1,
+      "ENAUSDT": 1,
+      "NEARUSDT": 2,
+      "TAOUSDT": 2,
+      "UNIUSDT": 3
+    },
+    "by_symbol_provenance_v2_only_true_initial_stop_counts": {
+      "BNBUSDT": 1,
+      "ENAUSDT": 1,
+      "NEARUSDT": 1,
+      "TAOUSDT": 1,
+      "UNIUSDT": 3
+    },
+    "by_symbol_legacy_fallback_true_initial_stop_counts": {
+      "NEARUSDT": 1,
+      "TAOUSDT": 1
+    },
+    "true_initial_stop_position_ids": [
+      "NEARUSDT:1798258500:SHORT",
+      "TAOUSDT:1798259400:SHORT",
+      "UNIUSDT:1798382700:SHORT",
+      "UNIUSDT:1798470900:LONG",
+      "BNBUSDT:1798551000:SHORT",
+      "NEARUSDT:1798602300:SHORT",
+      "TAOUSDT:1798650000:SHORT",
+      "ENAUSDT:1798708500:SHORT",
+      "UNIUSDT:1798739100:SHORT"
+    ],
+    "legacy_fallback_true_initial_stop_position_ids": [
+      "NEARUSDT:1798258500:SHORT",
+      "TAOUSDT:1798259400:SHORT"
+    ],
+    "a_cooldown_and_circuit_reference_descriptive": {
+      "probe_direct_decisions_total": 26,
+      "main_paper_open_in_window_n": 23,
+      "tag_total": {
+        "daily": 4,
+        "roll": 1,
+        "post": 1
+      },
+      "summary_verdict_excerpt": "按 decision.timestamp（墙钟处理时刻）与账本 row.timestamp（平仓 K 线开盘时间）严格重放代码谓词：对最终仍为 PROBE/DIRECT 的 26 条决策（「漏放 0」严格仅指这 26 条最终仍为 PROBE/DIRECT 的决策），4h 单次冷却漏放=0、48h>=2 滚动 24h 冷却漏放=0、2h 连续 2 真止损组合熔断漏放=0、UTC 日亏损熔断漏放=0；已打标签的误报（假阳性）合计=0。26 "
+    },
+    "caliber_difference_vs_a_note": "① 原始 v1 标签 INITIAL_STOP_HIT 有 10 笔（含误标 BNB），生产 is_true_initial_stop_close 对无 stop_provenance 的 v1 腿按 v1 reason 回退，若直接作用于原始行会把 BNB 当止损；A 报告冷却审计按生产代码谓词重放。本离线校正经 provenance/位移修正后真初始止损为 9 笔（BNB 已剔除）。② 生产冷却时间锚点为平仓行 row.timestamp（平仓 K 线 bar 开盘时间），而账本桥接用 recorded_at（落账墙钟）；本表只输出校正后标的/计数分布，不改生产冷却参数。"
+  },
+  "passed": true,
+  "csv_path_relative_to_root": "reports/research/20270101_reason_provenance.csv",
+  "csv_sha256": "20e3a500ab0e822a5de459c969baafb277a3d71c5e564f9137d57658b85b86eb"
+}

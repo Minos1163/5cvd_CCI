@@ -1,0 +1,434 @@
+"""Task 1（20270101 离线任务包）基线复现、manifest sidecar、止损来源与四账本隔离审计测试。
+
+安全边界：全程离线只读 logs/，不写 src/、configs/、logs/、历史报告；A/C 隔离重跑只写系统临时目录。
+"""
+from __future__ import annotations
+
+import ast
+import csv
+import hashlib
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from scripts.analysis.opt20270101 import baseline_reproduction as br  # noqa: E402
+from scripts.analysis.opt20270101 import ledger_isolation_audit as lia  # noqa: E402
+from scripts.analysis.opt20270101 import manifest_binding_sidecar as mbs  # noqa: E402
+from scripts.analysis.opt20270101 import reason_provenance_audit as rpa  # noqa: E402
+from src.observability.criterion_registry import criterion_hash  # noqa: E402
+
+EXPECTED_CRITERION_HASH = "9b3a17eff99c445b9669cd01b24603ba883ee286e2d39d1b3c6c9a97f4fa97c4"
+REQUIRED_ENUM_CLASSES = {
+    "TRUE_INITIAL_STOP",
+    "PRE_TP_PROTECTIVE_STOP",
+    "POST_TP_BE_STOP",
+    "TP2_HIT",
+    "TP3_HIT",
+    "COST_BREAKEVEN_TIMEOUT",
+}
+
+
+def _sha256_file(p: Path) -> str:
+    return hashlib.sha256(p.read_bytes()).hexdigest()
+
+
+def test_f01_f14_hashes_f10_sealed_blob_and_criterion_hash():
+    checks = {r["id"]: r for r in br.check_f01_f14_hashes(ROOT)}
+    assert set(checks) == set(br.F01_F14_EXPECTED)
+    assert len(checks) == 14
+    for fid, rec in checks.items():
+        assert rec["exists_on_disk"] is True
+        assert isinstance(rec["is_tracked_by_git"], bool)
+        assert rec["path"] == br.F01_F14_EXPECTED[fid]["path"]
+        assert isinstance(rec["storage_note"], str) and rec["storage_note"]
+    for fid in checks:
+        if fid == "F10":
+            continue
+        assert checks[fid]["working_tree_matches_expected"] is True, fid
+        assert checks[fid]["working_tree_sha256"] == br.F01_F14_EXPECTED[fid]["sha256"]
+        assert checks[fid]["verification_status"] == "WORKING_TREE_SHA256_MATCHED"
+    f10 = checks["F10"]
+    assert f10["working_tree_matches_expected"] is False
+    assert f10["sealed_git_blob_sha256_verified"] is True
+    assert f10["sealed_git_commit"] == "9814ae6f98b7397ffa23220470cb045bdf32fda0"
+    assert f10["sealed_git_blob_sha256"] == "40d86e574861ed13831e30893d7d725f385252db0a4260f4dbf5d1baf25a904c"
+    assert f10["classify_cost_headroom_ast_identical"] is True
+    assert f10["verification_status"] == "SEALED_BLOB_VERIFIED_WITH_DOCUMENTED_LOCAL_FIX"
+
+    assert criterion_hash() == EXPECTED_CRITERION_HASH
+    assert criterion_hash() == "9b3a17eff99c445b9669cd01b24603ba883ee286e2d39d1b3c6c9a97f4fa97c4"
+    rep_fast = br.run_baseline_reproduction(ROOT, run_isolated_reruns=False)
+    assert rep_fast["baseline_status"] == "BASELINE_REPRODUCED"
+    assert rep_fast["criterion_hash_matches"] is True
+
+
+@pytest.fixture(scope="module")
+def baseline_full():
+    return br.run_baseline_reproduction(ROOT, run_isolated_reruns=True)
+
+
+def test_baseline_full_report_and_real_isolated_reruns(baseline_full):
+    rep = baseline_full
+    assert rep["baseline_status"] == "BASELINE_REPRODUCED"
+    assert rep["orders_submitted"] == 0
+    assert rep["exchange_mutation_enabled"] is False
+    assert rep["pnl_caliber"] == "net_pnl_full"
+
+    rr = rep["isolated_reruns"]
+    assert rr["executed"] is True
+    assert rr["c"]["exit_code"] == 0
+    assert rr["c"]["byte_identical"] is True
+    assert rr["c"]["out_sha256"] == br.F01_F14_EXPECTED["F02"]["sha256"]
+    assert rr["a"]["exit_code"] == 0
+    ad = rr["a_diff"]
+    # 白名单未跟踪计数差异必须存在且如实记录；local_HEAD 等额外环境差异必须透明披露并核验
+    assert "section1_run_and_rules_stability.git_and_working_tree.local_untracked_files_count" in ad["all_diff_paths"]
+    assert ad["unexpected_diff_paths"] == []
+    assert ad["semantic_and_metric_fields_identical"] is True
+    assert ad["spec_whitelist_untracked_count"]["reason"] == "EXPECTED_UNTRACKED_FILE_COUNT_ENV_DIFF"
+    assert ad["spec_whitelist_untracked_count"]["before"] != ad["spec_whitelist_untracked_count"]["after"] or isinstance(
+        ad["spec_whitelist_untracked_count"]["after"], int
+    )
+
+    w = rep["w_all_independent_rebuild"]
+    assert w["n"] == 23
+    assert w["wins"] == 8
+    assert w["non_winners_n"] == 15
+    assert w["net_4dp"] == -62.7701
+    assert w["net_4dp_str"] == "-62.7701"
+    assert abs(w["net_exact"] - rep["w_all_independent_rebuild"]["a_reference"]["net_exact"]) < 1e-6
+    assert w["winners_net_4dp_str"] == "94.0850"
+    assert w["non_winners_net_4dp_str"] == "-156.8551"
+    assert round(w["gross_6dp"], 4) == -22.7842
+    assert round(w["cost_6dp"], 4) == 39.9858
+    assert w["closure_max_abs_residual"] < 1e-6
+    assert w["clusters_n"] == 19
+    assert w["kish_n_eff_a_display"] == 17.06
+    assert w["cluster_bootstrap_ci95"] == [-8.5204, 2.8184]
+    assert w["mde_4dp"] == 8.6812
+    assert w["score_spearman_rho_4dp"] == 0.0568
+
+    le = rep["loss_engines"]
+    assert le["four_non_winner_buckets_cover_15_only"] is True
+    assert le["all_23_unique_assignment"] is True
+    assert le["total_assigned_n"] == 23
+    assert le["all_23_assigned_count_sum"] == 23
+    assert le["buckets"]["engine_A_true_initial_stop"]["n"] == 9
+    assert le["buckets"]["engine_A_true_initial_stop"]["net_4dp"] == -149.0861
+    assert le["buckets"]["engine_B_cost_breakeven_timeout"]["n"] == 2
+    assert le["buckets"]["engine_B_cost_breakeven_timeout"]["net_4dp"] == -6.7501
+    assert le["buckets"]["q4_defensive_small_loss"]["n"] == 3
+    assert le["buckets"]["q4_defensive_small_loss"]["net_4dp"] == -0.9591
+    assert le["buckets"]["pre_restart_be_mislabelled_as_initial"]["n"] == 1
+    assert le["buckets"]["pre_restart_be_mislabelled_as_initial"]["net_4dp"] == -0.0599
+    assert abs(le["non_winner_15_net_sum_4dp"] - (-156.8551)) < 1e-6
+
+    st = rep["stale_kline_baseline"]
+    assert st["stale_rows_n"] == 8
+    assert st["expected_symbol_bars"] == 10812
+    assert st["present_fresh_symbol_bars"] == 10804
+    assert st["global_union_expected_grid_points"] == 636
+    assert st["lag_minutes_min"] == 2430.17
+    assert st["lag_minutes_max"] == 7710.17
+    assert st["action_counts"].get("NO_TRADE") == 7
+    assert st["action_counts"].get("WATCH") == 1
+    assert st["probe_or_direct_n"] == 0
+    assert st["trades_opened_on_stale_signals_n"] == 0
+
+    brg = rep["bridge_check"]
+    assert brg["cohort_net_4dp"] == -62.7701
+    assert brg["delta_realized_4dp"] == -43.4185
+    assert brg["bridge_gap_4dp"] == 19.3516
+    assert brg["qnt_two_legs_close_only_4dp"] == 25.2263
+    assert brg["other_three_legs_close_only_4dp"] == -5.8747
+    assert abs(brg["algebraic_closure_residual"]) < 1e-4
+
+    h4 = rep["h4_and_ab_descriptive"]
+    assert h4["descriptive_only"] is True
+    assert h4["confirmatory_holm_evaluated"] is False
+    assert h4["ab_non_mirror_pairs"] == 21
+    assert h4["ab_non_mirror_zero_diff_pairs"] == 14
+    assert abs(h4["h4_main_fill"]["baseline_sum"] - (-61.3970)) < 1e-4
+
+
+def test_baseline_cli_skip_reruns_to_tmp(tmp_path):
+    out = tmp_path / "b.json"
+    rc = br.main(["--root", str(ROOT), "--out", str(out), "--skip-reruns"])
+    assert rc == 0
+    obj = json.loads(out.read_text(encoding="utf-8"))
+    assert obj["baseline_status"] == "BASELINE_REPRODUCED"
+    assert obj["isolated_reruns"]["executed"] is False
+
+
+def test_manifest_binding_sidecar_fields_and_readonly_invariants():
+    f11 = ROOT / "docs/plans/ai300_oos_prereg_v2.json"
+    f13 = ROOT / "logs/2026-12/2026-12-26/run_manifest-20261226T075216Z-b637ffb2.json"
+    sha11_before = _sha256_file(f11)
+    sha13_before = _sha256_file(f13)
+    assert sha11_before == "caf7f71bb9736341ef96c394137fdd6f209ef26f817cf026f67d1f5c569d7560"
+    assert sha13_before == "35b54edd7b2d691b3294cf66f86faca102e81098a9e13365f3ca515dbfe0a40e"
+
+    sc = mbs.build_manifest_binding_sidecar(ROOT, write=False)
+    assert _sha256_file(f11) == sha11_before
+    assert _sha256_file(f13) == sha13_before
+
+    assert sc["evidence_chain_status"] == "EVIDENCE_CHAIN_BOUND"
+    assert sc["evidence_chain_failed_checks"] == []
+    mb = sc["manifest_binding"]
+    assert mb["manifest_file_sha256"] == sha13_before
+    assert mb["git_commit"] == "9814ae6"
+    assert mb["started_at_utc"] == "2026-12-26T07:52:16Z"
+    assert mb["working_tree_dirty"] is True
+    assert mb["config_lf_sha_matches_manifest"] is True
+    assert mb["config_raw_crlf_sha256"] == "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea"
+    assert mb["config_lf_normalized_sha256"] == mb["config_sha256"]
+
+    pe = sc["process_start_evidence"]
+    assert pe["line_number"] == 396
+    assert pe["epoch"] == 1798271536
+    assert pe["epoch_utc_iso"] == "2026-12-26T07:52:16+00:00"
+    assert pe["epoch_bjt_str"] == "2026-12-26 15:52:16"
+    assert "07:52:16 UTC" in pe["line_text"]
+
+    pb = sc["prereg_binding"]
+    assert pb["file_sha256"] == sha11_before
+    assert pb["prereg_hash_canonical_compact"] == "82e6d96503391426df2c15ca571d16c101e58f77b734fd2663888ca502644730"
+    assert pb["canonical_compact_hash_matches"] is True
+    assert pb["locked_at_unix"] == 1798267750
+    assert pb["start_ts"] == 1798272000
+    assert pb["start_ts_bjt"] == "2026-12-26 16:00:00"
+    assert pb["start_ts_utc"] == "2026-12-26 08:00:00"
+    assert pb["start_minus_restart_epoch_seconds"] == 464
+
+    cb = sc["code_commit_binding"]
+    assert cb["runtime_process_git_commit"] == "9814ae6"
+    assert len(cb["sidecar_generated_at_git_head"]) == 40
+    assert cb["src_diff_9814ae6_to_head_empty"] is True
+
+    assert sc["uncommitted_diff_content_hash_at_restart"] == "UNKNOWN"
+    assert sc["untracked_file_inventory_hash_at_restart"] == "UNKNOWN"
+    assert sc["unknown_reason_code"] == "NOT_RECORDED_IN_MANIFEST_AT_RESTART"
+    assert sc["governance_compliance_status"] == "NOT_EVALUATED"
+    assert sc["governance_compliance_status"] != "PASS"
+    assert sc["governance_decision_owner"] == "human_principal_post_readout_or_explicit_ruling"
+    assert sc["online_confirmatory_execution_status"] == "NOT_RUN"
+    assert sc["vps_restarted"] is False
+    assert sc["orders_submitted"] == 0
+
+
+def test_oos_deviation_log_append_only_idempotency_and_seeding(tmp_path):
+    log_p = tmp_path / "oos" / "oos_deviation_log.jsonl"
+    ev1 = {
+        "event_id": "test-ev-1",
+        "event_type": "offline_read",
+        "recorded_at_utc": "2027-01-01T12:00:00Z",
+        "actor": "unit-test",
+        "summary": "first read-only event",
+        "risk_tag": "OOS_CONTAMINATION_RISK",
+        "contamination_risk_level": "LOW",
+        "vps_restarted": False,
+    }
+    assert mbs.append_oos_event(log_p, ev1) is True
+    b1 = log_p.read_bytes()
+    # 同 event_id 幂等去重，不重写旧行
+    assert mbs.append_oos_event(log_p, dict(ev1, summary="changed text must not overwrite")) is False
+    assert log_p.read_bytes() == b1
+
+    ev2 = dict(ev1, event_id="test-ev-2", event_type="restart", contamination_risk_level="HIGH", vps_restarted=True)
+    assert mbs.append_oos_event(log_p, ev2) is True
+    b2 = log_p.read_bytes()
+    assert b2.startswith(b1)
+    assert len(b2) > len(b1)
+    rows = [json.loads(x) for x in b2.decode("utf-8").splitlines() if x.strip()]
+    assert rows[0]["summary"] == "first read-only event"
+    assert rows[1]["contamination_risk_level"] == "HIGH"
+    assert rows[1]["risk_tag"] == "OOS_CONTAMINATION_RISK"
+
+    with pytest.raises(ValueError):
+        mbs.append_oos_event(log_p, dict(ev1, event_id="bad-risk", risk_tag="SAFE"))
+
+    # 仓库实际 OOS 日志：幂等播种、restart=0、vps_restarted=false
+    repo_log = ROOT / "research/strategy_brainstorm_20270101/oos_deviation_log.jsonl"
+    assert repo_log.exists(), "committed OOS deviation log must exist"
+    n_before = len(repo_log.read_bytes().splitlines())
+    mbs.seed_initial_oos_events(repo_log)
+    assert len(repo_log.read_bytes().splitlines()) == n_before
+    # 临时目录内重复播种亦行数不变
+    tmp_log = tmp_path / "seed.jsonl"
+    mbs.seed_initial_oos_events(tmp_log)
+    s1 = len(tmp_log.read_bytes().splitlines())
+    mbs.seed_initial_oos_events(tmp_log)
+    assert len(tmp_log.read_bytes().splitlines()) == s1
+    assert s1 > 0
+    seeded = [json.loads(x) for x in tmp_log.read_text(encoding="utf-8").splitlines() if x.strip()]
+    assert sum(1 for e in seeded if e["event_type"] == "restart") == 0
+    assert all(e["vps_restarted"] is False for e in seeded)
+    assert sum(1 for e in seeded if e["event_type"] == "offline_commit") >= 1
+    assert sum(1 for e in seeded if e["event_type"] == "offline_read") >= 1
+
+
+@pytest.fixture(scope="module")
+def reason_audit_tmp(tmp_path_factory):
+    out_dir = tmp_path_factory.mktemp("reason_prov")
+    summary = rpa.write_reason_provenance_outputs(ROOT, out_dir=out_dir)
+    return summary, out_dir
+
+
+def _raw_close_reason_map(root: Path) -> dict:
+    out = {}
+    for p in sorted(root.glob("logs/*/*/paper_trades.jsonl")):
+        with open(p, encoding="utf-8") as fh:
+            for line in fh:
+                if not line.strip():
+                    continue
+                r = json.loads(line)
+                if r.get("event") == "PAPER_CLOSE" and r.get("ledger_id") in (None, "main") and r.get("position_id"):
+                    out.setdefault(r["position_id"], []).append(r["reason"])
+    return out
+
+
+def test_reason_provenance_csv_and_summary(reason_audit_tmp):
+    summary, out_dir = reason_audit_tmp
+    csv_p = out_dir / "20270101_reason_provenance.csv"
+    assert csv_p.exists()
+    with open(csv_p, encoding="utf-8", newline="") as fh:
+        rows = list(csv.DictReader(fh))
+    assert len(rows) == 23
+    raw_map = _raw_close_reason_map(ROOT)
+    net_sum = 0.0
+    for r in rows:
+        assert r["position_id"] in raw_map
+        assert raw_map[r["position_id"]] == [r["reason_raw"]], r["position_id"]
+        assert r["stop_class_v2"] in rpa.ALLOWED_CORRECTED_CLASSES
+        assert r["stop_class_v2"] in summary["allowed_corrected_classes"]
+        assert r["classification_confidence"] in ("PROVENANCE_V2", "LEGACY_FALLBACK")
+        assert r["classification_version"] == "stop-provenance-v2-20270101"
+        assert r["corrected_reason"]
+        assert r["a_corrected_reason_match"] in ("True", "true")
+        net_sum += float(r["net_pnl_full"])
+    assert REQUIRED_ENUM_CLASSES.issubset(set(rpa.ALLOWED_CORRECTED_CLASSES))
+    assert abs(net_sum - (-62.7701)) < 1e-4
+    assert summary["reason_raw_unchanged_verified"] is True
+    assert summary["a_corrected_reason_match_count"] == 23
+    assert summary["a_corrected_reason_match_rate"] == 1.0
+
+    bnb = next(r for r in rows if r["position_id"] == "BNBUSDT:1798239600:LONG")
+    assert bnb["is_true_initial_stop"] == "False"
+    assert abs(float(bnb["net_pnl_full"]) - (-0.0599)) < 1e-4
+    assert bnb["reason_raw"] == "INITIAL_STOP_HIT"
+    assert bnb["corrected_reason"] != "INITIAL_STOP_HIT"
+    assert bnb["stop_class_v2"] != "TRUE_INITIAL_STOP"
+    assert bnb["dual_track_note"]
+
+    assert summary["new_positions_check"]["n"] == 19
+    assert summary["new_positions_check"]["new_mislabel_n"] == 0
+    cool = summary["cooldown_and_circuit_input"]
+    assert "cooldown_input_true_initial_stop_n" in cool
+    assert "cooldown_input_legacy_fallback_n" in cool
+    assert cool["cooldown_input_true_initial_stop_n"] == 9
+    assert cool["cooldown_input_provenance_v2_true_initial_stop_n"] + cool["legacy_fallback_true_initial_stop_n"] == 9
+    assert cool["cooldown_input_legacy_fallback_n"] == cool["legacy_fallback_true_initial_stop_n"]
+    assert isinstance(cool["by_symbol_true_initial_stop_counts"], dict) and sum(cool["by_symbol_true_initial_stop_counts"].values()) == 9
+
+    # 已提交产物同步存在且行数一致
+    committed_csv = ROOT / "reports/research/20270101_reason_provenance.csv"
+    assert committed_csv.exists()
+    with open(committed_csv, encoding="utf-8", newline="") as fh:
+        assert len(list(csv.DictReader(fh))) == 23
+    assert (ROOT / "reports/research/20270101_reason_provenance.json").exists()
+
+
+def test_ledger_isolation_four_ledgers_no_equity_sum_and_2x2(tmp_path):
+    rep = lia.compute_ledger_isolation(ROOT)
+    out_p = tmp_path / "ledger.json"
+    rep_written = lia.write_ledger_isolation(ROOT, out_path=out_p)
+    assert out_p.exists()
+    assert json.loads(out_p.read_text(encoding="utf-8"))["cross_ledger_summed_equity"] is None
+
+    assert set(rep["ledgers"]) == {"main", "ab_legacy", "ab_trend_capture", "scout_micro"}
+    for name, led in rep["ledgers"].items():
+        assert led["initial_equity"] == 10000.0
+        assert led["initial_equity"] == 10000
+    assert rep["cross_ledger_summed_equity"] is None
+    assert rep["equity_sum_ledger_count"] == 0
+    assert rep["no_sum_rule"] == "four_ledgers_must_never_be_summed_into_one_equity_curve"
+    assert rep["vps_restarted"] is False
+
+    ms = rep["ab_legacy_mirror_split"]
+    assert ms["w_all_cohort"]["total"] == 119
+    assert ms["w_all_cohort"]["mirror"] == 98
+    assert ms["w_all_cohort"]["non_mirror"] == 21
+    assert ms["w_all_cohort"]["total"] == ms["w_all_cohort"]["mirror"] + ms["w_all_cohort"]["non_mirror"]
+    assert ms["all_sample_le_cutoff"]["total"] == ms["all_sample_le_cutoff"]["mirror"] + ms["all_sample_le_cutoff"]["non_mirror"]
+    assert ms["non_mirror_pairing"]["paired_n"] == 21
+    assert ms["non_mirror_pairing"]["zero_diff_n"] == 14
+    assert ms["non_mirror_pairing"]["matches_a_json"] is True
+
+    for comp_name, comp in rep["pairing_purity"].items():
+        assert comp["paired_n"] >= 0 and comp["pure_pair_n"] <= comp["paired_n"]
+        assert comp["selection_effect_net_contribution"] is not None
+        assert comp["exit_effect_net_contribution"] is not None
+        assert abs(comp["decomposition_residual"]) < 1e-6
+        assert isinstance(comp["mismatch_reason_counts"], dict) and comp["mismatch_reason_counts"]
+
+    col = rep["exit_mode_early_be_collinearity"]
+    assert col["status"] == "COLLINEAR_NOT_IDENTIFIABLE"
+    assert col["contingency_table_ledger_config"]["cramers_v"] > 0.95
+    plan = col["v3_post_readout_plan"]
+    assert plan["status"] == "NOT_EVALUATED"
+    assert plan["layer"] == "POST_READOUT_CHANGE"
+    assert plan["executed_this_round"] is False
+    assert rep_written["vps_restarted"] is False
+    assert rep_written["online_2x2_execution_status"] == "NOT_RUN"
+
+    committed = ROOT / "reports/research/20270101_ledger_isolation.json"
+    assert committed.exists()
+    assert json.loads(committed.read_text(encoding="utf-8"))["cross_ledger_summed_equity"] is None
+
+
+def test_no_production_imports_opt20270101_and_protected_paths_zero_diff():
+    targets = list((ROOT / "src").rglob("*.py")) + [
+        ROOT / "scripts/run_live_dry_run.py",
+        ROOT / "scripts/vps_dry_run_healthcheck.py",
+    ]
+    offenders = []
+    for p in targets:
+        tree = ast.parse(p.read_text(encoding="utf-8"), filename=str(p))
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Import):
+                for alias in node.names:
+                    if "opt20270101" in alias.name:
+                        offenders.append((str(p), alias.name))
+            elif isinstance(node, ast.ImportFrom):
+                if node.module and "opt20270101" in node.module:
+                    offenders.append((str(p), node.module))
+    assert offenders == []
+
+    r = subprocess.run(
+        [
+            "git",
+            "diff",
+            "--name-only",
+            "5aa9a8f",
+            "--",
+            "src/",
+            "configs/",
+            "scripts/run_live_dry_run.py",
+            "scripts/vps_dry_run_healthcheck.py",
+            "scripts/analysis/opt20261226/exit_sim.py",
+            "docs/plans/ai300_oos_prereg_v2.json",
+            "docs/plans/ai300_oos_prereg_v2.md",
+        ],
+        cwd=str(ROOT),
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    assert r.stdout.strip() == ""

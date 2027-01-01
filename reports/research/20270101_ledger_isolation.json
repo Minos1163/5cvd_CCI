@@ -1,0 +1,733 @@
+{
+  "audit_id": "20270101_ledger_isolation_s5_6",
+  "orders_submitted": 0,
+  "exchange_mutation_enabled": false,
+  "vps_restarted": false,
+  "network_access_performed": false,
+  "pnl_caliber": "net_pnl_full",
+  "descriptive_only": true,
+  "confirmatory_holm_evaluated": false,
+  "window": {
+    "name": "W_all",
+    "lo": 1798214400,
+    "hi": 1798787700,
+    "cut_rule": "cohort 按 entry_time ∈ [lo,hi) 且 CUTOFF 前已平仓；realized_pnl 桥按 W0 < recorded_at <= CUTOFF"
+  },
+  "cross_ledger_summed_equity": null,
+  "equity_sum_ledger_count": 0,
+  "no_sum_rule": "four_ledgers_must_never_be_summed_into_one_equity_curve",
+  "no_sum_explanation": "四个账本是各自独立 initial_equity=10000 的模拟账户（含镜像 50 USDT 实验仓），绝不能把 equity 或 realized_pnl 简单相加拼成一条组合曲线；输出对权益加总的账本数为 0。",
+  "ledgers": {
+    "main": {
+      "initial_equity": 10000.0,
+      "state_dir_relative_pattern": "logs/<YYYY-MM>/<YYYY-MM-DD>/",
+      "independent_file_tree_only_no_cross_ledger_legs": true,
+      "trade_load_meta": {
+        "files_count": 62,
+        "raw_rows_selected": 693,
+        "unique_rows": 693,
+        "duplicates_removed": 0,
+        "bad_json_lines": 0,
+        "dedupe_key": "(ledger_id, position_id, event, recorded_at, fraction, reason)",
+        "cutoff_filter": "recorded_at <= 1798787700"
+      },
+      "ledger_id_field_distribution_in_loaded_events": {
+        "None": 77,
+        "main": 616
+      },
+      "ledger_id_note": "历史早期部分行 ledger_id 字段未填（None）或后续补标账本 id；均只来自本账本自己的目录文件并按 position_id 聚合本账内部腿，绝不跨目录混腿。",
+      "w_all_cohort_closed_positions": {
+        "window_rule": "closed at CUTOFF 且 entry_time ∈ [W_ALL_LO, CUTOFF_TS)（按 position_id 聚合本账本全部 PAPER_CLOSE/PAPER_REDUCE 腿）",
+        "closed_positions_n": 23,
+        "open_events_in_cohort": 23,
+        "reduce_legs_in_cohort": 13,
+        "close_legs_in_cohort": 23,
+        "wins": 8,
+        "losses": 15,
+        "flats": 0,
+        "gross_exact": -22.784244236036976,
+        "gross_6dp": -22.784244,
+        "entry_cost_allocated_share_exact": 19.990972,
+        "exit_fee_sum_exact": 9.997421257736749,
+        "exit_slippage_sum_exact": 9.997421257736749,
+        "two_side_round_trip_cost_exact": 39.98581451547349,
+        "cost_exact": 39.98581451547349,
+        "cost_6dp": 39.985815,
+        "net_pnl_full_exact": -62.77005875151047,
+        "net_pnl_full_4dp": -62.7701,
+        "open_leg_fee_plus_slippage_for_cohort_exact": 19.990972,
+        "allocated_entry_cost_minus_open_fee_slip_residual": 0.0,
+        "max_abs_position_closure_residual": 3.552713678800501e-15,
+        "a_json_W_all_reference": {
+          "n": 23,
+          "net": -62.7701,
+          "gross": -22.784244,
+          "cost": 39.985815
+        },
+        "matches_a_w_all_cohort": true
+      },
+      "recorded_at_realized_bridge": {
+        "window_rule": "W_ALL_LO < recorded_at <= CUTOFF_TS",
+        "open_events_n": 23,
+        "close_events_n": 27,
+        "reduce_events_n": 14,
+        "exit_leg_close_only_net_pnl_sum": -23.427527278225746,
+        "exit_leg_net_pnl_full_sum_NOT_close_only": -47.59322376822574,
+        "exit_leg_entry_cost_share_sum": 24.16569649,
+        "open_cost_fee_plus_slip_sum_deducted_at_open": 19.990972,
+        "delta_realized_exact": -43.418499278225745,
+        "delta_realized_4dp": -43.4185,
+        "cum_replay_realized_at_W0": -427.1568075333031,
+        "cum_replay_realized_at_CUTOFF": -470.5753068115289,
+        "cum_replay_delta_minus_window_sum_residual": -4.973799150320701e-14,
+        "bridge_identity_rhs_net_full_plus_ec_minus_open_cost": -43.41849927822574,
+        "bridge_identity_residual": 7.105427357601002e-15,
+        "a_json_delta_realized_reference": -43.418499278225795,
+        "matches_a_delta_realized": true,
+        "caliber_note": "账本 realized_pnl 是持久累计（paper_equity.json 恢复）：OPEN 时扣 fee+slippage，CLOSE/REDUCE 时加 close-only net_pnl（=net_pnl_full+entry_cost 份额）。所以 delta_realized 与 cohort net_pnl_full 的差异由 carry-in 出场腿和窗口内开仓未平仓腿成本时点解释，两者绝不混加。"
+      },
+      "equity_snapshots_and_mtm": {
+        "start_proxy_snapshot": {
+          "file": "logs/2026-12/2026-12-25/paper_equity.json",
+          "exists": true,
+          "note": "按日目录覆盖写的最近期初代理快照（2026-12-25 UTC 日最后一次写入），并非精确 W0=00:00 BJT 快照；与 W0 时间差如实列出。",
+          "updated_at": 1798242316,
+          "seconds_after_W0": 27916,
+          "equity": 9573.31323680239,
+          "realized_pnl": -433.2651983087881,
+          "unrealized_pnl": 6.5784351111799495,
+          "open_positions": 2,
+          "initial_equity": 10000.0
+        },
+        "end_cutoff_snapshot": {
+          "file": "logs/2027-01/2027-01-01/paper_equity.json (on-disk updated_at 为 CUTOFF 收盘后 15s 落盘且 equity 与 A pinned 精确一致)",
+          "used_pinned_fallback": false,
+          "on_disk_updated_at_if_any": 1798787715,
+          "updated_at": 1798787715,
+          "equity": 9529.424693188472,
+          "realized_pnl": -470.5753068115289,
+          "unrealized_pnl": 0.0,
+          "open_positions": 0,
+          "initial_equity": 10000.0,
+          "matches_a_pinned_equity": true
+        },
+        "snapshot_to_snapshot_realized_bridge": {
+          "delta_realized_between_snapshots": -37.310108502740775,
+          "leg_replay_delta_between_same_timestamps": -37.310108502740775,
+          "delta_residual_snap_minus_replay": 0.0,
+          "naive_snapshot_equity_diff": -43.888543613918955,
+          "why_naive_equity_diff_differs_from_cohort_net": "快照间 equity 差 = Δrealized（含窗口前旧仓 carry-in 出场腿与窗口内 OPEN 成本时点差）+ Δunrealized MTM；期初代理快照未实现盈亏=6.5784351111799495（持仓 2 笔），终点快照未实现盈亏=0.0（持仓 0 笔）。因此不能用 naive 快照差直接对比 entry_time cohort 的 net_pnl_full，必须走上面的 leg-replay 与 carry-in 桥接。"
+        }
+      },
+      "open_positions_at_cutoff": {
+        "file": "logs/2027-01/2027-01-01/paper_positions.json",
+        "open_positions_count_from_paper_positions_json": 0,
+        "open_positions_from_paper_equity_json": 0,
+        "unrealized_pnl_at_cutoff": 0.0,
+        "unrealized_mtm_note": "CUTOFF 时四个账本均未平仓持仓（0 open、unrealized_pnl=0.0），故 CUTOFF 点净值无未平仓 MTM 残差；窗口中途 MTM 波动见期初/快照 unrealized_pnl，entry cohort 只统计已平仓实现全周期净额。"
+      }
+    },
+    "ab_legacy": {
+      "initial_equity": 10000.0,
+      "state_dir_relative_pattern": "logs/<YYYY-MM>/<YYYY-MM-DD>/paper_ab/legacy/",
+      "independent_file_tree_only_no_cross_ledger_legs": true,
+      "trade_load_meta": {
+        "files_count": 62,
+        "raw_rows_selected": 3540,
+        "unique_rows": 3540,
+        "duplicates_removed": 0,
+        "bad_json_lines": 0,
+        "dedupe_key": "(ledger_id, position_id, event, recorded_at, fraction, reason)",
+        "cutoff_filter": "recorded_at <= 1798787700"
+      },
+      "ledger_id_field_distribution_in_loaded_events": {
+        "None": 470,
+        "ab_legacy": 3070
+      },
+      "ledger_id_note": "历史早期部分行 ledger_id 字段未填（None）或后续补标账本 id；均只来自本账本自己的目录文件并按 position_id 聚合本账内部腿，绝不跨目录混腿。",
+      "w_all_cohort_closed_positions": {
+        "window_rule": "closed at CUTOFF 且 entry_time ∈ [W_ALL_LO, CUTOFF_TS)（按 position_id 聚合本账本全部 PAPER_CLOSE/PAPER_REDUCE 腿）",
+        "closed_positions_n": 119,
+        "open_events_in_cohort": 119,
+        "reduce_legs_in_cohort": 69,
+        "close_legs_in_cohort": 119,
+        "wins": 29,
+        "losses": 90,
+        "flats": 0,
+        "gross_exact": -20.826892707102857,
+        "gross_6dp": -20.826893,
+        "entry_cost_allocated_share_exact": 23.7510048,
+        "exit_fee_sum_exact": 11.879142457536734,
+        "exit_slippage_sum_exact": 11.879142457536734,
+        "two_side_round_trip_cost_exact": 47.509289715073464,
+        "cost_exact": 47.509289715073464,
+        "cost_6dp": 47.50929,
+        "net_pnl_full_exact": -68.33618242217632,
+        "net_pnl_full_4dp": -68.3362,
+        "open_leg_fee_plus_slippage_for_cohort_exact": 23.7510048,
+        "allocated_entry_cost_minus_open_fee_slip_residual": 0.0,
+        "max_abs_position_closure_residual": 3.552713678800501e-15,
+        "a_json_W_all_reference": {
+          "n": 119,
+          "net": -68.3362,
+          "gross": -20.826893,
+          "cost": 47.50929
+        },
+        "matches_a_w_all_cohort": true
+      },
+      "recorded_at_realized_bridge": {
+        "window_rule": "W_ALL_LO < recorded_at <= CUTOFF_TS",
+        "open_events_n": 119,
+        "close_events_n": 124,
+        "reduce_events_n": 71,
+        "exit_leg_close_only_net_pnl_sum": -25.53307442437869,
+        "exit_leg_net_pnl_full_sum_NOT_close_only": -53.508803714378686,
+        "exit_leg_entry_cost_share_sum": 27.97572929,
+        "open_cost_fee_plus_slip_sum_deducted_at_open": 23.7510048,
+        "delta_realized_exact": -49.28407922437869,
+        "delta_realized_4dp": -49.2841,
+        "cum_replay_realized_at_W0": -440.6192227791252,
+        "cum_replay_realized_at_CUTOFF": -489.9033020035046,
+        "cum_replay_delta_minus_window_sum_residual": -7.247535904753022e-13,
+        "bridge_identity_rhs_net_full_plus_ec_minus_open_cost": -49.28407922437869,
+        "bridge_identity_residual": 0.0,
+        "a_json_delta_realized_reference": -49.28407922437941,
+        "matches_a_delta_realized": true,
+        "caliber_note": "账本 realized_pnl 是持久累计（paper_equity.json 恢复）：OPEN 时扣 fee+slippage，CLOSE/REDUCE 时加 close-only net_pnl（=net_pnl_full+entry_cost 份额）。所以 delta_realized 与 cohort net_pnl_full 的差异由 carry-in 出场腿和窗口内开仓未平仓腿成本时点解释，两者绝不混加。"
+      },
+      "equity_snapshots_and_mtm": {
+        "start_proxy_snapshot": {
+          "file": "logs/2026-12/2026-12-25/paper_ab/legacy/paper_equity.json",
+          "exists": true,
+          "note": "按日目录覆盖写的最近期初代理快照（2026-12-25 UTC 日最后一次写入），并非精确 W0=00:00 BJT 快照；与 W0 时间差如实列出。",
+          "updated_at": 1798242316,
+          "seconds_after_W0": 27916,
+          "equity": 9559.329762005545,
+          "realized_pnl": -447.35001972472475,
+          "unrealized_pnl": 6.679781730270233,
+          "open_positions": 2,
+          "initial_equity": 10000.0
+        },
+        "end_cutoff_snapshot": {
+          "file": "logs/2027-01/2027-01-01/paper_ab/legacy/paper_equity.json (on-disk updated_at 为 CUTOFF 收盘后 15s 落盘且 equity 与 A pinned 精确一致)",
+          "used_pinned_fallback": false,
+          "on_disk_updated_at_if_any": 1798787715,
+          "updated_at": 1798787715,
+          "equity": 9509.846497996496,
+          "realized_pnl": -490.1535020035047,
+          "unrealized_pnl": 0.0,
+          "open_positions": 0,
+          "initial_equity": 10000.0,
+          "matches_a_pinned_equity": true
+        },
+        "snapshot_to_snapshot_realized_bridge": {
+          "delta_realized_between_snapshots": -42.80348227877994,
+          "leg_replay_delta_between_same_timestamps": -42.80348227877994,
+          "delta_residual_snap_minus_replay": 0.0,
+          "naive_snapshot_equity_diff": -49.48326400904989,
+          "why_naive_equity_diff_differs_from_cohort_net": "快照间 equity 差 = Δrealized（含窗口前旧仓 carry-in 出场腿与窗口内 OPEN 成本时点差）+ Δunrealized MTM；期初代理快照未实现盈亏=6.679781730270233（持仓 2 笔），终点快照未实现盈亏=0.0（持仓 0 笔）。因此不能用 naive 快照差直接对比 entry_time cohort 的 net_pnl_full，必须走上面的 leg-replay 与 carry-in 桥接。"
+        }
+      },
+      "open_positions_at_cutoff": {
+        "file": "logs/2027-01/2027-01-01/paper_ab/legacy/paper_positions.json",
+        "open_positions_count_from_paper_positions_json": 0,
+        "open_positions_from_paper_equity_json": 0,
+        "unrealized_pnl_at_cutoff": 0.0,
+        "unrealized_mtm_note": "CUTOFF 时四个账本均未平仓持仓（0 open、unrealized_pnl=0.0），故 CUTOFF 点净值无未平仓 MTM 残差；窗口中途 MTM 波动见期初/快照 unrealized_pnl，entry cohort 只统计已平仓实现全周期净额。"
+      }
+    },
+    "ab_trend_capture": {
+      "initial_equity": 10000.0,
+      "state_dir_relative_pattern": "logs/<YYYY-MM>/<YYYY-MM-DD>/paper_ab/trend_capture/",
+      "independent_file_tree_only_no_cross_ledger_legs": true,
+      "trade_load_meta": {
+        "files_count": 62,
+        "raw_rows_selected": 3325,
+        "unique_rows": 3325,
+        "duplicates_removed": 0,
+        "bad_json_lines": 0,
+        "dedupe_key": "(ledger_id, position_id, event, recorded_at, fraction, reason)",
+        "cutoff_filter": "recorded_at <= 1798787700"
+      },
+      "ledger_id_field_distribution_in_loaded_events": {
+        "None": 448,
+        "ab_trend_capture": 2877
+      },
+      "ledger_id_note": "历史早期部分行 ledger_id 字段未填（None）或后续补标账本 id；均只来自本账本自己的目录文件并按 position_id 聚合本账内部腿，绝不跨目录混腿。",
+      "w_all_cohort_closed_positions": {
+        "window_rule": "closed at CUTOFF 且 entry_time ∈ [W_ALL_LO, CUTOFF_TS)（按 position_id 聚合本账本全部 PAPER_CLOSE/PAPER_REDUCE 腿）",
+        "closed_positions_n": 121,
+        "open_events_in_cohort": 121,
+        "reduce_legs_in_cohort": 45,
+        "close_legs_in_cohort": 121,
+        "wins": 17,
+        "losses": 104,
+        "flats": 0,
+        "gross_exact": -62.330956944110376,
+        "gross_6dp": -62.330957,
+        "entry_cost_allocated_share_exact": 24.9355888,
+        "exit_fee_sum_exact": 12.48413087500939,
+        "exit_slippage_sum_exact": 12.48413087500939,
+        "two_side_round_trip_cost_exact": 49.90385055001878,
+        "cost_exact": 49.90385055001878,
+        "cost_6dp": 49.903851,
+        "net_pnl_full_exact": -112.23480749412914,
+        "net_pnl_full_4dp": -112.2348,
+        "open_leg_fee_plus_slippage_for_cohort_exact": 24.9355888,
+        "allocated_entry_cost_minus_open_fee_slip_residual": 0.0,
+        "max_abs_position_closure_residual": 3.552713678800501e-15,
+        "a_json_W_all_reference": {
+          "n": 121,
+          "net": -112.2348,
+          "gross": -62.330957,
+          "cost": 49.903851
+        },
+        "matches_a_w_all_cohort": true
+      },
+      "recorded_at_realized_bridge": {
+        "window_rule": "W_ALL_LO < recorded_at <= CUTOFF_TS",
+        "open_events_n": 121,
+        "close_events_n": 126,
+        "reduce_events_n": 46,
+        "exit_leg_close_only_net_pnl_sum": -81.11120593884542,
+        "exit_leg_net_pnl_full_sum_NOT_close_only": -110.2715192288454,
+        "exit_leg_entry_cost_share_sum": 29.16031329,
+        "open_cost_fee_plus_slip_sum_deducted_at_open": 24.9355888,
+        "delta_realized_exact": -106.04679473884542,
+        "delta_realized_4dp": -106.0468,
+        "cum_replay_realized_at_W0": -783.8969005121442,
+        "cum_replay_realized_at_CUTOFF": -889.9436952509843,
+        "cum_replay_delta_minus_window_sum_residual": 5.258016244624741e-12,
+        "bridge_identity_rhs_net_full_plus_ec_minus_open_cost": -106.0467947388454,
+        "bridge_identity_residual": 1.4210854715202004e-14,
+        "a_json_delta_realized_reference": -106.04679473884016,
+        "matches_a_delta_realized": true,
+        "caliber_note": "账本 realized_pnl 是持久累计（paper_equity.json 恢复）：OPEN 时扣 fee+slippage，CLOSE/REDUCE 时加 close-only net_pnl（=net_pnl_full+entry_cost 份额）。所以 delta_realized 与 cohort net_pnl_full 的差异由 carry-in 出场腿和窗口内开仓未平仓腿成本时点解释，两者绝不混加。"
+      },
+      "equity_snapshots_and_mtm": {
+        "start_proxy_snapshot": {
+          "file": "logs/2026-12/2026-12-25/paper_ab/trend_capture/paper_equity.json",
+          "exists": true,
+          "note": "按日目录覆盖写的最近期初代理快照（2026-12-25 UTC 日最后一次写入），并非精确 W0=00:00 BJT 快照；与 W0 时间差如实列出。",
+          "updated_at": 1798242316,
+          "seconds_after_W0": 27916,
+          "equity": 9214.826421022675,
+          "realized_pnl": -791.8533607075956,
+          "unrealized_pnl": 6.679781730270233,
+          "open_positions": 2,
+          "initial_equity": 10000.0
+        },
+        "end_cutoff_snapshot": {
+          "file": "logs/2027-01/2027-01-01/paper_ab/trend_capture/paper_equity.json (on-disk updated_at 为 CUTOFF 收盘后 15s 落盘且 equity 与 A pinned 精确一致)",
+          "used_pinned_fallback": false,
+          "on_disk_updated_at_if_any": 1798787715,
+          "updated_at": 1798787715,
+          "equity": 9109.806104749016,
+          "realized_pnl": -890.1938952509843,
+          "unrealized_pnl": 0.0,
+          "open_positions": 0,
+          "initial_equity": 10000.0,
+          "matches_a_pinned_equity": true
+        },
+        "snapshot_to_snapshot_realized_bridge": {
+          "delta_realized_between_snapshots": -98.34053454338869,
+          "leg_replay_delta_between_same_timestamps": -98.34053454338869,
+          "delta_residual_snap_minus_replay": 0.0,
+          "naive_snapshot_equity_diff": -105.02031627365977,
+          "why_naive_equity_diff_differs_from_cohort_net": "快照间 equity 差 = Δrealized（含窗口前旧仓 carry-in 出场腿与窗口内 OPEN 成本时点差）+ Δunrealized MTM；期初代理快照未实现盈亏=6.679781730270233（持仓 2 笔），终点快照未实现盈亏=0.0（持仓 0 笔）。因此不能用 naive 快照差直接对比 entry_time cohort 的 net_pnl_full，必须走上面的 leg-replay 与 carry-in 桥接。"
+        }
+      },
+      "open_positions_at_cutoff": {
+        "file": "logs/2027-01/2027-01-01/paper_ab/trend_capture/paper_positions.json",
+        "open_positions_count_from_paper_positions_json": 0,
+        "open_positions_from_paper_equity_json": 0,
+        "unrealized_pnl_at_cutoff": 0.0,
+        "unrealized_mtm_note": "CUTOFF 时四个账本均未平仓持仓（0 open、unrealized_pnl=0.0），故 CUTOFF 点净值无未平仓 MTM 残差；窗口中途 MTM 波动见期初/快照 unrealized_pnl，entry cohort 只统计已平仓实现全周期净额。"
+      }
+    },
+    "scout_micro": {
+      "initial_equity": 10000.0,
+      "state_dir_relative_pattern": "logs/<YYYY-MM>/<YYYY-MM-DD>/scout_micro/",
+      "independent_file_tree_only_no_cross_ledger_legs": true,
+      "trade_load_meta": {
+        "files_count": 62,
+        "raw_rows_selected": 433,
+        "unique_rows": 433,
+        "duplicates_removed": 0,
+        "bad_json_lines": 0,
+        "dedupe_key": "(ledger_id, position_id, event, recorded_at, fraction, reason)",
+        "cutoff_filter": "recorded_at <= 1798787700"
+      },
+      "ledger_id_field_distribution_in_loaded_events": {
+        "None": 86,
+        "scout_micro": 347
+      },
+      "ledger_id_note": "历史早期部分行 ledger_id 字段未填（None）或后续补标账本 id；均只来自本账本自己的目录文件并按 position_id 聚合本账内部腿，绝不跨目录混腿。",
+      "w_all_cohort_closed_positions": {
+        "window_rule": "closed at CUTOFF 且 entry_time ∈ [W_ALL_LO, CUTOFF_TS)（按 position_id 聚合本账本全部 PAPER_CLOSE/PAPER_REDUCE 腿）",
+        "closed_positions_n": 20,
+        "open_events_in_cohort": 20,
+        "reduce_legs_in_cohort": 9,
+        "close_legs_in_cohort": 20,
+        "wins": 7,
+        "losses": 13,
+        "flats": 0,
+        "gross_exact": 0.26462382519909045,
+        "gross_6dp": 0.264624,
+        "entry_cost_allocated_share_exact": 0.9750000000000001,
+        "exit_fee_sum_exact": 0.4873238777943133,
+        "exit_slippage_sum_exact": 0.4873238777943133,
+        "two_side_round_trip_cost_exact": 1.9496477555886265,
+        "cost_exact": 1.9496477555886265,
+        "cost_6dp": 1.949648,
+        "net_pnl_full_exact": -1.685023930389536,
+        "net_pnl_full_4dp": -1.685,
+        "open_leg_fee_plus_slippage_for_cohort_exact": 0.9750000000000001,
+        "allocated_entry_cost_minus_open_fee_slip_residual": 0.0,
+        "max_abs_position_closure_residual": 5.551115123125783e-17,
+        "a_json_W_all_reference": {
+          "n": 20,
+          "net": -1.685,
+          "gross": 0.264624,
+          "cost": 1.949648
+        },
+        "matches_a_w_all_cohort": true
+      },
+      "recorded_at_realized_bridge": {
+        "window_rule": "W_ALL_LO < recorded_at <= CUTOFF_TS",
+        "open_events_n": 20,
+        "close_events_n": 20,
+        "reduce_events_n": 9,
+        "exit_leg_close_only_net_pnl_sum": -0.710023930389536,
+        "exit_leg_net_pnl_full_sum_NOT_close_only": -1.685023930389536,
+        "exit_leg_entry_cost_share_sum": 0.9750000000000001,
+        "open_cost_fee_plus_slip_sum_deducted_at_open": 0.9750000000000001,
+        "delta_realized_exact": -1.6850239303895362,
+        "delta_realized_4dp": -1.685,
+        "cum_replay_realized_at_W0": -18.91020534150022,
+        "cum_replay_realized_at_CUTOFF": -20.595229271889764,
+        "cum_replay_delta_minus_window_sum_residual": -7.993605777301127e-15,
+        "bridge_identity_rhs_net_full_plus_ec_minus_open_cost": -1.685023930389536,
+        "bridge_identity_residual": 2.220446049250313e-16,
+        "a_json_delta_realized_reference": -1.6850239303895442,
+        "matches_a_delta_realized": true,
+        "caliber_note": "账本 realized_pnl 是持久累计（paper_equity.json 恢复）：OPEN 时扣 fee+slippage，CLOSE/REDUCE 时加 close-only net_pnl（=net_pnl_full+entry_cost 份额）。所以 delta_realized 与 cohort net_pnl_full 的差异由 carry-in 出场腿和窗口内开仓未平仓腿成本时点解释，两者绝不混加。"
+      },
+      "equity_snapshots_and_mtm": {
+        "start_proxy_snapshot": {
+          "file": "logs/2026-12/2026-12-25/scout_micro/paper_equity.json",
+          "exists": true,
+          "note": "按日目录覆盖写的最近期初代理快照（2026-12-25 UTC 日最后一次写入），并非精确 W0=00:00 BJT 快照；与 W0 时间差如实列出。",
+          "updated_at": 1798242316,
+          "seconds_after_W0": 27916,
+          "equity": 9981.12044508541,
+          "realized_pnl": -18.84342161827304,
+          "unrealized_pnl": -0.03613329631843638,
+          "open_positions": 1,
+          "initial_equity": 10000.0
+        },
+        "end_cutoff_snapshot": {
+          "file": "logs/2027-01/2027-01-01/scout_micro/paper_equity.json (on-disk updated_at 为 CUTOFF 收盘后 15s 落盘且 equity 与 A pinned 精确一致)",
+          "used_pinned_fallback": false,
+          "on_disk_updated_at_if_any": 1798787715,
+          "updated_at": 1798787715,
+          "equity": 9979.278422317191,
+          "realized_pnl": -20.721577682808924,
+          "unrealized_pnl": 0.0,
+          "open_positions": 0,
+          "initial_equity": 10000.0,
+          "matches_a_pinned_equity": true
+        },
+        "snapshot_to_snapshot_realized_bridge": {
+          "delta_realized_between_snapshots": -1.878156064535883,
+          "leg_replay_delta_between_same_timestamps": -1.878156064535883,
+          "delta_residual_snap_minus_replay": 0.0,
+          "naive_snapshot_equity_diff": -1.8420227682181576,
+          "why_naive_equity_diff_differs_from_cohort_net": "快照间 equity 差 = Δrealized（含窗口前旧仓 carry-in 出场腿与窗口内 OPEN 成本时点差）+ Δunrealized MTM；期初代理快照未实现盈亏=-0.03613329631843638（持仓 1 笔），终点快照未实现盈亏=0.0（持仓 0 笔）。因此不能用 naive 快照差直接对比 entry_time cohort 的 net_pnl_full，必须走上面的 leg-replay 与 carry-in 桥接。"
+        }
+      },
+      "open_positions_at_cutoff": {
+        "file": "logs/2027-01/2027-01-01/scout_micro/paper_positions.json",
+        "open_positions_count_from_paper_positions_json": 0,
+        "open_positions_from_paper_equity_json": 0,
+        "unrealized_pnl_at_cutoff": 0.0,
+        "unrealized_mtm_note": "CUTOFF 时四个账本均未平仓持仓（0 open、unrealized_pnl=0.0），故 CUTOFF 点净值无未平仓 MTM 残差；窗口中途 MTM 波动见期初/快照 unrealized_pnl，entry cohort 只统计已平仓实现全周期净额。"
+      }
+    }
+  },
+  "ab_legacy_mirror_split": {
+    "mirror_marker_field_location_and_type": {
+      "paper_trades_jsonl_has_mirror_ab_sample_key_row_count": 0,
+      "paper_trades_jsonl_mirror_ab_sample_non_null_row_count": 0,
+      "mirror_ab_sample_leg_field_value_type": "ABSENT_ON_LEGS (若用 .get 读取为 NoneType)",
+      "actual_carrier_field": "entry_channel (string)",
+      "actual_mirror_predicate": "row[\"entry_channel\"] == \"mirror_ab_sample\"（仓位聚合时取 PAPER_OPEN 的 entry_channel 写入 position.channel）",
+      "manifest_mirror_ab_notional_usdt": 50.0,
+      "mirror_w_all_initial_notional_min_max_mean": [
+        49.99999999999999,
+        50.00000000000001,
+        50.0
+      ],
+      "non_mirror_w_all_initial_notional_median": 1073.6142,
+      "explanation": "任务书提示的 mirror_ab_sample 在原始 paper_trades.jsonl 中并不是布尔/字符串独立列（实测 0 行含该键）；镜像身份由 entry_channel='mirror_ab_sample' 字符串值准确标识，镜像仓名义资金 50 USDT，与非镜像 ~1074 USDT 中位名义仓尺度完全不同，必须分层。"
+    },
+    "window_definitions": {
+      "w_all_cohort": "W_all entry_time ∈ [1798214400, 1798787700) 内开仓且 CUTOFF 前已平仓的 position 计数（即主报告 119=98+21 对应的确切范围）",
+      "all_sample_le_cutoff": "该账本截至 CUTOFF 全部已平仓 position（不限 entry_time 在 W_all 内）作并列参考"
+    },
+    "w_all_cohort": {
+      "total": 119,
+      "mirror": 98,
+      "non_mirror": 21,
+      "total_eq_mirror_plus_non_mirror": true
+    },
+    "all_sample_le_cutoff": {
+      "total": 1337,
+      "mirror": 1093,
+      "non_mirror": 244,
+      "total_eq_mirror_plus_non_mirror": true
+    },
+    "non_mirror_pairing": {
+      "pair_key": "(symbol, entry_time, side) 且 channel != mirror_ab_sample",
+      "paired_n": 21,
+      "zero_diff_n": 14,
+      "nonzero_diff_n": 7,
+      "sum_diff_b_minus_a_4dp": -39.2555,
+      "a_json_pairing_reference": {
+        "n_paired": 21,
+        "zero_diffs_count": 14,
+        "sum_diff": -39.2555
+      },
+      "matches_a_json": true
+    }
+  },
+  "pairing_purity": {
+    "main_vs_ab_legacy_non_mirror": {
+      "A_label": "main W_all",
+      "B_label": "ab_legacy W_all non-mirror",
+      "pair_key": "(symbol, entry_time, side)",
+      "A_n": 23,
+      "B_n": 21,
+      "sum_A_all_net": -62.77005875151046,
+      "sum_B_all_net": -58.22143444388225,
+      "paired_n": 21,
+      "pure_pair_n": 21,
+      "unpaired_A_only_count": 2,
+      "unpaired_B_only_count": 0,
+      "mismatch_reason_counts": {
+        "channel_source_mismatch_n": 0,
+        "entry_time_diff_n": 0,
+        "initial_notional_diff_n": 0,
+        "margin_used_diff_n": 0,
+        "leverage_mismatch_n": 0,
+        "side_mismatch_n": 0,
+        "same_symbol_and_entry_time_but_opposite_side_n": 0
+      },
+      "unpaired_A_only_rows": [
+        {
+          "position_id": "BNBUSDT:1798239600:LONG",
+          "net_pnl_full": -0.059852292500007176,
+          "channel": "q1_trend_launch",
+          "nearest_same_symbol_B_entry_time_diff_sec_within_1h": null
+        },
+        {
+          "position_id": "ENAUSDT:1798508700:LONG",
+          "net_pnl_full": -4.488772015128202,
+          "channel": "main_probe",
+          "nearest_same_symbol_B_entry_time_diff_sec_within_1h": null
+        }
+      ],
+      "unpaired_B_only_rows": [],
+      "diff_direction_convention": "B_minus_A（treatment/右项减 baseline/左项）",
+      "selection_effect_net_contribution": 4.548624307628209,
+      "exit_effect_net_contribution": 0.0,
+      "pure_pair_exit_effect_net_contribution": 0.0,
+      "selection_only_sum_A_only_net_subtracted": 4.548624307628209,
+      "selection_only_sum_B_only_net": 0,
+      "total_diff_net_b_minus_a": 4.548624307628209,
+      "decomposition_residual": 0.0,
+      "interpretation_note": "配对纯度 5 维（信号 channel、入场时点 entry_time、方向 side、初始名义 initial_notional、保证金 margin_used/杠杆 leverage）全部一致才计入 pure_pair。selection_effect（进不进场不同）= ΣB_only - ΣA_only；exit_effect（同进场不同出场）= Σ_paired(net_B-net_A)。两者之和精确等于总差，绝不把少开仓/槽位占用造成的选择效应包装成出场规则改善。"
+    },
+    "main_vs_ab_trend_capture_non_mirror": {
+      "A_label": "main W_all",
+      "B_label": "ab_trend_capture W_all non-mirror",
+      "pair_key": "(symbol, entry_time, side)",
+      "A_n": 23,
+      "B_n": 23,
+      "sum_A_all_net": -62.77005875151046,
+      "sum_B_all_net": -98.66250202546445,
+      "paired_n": 22,
+      "pure_pair_n": 22,
+      "unpaired_A_only_count": 1,
+      "unpaired_B_only_count": 1,
+      "mismatch_reason_counts": {
+        "channel_source_mismatch_n": 0,
+        "entry_time_diff_n": 0,
+        "initial_notional_diff_n": 0,
+        "margin_used_diff_n": 0,
+        "leverage_mismatch_n": 0,
+        "side_mismatch_n": 0,
+        "same_symbol_and_entry_time_but_opposite_side_n": 0
+      },
+      "unpaired_A_only_rows": [
+        {
+          "position_id": "BNBUSDT:1798239600:LONG",
+          "net_pnl_full": -0.059852292500007176,
+          "channel": "q1_trend_launch",
+          "nearest_same_symbol_B_entry_time_diff_sec_within_1h": null
+        }
+      ],
+      "unpaired_B_only_rows": [
+        {
+          "position_id": "TAOUSDT:1798417800:SHORT",
+          "net_pnl_full": -0.10430489070000687,
+          "channel": "q1_trend_launch"
+        }
+      ],
+      "diff_direction_convention": "B_minus_A（treatment/右项减 baseline/左项）",
+      "selection_effect_net_contribution": -0.04445259819999969,
+      "exit_effect_net_contribution": -35.847990675753984,
+      "pure_pair_exit_effect_net_contribution": -35.847990675753984,
+      "selection_only_sum_A_only_net_subtracted": 0.059852292500007176,
+      "selection_only_sum_B_only_net": -0.10430489070000687,
+      "total_diff_net_b_minus_a": -35.89244327395399,
+      "decomposition_residual": 0.0,
+      "interpretation_note": "配对纯度 5 维（信号 channel、入场时点 entry_time、方向 side、初始名义 initial_notional、保证金 margin_used/杠杆 leverage）全部一致才计入 pure_pair。selection_effect（进不进场不同）= ΣB_only - ΣA_only；exit_effect（同进场不同出场）= Σ_paired(net_B-net_A)。两者之和精确等于总差，绝不把少开仓/槽位占用造成的选择效应包装成出场规则改善。"
+    },
+    "ab_legacy_non_mirror_vs_ab_trend_capture_non_mirror": {
+      "A_label": "ab_legacy non-mirror",
+      "B_label": "ab_trend_capture non-mirror",
+      "pair_key": "(symbol, entry_time, side)",
+      "A_n": 21,
+      "B_n": 23,
+      "sum_A_all_net": -58.22143444388225,
+      "sum_B_all_net": -98.66250202546445,
+      "paired_n": 21,
+      "pure_pair_n": 21,
+      "unpaired_A_only_count": 0,
+      "unpaired_B_only_count": 2,
+      "mismatch_reason_counts": {
+        "channel_source_mismatch_n": 0,
+        "entry_time_diff_n": 0,
+        "initial_notional_diff_n": 0,
+        "margin_used_diff_n": 0,
+        "leverage_mismatch_n": 0,
+        "side_mismatch_n": 0,
+        "same_symbol_and_entry_time_but_opposite_side_n": 0
+      },
+      "unpaired_A_only_rows": [],
+      "unpaired_B_only_rows": [
+        {
+          "position_id": "ENAUSDT:1798508700:LONG",
+          "net_pnl_full": -1.08125487470023,
+          "channel": "main_probe"
+        },
+        {
+          "position_id": "TAOUSDT:1798417800:SHORT",
+          "net_pnl_full": -0.10430489070000687,
+          "channel": "q1_trend_launch"
+        }
+      ],
+      "diff_direction_convention": "B_minus_A（treatment/右项减 baseline/左项）",
+      "selection_effect_net_contribution": -1.1855597654002368,
+      "exit_effect_net_contribution": -39.255507816181954,
+      "pure_pair_exit_effect_net_contribution": -39.255507816181954,
+      "selection_only_sum_A_only_net_subtracted": 0,
+      "selection_only_sum_B_only_net": -1.1855597654002368,
+      "total_diff_net_b_minus_a": -40.441067581582196,
+      "decomposition_residual": -7.105427357601002e-15,
+      "interpretation_note": "配对纯度 5 维（信号 channel、入场时点 entry_time、方向 side、初始名义 initial_notional、保证金 margin_used/杠杆 leverage）全部一致才计入 pure_pair。selection_effect（进不进场不同）= ΣB_only - ΣA_only；exit_effect（同进场不同出场）= Σ_paired(net_B-net_A)。两者之和精确等于总差，绝不把少开仓/槽位占用造成的选择效应包装成出场规则改善。"
+    }
+  },
+  "exit_mode_early_be_collinearity": {
+    "status": "COLLINEAR_NOT_IDENTIFIABLE",
+    "primary_cramers_v": 0.9999999999999999,
+    "code_config_evidence": {
+      "source_ref": "scripts/run_live_dry_run.py:1182-1200 build_paper_exit_ab_ledgers（只读引用）",
+      "ab_legacy_exit_config": "PaperExitConfig(mode='legacy', enforce_ledger_exit_mode=True) → early_breakeven_enabled 取默认值 False（实测默认=False）",
+      "ab_trend_capture_exit_config": "PaperExitConfig(mode='trend_capture', early_breakeven_enabled=config.mirror_ab_payoff_pilot_enabled, ...) → manifest resolved_config.mirror_ab_payoff_pilot_enabled=True",
+      "ab_legacy_paper_exit_config_default_early_breakeven_enabled": false,
+      "manifest_mirror_ab_payoff_pilot_enabled": true,
+      "note": "因此账本实验臂层面 exit_mode(trend_capture) 与 early_breakeven_enabled 是同一开关同时开启的捆绑处理，设计层面已完全共线（V=1.0）。"
+    },
+    "contingency_table_ledger_config": {
+      "row_labels": [
+        "exit_mode=legacy (ab_legacy)",
+        "exit_mode=trend_capture (ab_trend_capture)"
+      ],
+      "col_labels": [
+        "early_breakeven_enabled=False",
+        "early_breakeven_enabled=True"
+      ],
+      "matrix": [
+        [
+          119,
+          0
+        ],
+        [
+          0,
+          121
+        ]
+      ],
+      "cramers_v": 0.9999999999999999,
+      "conditional_distributions": {
+        "P(early_be_enabled | exit_mode=legacy)": 0.0,
+        "P(early_be_enabled | exit_mode=trend_capture)": 1.0
+      }
+    },
+    "contingency_table_position_exit_mode_vs_early_be_triggered_W_all_AB_pooled": {
+      "row_labels": [
+        "position exit_mode=legacy",
+        "position exit_mode=trend_capture"
+      ],
+      "col_labels": [
+        "early_be_triggered=False",
+        "early_be_triggered=True"
+      ],
+      "matrix": [
+        [
+          118,
+          0
+        ],
+        [
+          101,
+          21
+        ]
+      ],
+      "cramers_v": 0.3045430397474422,
+      "note": "position 层面有 1 笔重启前 UNI 在 ab_legacy 中以旧 leak 的 trend_capture exit_mode 出场（A 已审计），且 early_be_triggered 只出现在 trend_capture 行内（legacy 行 early_be 触发数=0），同样无法干净解耦。"
+    },
+    "reason_not_identifiable": "当前实验臂把 exit_mode=trend_capture 与 early_breakeven_enabled=True 捆绑开启（ab_legacy 两臂全关），缺少 legacy+early_be_on 与 trend_capture+early_be_off 两个正交单元；观察到的任何 B−A 差同时混合了趋势出场、1R 提前保本与镜像污染，不能把效应归因给单一因子。",
+    "v3_post_readout_plan": {
+      "layer": "POST_READOUT_CHANGE",
+      "status": "NOT_EVALUATED",
+      "executed_this_round": false,
+      "plan_id": "v3_post_readout_2x2_exit_mode_x_early_be",
+      "factorial_design": {
+        "factor_1_exit_mode": [
+          "legacy",
+          "trend_capture"
+        ],
+        "factor_2_early_breakeven_enabled": [
+          false,
+          true
+        ],
+        "four_orthogonal_cells": [
+          "legacy__early_be_off",
+          "legacy__early_be_on",
+          "trend_capture__early_be_off",
+          "trend_capture__early_be_on"
+        ]
+      },
+      "design_principles": "readout 完成后另起新预注册周期，四臂独立分配同一信号流、同样初始权益与槽位约束、同样成本口径；预注册主效应/交互项与多重检验家族后再跑确认性裁决。",
+      "current_v2_prereg_untouched": true
+    }
+  },
+  "online_2x2_execution_status": "NOT_RUN",
+  "methodology_summary": [
+    "1. 每账本只读自己的日分区 paper_trades.jsonl，recorded_at<=CUTOFF 过滤，按 (ledger_id,position_id,event,recorded_at,fraction,reason) 去重，按 position_id 在本账本内聚合 OPEN/REDUCE/CLOSE 腿（不跨账本、不跨目录混腿）。",
+    "2. 各账本 initial_equity 均取自其独立 paper_equity.json=10000.0；独立桥接并列报告 cohort net_pnl_full（全腿全成本）与 recorded_at realized_pnl 增量（close-only net_pnl 出场腿减 OPEN fee+slip），并用 paper_equity.json 期初/期末快照与快照间腿回放残差核对。",
+    "3. 镜像标记准确载体为 entry_channel=='mirror_ab_sample'（原始腿无独立 mirror_ab_sample 键，名义 50 USDT）；W_all 内 ab_legacy 119=98+21，非镜像 21 对中 14 对零差与 A 一致。",
+    "4. 配对纯度把选择效应与出场效应严格拆开（残差=0）；exit_mode×early_be 共线状态 COLLINEAR_NOT_IDENTIFIABLE，2×2 只作 readout 后计划 NOT_EVALUATED。"
+  ]
+}

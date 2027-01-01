@@ -1,0 +1,806 @@
+{
+  "report_id": "20270101_task1_baseline_reproduction",
+  "baseline_status": "BASELINE_REPRODUCED",
+  "orders_submitted": 0,
+  "exchange_mutation_enabled": false,
+  "vps_restarted": false,
+  "network_access_performed": false,
+  "pnl_caliber": "net_pnl_full",
+  "protected_paths_zero_diff_vs_5aa9a8f": true,
+  "f01_f14_hash_checks": [
+    {
+      "id": "F01",
+      "path": "reports/analysis/weekly_20270101/attribution_20261226_20270101.json",
+      "expected_sha256": "ddb13026aba959018323b4486f00a2db34d377e8e8c2850faa1b6e46d44d73d4",
+      "exists_on_disk": true,
+      "working_tree_sha256": "ddb13026aba959018323b4486f00a2db34d377e8e8c2850faa1b6e46d44d73d4",
+      "working_tree_matches_expected": true,
+      "is_tracked_by_git": true,
+      "storage_note": "git tracked file; hash computed on raw working-tree bytes",
+      "verification_status": "WORKING_TREE_SHA256_MATCHED"
+    },
+    {
+      "id": "F02",
+      "path": "reports/analysis/weekly_20270101/counterfactual_20261226_20270101.json",
+      "expected_sha256": "2d27d9f57e8a4068482e05d6ce78c304b85ec9eac7998b81a10639820091e2d7",
+      "exists_on_disk": true,
+      "working_tree_sha256": "2d27d9f57e8a4068482e05d6ce78c304b85ec9eac7998b81a10639820091e2d7",
+      "working_tree_matches_expected": true,
+      "is_tracked_by_git": true,
+      "storage_note": "git tracked file; hash computed on raw working-tree bytes",
+      "verification_status": "WORKING_TREE_SHA256_MATCHED"
+    },
+    {
+      "id": "F03",
+      "path": "reports/analysis/weekly_20270101/attribution_member_report.md",
+      "expected_sha256": "93dea74ddda651a7474ad005c25675fbc384948820ad7908cf904fcc0b32f6a1",
+      "exists_on_disk": true,
+      "working_tree_sha256": "93dea74ddda651a7474ad005c25675fbc384948820ad7908cf904fcc0b32f6a1",
+      "working_tree_matches_expected": true,
+      "is_tracked_by_git": true,
+      "storage_note": "git tracked file; hash computed on raw working-tree bytes",
+      "verification_status": "WORKING_TREE_SHA256_MATCHED"
+    },
+    {
+      "id": "F04",
+      "path": "reports/analysis/weekly_20270101/external_advice_20261226_20270101.json",
+      "expected_sha256": "3a9d5f02d3183437edcf4bfb7b7d75949a3efc1003df5f080e4a4a6ce527fe8e",
+      "exists_on_disk": true,
+      "working_tree_sha256": "3a9d5f02d3183437edcf4bfb7b7d75949a3efc1003df5f080e4a4a6ce527fe8e",
+      "working_tree_matches_expected": true,
+      "is_tracked_by_git": true,
+      "storage_note": "git tracked file; hash computed on raw working-tree bytes",
+      "verification_status": "WORKING_TREE_SHA256_MATCHED"
+    },
+    {
+      "id": "F05",
+      "path": "reports/analysis/weekly_20270101/external_advice_20261226_20270101.md",
+      "expected_sha256": "77c63b51c35cfdcbf305ba2bfe6da635ac5144f8b15661c03007e3a25fd05440",
+      "exists_on_disk": true,
+      "working_tree_sha256": "77c63b51c35cfdcbf305ba2bfe6da635ac5144f8b15661c03007e3a25fd05440",
+      "working_tree_matches_expected": true,
+      "is_tracked_by_git": true,
+      "storage_note": "git tracked file; hash computed on raw working-tree bytes",
+      "verification_status": "WORKING_TREE_SHA256_MATCHED"
+    },
+    {
+      "id": "F06",
+      "path": "reports/analysis/weekly_20270101/external_advice_member_report.md",
+      "expected_sha256": "421563ef696391a02280278e85976e9a04475d92de22a90c6b7aa5645b56d8c8",
+      "exists_on_disk": true,
+      "working_tree_sha256": "421563ef696391a02280278e85976e9a04475d92de22a90c6b7aa5645b56d8c8",
+      "working_tree_matches_expected": true,
+      "is_tracked_by_git": true,
+      "storage_note": "git tracked file; hash computed on raw working-tree bytes",
+      "verification_status": "WORKING_TREE_SHA256_MATCHED"
+    },
+    {
+      "id": "F07",
+      "path": "scripts/analysis/weekly_attribution_20270101.py",
+      "expected_sha256": "7a36e060caf285e25ea0567af5d80f10d9815cd04ea0be66d8329cce1bf34878",
+      "exists_on_disk": true,
+      "working_tree_sha256": "7a36e060caf285e25ea0567af5d80f10d9815cd04ea0be66d8329cce1bf34878",
+      "working_tree_matches_expected": true,
+      "is_tracked_by_git": true,
+      "storage_note": "git tracked file; hash computed on raw working-tree bytes",
+      "verification_status": "WORKING_TREE_SHA256_MATCHED"
+    },
+    {
+      "id": "F08",
+      "path": "scripts/analysis/weekly_counterfactual_20270101.py",
+      "expected_sha256": "5f215067f88993f0f167e569ff80e7f9ecfc1f6d762fbe6b2c3dcb45f1888114",
+      "exists_on_disk": true,
+      "working_tree_sha256": "5f215067f88993f0f167e569ff80e7f9ecfc1f6d762fbe6b2c3dcb45f1888114",
+      "working_tree_matches_expected": true,
+      "is_tracked_by_git": true,
+      "storage_note": "git tracked file; hash computed on raw working-tree bytes",
+      "verification_status": "WORKING_TREE_SHA256_MATCHED"
+    },
+    {
+      "id": "F09",
+      "path": ".workbuddy/weekly_0101/build_deliverables.py",
+      "expected_sha256": "4c84a51ff8434fa1b8c2864afafeac8c5a2fe70b4c54439e51ed137f5251cd80",
+      "exists_on_disk": true,
+      "working_tree_sha256": "4c84a51ff8434fa1b8c2864afafeac8c5a2fe70b4c54439e51ed137f5251cd80",
+      "working_tree_matches_expected": true,
+      "is_tracked_by_git": false,
+      "storage_note": "untracked by git (e.g. .workbuddy workspace or gitignored logs/ runtime file); disk bytes still hashed directly",
+      "verification_status": "WORKING_TREE_SHA256_MATCHED"
+    },
+    {
+      "id": "F10",
+      "path": "scripts/analysis/cost_headroom.py",
+      "expected_sha256": "40d86e574861ed13831e30893d7d725f385252db0a4260f4dbf5d1baf25a904c",
+      "exists_on_disk": true,
+      "working_tree_sha256": "56ef6c04ada5e95b009051aabd1b64e1b8b35bbb2dbe284b1d75951015a0235d",
+      "working_tree_matches_expected": false,
+      "is_tracked_by_git": true,
+      "storage_note": "git tracked file; hash computed on raw working-tree bytes",
+      "verification_status": "SEALED_BLOB_VERIFIED_WITH_DOCUMENTED_LOCAL_FIX",
+      "sealed_git_commit": "9814ae6f98b7397ffa23220470cb045bdf32fda0",
+      "sealed_git_blob_sha256": "40d86e574861ed13831e30893d7d725f385252db0a4260f4dbf5d1baf25a904c",
+      "sealed_git_blob_sha256_verified": true,
+      "classify_cost_headroom_ast_identical": true,
+      "documented_local_fix": "commit 5aa9a8f 为封口历史窗口测试在 window_cost_headroom 增加 recorded_before_ts=end_ts 过滤，改变整文件 sha256；纯函数 classify_cost_headroom 源码 AST 逐节点完全一致，因此工作树 sha 不符如实保留 False。"
+    },
+    {
+      "id": "F11",
+      "path": "docs/plans/ai300_oos_prereg_v2.json",
+      "expected_sha256": "caf7f71bb9736341ef96c394137fdd6f209ef26f817cf026f67d1f5c569d7560",
+      "exists_on_disk": true,
+      "working_tree_sha256": "caf7f71bb9736341ef96c394137fdd6f209ef26f817cf026f67d1f5c569d7560",
+      "working_tree_matches_expected": true,
+      "is_tracked_by_git": true,
+      "storage_note": "git tracked file; hash computed on raw working-tree bytes",
+      "verification_status": "WORKING_TREE_SHA256_MATCHED"
+    },
+    {
+      "id": "F12",
+      "path": "docs/plans/ai300_oos_prereg_v2.md",
+      "expected_sha256": "3912a0bae131fc880fdb2f0dee4d645e8a9360b1f53926bf0a2f6941e675063e",
+      "exists_on_disk": true,
+      "working_tree_sha256": "3912a0bae131fc880fdb2f0dee4d645e8a9360b1f53926bf0a2f6941e675063e",
+      "working_tree_matches_expected": true,
+      "is_tracked_by_git": true,
+      "storage_note": "git tracked file; hash computed on raw working-tree bytes",
+      "verification_status": "WORKING_TREE_SHA256_MATCHED"
+    },
+    {
+      "id": "F13",
+      "path": "logs/2026-12/2026-12-26/run_manifest-20261226T075216Z-b637ffb2.json",
+      "expected_sha256": "35b54edd7b2d691b3294cf66f86faca102e81098a9e13365f3ca515dbfe0a40e",
+      "exists_on_disk": true,
+      "working_tree_sha256": "35b54edd7b2d691b3294cf66f86faca102e81098a9e13365f3ca515dbfe0a40e",
+      "working_tree_matches_expected": true,
+      "is_tracked_by_git": false,
+      "storage_note": "untracked by git (e.g. .workbuddy workspace or gitignored logs/ runtime file); disk bytes still hashed directly",
+      "verification_status": "WORKING_TREE_SHA256_MATCHED"
+    },
+    {
+      "id": "F14",
+      "path": "docs/analysis/2026-12-26_AI300_12-19至12-26窗口盈亏归因与外部建议综合.md",
+      "expected_sha256": "e866c24138d96e5611f1c5541e60d37de5c97a6e66d92b782c9bc8bf1a9c2c4d",
+      "exists_on_disk": true,
+      "working_tree_sha256": "e866c24138d96e5611f1c5541e60d37de5c97a6e66d92b782c9bc8bf1a9c2c4d",
+      "working_tree_matches_expected": true,
+      "is_tracked_by_git": true,
+      "storage_note": "git tracked file; hash computed on raw working-tree bytes",
+      "verification_status": "WORKING_TREE_SHA256_MATCHED"
+    }
+  ],
+  "f10_hash_policy_passed": true,
+  "non_f10_13_hashes_all_matched": true,
+  "criterion_hash": "9b3a17eff99c445b9669cd01b24603ba883ee286e2d39d1b3c6c9a97f4fa97c4",
+  "criterion_hash_expected": "9b3a17eff99c445b9669cd01b24603ba883ee286e2d39d1b3c6c9a97f4fa97c4",
+  "criterion_hash_matches": true,
+  "isolated_reruns": {
+    "executed": true,
+    "status": "PASS",
+    "passed": true,
+    "a": {
+      "script": "scripts/analysis/weekly_attribution_20270101.py",
+      "command": [
+        "D:\\AIDCA\\AI300-fwdlib\\.venv\\Scripts\\python.exe",
+        "D:\\AIDCA\\AI300-fwdlib\\scripts\\analysis\\weekly_attribution_20270101.py",
+        "--root",
+        "D:\\AIDCA\\AI300-fwdlib",
+        "--out-json",
+        "C:\\Users\\Huang\\AppData\\Local\\Temp\\opt20270101_rerun_qqyx_ik7\\a.json",
+        "--out-md",
+        "C:\\Users\\Huang\\AppData\\Local\\Temp\\opt20270101_rerun_qqyx_ik7\\a_member.md"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 20.38,
+      "out_json_in_tempdir": true,
+      "out_md_in_tempdir": true,
+      "out_json_sha256": "c7beaf827473036d2dd17b1911a5bff187d1cf0fd3dc0eedcfaaf3fec3b0da68",
+      "out_md_sha256": "899f24150f312dd152b3acaa74e9d43f003b1e4f3d6f4f182f796260a4511a17",
+      "stderr_tail": ""
+    },
+    "c": {
+      "script": "scripts/analysis/weekly_counterfactual_20270101.py",
+      "command": [
+        "D:\\AIDCA\\AI300-fwdlib\\.venv\\Scripts\\python.exe",
+        "D:\\AIDCA\\AI300-fwdlib\\scripts\\analysis\\weekly_counterfactual_20270101.py",
+        "--root",
+        "D:\\AIDCA\\AI300-fwdlib",
+        "--out",
+        "C:\\Users\\Huang\\AppData\\Local\\Temp\\opt20270101_rerun_qqyx_ik7\\c.json"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 3.675,
+      "out_in_tempdir": true,
+      "out_sha256": "2d27d9f57e8a4068482e05d6ce78c304b85ec9eac7998b81a10639820091e2d7",
+      "expected_f02_sha256": "2d27d9f57e8a4068482e05d6ce78c304b85ec9eac7998b81a10639820091e2d7",
+      "byte_identical": true,
+      "stderr_tail": ""
+    },
+    "a_diff": {
+      "computed": true,
+      "all_diff_paths": [
+        "section1_run_and_rules_stability.git_and_working_tree.local_HEAD",
+        "section1_run_and_rules_stability.git_and_working_tree.local_untracked_files_count"
+      ],
+      "all_diffs": [
+        {
+          "path": "section1_run_and_rules_stability.git_and_working_tree.local_HEAD",
+          "before": "9814ae6f98b7397ffa23220470cb045bdf32fda0",
+          "after": "5aa9a8fb80bee2ce5f198556411ce7f5de6802db",
+          "reason": "EXPECTED_GIT_HEAD_MOVED_SINCE_F01_SEAL_VERIFIED_NO_SRC_CHANGE",
+          "is_ancestor_chain": true,
+          "src_diff_between_heads_empty": true,
+          "whitelisted": true
+        },
+        {
+          "path": "section1_run_and_rules_stability.git_and_working_tree.local_untracked_files_count",
+          "before": 28,
+          "after": 29,
+          "reason": "EXPECTED_UNTRACKED_FILE_COUNT_ENV_DIFF",
+          "whitelisted": true
+        }
+      ],
+      "spec_whitelist_path": "section1_run_and_rules_stability.git_and_working_tree.local_untracked_files_count",
+      "spec_whitelist_untracked_count": {
+        "before": 28,
+        "after": 29,
+        "reason": "EXPECTED_UNTRACKED_FILE_COUNT_ENV_DIFF",
+        "note": "实时观测值，不作为固定整数硬判据；本轮新增脚本/产物或既有 untracked 文件变化只影响该环境计数。"
+      },
+      "additional_env_diff_paths_beyond_spec_single_whitelist_disclosed": [
+        "section1_run_and_rules_stability.git_and_working_tree.local_HEAD"
+      ],
+      "additional_env_diff_explanation": "诚实披露：F01 封存时 git HEAD 尚为 9814ae6（S6 基线测试隔离提交 5aa9a8f 及本轮任务提交尚未落盘），因此除任务书白名单的 local_untracked_files_count 外，git_and_working_tree.local_HEAD 也随提交前移。该差异不隐瞒、不判为业务指标差异：仅在通过 git merge-base 祖先链验证且 9814ae6..HEAD 对 src/ 的 diff 为空时视为已核实的环境元数据差异；若出现任何其他路径差异则 unexpected_diff_paths 非空且 baseline_status=BASELINE_REPRODUCTION_FAIL。",
+      "unexpected_diff_paths": [],
+      "non_git_environment_block_diff_paths": [],
+      "semantic_and_metric_fields_identical": true,
+      "identical_after_masking_env_git_fields": true
+    },
+    "temporary_directory_cleaned_up": true,
+    "protected_outputs_untouched": true
+  },
+  "w_all_independent_rebuild": {
+    "window": {
+      "lo": 1798214400,
+      "hi": 1798787700,
+      "cut_rule": "entry_time ∈ [lo, hi)，按 position_id 合并本账本 PAPER_CLOSE/REDUCE 全腿",
+      "label_bjt": "[2026-12-26 00:00:00, 2027-01-01 15:15:00) BJT"
+    },
+    "pnl_caliber": "net_pnl_full",
+    "load_meta": {
+      "files_count": 62,
+      "raw_rows_selected": 693,
+      "unique_rows": 693,
+      "duplicates_removed": 0,
+      "bad_json_lines": 0,
+      "dedupe_key": "(ledger_id, position_id, event, recorded_at, fraction, reason)",
+      "cutoff_filter": "recorded_at <= 1798787700"
+    },
+    "n": 23,
+    "wins": 8,
+    "losses": 15,
+    "flats": 0,
+    "non_winners_n": 15,
+    "net_exact": -62.77005875151046,
+    "net_4dp": -62.7701,
+    "net_4dp_str": "-62.7701",
+    "winners_net_exact": 94.0850425663358,
+    "winners_net_4dp": 94.085,
+    "winners_net_4dp_str": "94.0850",
+    "non_winners_net_exact": -156.85510131784625,
+    "non_winners_net_4dp": -156.8551,
+    "non_winners_net_4dp_str": "-156.8551",
+    "gross_exact": -22.78424423603698,
+    "gross_6dp": -22.784244,
+    "gross_4dp": -22.7842,
+    "cost_exact": 39.98581451547349,
+    "cost_6dp": 39.985815,
+    "cost_4dp": 39.9858,
+    "closure_max_abs_residual": 3.552713678800501e-15,
+    "leg_level_gross_minus_cost_minus_net_full_max_abs_residual": 3.552713678800501e-15,
+    "closure_formula": "cost = Σ_exit_legs(entry_cost + fee + slippage)（entry_cost 为按平仓比例摊分的建仓成本份额）；net_pnl_full = gross_pnl - cost（残差 <1e-6）",
+    "clusters_n": 19,
+    "block_key": "symbol|utc_day（按 entry_time 的 UTC 日期）",
+    "kish_n_eff_exact": 17.06451612903226,
+    "kish_n_eff_4dp": 17.0645,
+    "kish_n_eff_a_display": 17.06,
+    "kish_rounding_note": "A-JSON 存储 round(n_eff, 2)=17.06（精确值 17.064516…，round 4dp 为 17.0645）；此处并列给出精确值、4dp 值与 A 展示 2dp 值，按 A 舍入精度核对相等。",
+    "cluster_bootstrap_ci95": [
+      -8.5204,
+      2.8184
+    ],
+    "cluster_bootstrap_ci95_exact": [
+      -8.520442080738386,
+      2.8183699109666036
+    ],
+    "cluster_bootstrap_spec": {
+      "n_boot": 4000,
+      "seed": 42,
+      "alpha": 0.05
+    },
+    "mde_exact": 8.68117427397971,
+    "mde_4dp": 8.6812,
+    "mde_formula": "MDE = (z_0.975 + z_0.8) * sd(cluster_mean_net) / sqrt(n_eff_kish)，与 cost_headroom.cluster_mde_and_n_eff 同定义",
+    "score_spearman_rho_exact": 0.05684627486406063,
+    "score_spearman_rho_4dp": 0.0568,
+    "score_spearman_p_cluster_perm_from_a_descriptive": 0.7958,
+    "position_ids": [
+      "UNIUSDT:1798225200:SHORT",
+      "BNBUSDT:1798239600:LONG",
+      "NEARUSDT:1798258500:SHORT",
+      "TAOUSDT:1798259400:SHORT",
+      "SOLUSDT:1798371900:LONG",
+      "UNIUSDT:1798377300:SHORT",
+      "UNIUSDT:1798382700:SHORT",
+      "TAOUSDT:1798407000:SHORT",
+      "BCHUSDT:1798420500:SHORT",
+      "UNIUSDT:1798470900:LONG",
+      "SUIUSDT:1798506900:LONG",
+      "ENAUSDT:1798508700:LONG",
+      "BNBUSDT:1798551000:SHORT",
+      "NEARUSDT:1798602300:SHORT",
+      "ENAUSDT:1798626600:LONG",
+      "ENAUSDT:1798648200:SHORT",
+      "TAOUSDT:1798650000:SHORT",
+      "ENAUSDT:1798708500:SHORT",
+      "BCHUSDT:1798728300:SHORT",
+      "NEARUSDT:1798729200:SHORT",
+      "ENAUSDT:1798731000:SHORT",
+      "UNIUSDT:1798739100:SHORT",
+      "NEARUSDT:1798743600:SHORT"
+    ],
+    "a_reference": {
+      "n": 23,
+      "wins": 8,
+      "losses": 15,
+      "flats": 0,
+      "net_exact": -62.77005875151046,
+      "net": -62.7701,
+      "gross": -22.784244,
+      "cost": 39.985815,
+      "n_eff_kish": 17.06,
+      "mean_net_ci": [
+        -8.5204,
+        2.8184
+      ],
+      "mde": 8.6812,
+      "score_rho": 0.0568
+    },
+    "checks": {
+      "n_matches": true,
+      "wins_matches": true,
+      "non_winners_matches": true,
+      "net_exact_within_1e_6_of_a": true,
+      "net_4dp_matches": true,
+      "winners_net_4dp_matches": true,
+      "non_winners_net_4dp_matches": true,
+      "gross_matches_a_6dp": true,
+      "cost_matches_a_6dp": true,
+      "closure_residual_below_1e_6": true,
+      "clusters_19": true,
+      "kish_matches_a_display": true,
+      "ci_matches_a_4dp": true,
+      "mde_matches_a_4dp": true,
+      "spearman_matches_a_4dp": true
+    },
+    "passed": true
+  },
+  "loss_engines": {
+    "four_non_winner_buckets_cover_15_only": true,
+    "coverage_and_exclusivity_explanation": "A-JSON section4_losses.loss_engines_summary 的 4 个键只统计 W_all 的 15 笔非盈仓（9+2+3+1=15，净额合计 -156.8551），不含 8 笔盈利仓；本报告补齐 8 笔赢家的 3 个互斥出场桶（TP_EXIT 3 笔、POST_TP_STOP_AFTER_PARTIAL_TP 3 笔、TIME_EXIT_MAX_HOLD 2 笔，净额合计 +94.0850），形成 7 个两两互斥且完备覆盖全部 23 笔（合计净额 -62.7701）的唯一归属标签。",
+    "buckets": {
+      "engine_A_true_initial_stop": {
+        "n": 9,
+        "net_exact": -149.08608991469134,
+        "net_4dp": -149.0861,
+        "a_n": 9,
+        "a_net": -149.0861,
+        "n_matches_a": true,
+        "net_4dp_matches_a": true,
+        "is_winner_bucket": false
+      },
+      "engine_B_cost_breakeven_timeout": {
+        "n": 2,
+        "net_exact": -6.750063806152896,
+        "net_4dp": -6.7501,
+        "a_n": 2,
+        "a_net": -6.7501,
+        "n_matches_a": true,
+        "net_4dp_matches_a": true,
+        "is_winner_bucket": false
+      },
+      "q4_defensive_small_loss": {
+        "n": 3,
+        "net_exact": -0.959095304502003,
+        "net_4dp": -0.9591,
+        "a_n": 3,
+        "a_net": -0.9591,
+        "n_matches_a": true,
+        "net_4dp_matches_a": true,
+        "is_winner_bucket": false
+      },
+      "pre_restart_be_mislabelled_as_initial": {
+        "n": 1,
+        "net_exact": -0.059852292500007176,
+        "net_4dp": -0.0599,
+        "a_n": 1,
+        "a_net": -0.0599,
+        "n_matches_a": true,
+        "net_4dp_matches_a": true,
+        "is_winner_bucket": false
+      },
+      "winner_tp_exit": {
+        "n": 3,
+        "net_exact": 32.94717963878566,
+        "net_4dp": 32.9472,
+        "is_winner_bucket": true
+      },
+      "winner_post_tp_stop_after_partial_tp": {
+        "n": 3,
+        "net_exact": 16.82556143462883,
+        "net_4dp": 16.8256,
+        "is_winner_bucket": true
+      },
+      "winner_time_exit_max_hold": {
+        "n": 2,
+        "net_exact": 44.31230149292131,
+        "net_4dp": 44.3123,
+        "is_winner_bucket": true
+      }
+    },
+    "non_winner_15_n": 15,
+    "non_winner_15_net_sum_4dp": -156.8551,
+    "winners_8_n": 8,
+    "winners_8_net_4dp": 94.085,
+    "all_23_unique_assignment": true,
+    "total_assigned_n": 23,
+    "all_23_assigned_count_sum": 23,
+    "per_position_assignment": [
+      {
+        "position_id": "UNIUSDT:1798225200:SHORT",
+        "assigned_bucket": "q4_defensive_small_loss",
+        "is_winner": false,
+        "a_loss_engine": "DEFENSIVE_QUADRANT_EXIT",
+        "net_pnl_full_exact": -0.17390062431941322
+      },
+      {
+        "position_id": "BNBUSDT:1798239600:LONG",
+        "assigned_bucket": "pre_restart_be_mislabelled_as_initial",
+        "is_winner": false,
+        "a_loss_engine": "PRE_TP_BE_PROTECTOR",
+        "net_pnl_full_exact": -0.059852292500007176
+      },
+      {
+        "position_id": "NEARUSDT:1798258500:SHORT",
+        "assigned_bucket": "engine_A_true_initial_stop",
+        "is_winner": false,
+        "a_loss_engine": "TRUE_INITIAL_STOP",
+        "net_pnl_full_exact": -21.378912878588565
+      },
+      {
+        "position_id": "TAOUSDT:1798259400:SHORT",
+        "assigned_bucket": "engine_A_true_initial_stop",
+        "is_winner": false,
+        "a_loss_engine": "TRUE_INITIAL_STOP",
+        "net_pnl_full_exact": -20.235840102060006
+      },
+      {
+        "position_id": "SOLUSDT:1798371900:LONG",
+        "assigned_bucket": "q4_defensive_small_loss",
+        "is_winner": false,
+        "a_loss_engine": "DEFENSIVE_QUADRANT_EXIT",
+        "net_pnl_full_exact": -0.257275030029733
+      },
+      {
+        "position_id": "UNIUSDT:1798377300:SHORT",
+        "assigned_bucket": "winner_post_tp_stop_after_partial_tp",
+        "is_winner": true,
+        "a_loss_engine": "POST_TP_STOP_AFTER_PARTIAL_TP",
+        "net_pnl_full_exact": 6.392529053463031
+      },
+      {
+        "position_id": "UNIUSDT:1798382700:SHORT",
+        "assigned_bucket": "engine_A_true_initial_stop",
+        "is_winner": false,
+        "a_loss_engine": "TRUE_INITIAL_STOP",
+        "net_pnl_full_exact": -16.85560782452546
+      },
+      {
+        "position_id": "TAOUSDT:1798407000:SHORT",
+        "assigned_bucket": "winner_time_exit_max_hold",
+        "is_winner": true,
+        "a_loss_engine": "TIME_EXIT_MAX_HOLD",
+        "net_pnl_full_exact": 27.442286529377885
+      },
+      {
+        "position_id": "BCHUSDT:1798420500:SHORT",
+        "assigned_bucket": "winner_tp_exit",
+        "is_winner": true,
+        "a_loss_engine": "TP_EXIT",
+        "net_pnl_full_exact": 0.4431516224049104
+      },
+      {
+        "position_id": "UNIUSDT:1798470900:LONG",
+        "assigned_bucket": "engine_A_true_initial_stop",
+        "is_winner": false,
+        "a_loss_engine": "TRUE_INITIAL_STOP",
+        "net_pnl_full_exact": -17.163270663609122
+      },
+      {
+        "position_id": "SUIUSDT:1798506900:LONG",
+        "assigned_bucket": "q4_defensive_small_loss",
+        "is_winner": false,
+        "a_loss_engine": "DEFENSIVE_QUADRANT_EXIT",
+        "net_pnl_full_exact": -0.5279196501528567
+      },
+      {
+        "position_id": "ENAUSDT:1798508700:LONG",
+        "assigned_bucket": "engine_B_cost_breakeven_timeout",
+        "is_winner": false,
+        "a_loss_engine": "COST_TIMEOUT",
+        "net_pnl_full_exact": -4.488772015128202
+      },
+      {
+        "position_id": "BNBUSDT:1798551000:SHORT",
+        "assigned_bucket": "engine_A_true_initial_stop",
+        "is_winner": false,
+        "a_loss_engine": "TRUE_INITIAL_STOP",
+        "net_pnl_full_exact": -0.41790639149999637
+      },
+      {
+        "position_id": "NEARUSDT:1798602300:SHORT",
+        "assigned_bucket": "engine_A_true_initial_stop",
+        "is_winner": false,
+        "a_loss_engine": "TRUE_INITIAL_STOP",
+        "net_pnl_full_exact": -20.060222790093576
+      },
+      {
+        "position_id": "ENAUSDT:1798626600:LONG",
+        "assigned_bucket": "winner_post_tp_stop_after_partial_tp",
+        "is_winner": true,
+        "a_loss_engine": "POST_TP_STOP_AFTER_PARTIAL_TP",
+        "net_pnl_full_exact": 5.066903334530736
+      },
+      {
+        "position_id": "ENAUSDT:1798648200:SHORT",
+        "assigned_bucket": "winner_post_tp_stop_after_partial_tp",
+        "is_winner": true,
+        "a_loss_engine": "POST_TP_STOP_AFTER_PARTIAL_TP",
+        "net_pnl_full_exact": 5.366129046635063
+      },
+      {
+        "position_id": "TAOUSDT:1798650000:SHORT",
+        "assigned_bucket": "engine_A_true_initial_stop",
+        "is_winner": false,
+        "a_loss_engine": "TRUE_INITIAL_STOP",
+        "net_pnl_full_exact": -19.342596392137466
+      },
+      {
+        "position_id": "ENAUSDT:1798708500:SHORT",
+        "assigned_bucket": "engine_A_true_initial_stop",
+        "is_winner": false,
+        "a_loss_engine": "TRUE_INITIAL_STOP",
+        "net_pnl_full_exact": -16.903919717187264
+      },
+      {
+        "position_id": "BCHUSDT:1798728300:SHORT",
+        "assigned_bucket": "winner_tp_exit",
+        "is_winner": true,
+        "a_loss_engine": "TP_EXIT",
+        "net_pnl_full_exact": 0.6214001417530092
+      },
+      {
+        "position_id": "NEARUSDT:1798729200:SHORT",
+        "assigned_bucket": "winner_tp_exit",
+        "is_winner": true,
+        "a_loss_engine": "TP_EXIT",
+        "net_pnl_full_exact": 31.882627874627744
+      },
+      {
+        "position_id": "ENAUSDT:1798731000:SHORT",
+        "assigned_bucket": "winner_time_exit_max_hold",
+        "is_winner": true,
+        "a_loss_engine": "TIME_EXIT_MAX_HOLD",
+        "net_pnl_full_exact": 16.87001496354342
+      },
+      {
+        "position_id": "UNIUSDT:1798739100:SHORT",
+        "assigned_bucket": "engine_A_true_initial_stop",
+        "is_winner": false,
+        "a_loss_engine": "TRUE_INITIAL_STOP",
+        "net_pnl_full_exact": -16.727813154989896
+      },
+      {
+        "position_id": "NEARUSDT:1798743600:SHORT",
+        "assigned_bucket": "engine_B_cost_breakeven_timeout",
+        "is_winner": false,
+        "a_loss_engine": "COST_TIMEOUT",
+        "net_pnl_full_exact": -2.261291791024695
+      }
+    ]
+  },
+  "stale_kline_baseline": {
+    "stale_rows_n": 8,
+    "stale_rows_detail": [
+      {
+        "symbol": "BNBUSDT",
+        "kline_ts": 1798270200,
+        "processing_ts": 1798416010,
+        "lag_minutes": 2430.17,
+        "action": "NO_TRADE",
+        "score": 48.0
+      },
+      {
+        "symbol": "LTCUSDT",
+        "kline_ts": 1798270200,
+        "processing_ts": 1798416010,
+        "lag_minutes": 2430.17,
+        "action": "WATCH",
+        "score": 72.59
+      },
+      {
+        "symbol": "SOLUSDT",
+        "kline_ts": 1798270200,
+        "processing_ts": 1798419610,
+        "lag_minutes": 2490.17,
+        "action": "NO_TRADE",
+        "score": 56.59
+      },
+      {
+        "symbol": "SOLUSDT",
+        "kline_ts": 1798270200,
+        "processing_ts": 1798448410,
+        "lag_minutes": 2970.17,
+        "action": "NO_TRADE",
+        "score": 56.59
+      },
+      {
+        "symbol": "BNBUSDT",
+        "kline_ts": 1798270200,
+        "processing_ts": 1798650010,
+        "lag_minutes": 6330.17,
+        "action": "NO_TRADE",
+        "score": 48.0
+      },
+      {
+        "symbol": "DOGEUSDT",
+        "kline_ts": 1798270200,
+        "processing_ts": 1798678810,
+        "lag_minutes": 6810.17,
+        "action": "NO_TRADE",
+        "score": 35.0
+      },
+      {
+        "symbol": "SOLUSDT",
+        "kline_ts": 1798270200,
+        "processing_ts": 1798732810,
+        "lag_minutes": 7710.17,
+        "action": "NO_TRADE",
+        "score": 56.59
+      },
+      {
+        "symbol": "XRPUSDT",
+        "kline_ts": 1798270200,
+        "processing_ts": 1798732810,
+        "lag_minutes": 7710.17,
+        "action": "NO_TRADE",
+        "score": 41.0
+      }
+    ],
+    "lag_minutes_min": 2430.17,
+    "lag_minutes_max": 7710.17,
+    "lag_minutes_min_exact": 2430.1666666666665,
+    "lag_minutes_max_exact": 7710.166666666667,
+    "lag_summary_range_minutes_integer": "2430–7710",
+    "lag_definition_note": "lag_minutes = (decisions.timestamp 处理墙钟 - kline.timestamp 开盘时间)/60，2dp 展示值 min=2430.17、max=7710.17（A 文本摘要四舍五入到分钟写 2430–7710）；若相对 bar 收盘各减 15 分钟",
+    "stale_distinct_processing_timestamps_n": 6,
+    "missing_symbol_bar_slots_n": 8,
+    "per_symbol_missing_count": {
+      "BNBUSDT": 2,
+      "DOGEUSDT": 1,
+      "LTCUSDT": 1,
+      "SOLUSDT": 3,
+      "XRPUSDT": 1
+    },
+    "expected_symbol_bars": 10812,
+    "present_fresh_symbol_bars": 10804,
+    "global_union_expected_grid_points": 636,
+    "global_union_distinct_kline_ts_present": 636,
+    "denominator_separation_note": "两类分母严格分开：① 标的-bar 槽位分母 = 持续在池 17 标的 × 636 槽 = 10812，实际新鲜槽位 10804（缺失 8 个标的-bar 槽位）；② 市场 cycle/全局 K 线时间网格分母 = 636 个 15m 开盘时间并集点（实际并集覆盖 636/636，因同一缺失时刻其他正常标的仍产出该时刻 bar）。两者不可混用。",
+    "action_counts": {
+      "NO_TRADE": 7,
+      "WATCH": 1
+    },
+    "probe_or_direct_n": 0,
+    "trades_opened_on_stale_signals_n": 0,
+    "trades_opened_on_stale_signals_ids": [],
+    "cross_check_method": "① 8 条陈旧行动作 0 PROBE/DIRECT；② 主账本 W_all 全部仓位 (symbol, entry_time) 与 8 条陈旧 (symbol, kline.timestamp) 交集为空（entry_time 与信号 bar 开盘对齐口径）",
+    "passed": true
+  },
+  "bridge_check": {
+    "cohort_net_exact_net_pnl_full": -62.77005875151046,
+    "cohort_net_4dp": -62.7701,
+    "delta_realized_by_recorded_at_exact": -43.418499278225745,
+    "delta_realized_4dp": -43.4185,
+    "delta_realized_window_rule": "W_ALL_LO < recorded_at <= CUTOFF_TS（与 A 一致）",
+    "bridge_gap_exact": 19.351559473284716,
+    "bridge_gap_4dp": 19.3516,
+    "carry_in_exit_legs_count": 5,
+    "carry_in_exit_legs_close_only_net_pnl_sum_exact": 19.351559473284723,
+    "carry_in_exit_legs_net_pnl_full_sum_exact_NOT_for_close_only_bridge": 15.176834983284724,
+    "qnt_legs_n": 2,
+    "qnt_two_legs_close_only_exact": 25.226257124450314,
+    "qnt_two_legs_close_only_4dp": 25.2263,
+    "other_three_legs_n": 3,
+    "other_three_legs_close_only_exact": -5.874697651165591,
+    "other_three_legs_close_only_4dp": -5.8747,
+    "sum_exit_leg_net_pnl_full_in_window": -47.59322376822574,
+    "sum_exit_leg_entry_cost_share_in_window": 24.16569649,
+    "sum_exit_leg_close_only_net_pnl_in_window": -23.427527278225746,
+    "n_open_events_in_window_by_recorded_at": 23,
+    "sum_open_cost_fee_slip_in_window": 19.990972,
+    "identity_residual_bridge_rhs_minus_delta": 7.105427357601002e-15,
+    "cumulative_replay_minus_leg_sum_residual": -4.973799150320701e-14,
+    "algebraic_closure_residual": 7.105427357601002e-15,
+    "caliber_note": "口径严格分列：cohort_net_* 为本窗新开仓 cohort 的全腿 net_pnl_full 合计；账本 realized_pnl 增量在 OPEN 时扣 fee+slippage、在 CLOSE/REDUCE 时加出场侧 close-only 的 net_pnl（不含建仓成本，建仓成本已在 OPEN 扣除），因此桥差必须对应 carry-in 出场腿的 close-only net_pnl 之和（QNT 两腿 close-only +25.2263 抵 VVV/UNI/HYPE 三腿 -5.8747 = +19.3516），绝不把 close-only 与 net_pnl_full 混加。",
+    "a_reference": {
+      "cohort": -62.7701,
+      "delta_realized": -43.4185,
+      "gap": 19.3516,
+      "qnt": 25.2263,
+      "other3": -5.8747
+    },
+    "passed": true
+  },
+  "h4_and_ab_descriptive": {
+    "descriptive_only": true,
+    "confirmatory_holm_evaluated": false,
+    "interpretation_tag": "DESCRIPTIVE_NON_CONFIRMATORY_ONLY —— 不计算、不触发 v2 正式 H1/H4/H5 Holm p_adj 确认性裁决",
+    "h4_main_fill": {
+      "label": "DESCRIPTIVE_COUNTERFACTUAL_NOT_CONFIRMATORIAL",
+      "control_arm": "legacy",
+      "candidate_arm": "early_be_1r",
+      "n_pairs": 23,
+      "baseline_sum": -61.397,
+      "candidate_sum": -72.3022,
+      "sum_diff": -10.9053,
+      "mean_diff": -0.4741,
+      "ci95_diff": [
+        -1.3392,
+        0.3245
+      ]
+    },
+    "h4_stress_fill": {
+      "label": "DESCRIPTIVE_COUNTERFACTUAL_NOT_CONFIRMATORIAL",
+      "control_arm": "legacy",
+      "candidate_arm": "early_be_1r",
+      "n_pairs": 23,
+      "baseline_sum": -62.14,
+      "candidate_sum": -58.7325,
+      "sum_diff": 3.4075,
+      "mean_diff": 0.1482,
+      "ci95_diff": [
+        0.0,
+        0.4868
+      ]
+    },
+    "fill_assumption_note": "主 fill = paper_stop_exact_legacy_order（纸面止损价 stop_price 精确成交 + legacy 先止损后 TP 顺序）；压力 fill = tp_first_and_open_gap_stress（同 bar 同时触及时 TP 先触/开盘跳空穿越止损压力顺序与 gap 成交假设）。两者方向结论相反（主 fill sum_diff=-10.9053，压力 fill sum_diff=+3.4075），按任务书 §5.5 属 NOT_ESTABLISHED，且仅描述非确认性。",
+    "simulator_vs_book_note": {
+      "simulator_control_baseline_sum": -61.397,
+      "book_w_all_net": -62.7701,
+      "simulator_baseline_minus_book": 1.3731,
+      "reason": "离线 exit_sim 未实现象限防御 Q3/Q4_DEFENSIVE 动态减仓/平仓规则，模拟器 control baseline（-61.3970）不同于账本 book cohort（-62.7701）；同臂对比用模拟器内 control 基准。"
+    },
+    "ab_non_mirror_pairs": 21,
+    "ab_non_mirror_zero_diff_pairs": 14,
+    "ab_non_mirror_sum_diff": -39.2555,
+    "ab_non_mirror_independent_recompute": {
+      "ab_legacy_non_mirror_n": 21,
+      "ab_trend_capture_non_mirror_n": 23,
+      "paired_n": 21,
+      "zero_diff_n": 14,
+      "sum_diff_4dp": -39.2555,
+      "matches_a_json": true
+    },
+    "passed": true
+  }
+}
