@@ -1,0 +1,632 @@
+{
+  "manifest_version": "m18-frozen-denominator-v1-20270101",
+  "locked_at_utc": "2027-01-01T11:15:24Z",
+  "expected_n": 44,
+  "denominator_rule": "评估器只接受本 manifest 的 case_id 集合作为分母；漏跑 case 保留在分母记 NOT_EVALUATED；清单外 case_id 记 unexpected_case_ids 且不计入分母。",
+  "hash_formula": "sha256(json.dumps(cases, sort_keys=True, separators=(',', ':'), ensure_ascii=False).encode('utf-8'))",
+  "input_hash_formula": "对每个 case.input_payload 做同样 canonical compact JSON sha256，写入 input_hash",
+  "cases_canonical_sha256": "9b08dbb90f5eca078957a8fbbb99c20d831b0934eb2c6fe70742ba7c0066bf78",
+  "cases": [
+    {
+      "case_id": "M18-S-01",
+      "assertion_id": "m18.negative_control_gate.delta_min",
+      "expected_result": "PASS",
+      "expected_failure_reason": "FAIL_EXPECTED_NEGATIVE_CONTROL",
+      "input_hash": "f91da1d775e88844ea8e343fb1d1d767de81c850835a4a91e69db957d47e38ee",
+      "input_payload": {
+        "direction": 1,
+        "delta": 24.6242,
+        "evaluated": true,
+        "valid_input": true,
+        "lesion_scenario": "strong lesion direction=1 magnitude=24.6242"
+      }
+    },
+    {
+      "case_id": "M18-S-02",
+      "assertion_id": "m18.negative_control_gate.delta_min",
+      "expected_result": "PASS",
+      "expected_failure_reason": "FAIL_EXPECTED_NEGATIVE_CONTROL",
+      "input_hash": "3853b2d4722cfbe836c8be63dcab7ee80c6fcbfee1f29eced204ad0468693392",
+      "input_payload": {
+        "direction": -1,
+        "delta": -23.5695,
+        "evaluated": true,
+        "valid_input": true,
+        "lesion_scenario": "strong lesion direction=-1 magnitude=23.5695"
+      }
+    },
+    {
+      "case_id": "M18-S-03",
+      "assertion_id": "m18.negative_control_gate.delta_min",
+      "expected_result": "PASS",
+      "expected_failure_reason": "FAIL_EXPECTED_NEGATIVE_CONTROL",
+      "input_hash": "b4793ec464a1cedc178a79355e8b8685ee473812ee8cc6b69d02084b360b2fa3",
+      "input_payload": {
+        "direction": 1,
+        "delta": 23.9364,
+        "evaluated": true,
+        "valid_input": true,
+        "lesion_scenario": "strong lesion direction=1 magnitude=23.9364"
+      }
+    },
+    {
+      "case_id": "M18-S-04",
+      "assertion_id": "m18.negative_control_gate.delta_min",
+      "expected_result": "PASS",
+      "expected_failure_reason": "FAIL_EXPECTED_NEGATIVE_CONTROL",
+      "input_hash": "23601f598d5a19f0b5af66c4c7e50c84a48185ff5487ee0173bc126b8664b1f3",
+      "input_payload": {
+        "direction": -1,
+        "delta": -12.5584,
+        "evaluated": true,
+        "valid_input": true,
+        "lesion_scenario": "strong lesion direction=-1 magnitude=12.5584"
+      }
+    },
+    {
+      "case_id": "M18-S-05",
+      "assertion_id": "m18.negative_control_gate.delta_min",
+      "expected_result": "PASS",
+      "expected_failure_reason": "FAIL_EXPECTED_NEGATIVE_CONTROL",
+      "input_hash": "c716377345191b466046c613e90c6aee7869fd129bc03c5d2315f8bdd86a6e97",
+      "input_payload": {
+        "direction": 1,
+        "delta": 17.4331,
+        "evaluated": true,
+        "valid_input": true,
+        "lesion_scenario": "strong lesion direction=1 magnitude=17.4331"
+      }
+    },
+    {
+      "case_id": "M18-S-06",
+      "assertion_id": "m18.negative_control_gate.delta_min",
+      "expected_result": "PASS",
+      "expected_failure_reason": "FAIL_EXPECTED_NEGATIVE_CONTROL",
+      "input_hash": "19a2672976def1a2bd402edcbd8117f8f2eaed5806996dbffccdb38bd4253faa",
+      "input_payload": {
+        "direction": -1,
+        "delta": -23.0114,
+        "evaluated": true,
+        "valid_input": true,
+        "lesion_scenario": "strong lesion direction=-1 magnitude=23.0114"
+      }
+    },
+    {
+      "case_id": "M18-S-07",
+      "assertion_id": "m18.negative_control_gate.delta_min",
+      "expected_result": "PASS",
+      "expected_failure_reason": "FAIL_EXPECTED_NEGATIVE_CONTROL",
+      "input_hash": "79503ba1cb7d741cafe503e24a6adbd18b6c64089918d07d5bcd37df527a833b",
+      "input_payload": {
+        "direction": 1,
+        "delta": 24.2067,
+        "evaluated": true,
+        "valid_input": true,
+        "lesion_scenario": "strong lesion direction=1 magnitude=24.2067"
+      }
+    },
+    {
+      "case_id": "M18-S-08",
+      "assertion_id": "m18.negative_control_gate.delta_min",
+      "expected_result": "PASS",
+      "expected_failure_reason": "FAIL_EXPECTED_NEGATIVE_CONTROL",
+      "input_hash": "041f71f6f2a09a6f0afeac807d3024c3b48a389ca63bb45a938d27194b501ced",
+      "input_payload": {
+        "direction": -1,
+        "delta": -14.7493,
+        "evaluated": true,
+        "valid_input": true,
+        "lesion_scenario": "strong lesion direction=-1 magnitude=14.7493"
+      }
+    },
+    {
+      "case_id": "M18-S-09",
+      "assertion_id": "m18.negative_control_gate.delta_min",
+      "expected_result": "PASS",
+      "expected_failure_reason": "FAIL_EXPECTED_NEGATIVE_CONTROL",
+      "input_hash": "445c550269275ac4de89a6e4cf59cec75b21b0e82a0bb6b0b27896de09b1e389",
+      "input_payload": {
+        "direction": 1,
+        "delta": 20.1894,
+        "evaluated": true,
+        "valid_input": true,
+        "lesion_scenario": "strong lesion direction=1 magnitude=20.1894"
+      }
+    },
+    {
+      "case_id": "M18-S-10",
+      "assertion_id": "m18.negative_control_gate.delta_min",
+      "expected_result": "PASS",
+      "expected_failure_reason": "FAIL_EXPECTED_NEGATIVE_CONTROL",
+      "input_hash": "ae0508ced8a20705862e9e7cbe9950a0362326d5f025ab3d4d984fc3378b02bf",
+      "input_payload": {
+        "direction": -1,
+        "delta": -12.793,
+        "evaluated": true,
+        "valid_input": true,
+        "lesion_scenario": "strong lesion direction=-1 magnitude=12.793"
+      }
+    },
+    {
+      "case_id": "M18-S-11",
+      "assertion_id": "m18.negative_control_gate.delta_min",
+      "expected_result": "PASS",
+      "expected_failure_reason": "FAIL_EXPECTED_NEGATIVE_CONTROL",
+      "input_hash": "a26b9f5c5c719fb3dd5ac78ffab9d4afca5f8fef4ddf95b335d7c6a62fc988fa",
+      "input_payload": {
+        "direction": 1,
+        "delta": 17.3266,
+        "evaluated": true,
+        "valid_input": true,
+        "lesion_scenario": "strong lesion direction=1 magnitude=17.3266"
+      }
+    },
+    {
+      "case_id": "M18-S-12",
+      "assertion_id": "m18.negative_control_gate.delta_min",
+      "expected_result": "PASS",
+      "expected_failure_reason": "FAIL_EXPECTED_NEGATIVE_CONTROL",
+      "input_hash": "a40195059f213c58ecb2e6cb28ddbd8caeb03c70861ebf78ac047a4618cdfcc9",
+      "input_payload": {
+        "direction": -1,
+        "delta": -12.2797,
+        "evaluated": true,
+        "valid_input": true,
+        "lesion_scenario": "strong lesion direction=-1 magnitude=12.2797"
+      }
+    },
+    {
+      "case_id": "M18-S-13",
+      "assertion_id": "m18.negative_control_gate.delta_min",
+      "expected_result": "PASS",
+      "expected_failure_reason": "FAIL_EXPECTED_NEGATIVE_CONTROL",
+      "input_hash": "583b8fbde859dbd21de5ff6e6c86b112a0b84196c9f0764e91d02a50996da57e",
+      "input_payload": {
+        "direction": 1,
+        "delta": 22.9827,
+        "evaluated": true,
+        "valid_input": true,
+        "lesion_scenario": "strong lesion direction=1 magnitude=22.9827"
+      }
+    },
+    {
+      "case_id": "M18-S-14",
+      "assertion_id": "m18.negative_control_gate.delta_min",
+      "expected_result": "PASS",
+      "expected_failure_reason": "FAIL_EXPECTED_NEGATIVE_CONTROL",
+      "input_hash": "76b92e08127d1643e52b07e2873e7e2cde458bd51893c9bc119cd67958c70fdc",
+      "input_payload": {
+        "direction": -1,
+        "delta": -19.8289,
+        "evaluated": true,
+        "valid_input": true,
+        "lesion_scenario": "strong lesion direction=-1 magnitude=19.8289"
+      }
+    },
+    {
+      "case_id": "M18-S-15",
+      "assertion_id": "m18.negative_control_gate.delta_min",
+      "expected_result": "PASS",
+      "expected_failure_reason": "FAIL_EXPECTED_NEGATIVE_CONTROL",
+      "input_hash": "5be513abd5dd44cbdd8a1a47f84cbf50835ddd83bcd0a715103239eca7a16c6a",
+      "input_payload": {
+        "direction": 1,
+        "delta": 12.5869,
+        "evaluated": true,
+        "valid_input": true,
+        "lesion_scenario": "strong lesion direction=1 magnitude=12.5869"
+      }
+    },
+    {
+      "case_id": "M18-S-16",
+      "assertion_id": "m18.negative_control_gate.delta_min",
+      "expected_result": "PASS",
+      "expected_failure_reason": "FAIL_EXPECTED_NEGATIVE_CONTROL",
+      "input_hash": "370d78859f8334c75772f9005838f3e7b3ef41507efc3a19dea14a33eb53bd1f",
+      "input_payload": {
+        "direction": -1,
+        "delta": -10.6922,
+        "evaluated": true,
+        "valid_input": true,
+        "lesion_scenario": "strong lesion direction=-1 magnitude=10.6922"
+      }
+    },
+    {
+      "case_id": "M18-S-17",
+      "assertion_id": "m18.negative_control_gate.delta_min",
+      "expected_result": "PASS",
+      "expected_failure_reason": "FAIL_EXPECTED_NEGATIVE_CONTROL",
+      "input_hash": "5eb4f830b4cf030e840d027a14c08c4a023d46d4d2277b87ee0132fcbe1b150c",
+      "input_payload": {
+        "direction": 1,
+        "delta": 24.5799,
+        "evaluated": true,
+        "valid_input": true,
+        "lesion_scenario": "strong lesion direction=1 magnitude=24.5799"
+      }
+    },
+    {
+      "case_id": "M18-S-18",
+      "assertion_id": "m18.negative_control_gate.delta_min",
+      "expected_result": "PASS",
+      "expected_failure_reason": "FAIL_EXPECTED_NEGATIVE_CONTROL",
+      "input_hash": "7535a24178829e2a21a80eaa39089543602c86a0fc3827f1cb77c5ae4d1ae43b",
+      "input_payload": {
+        "direction": -1,
+        "delta": -26.0871,
+        "evaluated": true,
+        "valid_input": true,
+        "lesion_scenario": "strong lesion direction=-1 magnitude=26.0871"
+      }
+    },
+    {
+      "case_id": "M18-W-01",
+      "assertion_id": "m18.negative_control_gate.delta_min",
+      "expected_result": "WEAK_NEGATIVE",
+      "expected_failure_reason": "WEAK_NEGATIVE_BELOW_DELTA_MIN",
+      "input_hash": "aa51e6b87e8939a668d76e1da7aba584784f5e7974976fca67892d842fcff39b",
+      "input_payload": {
+        "direction": 1,
+        "delta": 5.0773,
+        "evaluated": true,
+        "valid_input": true,
+        "lesion_scenario": "weak lesion same direction but below delta_min=5.0773"
+      }
+    },
+    {
+      "case_id": "M18-W-02",
+      "assertion_id": "m18.negative_control_gate.delta_min",
+      "expected_result": "WEAK_NEGATIVE",
+      "expected_failure_reason": "WEAK_NEGATIVE_BELOW_DELTA_MIN",
+      "input_hash": "53dd7787a24cdccbdf55c50297a6b09f53500f646f171fdc600eb4390bf3dd84",
+      "input_payload": {
+        "direction": -1,
+        "delta": -4.7438,
+        "evaluated": true,
+        "valid_input": true,
+        "lesion_scenario": "weak lesion same direction but below delta_min=4.7438"
+      }
+    },
+    {
+      "case_id": "M18-W-03",
+      "assertion_id": "m18.negative_control_gate.delta_min",
+      "expected_result": "WEAK_NEGATIVE",
+      "expected_failure_reason": "WEAK_NEGATIVE_BELOW_DELTA_MIN",
+      "input_hash": "d1dafc4904df58a0051cc7964c58dac13dbfc2aa6a4a30a4966422a20b3b0b38",
+      "input_payload": {
+        "direction": 1,
+        "delta": 2.7393,
+        "evaluated": true,
+        "valid_input": true,
+        "lesion_scenario": "weak lesion same direction but below delta_min=2.7393"
+      }
+    },
+    {
+      "case_id": "M18-W-04",
+      "assertion_id": "m18.negative_control_gate.delta_min",
+      "expected_result": "WEAK_NEGATIVE",
+      "expected_failure_reason": "WEAK_NEGATIVE_BELOW_DELTA_MIN",
+      "input_hash": "1a5bccb6bbdefe6063e0fd64c3949c5aa7008da31a5e4f2694b60f43f864b925",
+      "input_payload": {
+        "direction": -1,
+        "delta": -1.4927,
+        "evaluated": true,
+        "valid_input": true,
+        "lesion_scenario": "weak lesion same direction but below delta_min=1.4927"
+      }
+    },
+    {
+      "case_id": "M18-W-05",
+      "assertion_id": "m18.negative_control_gate.delta_min",
+      "expected_result": "WEAK_NEGATIVE",
+      "expected_failure_reason": "WEAK_NEGATIVE_BELOW_DELTA_MIN",
+      "input_hash": "2e08200f95a13a39647937375e603955ed77d11b965ef36644bcd07b81b48c19",
+      "input_payload": {
+        "direction": 1,
+        "delta": 2.9687,
+        "evaluated": true,
+        "valid_input": true,
+        "lesion_scenario": "weak lesion same direction but below delta_min=2.9687"
+      }
+    },
+    {
+      "case_id": "M18-W-06",
+      "assertion_id": "m18.negative_control_gate.delta_min",
+      "expected_result": "WEAK_NEGATIVE",
+      "expected_failure_reason": "WEAK_NEGATIVE_BELOW_DELTA_MIN",
+      "input_hash": "5d6b1947ea5b31ebbfe95d27a04ff24dc20c021b864afc20c74373c6a8445cf1",
+      "input_payload": {
+        "direction": -1,
+        "delta": -4.5672,
+        "evaluated": true,
+        "valid_input": true,
+        "lesion_scenario": "weak lesion same direction but below delta_min=4.5672"
+      }
+    },
+    {
+      "case_id": "M18-W-07",
+      "assertion_id": "m18.negative_control_gate.delta_min",
+      "expected_result": "WEAK_NEGATIVE",
+      "expected_failure_reason": "WEAK_NEGATIVE_BELOW_DELTA_MIN",
+      "input_hash": "5eee7b91d04b88e46b89cc85454b9aa4f02672d76d7c190f15cdb7283da8cd9d",
+      "input_payload": {
+        "direction": 1,
+        "delta": 0.7674,
+        "evaluated": true,
+        "valid_input": true,
+        "lesion_scenario": "weak lesion same direction but below delta_min=0.7674"
+      }
+    },
+    {
+      "case_id": "M18-W-08",
+      "assertion_id": "m18.negative_control_gate.delta_min",
+      "expected_result": "WEAK_NEGATIVE",
+      "expected_failure_reason": "WEAK_NEGATIVE_BELOW_DELTA_MIN",
+      "input_hash": "b7109cbb8be30dd9cca255b520739571dba62dfc7d98b236d45a80f1a3b67ff1",
+      "input_payload": {
+        "direction": -1,
+        "delta": -3.4166,
+        "evaluated": true,
+        "valid_input": true,
+        "lesion_scenario": "weak lesion same direction but below delta_min=3.4166"
+      }
+    },
+    {
+      "case_id": "M18-M-01",
+      "assertion_id": "m18.negative_control_gate.delta_min",
+      "expected_result": "FAIL",
+      "expected_failure_reason": "MISS",
+      "input_hash": "319b8fac99120546f1b8bac96380a909071645559d01eac32e88415881193b43",
+      "input_payload": {
+        "direction": 1,
+        "delta": 0.0,
+        "evaluated": true,
+        "valid_input": true,
+        "lesion_scenario": "wrong direction or zero delta (0.0) MISS"
+      }
+    },
+    {
+      "case_id": "M18-M-02",
+      "assertion_id": "m18.negative_control_gate.delta_min",
+      "expected_result": "FAIL",
+      "expected_failure_reason": "MISS",
+      "input_hash": "09c2a4ceaddc758499e5b253a3154799ededc1931bd67750be1e3b980e488ef7",
+      "input_payload": {
+        "direction": -1,
+        "delta": 0.0,
+        "evaluated": true,
+        "valid_input": true,
+        "lesion_scenario": "wrong direction or zero delta (0.0) MISS"
+      }
+    },
+    {
+      "case_id": "M18-M-03",
+      "assertion_id": "m18.negative_control_gate.delta_min",
+      "expected_result": "FAIL",
+      "expected_failure_reason": "MISS",
+      "input_hash": "bc3d32d3efb712c6bad59355c1ea8a93698ae0fe3120f2ceada6f01bbaba3901",
+      "input_payload": {
+        "direction": 1,
+        "delta": -6.169,
+        "evaluated": true,
+        "valid_input": true,
+        "lesion_scenario": "wrong direction or zero delta (-6.169) MISS"
+      }
+    },
+    {
+      "case_id": "M18-M-04",
+      "assertion_id": "m18.negative_control_gate.delta_min",
+      "expected_result": "FAIL",
+      "expected_failure_reason": "MISS",
+      "input_hash": "0255ef0271c3832f79ad149c87ee8c76c14d12c62b30d4d797260fb3b8feb076",
+      "input_payload": {
+        "direction": -1,
+        "delta": 4.689,
+        "evaluated": true,
+        "valid_input": true,
+        "lesion_scenario": "wrong direction or zero delta (4.689) MISS"
+      }
+    },
+    {
+      "case_id": "M18-M-05",
+      "assertion_id": "m18.negative_control_gate.delta_min",
+      "expected_result": "FAIL",
+      "expected_failure_reason": "MISS",
+      "input_hash": "e5c4d55bf682df1a2f78ae3bba97572f9271087d9b82bb796d6953f2bf722843",
+      "input_payload": {
+        "direction": 1,
+        "delta": -11.6656,
+        "evaluated": true,
+        "valid_input": true,
+        "lesion_scenario": "wrong direction or zero delta (-11.6656) MISS"
+      }
+    },
+    {
+      "case_id": "M18-M-06",
+      "assertion_id": "m18.negative_control_gate.delta_min",
+      "expected_result": "FAIL",
+      "expected_failure_reason": "MISS",
+      "input_hash": "a019ed02e79842655fbb6625f0891c177c96a4aeee9cc71fa9b845d7ce9ec8ad",
+      "input_payload": {
+        "direction": -1,
+        "delta": 13.1068,
+        "evaluated": true,
+        "valid_input": true,
+        "lesion_scenario": "wrong direction or zero delta (13.1068) MISS"
+      }
+    },
+    {
+      "case_id": "M18-M-07",
+      "assertion_id": "m18.negative_control_gate.delta_min",
+      "expected_result": "FAIL",
+      "expected_failure_reason": "MISS",
+      "input_hash": "ddca8ed20537aeb8895f9c767d27d699eae9fe3b39636cc76afb97208f3c39fa",
+      "input_payload": {
+        "direction": 1,
+        "delta": -14.4146,
+        "evaluated": true,
+        "valid_input": true,
+        "lesion_scenario": "wrong direction or zero delta (-14.4146) MISS"
+      }
+    },
+    {
+      "case_id": "M18-M-08",
+      "assertion_id": "m18.negative_control_gate.delta_min",
+      "expected_result": "FAIL",
+      "expected_failure_reason": "MISS",
+      "input_hash": "58d3cd6dab87fe6a5bbdc8f816b0e6a16eddadc685bfe0ed60c2f7ece296f633",
+      "input_payload": {
+        "direction": -1,
+        "delta": 10.68,
+        "evaluated": true,
+        "valid_input": true,
+        "lesion_scenario": "wrong direction or zero delta (10.68) MISS"
+      }
+    },
+    {
+      "case_id": "M18-NE-01",
+      "assertion_id": "m18.negative_control_gate.delta_min",
+      "expected_result": "NOT_EVALUATED",
+      "expected_failure_reason": "LESION_INJECTED_SIGNAL_NOT_TRIGGERED",
+      "input_hash": "274b43a502e942c60e63bd09672dde1e529927e271a3b18ecc475ffeeb284607",
+      "input_payload": {
+        "direction": 1,
+        "delta": null,
+        "evaluated": false,
+        "valid_input": true,
+        "lesion_scenario": "病灶已注入但触发样本未出现/信号未触发，必须留 expected_n 分母记 NOT_EVALUATED",
+        "not_evaluated_reason": "LESION_INJECTED_SIGNAL_NOT_TRIGGERED"
+      }
+    },
+    {
+      "case_id": "M18-NE-02",
+      "assertion_id": "m18.negative_control_gate.delta_min",
+      "expected_result": "NOT_EVALUATED",
+      "expected_failure_reason": "LESION_INJECTED_SIGNAL_NOT_TRIGGERED",
+      "input_hash": "809a86cdcec1e727cb2894b2fc12e754da1fca7dd4e7709cbc5b11d7cf993ece",
+      "input_payload": {
+        "direction": -1,
+        "delta": null,
+        "evaluated": false,
+        "valid_input": true,
+        "lesion_scenario": "病灶已注入但触发样本未出现/信号未触发，必须留 expected_n 分母记 NOT_EVALUATED",
+        "not_evaluated_reason": "LESION_INJECTED_SIGNAL_NOT_TRIGGERED"
+      }
+    },
+    {
+      "case_id": "M18-NE-03",
+      "assertion_id": "m18.negative_control_gate.delta_min",
+      "expected_result": "NOT_EVALUATED",
+      "expected_failure_reason": "LESION_INJECTED_SIGNAL_NOT_TRIGGERED",
+      "input_hash": "274b43a502e942c60e63bd09672dde1e529927e271a3b18ecc475ffeeb284607",
+      "input_payload": {
+        "direction": 1,
+        "delta": null,
+        "evaluated": false,
+        "valid_input": true,
+        "lesion_scenario": "病灶已注入但触发样本未出现/信号未触发，必须留 expected_n 分母记 NOT_EVALUATED",
+        "not_evaluated_reason": "LESION_INJECTED_SIGNAL_NOT_TRIGGERED"
+      }
+    },
+    {
+      "case_id": "M18-NE-04",
+      "assertion_id": "m18.negative_control_gate.delta_min",
+      "expected_result": "NOT_EVALUATED",
+      "expected_failure_reason": "LESION_INJECTED_SIGNAL_NOT_TRIGGERED",
+      "input_hash": "809a86cdcec1e727cb2894b2fc12e754da1fca7dd4e7709cbc5b11d7cf993ece",
+      "input_payload": {
+        "direction": -1,
+        "delta": null,
+        "evaluated": false,
+        "valid_input": true,
+        "lesion_scenario": "病灶已注入但触发样本未出现/信号未触发，必须留 expected_n 分母记 NOT_EVALUATED",
+        "not_evaluated_reason": "LESION_INJECTED_SIGNAL_NOT_TRIGGERED"
+      }
+    },
+    {
+      "case_id": "M18-NE-05",
+      "assertion_id": "m18.negative_control_gate.delta_min",
+      "expected_result": "NOT_EVALUATED",
+      "expected_failure_reason": "LESION_INJECTED_SIGNAL_NOT_TRIGGERED",
+      "input_hash": "274b43a502e942c60e63bd09672dde1e529927e271a3b18ecc475ffeeb284607",
+      "input_payload": {
+        "direction": 1,
+        "delta": null,
+        "evaluated": false,
+        "valid_input": true,
+        "lesion_scenario": "病灶已注入但触发样本未出现/信号未触发，必须留 expected_n 分母记 NOT_EVALUATED",
+        "not_evaluated_reason": "LESION_INJECTED_SIGNAL_NOT_TRIGGERED"
+      }
+    },
+    {
+      "case_id": "M18-U-01",
+      "assertion_id": "m18.negative_control_gate.delta_min",
+      "expected_result": "UNKNOWN",
+      "expected_failure_reason": "INVALID_INPUT_TYPE_OR_DOMAIN",
+      "input_hash": "94a0270b6e5983a98f24b1f6d28b1dadf322abbcc40e436e641125f8f38c23f5",
+      "input_payload": {
+        "direction": 1,
+        "delta": "NON_NUMERIC_DELTA_SENTINEL",
+        "evaluated": false,
+        "valid_input": false,
+        "lesion_scenario": "评估输入 delta 非数值/域非法，判据输出 UNKNOWN 且 sub_status 记原因码"
+      }
+    },
+    {
+      "case_id": "M18-U-02",
+      "assertion_id": "m18.negative_control_gate.delta_min",
+      "expected_result": "UNKNOWN",
+      "expected_failure_reason": "INVALID_INPUT_TYPE_OR_DOMAIN",
+      "input_hash": "c85e1c83b3e37d37943b02a13500e216aa52120b907c75db8784dc7fff55ef8d",
+      "input_payload": {
+        "direction": -1,
+        "delta": "NON_NUMERIC_DELTA_SENTINEL",
+        "evaluated": false,
+        "valid_input": false,
+        "lesion_scenario": "评估输入 delta 非数值/域非法，判据输出 UNKNOWN 且 sub_status 记原因码"
+      }
+    },
+    {
+      "case_id": "M18-U-03",
+      "assertion_id": "m18.negative_control_gate.delta_min",
+      "expected_result": "UNKNOWN",
+      "expected_failure_reason": "INVALID_INPUT_TYPE_OR_DOMAIN",
+      "input_hash": "94a0270b6e5983a98f24b1f6d28b1dadf322abbcc40e436e641125f8f38c23f5",
+      "input_payload": {
+        "direction": 1,
+        "delta": "NON_NUMERIC_DELTA_SENTINEL",
+        "evaluated": false,
+        "valid_input": false,
+        "lesion_scenario": "评估输入 delta 非数值/域非法，判据输出 UNKNOWN 且 sub_status 记原因码"
+      }
+    },
+    {
+      "case_id": "M18-U-04",
+      "assertion_id": "m18.negative_control_gate.delta_min",
+      "expected_result": "UNKNOWN",
+      "expected_failure_reason": "INVALID_INPUT_TYPE_OR_DOMAIN",
+      "input_hash": "c85e1c83b3e37d37943b02a13500e216aa52120b907c75db8784dc7fff55ef8d",
+      "input_payload": {
+        "direction": -1,
+        "delta": "NON_NUMERIC_DELTA_SENTINEL",
+        "evaluated": false,
+        "valid_input": false,
+        "lesion_scenario": "评估输入 delta 非数值/域非法，判据输出 UNKNOWN 且 sub_status 记原因码"
+      }
+    },
+    {
+      "case_id": "M18-U-05",
+      "assertion_id": "m18.negative_control_gate.delta_min",
+      "expected_result": "UNKNOWN",
+      "expected_failure_reason": "INVALID_INPUT_TYPE_OR_DOMAIN",
+      "input_hash": "94a0270b6e5983a98f24b1f6d28b1dadf322abbcc40e436e641125f8f38c23f5",
+      "input_payload": {
+        "direction": 1,
+        "delta": "NON_NUMERIC_DELTA_SENTINEL",
+        "evaluated": false,
+        "valid_input": false,
+        "lesion_scenario": "评估输入 delta 非数值/域非法，判据输出 UNKNOWN 且 sub_status 记原因码"
+      }
+    }
+  ]
+}

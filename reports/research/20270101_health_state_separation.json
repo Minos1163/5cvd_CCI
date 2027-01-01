@@ -1,0 +1,210 @@
+{
+  "artifact_id": "20270101_health_state_separation",
+  "offline_audit_only": true,
+  "health_dimensions": {
+    "liveness": {
+      "status": "LIVE_AT_SAMPLE_CUTOFF",
+      "reason_code": "CONTINUOUS_DECISION_CADENCE_637_CYCLES_AT_CUTOFF_SNAPSHOT_NOT_NOW",
+      "sample_cutoff_ts": 1798787700,
+      "evaluated_at_historical_cutoff": true,
+      "claims_current_wallclock_alive": false,
+      "evidence": {
+        "status": "LIVE_AT_SAMPLE_CUTOFF",
+        "reason_code": "CONTINUOUS_DECISION_CADENCE_637_CYCLES_AT_CUTOFF_SNAPSHOT_NOT_NOW",
+        "processing_cycle_unique_timestamps_n_from_a": 637,
+        "processing_decision_gaps_over_30min_count_from_a": 0,
+        "note": "存活结论仅针对历史 cutoff=2027-01-01 15:15:00 BJT 快照时点（6.64 天无 >30min 断流），不声称当前真实墙钟 VPS 仍存活。"
+      }
+    },
+    "data_readiness": {
+      "status": "DEGRADED",
+      "reason_code": "STALE_OR_NON_LIVE_KLINE_DECISION_ROWS_PRESENT",
+      "stale_non_live_n": 8,
+      "stale_row_count": 8,
+      "symbol_bar_expected": 10812,
+      "symbol_bar_fresh": 10804
+    },
+    "cost_state": {
+      "status": "NO_EDGE_OR_COST_BOUND",
+      "reason_code": "NEGATIVE_EXPECTANCY",
+      "cost_headroom": -1.569808181029301,
+      "signed_headroom": -1.569808181029301,
+      "passes": false,
+      "criterion_rule_version": "cost-sign-rule-v2-20261226"
+    },
+    "strategy_verdict": {
+      "status": "NO_GO",
+      "verdict": "NO_GO",
+      "reason_code": "STRATEGY_NEGATIVE_EXPECTANCY_OR_COST_GATE_NOT_PASSING"
+    },
+    "oos_confirmation": {
+      "status": "NOT_EVALUATED",
+      "reason_code": "V2_OOS_READOUT_NOT_DUE"
+    },
+    "execution_permission": {
+      "status": "NO_GO",
+      "reason_code": "OOS_READOUT_NOT_DUE_AND_EXECUTION_DISABLED",
+      "execution_enabled": false,
+      "orders_submitted": 0,
+      "exchange_mutation_enabled": false
+    }
+  },
+  "liveness": {
+    "status": "LIVE_AT_SAMPLE_CUTOFF",
+    "reason_code": "CONTINUOUS_DECISION_CADENCE_637_CYCLES_AT_CUTOFF_SNAPSHOT_NOT_NOW",
+    "sample_cutoff_ts": 1798787700,
+    "evaluated_at_historical_cutoff": true,
+    "claims_current_wallclock_alive": false,
+    "evidence": {
+      "status": "LIVE_AT_SAMPLE_CUTOFF",
+      "reason_code": "CONTINUOUS_DECISION_CADENCE_637_CYCLES_AT_CUTOFF_SNAPSHOT_NOT_NOW",
+      "processing_cycle_unique_timestamps_n_from_a": 637,
+      "processing_decision_gaps_over_30min_count_from_a": 0,
+      "note": "存活结论仅针对历史 cutoff=2027-01-01 15:15:00 BJT 快照时点（6.64 天无 >30min 断流），不声称当前真实墙钟 VPS 仍存活。"
+    }
+  },
+  "data_readiness": {
+    "status": "DEGRADED",
+    "reason_code": "STALE_OR_NON_LIVE_KLINE_DECISION_ROWS_PRESENT",
+    "stale_non_live_n": 8,
+    "stale_row_count": 8,
+    "symbol_bar_expected": 10812,
+    "symbol_bar_fresh": 10804
+  },
+  "cost_state": {
+    "status": "NO_EDGE_OR_COST_BOUND",
+    "reason_code": "NEGATIVE_EXPECTANCY",
+    "cost_headroom": -1.569808181029301,
+    "signed_headroom": -1.569808181029301,
+    "passes": false,
+    "criterion_rule_version": "cost-sign-rule-v2-20261226"
+  },
+  "strategy_verdict": {
+    "status": "NO_GO",
+    "verdict": "NO_GO",
+    "reason_code": "STRATEGY_NEGATIVE_EXPECTANCY_OR_COST_GATE_NOT_PASSING"
+  },
+  "oos_confirmation": {
+    "status": "NOT_EVALUATED",
+    "reason_code": "V2_OOS_READOUT_NOT_DUE"
+  },
+  "execution_permission": {
+    "status": "NO_GO",
+    "reason_code": "OOS_READOUT_NOT_DUE_AND_EXECUTION_DISABLED",
+    "execution_enabled": false,
+    "orders_submitted": 0,
+    "exchange_mutation_enabled": false
+  },
+  "liveness_status": "LIVE_AT_SAMPLE_CUTOFF",
+  "data_readiness_status": "DEGRADED",
+  "cost_status": "NO_EDGE_OR_COST_BOUND",
+  "cost_headroom": -1.569808181029301,
+  "not_run_zero_conversions": 0,
+  "strategy_verdict_status": "NO_GO",
+  "oos_confirmation_status": "NOT_EVALUATED",
+  "execution_enabled": false,
+  "orders_submitted": 0,
+  "exchange_mutation_enabled": false,
+  "readback_status": "MATCH",
+  "readback_scope": "SELF_READBACK_ONLY",
+  "implies_remote_ledger_consistent": false,
+  "implies_ab_consistency": false,
+  "implies_exchange_position_consistency": false,
+  "input_sha256": [
+    "ddb13026aba959018323b4486f00a2db34d377e8e8c2850faa1b6e46d44d73d4",
+    "9e31f7b33301da9138b20d1e64bb2a2f965bb068ef11867a34f98678ab4fdb37",
+    "cd5c5d93b1b61b4f27dc5066b7cce33322aa79524ba62b02dc575d560aaea9ac",
+    "913d2897c33fa1982c957570aa9b1622f8f0a350462056a4bbaef1e8c3ead6ef",
+    "014523f4c72d1df1cb71806b5cffc3300c2d564f645265fa21339b91a22549b7",
+    "892123fdca47f30d45fda1d1cd71d92513c815fe679690f4a59931b7de4b4ec4",
+    "9ce5c34c7b15d3338cf0741e7051e497b45b67a4cbccf17aa17f941adb6e5c37",
+    "f979b51901f22ef87a39798660c0b4131f7cf1648891ee1cf7c3049b3aacf853",
+    "34862f6bf279a38e4cf3b5fb512425e516c3f9521f61aee7d9903cbbfa17090e",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "input_files_sha256": {
+    "reports/analysis/weekly_20270101/attribution_20261226_20270101.json": "ddb13026aba959018323b4486f00a2db34d377e8e8c2850faa1b6e46d44d73d4",
+    "research/strategy_brainstorm_20270101/market_cache/klines_15m_stale8_20270101.json": "9e31f7b33301da9138b20d1e64bb2a2f965bb068ef11867a34f98678ab4fdb37",
+    "reports/research/20270101_stale_kline_audit.csv": "cd5c5d93b1b61b4f27dc5066b7cce33322aa79524ba62b02dc575d560aaea9ac",
+    "logs/2026-12/2026-12-26/paper_trades.jsonl": "913d2897c33fa1982c957570aa9b1622f8f0a350462056a4bbaef1e8c3ead6ef",
+    "logs/2026-12/2026-12-27/paper_trades.jsonl": "014523f4c72d1df1cb71806b5cffc3300c2d564f645265fa21339b91a22549b7",
+    "logs/2026-12/2026-12-28/paper_trades.jsonl": "892123fdca47f30d45fda1d1cd71d92513c815fe679690f4a59931b7de4b4ec4",
+    "logs/2026-12/2026-12-29/paper_trades.jsonl": "9ce5c34c7b15d3338cf0741e7051e497b45b67a4cbccf17aa17f941adb6e5c37",
+    "logs/2026-12/2026-12-30/paper_trades.jsonl": "f979b51901f22ef87a39798660c0b4131f7cf1648891ee1cf7c3049b3aacf853",
+    "logs/2026-12/2026-12-31/paper_trades.jsonl": "34862f6bf279a38e4cf3b5fb512425e516c3f9521f61aee7d9903cbbfa17090e",
+    "logs/2027-01/2027-01-01/paper_trades.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "window": {
+    "lo": 1798214400,
+    "hi": 1798787700,
+    "label_bjt": "2026-12-26 00:00:00 to 2027-01-01 15:15:00 BJT",
+    "cut_rule": "entry_time ∈ [lo, hi)"
+  },
+  "cutoff_ts": 1798787700,
+  "cost_caliber": "ai300-cost-caliber-v2-20261220",
+  "cost_caliber_hash": "db59af8274e3b10e6e70395bef4196fbd093bc45e5074dc81e017e6e94f2e33c",
+  "criterion_hash": "9b3a17eff99c445b9669cd01b24603ba883ee286e2d39d1b3c6c9a97f4fa97c4",
+  "offline_criterion_outputs": {
+    "cost_headroom_classify_result": {
+      "status": "NO_EDGE_OR_COST_BOUND",
+      "reason_code": "NEGATIVE_EXPECTANCY",
+      "status_reason": "单笔期望点估计 mean=-2.729132989196107 <= 0（点估计非正），signed_headroom=-1.569808",
+      "cost_headroom": -1.569808181029301,
+      "signed_headroom": -1.569808181029301,
+      "abs_cost_ratio_diagnostic": 1.569808181029301,
+      "passes": false,
+      "criterion_rule_version": "cost-sign-rule-v2-20261226",
+      "computed_inputs_from_raw_main_ledger": {
+        "n_positions": 23,
+        "n_blocks": 19,
+        "mean_net_exact": -2.729132989196107,
+        "mean_cost_per_trade": 1.738513674585804,
+        "net_sum_exact": -62.77005875151046,
+        "ci_low_nboot2000": -8.801033918055774,
+        "ci_high_nboot2000": 2.7654807904623704,
+        "seed": 42,
+        "signed_cost_formula": "signed_headroom = expectancy_point / cost_per_trade（有符号 cost-sign-rule-v2）"
+      }
+    },
+    "cost_status_argument": null,
+    "governance_compliance_status": "NOT_EVALUATED",
+    "manifest_binding_sidecar_link": {
+      "sidecar_path": "reports/research/20270101_manifest_binding_sidecar.json",
+      "evidence_chain_status": "EVIDENCE_CHAIN_BOUND",
+      "governance_compliance_status": "NOT_EVALUATED",
+      "sidecar_file_sha256": "05320261ef462875cbf67e176106fb39faba057c2204d784d2c3138d1a521a56",
+      "note": "sidecar 证据链绑定 != 治理合规 PASS；治理合规恒 NOT_EVALUATED，留给 human_principal 在 readout 后裁决。"
+    },
+    "w_all_cohort_reconciliation": {
+      "n": 23,
+      "net_exact": -62.77005875151046,
+      "a_net_4dp": -62.7701
+    },
+    "ledger_load_meta_summary": {
+      "files_read_n": null
+    }
+  },
+  "trading_path_non_interference": {
+    "trading_path_replay_identical": true,
+    "trades_logical_sha256_run_a": "7b9771d21d17e623b93c3616ba017b85a0327b378b4af434c75c698317dc0f32",
+    "trades_logical_sha256_run_b": "7b9771d21d17e623b93c3616ba017b85a0327b378b4af434c75c698317dc0f32",
+    "positions_snapshot_sha256_run_a": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "positions_snapshot_sha256_run_b": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "trade_event_count": 6,
+    "event_types_observed": [
+      "PAPER_CLOSE",
+      "PAPER_OPEN",
+      "PAPER_REDUCE"
+    ],
+    "comparison_rule": "PaperTradingLedger 临时目录两次回放同一组合成入场+出场 bar 序列；B 在每次 bar 更新之间调用 build_health_state() 纯函数。比较 paper_trades.jsonl 逻辑行（剥离墙钟 recorded_at）与 paper_positions.json 持仓快照 canonical JSON sha256。",
+    "run_a_health_calls": 0,
+    "run_b_health_calls": 5,
+    "temp_dir_isolation_note": true,
+    "ast_check": {
+      "ast_scanned_files_n": 105,
+      "no_production_import_of_opt20270101": true,
+      "offenders": []
+    },
+    "no_production_import_of_opt20270101": true
+  }
+}

@@ -1,0 +1,408 @@
+{
+  "artifact_id": "20270101_stale_kline_controls",
+  "generated_by": "scripts/analysis/opt20270101/stale_kline_audit.py",
+  "network_used_in_this_run": true,
+  "caliber_primary": {
+    "name": "physical_closed_bar_publication_rule",
+    "formula": "expected_latest_closed_open = ((int(decision_ts - post_close_delay_s)) // 900) * 900 - 900",
+    "post_close_delay_s_default": 10.0,
+    "network_margin_s_sensitivity_note": "物理规则主值 post_close_delay_s=10s、network_margin=0；另附 post_close_delay+margin=100s 敏感性：对 8 条滞后 2430min 以上的样本状态不变，负控 5 档滞后均 >=900s 且注入时点为收盘后 35s（35s < 100s margin 窗口时 expected 仅回退一根，见敏感性核对字段），主判定对 margin 放宽不敏感。",
+    "lag_1_bar_sensitivity_note": "滞后 1bar 负控注入在收盘后 35s（已过 10s 发布延迟），即使额外加 90s network_margin，在 margin=90s 且 wallclock=C+35s 时物理保守口径若放宽到 C+100s 才会退到上一根；本规则不放宽 margin，保证任何滞后 >=1bar 在发布后 10s 必判 STALE。",
+    "shadow_mdh_difference": "生产 evaluate_market_data_health 用 int(now-10-90)//900*900 允许 forming bar；本模块将其状态并列 shadow_mdh_status 输出而不混用。"
+  },
+  "status_enum": [
+    "LIVE",
+    "STALE",
+    "GAP",
+    "MISSING",
+    "CONFLICT",
+    "FALLBACK",
+    "UNKNOWN"
+  ],
+  "status_priority_high_to_low": [
+    "UNKNOWN",
+    "CONFLICT",
+    "FALLBACK",
+    "MISSING",
+    "GAP",
+    "STALE",
+    "LIVE"
+  ],
+  "stale_row_count": 8,
+  "real_scan_non_live_n": 8,
+  "real_scan_status_counts": {
+    "LIVE": 11013,
+    "STALE": 0,
+    "GAP": 0,
+    "MISSING": 0,
+    "CONFLICT": 0,
+    "FALLBACK": 8,
+    "UNKNOWN": 0
+  },
+  "scan_summary": {
+    "lo_ts": 1798214400,
+    "cutoff_ts": 1798787700,
+    "dedupe_rule": "(symbol, timestamp) first occurrence, lo_ts <= timestamp < cutoff_ts (A weekly_attribution_20270101.py)",
+    "dedup_rows_n": 11021,
+    "with_market_data_health_shadow_n": 41,
+    "status_counts": {
+      "LIVE": 11013,
+      "STALE": 0,
+      "GAP": 0,
+      "MISSING": 0,
+      "CONFLICT": 0,
+      "FALLBACK": 8,
+      "UNKNOWN": 0
+    },
+    "non_live_n": 8,
+    "symbol_bar_expected": 10812,
+    "symbol_bar_fresh": 10804,
+    "symbol_bar_expected_matches_a_field": true,
+    "symbol_bar_fresh_matches_a_field": true,
+    "market_cycle_expected": 636,
+    "market_cycle_present_in_decision_kline_opens": 636,
+    "market_cycle_expected_computed": 636,
+    "processing_cycle_unique_timestamps_n": 637,
+    "missing_symbol_bar_slots_equal_8_expected_opens": true
+  },
+  "dual_denominators": {
+    "symbol_bar_expected": 10812,
+    "symbol_bar_fresh": 10804,
+    "symbol_bar_missing": 8,
+    "symbol_bar_coverage_pct": 99.926008,
+    "market_cycle_expected": 636,
+    "market_cycle_present_in_decision_kline_opens": 636,
+    "processing_cycle_unique_timestamps_n": 637,
+    "a_json_global_union_distinct_kline_ts_present": 636,
+    "missing_symbol_bar_slots_equal_8_expected_opens": true,
+    "denominator_explanation": "标的-bar 槽位分母 10812=重启后 17 个标的各自应有活跃 kline 数之和（17×636），新鲜 10804，差 8 个标的-bar 槽位与 8 条陈旧行各自应产出的 expected_latest_closed_open 一一对应（missing_symbol_bar_slots_equal_8_expected_opens=True）；市场 cycle/全局网格分母 636 是 15m K 线开盘时刻全局并集网格数（因其他 12 个标的正常产出新鲜 bar，全局并集仍 636/636），而处理墙钟 cycle 唯一时刻数另列 processing_cycle_unique_timestamps_n。两套分母严禁合并。"
+  },
+  "refetch_summary": {
+    "source_url": "https://fapi.binance.com/fapi/v1/klines",
+    "fetched_at_utc": "2027-01-01T11:12:13Z",
+    "cache_canonical_sha256": "b8079f06c9b6cf96fa41b0e7e8d98e88acd2c449f865bea9419bd7cc1323c602",
+    "cache_canonical_sha_verified": true,
+    "ohlc_match_n": 8,
+    "expected_published_n": 8,
+    "fetch_errors_n": 0,
+    "trades_cross_check": {
+      "method": "主账本 paper_trades.jsonl PAPER_OPEN/CLOSE/REDUCE 聚合 position 后，核对 (symbol, entry_time == kline.timestamp) 交集；并核对 8 行 action 无 PROBE/DIRECT",
+      "ledger_positions_total_scanned": 276,
+      "probe_or_direct_actions_among_stale_n": 0,
+      "total_trades_opened_on_stale_signals": 0,
+      "load_meta": {
+        "files_count": 62,
+        "raw_rows_selected": 693,
+        "unique_rows": 693,
+        "duplicates_removed": 0,
+        "bad_json_lines": 0,
+        "dedupe_key": "(ledger_id, position_id, event, recorded_at, fraction, reason)",
+        "cutoff_filter": "recorded_at <= 1798787700"
+      }
+    }
+  },
+  "controls_synthetic": {
+    "negative_controls": [
+      {
+        "control_id": "lag_1_bar",
+        "lag_seconds_injected": 900,
+        "fallback_injected": false,
+        "result": {
+          "status": "STALE",
+          "is_stale": true,
+          "is_fallback": false,
+          "reason_code": "LATEST_BAR_OPEN_OLDER_THAN_EXPECTED_CLOSED_OPEN",
+          "kline_open_ts": 1798727400,
+          "last_bar_open_ts": 1798727400,
+          "expected_latest_closed_open_ts": 1798728300,
+          "lag_bars": 1,
+          "cache_fallback_observed": false,
+          "evidence_sha256_versions": [],
+          "shadow_mdh_status": "STALE",
+          "shadow_mdh_reason_codes": [
+            "STALE"
+          ],
+          "shadow_mdh_expected_latest_open_ts": 1798728300,
+          "caliber_note": "主口径=物理已收盘发布规则(post_close_delay=10s)；shadow_mdh 为生产 forming-bar+network_margin=90s 滚动口径，仅对照。"
+        }
+      },
+      {
+        "control_id": "lag_2_bars",
+        "lag_seconds_injected": 1800,
+        "fallback_injected": false,
+        "result": {
+          "status": "STALE",
+          "is_stale": true,
+          "is_fallback": false,
+          "reason_code": "LATEST_BAR_OPEN_OLDER_THAN_EXPECTED_CLOSED_OPEN",
+          "kline_open_ts": 1798726500,
+          "last_bar_open_ts": 1798726500,
+          "expected_latest_closed_open_ts": 1798728300,
+          "lag_bars": 2,
+          "cache_fallback_observed": false,
+          "evidence_sha256_versions": [],
+          "shadow_mdh_status": "STALE",
+          "shadow_mdh_reason_codes": [
+            "STALE"
+          ],
+          "shadow_mdh_expected_latest_open_ts": 1798728300,
+          "caliber_note": "主口径=物理已收盘发布规则(post_close_delay=10s)；shadow_mdh 为生产 forming-bar+network_margin=90s 滚动口径，仅对照。"
+        }
+      },
+      {
+        "control_id": "lag_1h",
+        "lag_seconds_injected": 3600,
+        "fallback_injected": false,
+        "result": {
+          "status": "STALE",
+          "is_stale": true,
+          "is_fallback": false,
+          "reason_code": "LATEST_BAR_OPEN_OLDER_THAN_EXPECTED_CLOSED_OPEN",
+          "kline_open_ts": 1798724700,
+          "last_bar_open_ts": 1798724700,
+          "expected_latest_closed_open_ts": 1798728300,
+          "lag_bars": 4,
+          "cache_fallback_observed": false,
+          "evidence_sha256_versions": [],
+          "shadow_mdh_status": "STALE",
+          "shadow_mdh_reason_codes": [
+            "STALE"
+          ],
+          "shadow_mdh_expected_latest_open_ts": 1798728300,
+          "caliber_note": "主口径=物理已收盘发布规则(post_close_delay=10s)；shadow_mdh 为生产 forming-bar+network_margin=90s 滚动口径，仅对照。"
+        }
+      },
+      {
+        "control_id": "lag_24h",
+        "lag_seconds_injected": 86400,
+        "fallback_injected": false,
+        "result": {
+          "status": "STALE",
+          "is_stale": true,
+          "is_fallback": false,
+          "reason_code": "LATEST_BAR_OPEN_OLDER_THAN_EXPECTED_CLOSED_OPEN",
+          "kline_open_ts": 1798641900,
+          "last_bar_open_ts": 1798641900,
+          "expected_latest_closed_open_ts": 1798728300,
+          "lag_bars": 96,
+          "cache_fallback_observed": false,
+          "evidence_sha256_versions": [],
+          "shadow_mdh_status": "STALE",
+          "shadow_mdh_reason_codes": [
+            "STALE"
+          ],
+          "shadow_mdh_expected_latest_open_ts": 1798728300,
+          "caliber_note": "主口径=物理已收盘发布规则(post_close_delay=10s)；shadow_mdh 为生产 forming-bar+network_margin=90s 滚动口径，仅对照。"
+        }
+      },
+      {
+        "control_id": "lag_gt_24h",
+        "lag_seconds_injected": 108000,
+        "fallback_injected": false,
+        "result": {
+          "status": "STALE",
+          "is_stale": true,
+          "is_fallback": false,
+          "reason_code": "LATEST_BAR_OPEN_OLDER_THAN_EXPECTED_CLOSED_OPEN",
+          "kline_open_ts": 1798620300,
+          "last_bar_open_ts": 1798620300,
+          "expected_latest_closed_open_ts": 1798728300,
+          "lag_bars": 120,
+          "cache_fallback_observed": false,
+          "evidence_sha256_versions": [],
+          "shadow_mdh_status": "STALE",
+          "shadow_mdh_reason_codes": [
+            "STALE"
+          ],
+          "shadow_mdh_expected_latest_open_ts": 1798728300,
+          "caliber_note": "主口径=物理已收盘发布规则(post_close_delay=10s)；shadow_mdh 为生产 forming-bar+network_margin=90s 滚动口径，仅对照。"
+        }
+      }
+    ],
+    "negative_controls_all_exact_stale": true,
+    "non_live_detection_rate": 1.0,
+    "positive_controls": {
+      "normal_live": {
+        "status": "LIVE",
+        "is_stale": false,
+        "is_fallback": false,
+        "reason_code": "EXPECTED_CLOSED_BAR_PRESENT_CONTIGUOUS_NON_FALLBACK",
+        "kline_open_ts": 1798728300,
+        "last_bar_open_ts": 1798728300,
+        "expected_latest_closed_open_ts": 1798728300,
+        "lag_bars": 0,
+        "cache_fallback_observed": false,
+        "evidence_sha256_versions": [],
+        "shadow_mdh_status": "LIVE",
+        "shadow_mdh_reason_codes": [
+          "LIVE"
+        ],
+        "shadow_mdh_expected_latest_open_ts": 1798728300,
+        "caliber_note": "主口径=物理已收盘发布规则(post_close_delay=10s)；shadow_mdh 为生产 forming-bar+network_margin=90s 滚动口径，仅对照。"
+      },
+      "api_short_delay_two_polls": {
+        "caliber": "post_close_delay_s=10s；C+2s 时上一根已收盘 bar 仍在延迟窗口内期望之列判 LIVE；C+12s 新收盘 bar 已到也判 LIVE，绝不把发布延迟窗口正常等待误红。",
+        "close_boundary_ts": 1798730100,
+        "trajectory": [
+          {
+            "poll": 1,
+            "decision_ts": 1798730102,
+            "seconds_after_close": 2,
+            "bar_open_read": 1798728300,
+            "expected_latest_closed_open_ts": 1798728300,
+            "status": "LIVE"
+          },
+          {
+            "poll": 2,
+            "decision_ts": 1798730112,
+            "seconds_after_close": 12,
+            "bar_open_read": 1798729200,
+            "expected_latest_closed_open_ts": 1798729200,
+            "status": "LIVE"
+          }
+        ]
+      },
+      "source_conflict": {
+        "status": "CONFLICT",
+        "is_stale": false,
+        "is_fallback": false,
+        "reason_code": "MULTIPLE_OHLC_VERSIONS_SAME_OPEN",
+        "kline_open_ts": 1798728300,
+        "last_bar_open_ts": 1798728300,
+        "expected_latest_closed_open_ts": 1798728300,
+        "lag_bars": 0,
+        "cache_fallback_observed": false,
+        "evidence_sha256_versions": [
+          "d59e77449ebe7bd09717acc8798ebf9f4b5663da172eef9e00ff37fccbe1c543",
+          "92ee472ac734ae42725eed80cc900a4efd4559872e55eb0bd5dd5b3437c11065"
+        ],
+        "shadow_mdh_status": "LIVE",
+        "shadow_mdh_reason_codes": [
+          "LIVE"
+        ],
+        "shadow_mdh_expected_latest_open_ts": 1798728300,
+        "caliber_note": "主口径=物理已收盘发布规则(post_close_delay=10s)；shadow_mdh 为生产 forming-bar+network_margin=90s 滚动口径，仅对照。"
+      },
+      "source_conflict_two_history_versions": {
+        "status": "CONFLICT",
+        "is_stale": false,
+        "is_fallback": false,
+        "reason_code": "MULTIPLE_OHLC_VERSIONS_SAME_OPEN",
+        "kline_open_ts": 1798728300,
+        "last_bar_open_ts": 1798728300,
+        "expected_latest_closed_open_ts": 1798728300,
+        "lag_bars": 0,
+        "cache_fallback_observed": false,
+        "evidence_sha256_versions": [
+          "d59e77449ebe7bd09717acc8798ebf9f4b5663da172eef9e00ff37fccbe1c543",
+          "f6e9cc43fdb4b81cbf768fda14964879c51dd659e565df60ed19336e2c1096d8"
+        ],
+        "shadow_mdh_status": "GAP",
+        "shadow_mdh_reason_codes": [
+          "GAP",
+          "DUPLICATE_TIMESTAMPS"
+        ],
+        "shadow_mdh_expected_latest_open_ts": 1798728300,
+        "caliber_note": "主口径=物理已收盘发布规则(post_close_delay=10s)；shadow_mdh 为生产 forming-bar+network_margin=90s 滚动口径，仅对照。"
+      },
+      "missing_series": {
+        "status": "MISSING",
+        "is_stale": false,
+        "is_fallback": false,
+        "reason_code": "EXPECTED_SERIES_OR_BAR_CONFIRMED_ABSENT",
+        "kline_open_ts": null,
+        "last_bar_open_ts": null,
+        "expected_latest_closed_open_ts": 1798728300,
+        "lag_bars": null,
+        "cache_fallback_observed": false,
+        "evidence_sha256_versions": [],
+        "shadow_mdh_status": "INSUFFICIENT_HISTORY",
+        "shadow_mdh_reason_codes": [
+          "INSUFFICIENT_HISTORY",
+          "NO_BARS"
+        ],
+        "shadow_mdh_expected_latest_open_ts": 1798728300,
+        "caliber_note": "主口径=物理已收盘发布规则(post_close_delay=10s)；shadow_mdh 为生产 forming-bar+network_margin=90s 滚动口径，仅对照。"
+      },
+      "internal_gap": {
+        "status": "GAP",
+        "is_stale": false,
+        "is_fallback": false,
+        "reason_code": "INTERNAL_GRID_GAP_BUT_LATEST_BAR_FRESH",
+        "kline_open_ts": 1798728300,
+        "last_bar_open_ts": 1798728300,
+        "expected_latest_closed_open_ts": 1798728300,
+        "lag_bars": 0,
+        "cache_fallback_observed": false,
+        "evidence_sha256_versions": [],
+        "shadow_mdh_status": "GAP",
+        "shadow_mdh_reason_codes": [
+          "GAP",
+          "NON_CONTIGUOUS_BARS"
+        ],
+        "shadow_mdh_expected_latest_open_ts": 1798728300,
+        "caliber_note": "主口径=物理已收盘发布规则(post_close_delay=10s)；shadow_mdh 为生产 forming-bar+network_margin=90s 滚动口径，仅对照。"
+      },
+      "warmup_fallback": {
+        "status": "FALLBACK",
+        "is_stale": true,
+        "is_fallback": true,
+        "reason_code": "EXPLICIT_CACHE_FALLBACK",
+        "kline_open_ts": 1798727400,
+        "last_bar_open_ts": 1798727400,
+        "expected_latest_closed_open_ts": 1798728300,
+        "lag_bars": 1,
+        "cache_fallback_observed": true,
+        "evidence_sha256_versions": [],
+        "shadow_mdh_status": "STALE",
+        "shadow_mdh_reason_codes": [
+          "STALE",
+          "DEGRADED_CACHE"
+        ],
+        "shadow_mdh_expected_latest_open_ts": 1798728300,
+        "caliber_note": "主口径=物理已收盘发布规则(post_close_delay=10s)；shadow_mdh 为生产 forming-bar+network_margin=90s 滚动口径，仅对照。"
+      }
+    },
+    "all_controls_pass": true
+  },
+  "non_live_detection_rate": 1.0,
+  "consecutive_green_count": {
+    "rule": "round_statuses 非空且全部 == 'LIVE' 且 negative_control_valid is True -> previous+1；否则 0（负控无效即使行情全 LIVE 也归 0）。",
+    "prod_write_health_contrast_ref": "`health.json` 中的 `consecutive_green_count`（具体数值随 VPS 后续覆写 `health.json` 持续递增而变化，只读核对时为动态值）只是同一 health 文件既有计数无条件递增的写入次数计数，并不代表连续 N 轮全绿，不能作为健康反证【代码事实】：`write_health` 每次从旧 `health.json` 读出 `prev_consecutive_green`（`scripts/",
+    "examples": {
+      "prev5_all_live_nc_valid": 6,
+      "prev5_has_stale": 0,
+      "prev5_all_live_nc_invalid": 0
+    }
+  },
+  "health_event_ledger": {
+    "path": "reports/research/20270101_health_event_ledger.jsonl",
+    "events_total": 8,
+    "events_appended_this_run": 8,
+    "issue_keys_folded_n": 8,
+    "all_issues_ever_non_live": true,
+    "fold_sample": {
+      "issue_key": "BNBUSDT|STALE_EXPECTED_SLOT|1798415100",
+      "symbol": "BNBUSDT",
+      "first_seen": 1798416010,
+      "last_seen": 1798416010,
+      "cleared_at": null,
+      "status_current": "FALLBACK",
+      "ever_non_live": true,
+      "history_event_ids": [
+        "HEALTH-20270101-OPEN-01-BNBUSDT-1798415100"
+      ]
+    },
+    "semantics": "append-only JSONL，event_id 幂等；fold 后 first_seen/last_seen 保留历史非 LIVE 观测时刻，后续 OK 只写 cleared_at 不抹掉 ever_non_live 与 history_event_ids。"
+  },
+  "online_observation_patches": {
+    "status": "DEFERRED_POST_READOUT_CHANGE",
+    "decision": "S26-07（主路径 payload 补拷 market_data_health_shadow 与 lean 非首行 fallback_reason 标记）、S26-08（跨轮持久 degraded_cycle_count/stale_cache_fallback_count/last_degraded_at）线上代码改动默认推迟到 readout 后，本轮不改线上代码、不重启 VPS，以离线只读扫描器 + append-only 健康事件账本弥补（任务书 Q7 认可路径）。",
+    "code_evidence_refs": [
+      "scripts/run_live_dry_run.py:628-629 decision_payload 仅拷 warmup 与 kline，未拷 market_data_health_shadow",
+      "scripts/run_live_dry_run.py:1147-1148 enrich_decision_payload 仅 q1 分支拷贝 market_data_health_shadow",
+      "src/observability/decision_audit.py:163 lean 非首行 payload['warmup'] = None 裁剪",
+      "scripts/run_live_dry_run.py:4068-4093 回退分支生成 debug['market_data_health_shadow']"
+    ]
+  }
+}

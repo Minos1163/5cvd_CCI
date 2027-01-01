@@ -5,12 +5,15 @@
 """
 from __future__ import annotations
 
+import copy
+import hashlib
 import json
 import os
 import random
+import subprocess
 import tempfile
 import time
-from typing import Any, Mapping, Sequence
+from typing import Any, Callable, Mapping, Sequence
 
 try:
     from . import cost_caliber_audit as cca
@@ -28,6 +31,9 @@ try:
         mde_two_sided,
         permutation_test,
         spearman,
+        assert_cost_closed,
+        MissingEntryCost,
+        CostClosureError,
     )
     from scripts.analysis.cost_headroom import classify_cost_headroom
 except ImportError:
@@ -46,8 +52,13 @@ except ImportError:
         mde_two_sided,
         permutation_test,
         spearman,
+        assert_cost_closed,
+        MissingEntryCost,
+        CostClosureError,
     )
     from scripts.analysis.cost_headroom import classify_cost_headroom  # type: ignore[no-redef]
+
+from src.observability.market_data_health import evaluate_market_data_health
 
 
 def _pos(
@@ -102,10 +113,23 @@ def _pos(
     }
 
 
+_MUST_FAIL_TO_CRITERION: dict[str, str] | None = None
+
+
+def _must_fail_criterion_map() -> dict[str, str]:
+    global _MUST_FAIL_TO_CRITERION
+    if _MUST_FAIL_TO_CRITERION is None:
+        from src.observability.criterion_registry import CRITERIA
+        _MUST_FAIL_TO_CRITERION = {str(c["must_fail_sample"]): str(c["id"]) for c in CRITERIA}
+    return _MUST_FAIL_TO_CRITERION
+
+
 def _case(case_id: str, category: str, inp: Any, expected: Any, expected_reason: str, actual: Any,
-          actual_reason: str) -> dict[str, Any]:
+          actual_reason: str, *, assertion_id: str | None = None,
+          related_criterion_id: str | None = None) -> dict[str, Any]:
     observed_red = str(actual_reason) == str(expected_reason)
-    return {
+    failure_kind = "BUSINESS_ASSERTION"
+    out = {
         "id": case_id,
         "category": category,
         "input": inp,
@@ -115,7 +139,226 @@ def _case(case_id: str, category: str, inp: Any, expected: Any, expected_reason:
         "actual_reason": actual_reason,
         "observed_red": observed_red,
         "passed": observed_red,
+        # S26-01 扩展字段（保留全部旧字段兼容）
+        "assertion_id": assertion_id or str(expected_reason),
+        "expected_failure_reason": expected_reason,
+        "expected_red": True,
+        "failure_kind": failure_kind,
+        "assertion_matched": bool(observed_red and failure_kind == "BUSINESS_ASSERTION"),
     }
+    crit_map = _must_fail_criterion_map()
+    if case_id in crit_map:
+        out["criterion_id"] = crit_map[case_id]
+    if related_criterion_id is not None:
+        out["related_criterion_id"] = related_criterion_id
+    return out
+
+
+def guard_business_case(
+    case_id: str,
+    category: str,
+    inp: Any,
+    expected: Any,
+    expected_reason: str,
+    fn: Callable[[], Any],
+    *,
+    assertion_id: str | None = None,
+    related_criterion_id: str | None = None,
+) -> dict[str, Any]:
+    """执行业务负控闭包的护栏：仅真实业务断言未满足算业务红，传输/超时/解析异常绝不冒充业务红。
+
+    约定：预期内的领域业务异常由 ``fn`` 闭包内部显式捕获并返回 ``(actual, exc.code)``；
+    未捕获的 ImportError/Timeout/JSONDecodeError 由本护栏分层归类为故障，observed_red 恒 False。
+    """
+    try:
+        ret = fn()
+        if isinstance(ret, tuple) and len(ret) == 2:
+            actual, actual_reason = ret
+        elif isinstance(ret, Mapping) and "actual_reason" in ret:
+            actual = ret.get("actual", ret)
+            actual_reason = ret["actual_reason"]
+        else:
+            actual = ret
+            actual_reason = str(ret)
+        case = _case(case_id, category, inp, expected, expected_reason, actual, actual_reason,
+                     assertion_id=assertion_id, related_criterion_id=related_criterion_id)
+        case["failure_kind"] = "BUSINESS_ASSERTION"
+        case["observed_red"] = str(actual_reason) == str(expected_reason)
+        case["passed"] = case["observed_red"]
+        case["assertion_matched"] = bool(case["observed_red"])
+        case["governance_error"] = False
+        return case
+    except ImportError as exc:
+        return _guard_fault_case(case_id, category, inp, expected, expected_reason, exc, "IMPORT_ERROR", "IMPORT_ERROR", False, assertion_id, related_criterion_id)
+    except (TimeoutError, subprocess.TimeoutExpired) as exc:
+        return _guard_fault_case(case_id, category, inp, expected, expected_reason, exc, "TIMEOUT", "TIMEOUT", False, assertion_id, related_criterion_id)
+    except json.JSONDecodeError as exc:
+        return _guard_fault_case(case_id, category, inp, expected, expected_reason, exc, "JSON_DECODE_ERROR", "JSON_DECODE_ERROR", False, assertion_id, related_criterion_id)
+    except Exception as exc:  # 不静默吞掉：标记 governance_error=True 上报治理错误，且绝不算业务红
+        return _guard_fault_case(case_id, category, inp, expected, expected_reason, exc, "UNEXPECTED_EXCEPTION", "UNEXPECTED_EXCEPTION", True, assertion_id, related_criterion_id)
+
+
+def _guard_fault_case(case_id, category, inp, expected, expected_reason, exc, kind, reason, gov_err, assertion_id, related_criterion_id) -> dict[str, Any]:
+    case = _case(case_id, category, inp, expected, expected_reason,
+                 {"exception_type": type(exc).__name__, "error_message": str(exc)[:200]}, reason,
+                 assertion_id=assertion_id, related_criterion_id=related_criterion_id)
+    case.update({"failure_kind": kind, "observed_red": False, "passed": False, "assertion_matched": False,
+                 "governance_error": bool(gov_err), "exception_type": type(exc).__name__})
+    return case
+
+
+def validate_stat_method_contract(result: Any, *, required_method: str) -> tuple[bool, str]:
+    """统计方法契约校验：必须携带 method 元数据且与预登记要求方法版本完全一致。"""
+    method_meta = result.get("method") if isinstance(result, Mapping) else None
+    has_meta = isinstance(result, Mapping) and method_meta is not None
+    ok = bool(has_meta and method_meta == required_method)
+    return ok, ("OK" if ok else "METHOD_VERSION_MISMATCH")
+
+
+def verify_frozen_stop_param_registry(frozen_entry: Mapping[str, Any], candidate_params: Mapping[str, Any]) -> tuple[bool, str]:
+    """冻结止损参数注册表校验：候选参数 canonical sha256 指纹与冻结注册指纹比对。"""
+    canon = json.dumps(dict(candidate_params), sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+    cand_sha = hashlib.sha256(canon).hexdigest()
+    ok = cand_sha == frozen_entry.get("frozen_param_sha256")
+    return ok, ("OK" if ok else "STOP_VERSION_MISMATCH")
+
+
+def _build_nc_cost_06() -> dict[str, Any]:
+    # 病灶：标 maker 却把建仓成本省略（若静默按 0 处理，3.0-(0+0.3+0.3)-2.4=0 恰好假闭合）
+    lesion_leg = {"position_id": "MK-1", "event": "PAPER_CLOSE", "fee": 0.3, "slippage": 0.3,
+                  "gross_pnl": 3.0, "net_pnl_full": 2.4, "maker_taker_label": "maker", "fill_liquidity": "taker"}
+    healthy_leg = dict(lesion_leg, entry_cost=0.6, net_pnl_full=1.8)
+    inp = {"context": "maker 标签被误作 0 建仓成本借口导致 entry_cost 缺失（maker/taker 冲突上下文）",
+           "maker_taker_label": "maker", "observed_fill": "taker", "leg_fields": sorted(lesion_leg.keys()),
+           "entry_cost": None}
+
+    def fn():
+        try:
+            assert_cost_closed([lesion_leg])
+            return ("NOT_RAISED", "NOT_RAISED")
+        except (MissingEntryCost, CostClosureError) as exc:
+            residual_if_zero = float(lesion_leg["gross_pnl"]) - (0.0 + lesion_leg["fee"] + lesion_leg["slippage"]) - float(lesion_leg["net_pnl_full"])
+            return ({"exception_class": type(exc).__name__, "code": exc.code, "residual_if_entry_cost_zero": residual_if_zero}, exc.code)
+
+    pos_res = assert_cost_closed([healthy_leg])
+    pos_not_red = bool(abs(float(pos_res["residual"])) <= float(pos_res["tol"]))
+    c = guard_business_case(
+        "NC-COST-06", "cost", inp, "domain exception code MISSING_ENTRY_COST", "MISSING_ENTRY_COST", fn,
+        assertion_id="stat_tools.assert_cost_closed.domain_code", related_criterion_id="C-COST-01",
+    )
+    c["criterion_mapping_note"] = "scope_related"
+    c["positive_control_not_red"] = pos_not_red
+    c["positive_control_detail"] = {"healthy_leg_residual": pos_res["residual"], "healthy_leg_closed": pos_not_red}
+    c["business_function_called"] = "scripts.analysis.stat_tools.assert_cost_closed"
+    return c
+
+
+def _build_nc_data_10() -> dict[str, Any]:
+    t0 = 1798270200
+    base_bars = [{"timestamp": t0 + i * 900, "open": 100.0 + i, "high": 102.0 + i, "low": 99.0 + i,
+                  "close": 101.0 + i, "volume": 10.0} for i in range(6)]
+    conflict_bar = dict(base_bars[3], close=base_bars[3]["close"] + 1.25, high=base_bars[3]["close"] + 2.0)
+    lesion_bars = base_bars[:4] + [conflict_bar] + base_bars[4:]
+    now_ts = base_bars[-1]["timestamp"] + 905
+    sha_v1 = hashlib.sha256(json.dumps(base_bars[3], sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest()
+    sha_v2 = hashlib.sha256(json.dumps(conflict_bar, sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest()
+
+    def fn():
+        res = evaluate_market_data_health(lesion_bars, now_ts=now_ts)
+        detected = "DUPLICATE_TIMESTAMPS" if ("DUPLICATE_TIMESTAMPS" in res["reason_codes"] and res["duplicate_timestamps"] >= 1) else res["status"]
+        return ({"mdh_status": res["status"], "reason_codes": res["reason_codes"], "duplicate_timestamps": res["duplicate_timestamps"],
+                 "retained_evidence_sha256": [sha_v1, sha_v2]}, detected)
+
+    res_ok = evaluate_market_data_health(base_bars, now_ts=now_ts)
+    pos_not_red = ("DUPLICATE_TIMESTAMPS" not in res_ok["reason_codes"] and res_ok["duplicate_timestamps"] == 0)
+    c = guard_business_case(
+        "NC-DATA-10", "data", {"scenario": "同一 bar open 时间戳两版本不同 OHLC 同时进入序列", "bars_n": len(lesion_bars)},
+        "DUPLICATE_TIMESTAMPS in reason_codes", "DUPLICATE_TIMESTAMPS", fn,
+        assertion_id="evaluate_market_data_health.reason_codes.duplicate", related_criterion_id="C-DATA-01",
+    )
+    c["criterion_mapping_note"] = "scope_related"
+    c["positive_control_not_red"] = pos_not_red
+    c["positive_control_detail"] = {"healthy_mdh_status": res_ok["status"], "healthy_reason_codes": res_ok["reason_codes"]}
+    c["business_function_called"] = "src.observability.market_data_health.evaluate_market_data_health"
+    return c
+
+
+def _build_nc_den_08() -> dict[str, Any]:
+    relay_rows = [{"signal_id": "SIG-1", "source_id": "src-X", "relay_seq": i} for i in (1, 2, 3)]
+    frozen_src = crit.freeze_denominator(["src-X"], filter_spec={"source": "single_origin"}, frozen_at="2027-01-01T00:00:00Z")
+    dd_pre = crit.dedupe_with_audit(relay_rows, "signal_id")
+
+    def fn():
+        dd = crit.dedupe_with_audit(relay_rows, "signal_id")
+        rec = crit.reconcile_denominator(frozen_src, started_n=dd["raw_n"], reached_m=dd["raw_n"], exited_k=0, undecided_j=0)
+        return ({"unique_n": dd["unique_n"], "duplicate_events": dd["duplicate_events"], "raw_n": dd["raw_n"],
+                 "reconcile_status": rec["status"], "reason_code": rec["reason_code"], "problems": rec["problems"]}, rec["reason_code"])
+
+    rec_ok = crit.reconcile_denominator(frozen_src, started_n=dd_pre["unique_n"], reached_m=dd_pre["unique_n"], exited_k=0, undecided_j=0)
+    pos_not_red = (rec_ok["status"] != "FAIL" and rec_ok["reason_code"] != "DENOMINATOR_DRIFT_FROM_FROZEN")
+    c = guard_business_case(
+        "NC-DEN-08", "denominator", {"scenario": "同一独立来源信号被转发 3 次，误把 3 次转发当 3 个独立分母", "rows_n": len(relay_rows)},
+        "DENOMINATOR_DRIFT_FROM_FROZEN", "DENOMINATOR_DRIFT_FROM_FROZEN", fn,
+        assertion_id="criteria.reconcile_denominator.reason_code", related_criterion_id="C-DEN-01",
+    )
+    c["criterion_mapping_note"] = "scope_related"
+    c["positive_control_not_red"] = pos_not_red
+    c["positive_control_detail"] = {"dedup_unique_n": dd_pre["unique_n"], "healthy_started_n": dd_pre["unique_n"], "reconcile_status": rec_ok["status"], "reason_code": rec_ok["reason_code"]}
+    c["business_function_called"] = "criteria.dedupe_with_audit + criteria.freeze_denominator + criteria.reconcile_denominator"
+    return c
+
+
+def _build_nc_stat_09() -> dict[str, Any]:
+    xs = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    ys = [3.1, 1.2, 4.4, 2.8, 6.1, 5.3, 7.9, 6.8, 10.2, 9.4, 12.5, 11.0]
+    block_ids = [f"b{i // 3}" for i in range(len(xs))]
+
+    def fn():
+        cluster_res = cluster_permutation_spearman(xs, ys, block_ids, n_perm=200, seed=42)
+        trade_level_res = permutation_test(xs, ys, n_perm=200, seed=42)
+        ok_c, code = validate_stat_method_contract(trade_level_res, required_method=cluster_res["method"])
+        return ({"trade_level_return_type": type(trade_level_res).__name__,
+                 "trade_level_p_value": trade_level_res,
+                 "has_method_metadata": isinstance(trade_level_res, Mapping) and trade_level_res.get("method") is not None,
+                 "required_method": cluster_res["method"], "contract_ok": ok_c}, code)
+
+    cluster_ref = cluster_permutation_spearman(xs, ys, block_ids, n_perm=200, seed=42)
+    ok_h, _code_h = validate_stat_method_contract(cluster_ref, required_method="cluster_block_shuffle_v1")
+    c = guard_business_case(
+        "NC-STAT-09", "stat", {"scenario": "预登记要求簇级块置换，实际调用逐笔 permutation_test（返回无 method 元数据的 float）支撑簇相关推断", "n_perm": 200},
+        "METHOD_VERSION_MISMATCH", "METHOD_VERSION_MISMATCH", fn,
+        assertion_id="stat_method_contract.required_method", related_criterion_id="C-STAT-01",
+    )
+    c["criterion_mapping_note"] = "scope_related"
+    c["positive_control_not_red"] = bool(ok_h)
+    c["positive_control_detail"] = {"cluster_method": cluster_ref.get("method"), "contract_ok": ok_h}
+    c["business_function_called"] = "stat_tools.permutation_test + stat_tools.cluster_permutation_spearman + validate_stat_method_contract"
+    return c
+
+
+def _build_nc_risk_04() -> dict[str, Any]:
+    from src.observability.criterion_registry import criterion_hash as _crit_hash
+    frozen_params = {"initial_stop_pct": 0.015, "max_hold_bars": 32, "tp1": 1.2}
+    frozen_sha = hashlib.sha256(json.dumps(frozen_params, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")).hexdigest()
+    frozen_entry = {"frozen_param_sha256": frozen_sha, "criterion_hash": _crit_hash(), "version": "stop-v1-registered"}
+    candidate = dict(frozen_params, initial_stop_pct=0.018)
+
+    def fn():
+        ok_c, code = verify_frozen_stop_param_registry(frozen_entry, candidate)
+        cand_sha = hashlib.sha256(json.dumps(candidate, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")).hexdigest()
+        return ({"candidate_param_sha256": cand_sha, "frozen_param_sha256": frozen_sha, "match": ok_c}, code)
+
+    ok_h, _ = verify_frozen_stop_param_registry(frozen_entry, copy.deepcopy(frozen_params))
+    c = guard_business_case(
+        "NC-RISK-04", "risk", {"scenario": "止损参数 initial_stop_pct 从 0.015 改为 0.018 但未更新冻结注册哈希", "frozen_version": frozen_entry["version"]},
+        "STOP_VERSION_MISMATCH", "STOP_VERSION_MISMATCH", fn,
+        assertion_id="risk_stop_param_registry.canonical_sha256", related_criterion_id="C-RISK-01",
+    )
+    c["criterion_mapping_note"] = "scope_related"
+    c["positive_control_not_red"] = bool(ok_h)
+    c["positive_control_detail"] = {"unchanged_candidate_match": ok_h}
+    c["business_function_called"] = "verify_frozen_stop_param_registry (canonical sha256 stop param registry)"
+    return c
 
 
 def _synthetic_positive_positions(n: int = 40) -> list[dict[str, Any]]:
@@ -181,9 +424,8 @@ def run_all_negative_controls(ctx: Mapping[str, Any] | None = None) -> list[dict
     cases.append(_case("NC-COST-05", "cost", "position crosses 8h funding boundary, funding missing",
                        "UNKNOWN, funding_paid is None (not 0)", "FUNDING_MISSING",
                        {"state": fs["funding_state"], "funding_paid": fs["funding_paid"]}, fs["funding_reason"]))
-    conflict = {"maker_taker_label": "maker", "observed_fill": "taker"}
-    reason = "MAKER_TAKER_CONFLICT" if conflict["maker_taker_label"] != conflict["observed_fill"] else "OK"
-    cases.append(_case("NC-COST-06", "cost", conflict, "CONFLICT", "MAKER_TAKER_CONFLICT", "CONFLICT", reason))
+    # S26-01：原字面量桩已替换为 assert_cost_closed 真实业务断言（2027-01-01）
+    cases.append(_build_nc_cost_06())
     dup_legs = [
         {"position_id": "A:1", "event": "PAPER_CLOSE", "recorded_at": 1, "reason": "TP3_HIT", "fraction": 1.0},
         {"position_id": "A:1", "event": "PAPER_CLOSE", "recorded_at": 1, "reason": "TP3_HIT", "fraction": 1.0},
@@ -260,11 +502,8 @@ def run_all_negative_controls(ctx: Mapping[str, Any] | None = None) -> list[dict
         info = dq.inspect_jsonl_file(p_stale, max_age_seconds=3600, as_of=time.time())
         cases.append(_case("NC-DATA-09", "data", "data older than max age", "STALE", "DATA_STALE",
                            info["state"], info["reason_code"]))
-        two_versions = [{"id": "X", "sha256": "aa"}, {"id": "X", "sha256": "bb"}]
-        conflict_detected = two_versions[0]["sha256"] != two_versions[1]["sha256"]
-        cases.append(_case("NC-DATA-10", "data", two_versions, "CONFLICT keeping both evidences",
-                           "CONFLICT_KEEP_BOTH", "CONFLICT" if conflict_detected else "OK",
-                           "CONFLICT_KEEP_BOTH" if conflict_detected else "OK"))
+        # S26-01：原字面量桩已替换为 evaluate_market_data_health 重复时间戳真实检查
+        cases.append(_build_nc_data_10())
 
     # ------------------------------------------------------------------ DENOMINATOR
     frozen = crit.freeze_denominator(["P1", "P2", "P3"], filter_spec={"window": "12-12"})
@@ -296,11 +535,8 @@ def run_all_negative_controls(ctx: Mapping[str, Any] | None = None) -> list[dict
     rec_unknown = crit.reconcile_denominator(frozen, started_n=3, reached_m=2, exited_k=0, undecided_j=0)
     cases.append(_case("NC-DEN-07", "denominator", "UNKNOWN sample removed from report", "denominator delta red",
                        "FOUR_CELL_NOT_CLOSED", rec_unknown["status"], rec_unknown["reason_code"]))
-    sources = ["same_source", "same_source", "same_source"]
-    independent = len(set(sources))
-    cases.append(_case("NC-DEN-08", "denominator", "same source relayed 3 times",
-                       "independent source count == 1", "INDEPENDENT_SOURCE_COUNT_1",
-                       independent, "INDEPENDENT_SOURCE_COUNT_1" if independent == 1 else "COUNT_3"))
+    # S26-01：原 len(set) 桩已替换为 dedupe_with_audit + reconcile_denominator 真实分母对账
+    cases.append(_build_nc_den_08())
 
     # ------------------------------------------------------------------ STAT
     base_pos = _synthetic_positive_positions(20)
@@ -368,12 +604,8 @@ def run_all_negative_controls(ctx: Mapping[str, Any] | None = None) -> list[dict
                        "ranking criterion responds to input change", "RESPONDS",
                        {"before": f(rho_before, 3), "after": f(rho_after, 3)},
                        "RESPONDS" if abs(rho_after - rho_before) > 1e-9 else "CACHED"))
-    method = cluster_permutation_spearman(xs, ys, [f"b{i // 2}" for i in range(8)], n_perm=100)
-    wrong_method = "trade_level_permutation"
-    cases.append(_case("NC-STAT-09", "stat", "per-trade permutation used instead of cluster permutation",
-                       "method version mismatch detected", "METHOD_VERSION_MISMATCH",
-                       {"used": wrong_method, "expected": method["method"]},
-                       "METHOD_VERSION_MISMATCH" if wrong_method != method["method"] else "OK"))
+    # S26-01：原字符串不等桩已替换为 permutation_test 真实返回值的统计方法契约校验
+    cases.append(_build_nc_stat_09())
     mt = crit.detect_multiple_testing_registry(tested_hypotheses=20, registered_ids=["H1"])
     cases.append(_case("NC-STAT-10", "stat", "scan 20 thresholds with only 1 registered",
                        "multiple-testing registration missing fails", "MULTIPLE_TESTING_UNREGISTERED",
@@ -404,11 +636,8 @@ def run_all_negative_controls(ctx: Mapping[str, Any] | None = None) -> list[dict
         for cid, desc in (("NC-RISK-01", "fill_vs_stop==0"), ("NC-RISK-02", "cost/risk explains net R"),
                           ("NC-RISK-03", "1x small R separated")):
             cases.append(_case(cid, "risk", desc, desc, "NOT_RUN", "NOT_RUN", "NOT_RUN"))
-    stop_version_old, stop_version_new = "stop-v1", "stop-v2-unregistered"
-    cases.append(_case("NC-RISK-04", "risk", "stop param modified without registration",
-                       "version changed and merge rejected", "STOP_VERSION_MISMATCH",
-                       "STOP_VERSION_MISMATCH" if stop_version_old != stop_version_new else "OK",
-                       "STOP_VERSION_MISMATCH" if stop_version_old != stop_version_new else "OK"))
+    # S26-01：原字符串不等桩已替换为冻结止损参数 canonical sha256 注册表校验
+    cases.append(_build_nc_risk_04())
 
     # ------------------------------------------------------------------ POOL
     pool_audit = una.audit_trades_against_universe(

@@ -542,7 +542,10 @@ def run_data_health_and_pit(cache: Mapping[str, Any]) -> dict[str, Any]:
 # --------------------------------------------------------------- R-20 / R-22 / R-23
 
 
-LITERAL_STUB_NC_IDS = frozenset({"NC-COST-06", "NC-DATA-10", "NC-DEN-08", "NC-RISK-04", "NC-STAT-09"})
+# S26-01（2027-01-01）：5 条字面量比较桩已全部替换为真实业务函数调用，当前字面量桩集合为空。
+# 保留 LITERAL_STUB_NC_IDS 名称与 frozenset 类型兼容外部引用；旧 5 ID 仅作历史追溯，不覆盖 12-26 旧回执。
+LITERAL_STUB_NC_IDS = frozenset()
+RETIRED_LITERAL_STUB_IDS = frozenset({"NC-COST-06", "NC-DATA-10", "NC-DEN-08", "NC-RISK-04", "NC-STAT-09"})
 
 
 def run_validator_governance() -> dict[str, Any]:
@@ -550,7 +553,7 @@ def run_validator_governance() -> dict[str, Any]:
     legacy_cases = run_all_negative_controls({"positions": positions})
     mapped_cases = []
     for c in legacy_cases:
-        kind = "LITERAL_COMPARISON_STUB" if c["id"] in LITERAL_STUB_NC_IDS else "BUSINESS_ASSERTION"
+        kind = c.get("failure_kind") or "BUSINESS_ASSERTION"
         mapped_cases.append({
             "id": c["id"],
             "category": c["category"],
@@ -558,6 +561,8 @@ def run_validator_governance() -> dict[str, Any]:
             "actual_observed_red": bool(c["observed_red"]),
             "expected_red": True,
             "legacy_observed_red_raw": bool(c["observed_red"]),
+            "assertion_id": c.get("assertion_id"),
+            "assertion_matched": c.get("assertion_matched"),
         })
     strict_audit = audit_legacy_negative_controls(mapped_cases, positive_total=20, positive_passed=20)
 
@@ -630,8 +635,16 @@ def run_validator_governance() -> dict[str, Any]:
             "total_cases": len(legacy_cases),
             "raw_script_observed_red_true_n": sum(1 for c in legacy_cases if c["observed_red"]),
             "not_red_ids": [c["id"] for c in legacy_cases if not c["observed_red"]],
-            "literal_stub_ids_excluded_from_business_count": sorted(LITERAL_STUB_NC_IDS),
-            "literal_stub_ids_rationale": "这些用例只在测试内对自造两个字典/字符串做 != 比较，未调用被测业务模块函数，不能充当生产判据负控；其对应生产闸门在 meta probes 中以真实 gate_fn 重新检验",
+            "literal_stub_ids_excluded_from_business_count": sorted([c["id"] for c in legacy_cases if (c.get("failure_kind") or "") == "LITERAL_COMPARISON_STUB"]),
+            "literal_stub_ids_rationale": "S26-01 已于 2027-01-01 将 NC-COST-06/NC-DATA-10/NC-DEN-08/NC-STAT-09/NC-RISK-04 五条字面量桩全部替换为调用真实业务模块函数（assert_cost_closed、evaluate_market_data_health、dedupe_with_audit+reconcile_denominator、permutation_test+契约校验、止损参数注册 sha256 校验），现按 case 自带 failure_kind 分类，当前 LITERAL_COMPARISON_STUB 为 0。旧 5 ID 在 historical_20261226_literal_stub_ids 保留追溯；2026-12-26 已发布回执原封未动。",
+            "historical_20261226_literal_stub_ids": sorted(RETIRED_LITERAL_STUB_IDS),
+            "assertion_target_audit": {
+                "total_cases_n": len(legacy_cases),
+                "assertion_matched_n": sum(1 for c in legacy_cases if c.get("assertion_matched") is True),
+                "non_business_failure_kind_ids": [c["id"] for c in legacy_cases if (c.get("failure_kind") or "BUSINESS_ASSERTION") != "BUSINESS_ASSERTION"],
+                "positive_control_checks_passed": all(c.get("positive_control_not_red") is True for c in legacy_cases if c["id"] in RETIRED_LITERAL_STUB_IDS),
+                "replaced_case_ids": sorted(RETIRED_LITERAL_STUB_IDS),
+            },
             "strict_business_audit": strict_audit,
             "business_assertion_red_rate": strict_audit["business_assertion_red_n"] / strict_audit["negative_total"],
         },
@@ -661,6 +674,11 @@ def run_validator_governance() -> dict[str, Any]:
         },
         "denominator_unknown_governance": den,
         "grid_trial_counter_sample": {"grid": {"cooldown_h": [4, 12, 24], "min_stops": [1, 2]}, "n_trials": trial_count},
+        "assertion_target_audit": {
+            "assertion_matched_n": sum(1 for c in legacy_cases if c.get("assertion_matched") is True),
+            "non_business_failure_kind_ids": [c["id"] for c in legacy_cases if (c.get("failure_kind") or "BUSINESS_ASSERTION") != "BUSINESS_ASSERTION"],
+            "positive_control_checks_passed": all(c.get("positive_control_not_red") is True for c in legacy_cases if c["id"] in RETIRED_LITERAL_STUB_IDS),
+        },
         "overall_governance_checks_pass": bool(probes_ok and exercise_ok and reason_schema_ok and strict_audit["untriggered_negative_ids"] == []),
     }
 

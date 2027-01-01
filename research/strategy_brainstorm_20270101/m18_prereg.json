@@ -1,0 +1,32 @@
+{
+  "locked_at_utc": "2027-01-01T11:15:24Z",
+  "method": "M18",
+  "formula": "delta_min = max(kappa * SE_null, q95_abs_delta_null, delta_floor)",
+  "kappa": 2.0,
+  "kappa_rationale": "双侧 alpha=0.05 正态临界值 z_0.975≈1.96 向上取整为 2.0（保守方向，防止宽松阈值放弱负控过关）。",
+  "delta_floor": 2.0,
+  "delta_floor_unit": "USDT/笔（net_pnl_full 净收益量纲）",
+  "delta_floor_rationale": "单笔净收益差至少 2.0 USDT 才具最小经济区分意义，防止近零微小差值被当作强负控红。",
+  "direction": 1,
+  "direction_convention": "+1 表示预期观测 delta 正向偏离为零假设病灶方向；各用例 input_payload.direction 可指定 +1 或 -1 覆盖默认值。",
+  "SE_null": 3.0,
+  "SE_null_source": "跑前解析估计：sd_null=15.6 USDT/笔、有效独立簇 n_eff≈27 时 SE_null≈sd_null/sqrt(n_eff)=15.6/sqrt(27)≈3.00 USDT/笔；先以解析值锁定，锁文件落盘后才用 seed=20270101、n_sim=20000 零分布模拟复核（不回改锁定值）。",
+  "q95_abs_delta_null": 5.88,
+  "q95_abs_delta_null_source": "跑前解析正态近似：q95(|N(0, SE_null^2)|) = z_0.975 * SE_null = 1.959964*3.0 ≈ 5.88 USDT/笔（alpha=0.05 双侧）；锁后 n_sim=20000 蒙特卡洛仅作复核并列披露。",
+  "null_distribution_spec": {
+    "family": "Gaussian_null_abs_delta",
+    "alpha": 0.05,
+    "n_sim": 20000,
+    "seed": 20270101,
+    "locked_before_simulation": true,
+    "order_contract": "1) 写 m18_prereg.json 与 m18_denominator_manifest.json；2) 校验文件落盘存在；3) 才用锁定 seed 运行零分布复核与 M18 评估序列。"
+  },
+  "n_sim_for_power_type1": {
+    "n_sim_null_check": 20000,
+    "synthetic_matrix_cases": 44,
+    "seed_matrix": 20270101,
+    "note": "M18 主判定是固定 delta_min 阈值的确定性判别；合成矩阵覆盖 PASS/WEAK_NEGATIVE/FAIL(NOT_EVALUATED/UNKNOWN) 五格，不以事后挑选阈值提升通过率。"
+  },
+  "delta_min_locked_value": 6.0,
+  "prereg_canonical_sha256": "4ea2c1a6bf3e303a4e7907b7c5252851f049c0fca8fb68cd467826110ba2a1e7"
+}

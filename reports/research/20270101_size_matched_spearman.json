@@ -1,0 +1,120 @@
+{
+  "artifact_id": "20270101_size_matched_spearman",
+  "offline_only_no_stat_tools_modification": true,
+  "stat_tools_file_sha256_readonly_unchanged_check": "3323099f80ff4c158523c05e3d767ed4f14842c61ca6a813780e41beb2212c7b",
+  "defect_comparison_unequal_blocks": {
+    "input_cluster_sizes": [
+      8,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "legacy_algorithm_reproduction": {
+      "legacy_mean_zero_sentinel_slots": 5.8065,
+      "legacy_total_unfilled_slots_across_perms": 11613,
+      "reproduced_legacy_p_cluster_perm": 0.9965017491254373,
+      "stat_tools_legacy_p_cluster_perm": 0.9965017491254373,
+      "reproducer_p_matches_legacy": true,
+      "cluster_sizes": {
+        "b0": 8,
+        "b1": 1,
+        "b2": 1,
+        "b3": 1,
+        "b4": 1,
+        "b5": 1
+      }
+    },
+    "new_size_matched_method": {
+      "method": "size_matched_stratified_resample_v1",
+      "n": 13,
+      "n_blocks": 6,
+      "n_perm": 2000,
+      "seed": 42,
+      "rho": 0.002758644307162943,
+      "p_value": 0.9965017491254373,
+      "p_cluster_perm": 0.9965017491254373,
+      "unfilled_slots": 0,
+      "unfilled_zero_sentinel_slots": 0,
+      "all_slots_filled": true,
+      "resampling_note": "簇大小分层有放回重抽样（stratified resampling with replacement），非严格不放回一一置换：每个大小为 s 的目的簇仅从大小同为 s 的源簇池有放回抽 1 源簇并打乱其 s 个 y 值赋序；有放回可能重复抽中同一源簇，零假设性质已披露；p=(1+hits)/(n_perm+1) 双侧 |rho_perm|>=|rho_obs|。"
+    },
+    "defect_demonstrated": true
+  },
+  "simulation": {
+    "M": 40,
+    "n_perm_per_study": 300,
+    "alpha": 0.05,
+    "cluster_sizes": [
+      1,
+      1,
+      2,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9
+    ],
+    "cluster_design_note": "10 个大小高度不等的簇（1..8 各尺寸混合）；I 类错误序列 x/y 独立生成但各自簇内因子相关结构匹配；功效序列在簇级与个体级注入正相关。",
+    "type1_seed_base": 20270101,
+    "power_seed_base": 20270102,
+    "type1_rejection_count": 4,
+    "type1_rejection_rate": 0.1,
+    "type1_acceptance_max": 0.15,
+    "type1_passes_acceptance": true,
+    "type1_rejection_rate_legacy_zip_reference": 0.125,
+    "power_rejection_count": 40,
+    "power_rate": 1.0,
+    "power_acceptance_min": 0.7,
+    "power_passes_acceptance": true,
+    "power_mean_observed_spearman_rho": 0.7017,
+    "type1_p_values_first_10": [
+      0.641196,
+      0.943522,
+      0.392027,
+      0.79402,
+      0.20598,
+      0.528239,
+      0.013289,
+      0.318937,
+      0.149502,
+      0.016611
+    ],
+    "power_p_values_first_10": [
+      0.003322,
+      0.013289,
+      0.009967,
+      0.003322,
+      0.006645,
+      0.006645,
+      0.033223,
+      0.003322,
+      0.003322,
+      0.006645
+    ],
+    "deterministic_reproducibility_note": "全部种子固定且函数无全局状态/墙钟依赖，重复运行得到完全一致的 type1_rejection_rate 与 power_rate。"
+  },
+  "w_all_comparison": {
+    "n": 23,
+    "w_all_net_sum": -62.77005875151046,
+    "w_all_net_4dp": -62.7701,
+    "x_field": "score",
+    "y_field": "net_full (net_pnl_full 逐仓合计)",
+    "block_key": "symbol|entry_utc_day",
+    "sort_order": "entry_time, position_id（与 A-JSON 主键口径一致）",
+    "n_perm": 4000,
+    "seed": 42,
+    "rho_obs": 0.05684627486406063,
+    "w_all_new_p": 0.7875531117220694,
+    "w_all_new_method": "size_matched_stratified_resample_v1",
+    "w_all_legacy_recomputed_p": 0.7958010497375656,
+    "w_all_old_p_from_a": 0.7958,
+    "w_all_row_level_p_perm_from_a": 0.7913,
+    "exploratory_descriptive_only": true,
+    "not_a_p_hacking_selector": true,
+    "parallel_report_note": "旧 p_cluster_perm（stat_tools zip 口径）保留用于跨期索引，绝不挑新旧方法中较小者当主结论；两种簇级 p 均远大于 0.05，『未拒绝零信息原假设』结论不变。"
+  }
+}

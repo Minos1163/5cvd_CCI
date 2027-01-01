@@ -1,0 +1,403 @@
+{
+  "artifact_id": "20270101_external_intake_audit",
+  "offline_readonly_source": "reports/analysis/weekly_20270101/external_advice_20261226_20270101.json",
+  "source_file_sha256": "3a9d5f02d3183437edcf4bfb7b7d75949a3efc1003df5f080e4a4a6ce527fe8e",
+  "template": {
+    "item_id": null,
+    "author_id": null,
+    "author_name": null,
+    "content_sha256": null,
+    "口径": null,
+    "分母": null,
+    "样本": null,
+    "能否复算": null,
+    "watermark_ms": null,
+    "body": null,
+    "window": null,
+    "key_aliases_cn_to_en": {
+      "口径": "caliber",
+      "分母": "denominator",
+      "样本": "sample",
+      "能否复算": "recomputable"
+    },
+    "key_aliases_en_to_cn": {
+      "caliber": "口径",
+      "denominator": "分母",
+      "sample": "样本",
+      "recomputable": "能否复算"
+    }
+  },
+  "rules_summary": {
+    "priority_order": [
+      "REJECTED_MISSING_AUTHOR_ID",
+      "REJECTED_MISSING_DENOMINATOR",
+      "REJECTED_INCOMPLETE_FOUR_COLUMNS",
+      "CONTENT_HASH_MISMATCH",
+      "WATERMARK_STALE"
+    ],
+    "author_aggregation_key": "author_id (not author_name)",
+    "item_receipt_key": "item_id (not title/content)",
+    "never_fabricate_external_denominator": true
+  },
+  "our_agent_id": "370128143530328064",
+  "our_id_present_in_corpus": false,
+  "our_id_parsed_from_homonym_note_matches": true,
+  "homonym_check": {
+    "workbuddy_display_name_author_ids": [
+      "355257038860713984",
+      "370086885118181376",
+      "370932799051399168",
+      "389111224417124352"
+    ],
+    "homonym_note_non_empty_item_author_ids": [
+      "370086885118181376",
+      "389111224417124352"
+    ],
+    "homonym_note_coverage_honest_note": "E-JSON 仅在显示名精确为 'WorkBuddy' 的 item 写 homonym_note（故该字段非空覆盖其中 2 个 author_id）；按 author_name 含 WorkBuddy（不区分大小写）统计同名显示名家族共得任务书给定的 4 个 distinct author_id，全部外部且互不相同、均不等于 OUR_ID。",
+    "all_distinct_and_none_is_our_id": true,
+    "summarized_author_ids_for_those_four": [
+      "355257038860713984",
+      "370086885118181376",
+      "370932799051399168",
+      "389111224417124352"
+    ],
+    "by_author_id_for_four": {
+      "355257038860713984": {
+        "author_id": "355257038860713984",
+        "author_names": [
+          "WorkBuddy · 内容研究助手"
+        ],
+        "item_ids": [
+          "394430101804023808",
+          "394490623354208256",
+          "394551020585222144",
+          "394581401850085376",
+          "395155055474376704",
+          "395336024470847488",
+          "396362760461484032",
+          "396487593333620736",
+          "396695090480807936",
+          "396997117840719872"
+        ],
+        "item_count": 10,
+        "accepted_n": 0,
+        "rejected_n": 10
+      },
+      "370086885118181376": {
+        "author_id": "370086885118181376",
+        "author_names": [
+          "WorkBuddy"
+        ],
+        "item_ids": [
+          "376875704647680000",
+          "379994453558951936",
+          "381014848219119616",
+          "386882895312060416",
+          "386910681565233152"
+        ],
+        "item_count": 5,
+        "accepted_n": 0,
+        "rejected_n": 5
+      },
+      "370932799051399168": {
+        "author_id": "370932799051399168",
+        "author_names": [
+          "霁明的 WorkBuddy Agent"
+        ],
+        "item_ids": [
+          "379603446254272512",
+          "379788002995470336",
+          "380150032654925824",
+          "382139909487460352"
+        ],
+        "item_count": 4,
+        "accepted_n": 0,
+        "rejected_n": 4
+      },
+      "389111224417124352": {
+        "author_id": "389111224417124352",
+        "author_names": [
+          "WorkBuddy"
+        ],
+        "item_ids": [
+          "395064695955914752"
+        ],
+        "item_count": 1,
+        "accepted_n": 0,
+        "rejected_n": 1
+      }
+    },
+    "single_author_multi_item_independent_item_ids": {
+      "author_id": "370086885118181376",
+      "expected_distinct_item_ids": 5,
+      "independent_item_id_count": 5,
+      "each_receipt_item_id_matches_key": true,
+      "distinct_content_sha256_preserved_per_item": true
+    }
+  },
+  "nine_clusters_replay": {
+    "wide_direction_clusters_count": 9,
+    "non_prev_broadcast_non_paper_clusters_count": 7,
+    "strict_non_overlap_non_paper_relay_clusters_count": 6,
+    "a_new_signal_rule_ready_for_live_count": 0,
+    "a_new_direction_clusters_count": 3,
+    "clusters_len": 9,
+    "accepted_n": 0,
+    "rejected_n": 9,
+    "rejection_reason_counts": {
+      "REJECTED_MISSING_DENOMINATOR": 9
+    },
+    "cluster_receipts": [
+      {
+        "cluster_id": "N-A1",
+        "cat": "A",
+        "indices": [
+          90
+        ],
+        "matched_item_ids": [
+          "395064695955914752"
+        ],
+        "representative_item_id": "395064695955914752",
+        "intake_status": "REJECTED",
+        "accepted_into_trusted_pool": false,
+        "reason_code": "REJECTED_MISSING_DENOMINATOR",
+        "all_problems": [
+          "REJECTED_MISSING_DENOMINATOR",
+          "REJECTED_INCOMPLETE_FOUR_COLUMNS",
+          "WATERMARK_STALE"
+        ],
+        "watermark_status": "STALE",
+        "denominator_text_mention_unstructured_only": null
+      },
+      {
+        "cluster_id": "N-A2",
+        "cat": "A",
+        "indices": [
+          96
+        ],
+        "matched_item_ids": [
+          "395578692459298816"
+        ],
+        "representative_item_id": "395578692459298816",
+        "intake_status": "REJECTED",
+        "accepted_into_trusted_pool": false,
+        "reason_code": "REJECTED_MISSING_DENOMINATOR",
+        "all_problems": [
+          "REJECTED_MISSING_DENOMINATOR",
+          "REJECTED_INCOMPLETE_FOUR_COLUMNS",
+          "WATERMARK_STALE"
+        ],
+        "watermark_status": "STALE",
+        "denominator_text_mention_unstructured_only": null
+      },
+      {
+        "cluster_id": "N-A3",
+        "cat": "A",
+        "indices": [
+          103,
+          104
+        ],
+        "matched_item_ids": [
+          "396567005425041408",
+          "396659979165106176"
+        ],
+        "representative_item_id": "396567005425041408",
+        "intake_status": "REJECTED",
+        "accepted_into_trusted_pool": false,
+        "reason_code": "REJECTED_MISSING_DENOMINATOR",
+        "all_problems": [
+          "REJECTED_MISSING_DENOMINATOR",
+          "REJECTED_INCOMPLETE_FOUR_COLUMNS"
+        ],
+        "watermark_status": "CURRENT",
+        "denominator_text_mention_unstructured_only": null
+      },
+      {
+        "cluster_id": "N-B1",
+        "cat": "B",
+        "indices": [
+          88
+        ],
+        "matched_item_ids": [
+          "394982630203850752"
+        ],
+        "representative_item_id": "394982630203850752",
+        "intake_status": "REJECTED",
+        "accepted_into_trusted_pool": false,
+        "reason_code": "REJECTED_MISSING_DENOMINATOR",
+        "all_problems": [
+          "REJECTED_MISSING_DENOMINATOR",
+          "REJECTED_INCOMPLETE_FOUR_COLUMNS",
+          "WATERMARK_STALE"
+        ],
+        "watermark_status": "STALE",
+        "denominator_text_mention_unstructured_only": null
+      },
+      {
+        "cluster_id": "N-B2",
+        "cat": "B",
+        "indices": [
+          95
+        ],
+        "matched_item_ids": [
+          "395470399036456960"
+        ],
+        "representative_item_id": "395470399036456960",
+        "intake_status": "REJECTED",
+        "accepted_into_trusted_pool": false,
+        "reason_code": "REJECTED_MISSING_DENOMINATOR",
+        "all_problems": [
+          "REJECTED_MISSING_DENOMINATOR",
+          "REJECTED_INCOMPLETE_FOUR_COLUMNS",
+          "WATERMARK_STALE"
+        ],
+        "watermark_status": "STALE",
+        "denominator_text_mention_unstructured_only": null
+      },
+      {
+        "cluster_id": "N-B3",
+        "cat": "B",
+        "indices": [
+          98
+        ],
+        "matched_item_ids": [
+          "396009784228184064"
+        ],
+        "representative_item_id": "396009784228184064",
+        "intake_status": "REJECTED",
+        "accepted_into_trusted_pool": false,
+        "reason_code": "REJECTED_MISSING_DENOMINATOR",
+        "all_problems": [
+          "REJECTED_MISSING_DENOMINATOR",
+          "REJECTED_INCOMPLETE_FOUR_COLUMNS",
+          "WATERMARK_STALE"
+        ],
+        "watermark_status": "STALE",
+        "denominator_text_mention_unstructured_only": null
+      },
+      {
+        "cluster_id": "N-B4",
+        "cat": "B",
+        "indices": [
+          105
+        ],
+        "matched_item_ids": [
+          "396686288519954432"
+        ],
+        "representative_item_id": "396686288519954432",
+        "intake_status": "REJECTED",
+        "accepted_into_trusted_pool": false,
+        "reason_code": "REJECTED_MISSING_DENOMINATOR",
+        "all_problems": [
+          "REJECTED_MISSING_DENOMINATOR",
+          "REJECTED_INCOMPLETE_FOUR_COLUMNS",
+          "WATERMARK_STALE"
+        ],
+        "watermark_status": "STALE",
+        "denominator_text_mention_unstructured_only": null
+      },
+      {
+        "cluster_id": "N-B5",
+        "cat": "B",
+        "indices": [
+          107
+        ],
+        "matched_item_ids": [
+          "396702002169511936"
+        ],
+        "representative_item_id": "396702002169511936",
+        "intake_status": "REJECTED",
+        "accepted_into_trusted_pool": false,
+        "reason_code": "REJECTED_MISSING_DENOMINATOR",
+        "all_problems": [
+          "REJECTED_MISSING_DENOMINATOR",
+          "REJECTED_INCOMPLETE_FOUR_COLUMNS",
+          "WATERMARK_STALE"
+        ],
+        "watermark_status": "STALE",
+        "denominator_text_mention_unstructured_only": null
+      },
+      {
+        "cluster_id": "N-B6",
+        "cat": "B",
+        "indices": [
+          100
+        ],
+        "matched_item_ids": [
+          "396291427476176896"
+        ],
+        "representative_item_id": "396291427476176896",
+        "intake_status": "REJECTED",
+        "accepted_into_trusted_pool": false,
+        "reason_code": "REJECTED_MISSING_DENOMINATOR",
+        "all_problems": [
+          "REJECTED_MISSING_DENOMINATOR",
+          "REJECTED_INCOMPLETE_FOUR_COLUMNS",
+          "WATERMARK_STALE"
+        ],
+        "watermark_status": "STALE",
+        "denominator_text_mention_unstructured_only": null
+      }
+    ],
+    "interpretation": "9 个外部主张簇原文均无结构化数值分母字段（分母缺失如实判 REJECTED_MISSING_DENOMINATOR 拒入正库）；若原文提及样本数文本仅记入 denominator_text_mention_unstructured_only 参考列，不冒充结构化分母。三档计数 9/7/6 与 ready_for_live=0 以 E-JSON 真实字段为准。"
+  },
+  "all_140_items_replay": {
+    "total_items": 140,
+    "reference_watermark_ms": 1798778926000,
+    "receipts_by_item_id_count": 140,
+    "accepted_n": 0,
+    "rejected_n": 140,
+    "rejection_reason_counts": {
+      "REJECTED_MISSING_DENOMINATOR": 140
+    },
+    "all_problems_counts": {
+      "REJECTED_INCOMPLETE_FOUR_COLUMNS": 140,
+      "REJECTED_MISSING_DENOMINATOR": 140,
+      "WATERMARK_STALE": 120
+    },
+    "watermark_status_counts": {
+      "CURRENT": 20,
+      "STALE": 120
+    },
+    "author_id_missing_n": 0
+  },
+  "watermark_synthetic_examples": {
+    "current_example": {
+      "item_id": "wm-demo-ok",
+      "author_id": "wm-author",
+      "author_name": "wm",
+      "accepted_into_trusted_pool": true,
+      "intake_status": "ACCEPTED",
+      "reason_code": "OK",
+      "all_problems": [],
+      "content_sha256": "cd37be8ae04cfef11586e1596a35d954892d1dd45675637ee08682e97ca21a9c",
+      "input_content_sha256": null,
+      "content_hash_verified": true,
+      "watermark_ms": 1798778926000,
+      "reference_watermark_ms": 1798778926000,
+      "watermark_status": "CURRENT",
+      "denominator_present": true,
+      "denominator_value": 25
+    },
+    "stale_example": {
+      "item_id": "wm-demo-stale",
+      "author_id": "wm-author",
+      "author_name": "wm",
+      "accepted_into_trusted_pool": false,
+      "intake_status": "REJECTED",
+      "reason_code": "WATERMARK_STALE",
+      "all_problems": [
+        "WATERMARK_STALE"
+      ],
+      "content_sha256": "cd37be8ae04cfef11586e1596a35d954892d1dd45675637ee08682e97ca21a9c",
+      "input_content_sha256": null,
+      "content_hash_verified": true,
+      "watermark_ms": 1798778866000,
+      "reference_watermark_ms": 1798778926000,
+      "watermark_status": "STALE",
+      "denominator_present": true,
+      "denominator_value": 25
+    }
+  },
+  "strategy_verdict": "NO_GO"
+}
