@@ -546,7 +546,7 @@
       "selection_only_sum_B_only_net": 0,
       "total_diff_net_b_minus_a": 4.548624307628209,
       "decomposition_residual": 0.0,
-      "interpretation_note": "配对纯度 5 维（信号 channel、入场时点 entry_time、方向 side、初始名义 initial_notional、保证金 margin_used/杠杆 leverage）全部一致才计入 pure_pair。selection_effect（进不进场不同）= ΣB_only - ΣA_only；exit_effect（同进场不同出场）= Σ_paired(net_B-net_A)。两者之和精确等于总差，绝不把少开仓/槽位占用造成的选择效应包装成出场规则改善。"
+      "interpretation_note": "pair_key=(symbol, entry_time, side) 已保证入场时点与方向一致；配对纯度再核对信号 channel、初始名义 initial_notional、保证金 margin_used/杠杆 leverage 全部一致才计入 pure_pair（mismatch_reason_counts 中 entry_time_diff_n/side_mismatch_n 保留为 0 字段）。selection_effect（进不进场不同）= ΣB_only - ΣA_only；exit_effect（同进场不同出场）= Σ_paired(net_B-net_A)。两者之和精确等于总差，绝不把少开仓/槽位占用造成的选择效应包装成出场规则改善。"
     },
     "main_vs_ab_trend_capture_non_mirror": {
       "A_label": "main W_all",
@@ -592,7 +592,7 @@
       "selection_only_sum_B_only_net": -0.10430489070000687,
       "total_diff_net_b_minus_a": -35.89244327395399,
       "decomposition_residual": 0.0,
-      "interpretation_note": "配对纯度 5 维（信号 channel、入场时点 entry_time、方向 side、初始名义 initial_notional、保证金 margin_used/杠杆 leverage）全部一致才计入 pure_pair。selection_effect（进不进场不同）= ΣB_only - ΣA_only；exit_effect（同进场不同出场）= Σ_paired(net_B-net_A)。两者之和精确等于总差，绝不把少开仓/槽位占用造成的选择效应包装成出场规则改善。"
+      "interpretation_note": "pair_key=(symbol, entry_time, side) 已保证入场时点与方向一致；配对纯度再核对信号 channel、初始名义 initial_notional、保证金 margin_used/杠杆 leverage 全部一致才计入 pure_pair（mismatch_reason_counts 中 entry_time_diff_n/side_mismatch_n 保留为 0 字段）。selection_effect（进不进场不同）= ΣB_only - ΣA_only；exit_effect（同进场不同出场）= Σ_paired(net_B-net_A)。两者之和精确等于总差，绝不把少开仓/槽位占用造成的选择效应包装成出场规则改善。"
     },
     "ab_legacy_non_mirror_vs_ab_trend_capture_non_mirror": {
       "A_label": "ab_legacy non-mirror",
@@ -636,7 +636,7 @@
       "selection_only_sum_B_only_net": -1.1855597654002368,
       "total_diff_net_b_minus_a": -40.441067581582196,
       "decomposition_residual": -7.105427357601002e-15,
-      "interpretation_note": "配对纯度 5 维（信号 channel、入场时点 entry_time、方向 side、初始名义 initial_notional、保证金 margin_used/杠杆 leverage）全部一致才计入 pure_pair。selection_effect（进不进场不同）= ΣB_only - ΣA_only；exit_effect（同进场不同出场）= Σ_paired(net_B-net_A)。两者之和精确等于总差，绝不把少开仓/槽位占用造成的选择效应包装成出场规则改善。"
+      "interpretation_note": "pair_key=(symbol, entry_time, side) 已保证入场时点与方向一致；配对纯度再核对信号 channel、初始名义 initial_notional、保证金 margin_used/杠杆 leverage 全部一致才计入 pure_pair（mismatch_reason_counts 中 entry_time_diff_n/side_mismatch_n 保留为 0 字段）。selection_effect（进不进场不同）= ΣB_only - ΣA_only；exit_effect（同进场不同出场）= Σ_paired(net_B-net_A)。两者之和精确等于总差，绝不把少开仓/槽位占用造成的选择效应包装成出场规则改善。"
     }
   },
   "exit_mode_early_be_collinearity": {
@@ -729,5 +729,29 @@
     "2. 各账本 initial_equity 均取自其独立 paper_equity.json=10000.0；独立桥接并列报告 cohort net_pnl_full（全腿全成本）与 recorded_at realized_pnl 增量（close-only net_pnl 出场腿减 OPEN fee+slip），并用 paper_equity.json 期初/期末快照与快照间腿回放残差核对。",
     "3. 镜像标记准确载体为 entry_channel=='mirror_ab_sample'（原始腿无独立 mirror_ab_sample 键，名义 50 USDT）；W_all 内 ab_legacy 119=98+21，非镜像 21 对中 14 对零差与 A 一致。",
     "4. 配对纯度把选择效应与出场效应严格拆开（残差=0）；exit_mode×early_be 共线状态 COLLINEAR_NOT_IDENTIFIABLE，2×2 只作 readout 后计划 NOT_EVALUATED。"
-  ]
+  ],
+  "passed_checks": {
+    "no_cross_ledger_equity_sum": true,
+    "mirror_split_119_eq_98_plus_21": true,
+    "non_mirror_pairing_matches_a": true,
+    "pairing_decomposition_residuals_zero": true,
+    "collinearity_status_identified": true,
+    "main_initial_equity_10000": true,
+    "main_matches_a_w_all_cohort": true,
+    "main_realized_bridge_ok": true,
+    "main_position_closure_residual_ok": true,
+    "ab_legacy_initial_equity_10000": true,
+    "ab_legacy_matches_a_w_all_cohort": true,
+    "ab_legacy_realized_bridge_ok": true,
+    "ab_legacy_position_closure_residual_ok": true,
+    "ab_trend_capture_initial_equity_10000": true,
+    "ab_trend_capture_matches_a_w_all_cohort": true,
+    "ab_trend_capture_realized_bridge_ok": true,
+    "ab_trend_capture_position_closure_residual_ok": true,
+    "scout_micro_initial_equity_10000": true,
+    "scout_micro_matches_a_w_all_cohort": true,
+    "scout_micro_realized_bridge_ok": true,
+    "scout_micro_position_closure_residual_ok": true
+  },
+  "passed": true
 }

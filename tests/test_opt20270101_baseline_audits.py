@@ -100,14 +100,17 @@ def test_baseline_full_report_and_real_isolated_reruns(baseline_full):
     assert rr["c"]["out_sha256"] == br.F01_F14_EXPECTED["F02"]["sha256"]
     assert rr["a"]["exit_code"] == 0
     ad = rr["a_diff"]
-    # 白名单未跟踪计数差异必须存在且如实记录；local_HEAD 等额外环境差异必须透明披露并核验
-    assert "section1_run_and_rules_stability.git_and_working_tree.local_untracked_files_count" in ad["all_diff_paths"]
+    # untracked 计数可能恰好等于封存值而不产生 diff 路径，不能硬断言该路径必须出现；所有实际出现的 diff 必须全部白名单化
     assert ad["unexpected_diff_paths"] == []
     assert ad["semantic_and_metric_fields_identical"] is True
     assert ad["spec_whitelist_untracked_count"]["reason"] == "EXPECTED_UNTRACKED_FILE_COUNT_ENV_DIFF"
-    assert ad["spec_whitelist_untracked_count"]["before"] != ad["spec_whitelist_untracked_count"]["after"] or isinstance(
-        ad["spec_whitelist_untracked_count"]["after"], int
-    )
+    u_before = ad["spec_whitelist_untracked_count"]["before"]
+    u_after = ad["spec_whitelist_untracked_count"]["after"]
+    assert isinstance(u_before, int) and not isinstance(u_before, bool) and u_before >= 0
+    assert isinstance(u_after, int) and not isinstance(u_after, bool) and u_after >= 0
+    diff_details = ad["diff_details"] if "diff_details" in ad else ad["all_diffs"]
+    for d in diff_details:
+        assert d["whitelisted"] is True, d
 
     w = rep["w_all_independent_rebuild"]
     assert w["n"] == 23
@@ -447,5 +450,142 @@ def test_no_production_imports_opt20270101_and_protected_paths_zero_diff():
         capture_output=True,
         text=True,
         check=True,
+        timeout=30,
     )
     assert r.stdout.strip() == ""
+
+
+def _fake_ok_reruns(root, timeout=300.0):
+    return {
+        "executed": True,
+        "status": "PASS",
+        "passed": True,
+        "protected_outputs_untouched": True,
+        "timeout_s": timeout,
+        "error": None,
+    }
+
+
+def test_tampered_f_file_hash_blocks_baseline_reproduced(monkeypatch):
+    real_sha = br.sha256_file
+    f04_name = Path(br.F01_F14_EXPECTED["F04"]["path"]).name
+
+    def fake_sha(path):
+        if Path(path).name == f04_name:
+            return "0" * 64
+        return real_sha(path)
+
+    monkeypatch.setattr(br, "sha256_file", fake_sha)
+    checks = {r["id"]: r for r in br.check_f01_f14_hashes(ROOT)}
+    assert checks["F04"]["working_tree_matches_expected"] is False
+    assert checks["F04"]["verification_status"] == "WORKING_TREE_SHA256_MISMATCH"
+
+    rep = br.run_baseline_reproduction(ROOT, run_isolated_reruns=True, rerun_fn=_fake_ok_reruns)
+    assert rep["baseline_status"] != "BASELINE_REPRODUCED"
+    assert rep["baseline_status"] == "BASELINE_REPRODUCTION_FAIL"
+    assert rep["non_f10_13_hashes_all_matched"] is False
+    assert rep["non_rerun_core_checks_pass"] is False
+
+
+def test_rerun_nonzero_exit_timeout_and_git_timeout_branches(monkeypatch):
+    # 1) 真实子进程在极小 timeout 下触发 TimeoutExpired，run_isolated_reruns 内部捕获且不抛异常
+    rr_to = br.run_isolated_reruns(ROOT, timeout=0.001)
+    assert rr_to["passed"] is False
+    assert rr_to["status"] == "FAIL"
+    assert rr_to["error"] == "TIMEOUT"
+    assert rr_to["timeout_s"] == 0.001
+    assert rr_to["a"]["exit_code"] is None and rr_to["a"]["error"] == "TIMEOUT" and rr_to["a"]["timeout_s"] == 0.001
+    assert rr_to["c"]["exit_code"] is None and rr_to["c"]["error"] == "TIMEOUT" and rr_to["c"]["timeout_s"] == 0.001
+    assert rr_to["protected_outputs_untouched"] is True
+
+    # 2) A 子进程非零退出码（C 仍走真实子进程），整体 baseline_status 必须判 FAIL 而非 REPRODUCED
+    real_run = subprocess.run
+
+    def fake_run(cmd, *args, **kwargs):
+        if isinstance(cmd, (list, tuple)) and any(str(x).endswith("weekly_attribution_20270101.py") for x in cmd):
+            return subprocess.CompletedProcess(cmd, returncode=7, stdout="", stderr="simulated A failure")
+        return real_run(cmd, *args, **kwargs)
+
+    monkeypatch.setattr(subprocess, "run", fake_run)
+    rep_nz = br.run_baseline_reproduction(ROOT, run_isolated_reruns=True, rerun_timeout=60.0)
+    assert rep_nz["baseline_status"] == "BASELINE_REPRODUCTION_FAIL"
+    assert rep_nz["isolated_reruns"]["passed"] is False
+    assert rep_nz["isolated_reruns"]["a"]["exit_code"] == 7
+
+    # 3) 通过参数传入极小 timeout，run_baseline_reproduction 整体判 FAIL 且报告含 TIMEOUT 信息
+    monkeypatch.setattr(subprocess, "run", real_run)
+    rep_to = br.run_baseline_reproduction(ROOT, run_isolated_reruns=True, rerun_timeout=0.001)
+    assert rep_to["baseline_status"] == "BASELINE_REPRODUCTION_FAIL"
+    assert rep_to["isolated_reruns"]["passed"] is False
+    assert "TIMEOUT" in json.dumps(rep_to["isolated_reruns"], ensure_ascii=False)
+
+    # 4) _git 超时不使整个保护路径检查崩溃，而是转为 clean=False
+    def raising_git(*a, **kw):
+        raise subprocess.TimeoutExpired(["git"], 30)
+
+    monkeypatch.setattr(br, "_git", raising_git)
+    pc = br.check_protected_paths_clean(ROOT)
+    assert pc["clean"] is False
+
+
+def _syn_pos(*, reason="INITIAL_STOP_HIT", prov=None, scv2=None, has_tp=False, move_pct=-0.01, pid="SYNTH:100:LONG"):
+    close_row = {"reason": reason}
+    if prov is not None:
+        close_row["stop_provenance"] = prov
+    if scv2 is not None:
+        close_row["stop_class_v2"] = scv2
+    return {
+        "position_id": pid,
+        "final_reason": reason,
+        "close_row": close_row,
+        "has_tp_reduce": has_tp,
+        "stop_move_pct": move_pct,
+    }
+
+
+def test_classify_exit_provenance_synthetic_branches_and_missing_price():
+    # 1. 显式 stop_provenance 非空分支（PROVENANCE_V2）
+    c1 = rpa.classify_exit_provenance(_syn_pos(reason="BREAKEVEN_STOP_HIT", prov="POST_TP_BE", scv2="POST_TP_BE_STOP"))
+    assert c1["confidence"] == "PROVENANCE_V2" and c1["cls"] == "POST_TP_BE_STOP" and c1["is_true_initial_stop"] is False
+    c1b = rpa.classify_exit_provenance(_syn_pos(reason="INITIAL_STOP_HIT", prov="INITIAL", scv2="TRUE_INITIAL_STOP"))
+    assert c1b["cls"] == "TRUE_INITIAL_STOP" and c1b["is_true_initial_stop"] is True
+
+    # 2. 非止损出场优先按业务原因归类（不被 close 腿携带的 POST_TP_BE stop_provenance 误导）
+    c2 = rpa.classify_exit_provenance(_syn_pos(reason="TP2_HIT", prov="POST_TP_BE", scv2="NOT_STOP_EXIT"))
+    assert c2["cls"] == "TP2_HIT" and c2["confidence"] == "PROVENANCE_V2"
+    c2b = rpa.classify_exit_provenance(_syn_pos(reason="TP3_HIT", scv2="NOT_STOP_EXIT"))
+    assert c2b["cls"] == "TP3_HIT"
+    c2c = rpa.classify_exit_provenance(_syn_pos(reason="Q4_DEFENSIVE_EXIT"))
+    assert c2c["cls"] == "Q4_DEFENSIVE_EXIT" and c2c["confidence"] == "LEGACY_FALLBACK"
+
+    # 3. has_tp_reduce / TP 腿回退分支（含 stop_move_pct=None 也不崩溃）
+    c3 = rpa.classify_exit_provenance(_syn_pos(reason="BREAKEVEN_STOP_HIT", has_tp=True, move_pct=None))
+    assert c3["cls"] == "POST_TP_BE_STOP" and c3["confidence"] == "LEGACY_FALLBACK"
+    assert c3["is_true_initial_stop"] is False
+
+    # 4. 无 TP 且止损顺向位移 > 0（BNB 型误标分支）
+    c4 = rpa.classify_exit_provenance(_syn_pos(reason="INITIAL_STOP_HIT", has_tp=False, move_pct=0.001))
+    assert c4["cls"] == "PRE_TP_PROTECTIVE_STOP" and c4["is_true_initial_stop"] is False
+    assert c4["corrected_reason"] == "PRE_TP_BE_STOP_MISLABELLED_AS_INITIAL"
+
+    # 5. 无 TP 且价格缺失导致 stop_move_pct=None：不抛 TypeError，保守兜底且非真初始止损
+    for raw_r in ("INITIAL_STOP_HIT", "BREAKEVEN_STOP_HIT"):
+        cm = rpa.classify_exit_provenance(_syn_pos(reason=raw_r, has_tp=False, move_pct=None))
+        assert cm["cls"] in rpa.ALLOWED_CORRECTED_CLASSES
+        assert cm["is_true_initial_stop"] is False
+        assert cm["confidence"] == "LEGACY_FALLBACK"
+        assert "stop_move_pct_missing" in cm["dual_track_note"]
+
+    # 无 TP、位移 <= 0 的非空数值仍走原回退分支，.6f 格式化正常
+    c6 = rpa.classify_exit_provenance(_syn_pos(reason="INITIAL_STOP_HIT", has_tp=False, move_pct=-0.005))
+    assert c6["cls"] == "TRUE_INITIAL_STOP" and "-0.005000" in c6["dual_track_note"]
+
+
+def test_ledger_isolation_passed_summary_and_cli_exit(tmp_path):
+    rep = lia.compute_ledger_isolation(ROOT)
+    assert rep["passed"] is True
+    out_p = tmp_path / "ledger_ok.json"
+    assert lia.main(["--root", str(ROOT), "--out", str(out_p)]) == 0
+    obj = json.loads(out_p.read_text(encoding="utf-8"))
+    assert obj["passed"] is True
+    assert obj["cross_ledger_summed_equity"] is None

@@ -93,22 +93,32 @@ def write_json_lf(path, obj) -> None:
         fh.write(json.dumps(obj, ensure_ascii=False, indent=2, allow_nan=False) + "\n")
 
 
-def _git(root: Path, args: list[str], *, check: bool = True) -> subprocess.CompletedProcess:
-    return subprocess.run(["git", *args], cwd=str(root), capture_output=True, text=True, check=check)
+def _git(root: Path, args: list[str], *, check: bool = True, timeout: float = 30.0) -> subprocess.CompletedProcess:
+    return subprocess.run(["git", *args], cwd=str(root), capture_output=True, text=True, check=check, timeout=timeout)
 
 
-def check_protected_paths_clean(root: Path) -> dict:
-    """实测受保护路径相对 BASE 5aa9a8f 及未提交（staged/unstaged）变更是否为 0，报告目录无新增未忽略 untracked。"""
+def check_protected_paths_clean(root: Path, *, timeout: float = 30.0) -> dict:
+    """实测受保护路径相对 BASE 5aa9a8f 及未提交（staged/unstaged）变更是否为 0，报告目录无新增未忽略 untracked。
+
+    git 子进程超时（subprocess.TimeoutExpired）在此处收敛为 clean=False，使 baseline_status 判失败而非报告生成崩溃。
+    """
     root = Path(root)
-    diff_vs_base = sorted(set(_git(root, ["diff", "--name-only", BASE_COMMIT_5AA9A8F, "--", *PROTECTED_PATHS_SPEC]).stdout.split()))
-    unstaged = sorted(set(_git(root, ["diff", "--name-only", "--", *PROTECTED_PATHS_SPEC]).stdout.split()))
-    staged = sorted(set(_git(root, ["diff", "--cached", "--name-only", "--", *PROTECTED_PATHS_SPEC]).stdout.split()))
-    untracked_report = sorted(set(_git(
-        root, ["ls-files", "--others", "--exclude-standard", "--", *PROTECTED_UNTRACKED_REPORT_DIRS]
-    ).stdout.split()))
+    try:
+        diff_vs_base = sorted(set(_git(root, ["diff", "--name-only", BASE_COMMIT_5AA9A8F, "--", *PROTECTED_PATHS_SPEC], timeout=timeout).stdout.split()))
+        unstaged = sorted(set(_git(root, ["diff", "--name-only", "--", *PROTECTED_PATHS_SPEC], timeout=timeout).stdout.split()))
+        staged = sorted(set(_git(root, ["diff", "--cached", "--name-only", "--", *PROTECTED_PATHS_SPEC], timeout=timeout).stdout.split()))
+        untracked_report = sorted(set(_git(
+            root, ["ls-files", "--others", "--exclude-standard", "--", *PROTECTED_UNTRACKED_REPORT_DIRS], timeout=timeout
+        ).stdout.split()))
+        git_error = None
+    except subprocess.TimeoutExpired as exc:
+        diff_vs_base, unstaged, staged, untracked_report = [], [], [], []
+        git_error = f"TIMEOUT: {exc}"
     flagged = sorted(set(diff_vs_base) | set(unstaged) | set(staged) | set(untracked_report))
     return {
-        "clean": not flagged,
+        "clean": (not flagged) and git_error is None,
+        "error": git_error,
+        "git_timeout_s": timeout,
         "protected_paths": list(PROTECTED_PATHS_SPEC),
         "base_commit": BASE_COMMIT_5AA9A8F,
         "diff_vs_base_paths": diff_vs_base,
@@ -300,8 +310,13 @@ def check_f01_f14_hashes(root) -> list[dict]:
         p = root / rel
         exists = p.is_file()
         wt_sha = sha256_file(p) if exists else None
-        ls = _git(root, ["ls-files", "--", rel], check=False)
-        tracked = bool(ls.stdout.strip())
+        git_ls_timeout = False
+        try:
+            ls = _git(root, ["ls-files", "--", rel], check=False, timeout=30)
+            tracked = bool(ls.stdout.strip())
+        except subprocess.TimeoutExpired:
+            tracked = False
+            git_ls_timeout = True
         note_parts = []
         if tracked:
             note_parts.append("git tracked file; hash computed on raw working-tree bytes")
@@ -318,30 +333,43 @@ def check_f01_f14_hashes(root) -> list[dict]:
             "storage_note": "; ".join(note_parts),
             "verification_status": "WORKING_TREE_SHA256_MATCHED" if (exists and wt_sha == exp) else "WORKING_TREE_SHA256_MISMATCH",
         }
+        if git_ls_timeout:
+            rec["git_ls_files_timeout"] = True
         if fid == "F10":
             # cost_headroom.py 在 S6 封口提交 5aa9a8f 中修改了 window_cost_headroom 的窗口过滤；
             # 纯函数 classify_cost_headroom 未变。必须核验封存 git blob 并比对目标函数 AST。
-            sealed = subprocess.run(
-                ["git", "show", f"{SEALED_F10_COMMIT}:scripts/analysis/cost_headroom.py"],
-                cwd=str(root), capture_output=True, check=True,
-            ).stdout
-            sealed_sha = sha256_bytes(sealed)
-            ast_eq = (
-                _ast_function_dump(sealed.decode("utf-8"), "classify_cost_headroom")
-                == _ast_function_dump(p.read_text(encoding="utf-8"), "classify_cost_headroom")
-            ) if exists else False
-            rec.update({
-                "sealed_git_commit": SEALED_F10_COMMIT,
-                "sealed_git_blob_sha256": sealed_sha,
-                "sealed_git_blob_sha256_verified": sealed_sha == exp,
-                "classify_cost_headroom_ast_identical": bool(ast_eq),
-                "documented_local_fix": (
-                    "commit 5aa9a8f 为封口历史窗口测试在 window_cost_headroom 增加 recorded_before_ts=end_ts 过滤，"
-                    "改变整文件 sha256；纯函数 classify_cost_headroom 源码 AST 逐节点完全一致，因此工作树 sha 不符如实保留 False。"
-                ),
-            })
-            if rec["sealed_git_blob_sha256_verified"] and rec["classify_cost_headroom_ast_identical"] and not rec["working_tree_matches_expected"]:
-                rec["verification_status"] = "SEALED_BLOB_VERIFIED_WITH_DOCUMENTED_LOCAL_FIX"
+            try:
+                sealed = subprocess.run(
+                    ["git", "show", f"{SEALED_F10_COMMIT}:scripts/analysis/cost_headroom.py"],
+                    cwd=str(root), capture_output=True, check=True, timeout=30,
+                ).stdout
+                sealed_sha = sha256_bytes(sealed)
+                ast_eq = (
+                    _ast_function_dump(sealed.decode("utf-8"), "classify_cost_headroom")
+                    == _ast_function_dump(p.read_text(encoding="utf-8"), "classify_cost_headroom")
+                ) if exists else False
+                rec.update({
+                    "sealed_git_commit": SEALED_F10_COMMIT,
+                    "sealed_git_blob_sha256": sealed_sha,
+                    "sealed_git_blob_sha256_verified": sealed_sha == exp,
+                    "classify_cost_headroom_ast_identical": bool(ast_eq),
+                    "documented_local_fix": (
+                        "commit 5aa9a8f 为封口历史窗口测试在 window_cost_headroom 增加 recorded_before_ts=end_ts 过滤，"
+                        "改变整文件 sha256；纯函数 classify_cost_headroom 源码 AST 逐节点完全一致，因此工作树 sha 不符如实保留 False。"
+                    ),
+                })
+                if rec["sealed_git_blob_sha256_verified"] and rec["classify_cost_headroom_ast_identical"] and not rec["working_tree_matches_expected"]:
+                    rec["verification_status"] = "SEALED_BLOB_VERIFIED_WITH_DOCUMENTED_LOCAL_FIX"
+            except subprocess.TimeoutExpired:
+                rec.update({
+                    "sealed_git_commit": SEALED_F10_COMMIT,
+                    "sealed_git_blob_sha256": None,
+                    "sealed_git_blob_sha256_verified": False,
+                    "classify_cost_headroom_ast_identical": False,
+                    "error": "TIMEOUT",
+                    "timeout_s": 30,
+                    "verification_status": "SEALED_GIT_SHOW_TIMEOUT",
+                })
         out.append(rec)
     return out
 
@@ -375,9 +403,15 @@ P_UNTRACKED_DIFF = "section1_run_and_rules_stability.git_and_working_tree.local_
 P_HEAD_DIFF = "section1_run_and_rules_stability.git_and_working_tree.local_HEAD"
 
 
-def run_isolated_reruns(root) -> dict:
-    """在系统临时目录隔离重跑 A（--out-json/--out-md）与 C（--out）并做递归 diff / 字节比对。"""
+def run_isolated_reruns(root, *, timeout: float = 300.0, subprocess_runner=None) -> dict:
+    """在系统临时目录隔离重跑 A（--out-json/--out-md）与 C（--out）并做递归 diff / 字节比对。
+
+    子进程超时（默认 300s，可通过 ``timeout`` 参数调整）由本函数捕获 ``subprocess.TimeoutExpired``：
+    对应子进程记录 ``exit_code=None``、``error="TIMEOUT"``、``timeout_s=timeout``，顶层 ``passed=False``，
+    临时目录仍由 ``TemporaryDirectory`` 上下文正常清理。``subprocess_runner`` 仅供测试注入模拟运行器。
+    """
     root = Path(root).resolve()
+    run_fn = subprocess_runner or subprocess.run
     a_script = root / "scripts/analysis/weekly_attribution_20270101.py"
     c_script = root / "scripts/analysis/weekly_counterfactual_20270101.py"
     f01_bytes = (root / F01_F14_EXPECTED["F01"]["path"]).read_bytes()
@@ -385,6 +419,32 @@ def run_isolated_reruns(root) -> dict:
     protected_ids = ["F01", "F02", "F03"]
     protected_paths = {fid: root / F01_F14_EXPECTED[fid]["path"] for fid in protected_ids}
     protected_before = {fid: sha256_file(p) for fid, p in protected_paths.items()}
+
+    def _exec_subprocess(cmd: list[str]):
+        t0 = time.monotonic()
+        try:
+            cp = run_fn(cmd, cwd=str(root), capture_output=True, text=True, timeout=timeout)
+            dt_s = time.monotonic() - t0
+            rc_val = cp.returncode
+            err_val = None if rc_val == 0 else f"EXIT_CODE_{rc_val}"
+            stderr_txt = cp.stderr or ""
+            timed_out = False
+        except subprocess.TimeoutExpired as exc:
+            dt_s = time.monotonic() - t0
+            rc_val = None
+            err_val = "TIMEOUT"
+            se = exc.stderr or ""
+            stderr_txt = se.decode("utf-8", errors="replace") if isinstance(se, bytes) else str(se)
+            timed_out = True
+        return {
+            "exit_code": rc_val,
+            "error": err_val,
+            "timeout_s": timeout,
+            "timed_out": timed_out,
+            "duration_seconds": round(dt_s, 3),
+            "stderr_tail": stderr_txt[-500:] if (rc_val != 0 or timed_out) else "",
+        }
+
     with tempfile.TemporaryDirectory(prefix="opt20270101_rerun_") as td:
         tdp = Path(td)
         a_json_out = tdp / "a.json"
@@ -392,44 +452,43 @@ def run_isolated_reruns(root) -> dict:
         c_out = tdp / "c.json"
         cmd_a = [sys.executable, str(a_script), "--root", str(root), "--out-json", str(a_json_out), "--out-md", str(a_md_out)]
         cmd_c = [sys.executable, str(c_script), "--root", str(root), "--out", str(c_out)]
-        t0 = time.monotonic()
-        ra = subprocess.run(cmd_a, cwd=str(root), capture_output=True, text=True)
-        t1 = time.monotonic()
-        rc = subprocess.run(cmd_c, cwd=str(root), capture_output=True, text=True)
-        t2 = time.monotonic()
+        pa = _exec_subprocess(cmd_a)
+        pc = _exec_subprocess(cmd_c)
 
         a_info = {
             "script": "scripts/analysis/weekly_attribution_20270101.py",
             "command": cmd_a,
-            "exit_code": ra.returncode,
-            "duration_seconds": round(t1 - t0, 3),
+            **pa,
             "out_json_in_tempdir": True,
             "out_md_in_tempdir": True,
             "out_json_sha256": sha256_file(a_json_out) if a_json_out.exists() else None,
             "out_md_sha256": sha256_file(a_md_out) if a_md_out.exists() else None,
-            "stderr_tail": ra.stderr[-500:] if ra.returncode else "",
         }
         c_info = {
             "script": "scripts/analysis/weekly_counterfactual_20270101.py",
             "command": cmd_c,
-            "exit_code": rc.returncode,
-            "duration_seconds": round(t2 - t1, 3),
+            **pc,
             "out_in_tempdir": True,
             "out_sha256": sha256_file(c_out) if c_out.exists() else None,
             "expected_f02_sha256": sha256_bytes(f02_bytes),
-            "byte_identical": bool(c_out.exists() and c_out.read_bytes() == f02_bytes),
-            "stderr_tail": rc.stderr[-500:] if rc.returncode else "",
+            "byte_identical": bool(pc["exit_code"] == 0 and c_out.exists() and c_out.read_bytes() == f02_bytes),
         }
         a_diff = {
             "computed": False,
             "all_diff_paths": [],
             "all_diffs": [],
+            "diff_details": [],
             "unexpected_diff_paths": [],
             "semantic_and_metric_fields_identical": False,
         }
-        a_new = None
-        if ra.returncode == 0 and a_json_out.exists():
-            a_new = json.loads(a_json_out.read_text(encoding="utf-8"))
+        if a_info["exit_code"] == 0 and not a_info["timed_out"] and a_json_out.exists():
+            try:
+                a_new = json.loads(a_json_out.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError):
+                a_new = None
+        else:
+            a_new = None
+        if a_new is not None:
             a_old = json.loads(f01_bytes.decode("utf-8"))
             diffs = _recursive_diff(a_old, a_new)
             paths = [d["path"] for d in diffs]
@@ -441,8 +500,11 @@ def run_isolated_reruns(root) -> dict:
                     annotated.append({**d, "reason": "EXPECTED_UNTRACKED_FILE_COUNT_ENV_DIFF", "whitelisted": True})
                 elif p == P_HEAD_DIFF:
                     before_h, after_h = str(d["before"]), str(d["after"])
-                    anc = _git(root, ["merge-base", "--is-ancestor", before_h, after_h], check=False).returncode == 0
-                    src_diff = _git(root, ["diff", "--name-only", f"{before_h}..{after_h}", "--", "src/"], check=False).stdout.strip()
+                    try:
+                        anc = _git(root, ["merge-base", "--is-ancestor", before_h, after_h], check=False, timeout=30).returncode == 0
+                        src_diff = _git(root, ["diff", "--name-only", f"{before_h}..{after_h}", "--", "src/"], check=False, timeout=30).stdout.strip()
+                    except subprocess.TimeoutExpired:
+                        anc, src_diff = False, "<GIT_TIMEOUT>"
                     env_ok = bool(anc and src_diff == "")
                     annotated.append({
                         **d,
@@ -469,6 +531,7 @@ def run_isolated_reruns(root) -> dict:
                 "computed": True,
                 "all_diff_paths": paths,
                 "all_diffs": annotated,
+                "diff_details": annotated,
                 "spec_whitelist_path": P_UNTRACKED_DIFF,
                 "spec_whitelist_untracked_count": {
                     "before": u_item["before"] if u_item else a_old["section1_run_and_rules_stability"]["git_and_working_tree"]["local_untracked_files_count"],
@@ -492,8 +555,10 @@ def run_isolated_reruns(root) -> dict:
             }
     protected_after = {fid: sha256_file(p) for fid, p in protected_paths.items()}
     protected_untouched = protected_before == protected_after
+    any_timeout = bool(a_info["timed_out"] or c_info["timed_out"])
     passed = bool(
-        a_info["exit_code"] == 0
+        not any_timeout
+        and a_info["exit_code"] == 0
         and c_info["exit_code"] == 0
         and c_info["byte_identical"]
         and a_diff["semantic_and_metric_fields_identical"]
@@ -504,6 +569,8 @@ def run_isolated_reruns(root) -> dict:
         "executed": True,
         "status": "PASS" if passed else "FAIL",
         "passed": passed,
+        "error": ("TIMEOUT" if any_timeout else (None if passed else "RERUN_CHECK_FAILED")),
+        "timeout_s": timeout,
         "a": a_info,
         "c": c_info,
         "a_diff": a_diff,
@@ -667,12 +734,13 @@ def build_loss_engines(a_json: dict, coh: list[dict], class_rows_by_pid: dict) -
     for bkey, target_cr, is_winner_b in key_by_bucket:
         members = [
             p for p in coh
-            if p["net_full"] <= 0.0 and class_rows_by_pid[p["position_id"]]["a_corrected_reason"] == target_cr
+            if p["net_full"] <= 0.0 and class_rows_by_pid[p["position_id"]]["computed_corrected_reason"] == target_cr
         ]
         net_ex = sum(p["net_full"] for p in members)
         a_ref = a_le[bkey]
         for p in members:
-            assert p["position_id"] not in assigned
+            if p["position_id"] in assigned:
+                raise ValueError(f"position assigned to multiple loss-engine buckets: {p['position_id']}")
             assigned[p["position_id"]] = bkey
         buckets[bkey] = {
             "n": len(members),
@@ -694,7 +762,8 @@ def build_loss_engines(a_json: dict, coh: list[dict], class_rows_by_pid: dict) -
         members = [p for p in coh if p["net_full"] > 0.0 and pred(class_rows_by_pid[p["position_id"]])]
         net_ex = sum(p["net_full"] for p in members)
         for p in members:
-            assert p["position_id"] not in assigned
+            if p["position_id"] in assigned:
+                raise ValueError(f"position assigned to multiple winner loss-engine buckets: {p['position_id']}")
             assigned[p["position_id"]] = bkey
         buckets[bkey] = {
             "n": len(members),
@@ -707,12 +776,21 @@ def build_loss_engines(a_json: dict, coh: list[dict], class_rows_by_pid: dict) -
     nonw_15_net = sum(buckets[k]["net_exact"] for k in nonw_keys)
     all4_ok = all(buckets[k]["n_matches_a"] and buckets[k]["net_4dp_matches_a"] for k in nonw_keys)
     missing_assign = pid_set - set(assigned)
+    win_buckets = {k: buckets[k] for k in ("winner_tp_exit", "winner_post_tp_stop_after_partial_tp", "winner_time_exit_max_hold")}
+    nonw_counts_sum = "+".join(str(buckets[k]["n"]) for k in nonw_keys)
+    win_n_total = sum(v["n"] for v in win_buckets.values())
+    win_net_exact_sum = sum(v["net_exact"] for v in win_buckets.values())
+    win_net_sum_str = f"{win_net_exact_sum:+.4f}"
+    total_n_assigned = sum(v["n"] for v in buckets.values())
+    total_net_4dp_str = f"{(nonw_15_net + win_net_exact_sum):.4f}"
     return {
         "four_non_winner_buckets_cover_15_only": bool(nonw_15_n == 15 and all4_ok and sum(buckets[k]["n"] for k in nonw_keys) == 15),
         "coverage_and_exclusivity_explanation": (
-            "A-JSON section4_losses.loss_engines_summary 的 4 个键只统计 W_all 的 15 笔非盈仓（9+2+3+1=15，净额合计 -156.8551），"
-            "不含 8 笔盈利仓；本报告补齐 8 笔赢家的 3 个互斥出场桶（TP_EXIT 3 笔、POST_TP_STOP_AFTER_PARTIAL_TP 3 笔、TIME_EXIT_MAX_HOLD 2 笔，"
-            "净额合计 +94.0850），形成 7 个两两互斥且完备覆盖全部 23 笔（合计净额 -62.7701）的唯一归属标签。"
+            f"A-JSON section4_losses.loss_engines_summary 的 4 个键只统计 W_all 的 {nonw_15_n} 笔非盈仓（{nonw_counts_sum}={nonw_15_n}，净额合计 {nonw_15_net:.4f}），"
+            f"不含 {win_n_total} 笔盈利仓；本报告补齐 {win_n_total} 笔赢家的 3 个互斥出场桶（TP_EXIT {win_buckets['winner_tp_exit']['n']} 笔、"
+            f"POST_TP_STOP_AFTER_PARTIAL_TP {win_buckets['winner_post_tp_stop_after_partial_tp']['n']} 笔、"
+            f"TIME_EXIT_MAX_HOLD {win_buckets['winner_time_exit_max_hold']['n']} 笔，净额合计 {win_net_sum_str}），"
+            f"形成 {len(buckets)} 个两两互斥且完备覆盖全部 {total_n_assigned} 笔（合计净额 {total_net_4dp_str}）的唯一归属标签。"
         ),
         "buckets": buckets,
         "non_winner_15_n": nonw_15_n,
@@ -991,7 +1069,7 @@ def check_h4_and_ab(root, a_json: dict) -> dict:
     return out
 
 
-def run_baseline_reproduction(root, *, run_isolated_reruns=True, out_path=None) -> dict:
+def run_baseline_reproduction(root, *, run_isolated_reruns=True, out_path=None, rerun_timeout: float = 300.0, rerun_fn=None) -> dict:
     from scripts.analysis.opt20270101.reason_provenance_audit import compute_reason_provenance
 
     root = Path(root).resolve()
@@ -1029,7 +1107,24 @@ def run_baseline_reproduction(root, *, run_isolated_reruns=True, out_path=None) 
     h4_block = check_h4_and_ab(root, a_json)
 
     if run_isolated_reruns:
-        rr_block = run_isolated_reruns_fn(root)
+        try:
+            if rerun_fn is None:
+                rr_block = run_isolated_reruns_fn(root, timeout=rerun_timeout)
+            else:
+                try:
+                    rr_block = rerun_fn(root, timeout=rerun_timeout)
+                except TypeError:
+                    rr_block = rerun_fn(root)
+        except subprocess.TimeoutExpired as exc:
+            rr_block = {
+                "executed": True,
+                "status": "FAIL",
+                "passed": False,
+                "error": "TIMEOUT",
+                "timeout_s": rerun_timeout,
+                "detail": str(exc),
+                "protected_outputs_untouched": False,
+            }
     else:
         rr_block = {"executed": False, "status": "NOT_RUN", "passed": None, "reason": "run_isolated_reruns=False / --skip-reruns（调用方显式跳过）"}
 

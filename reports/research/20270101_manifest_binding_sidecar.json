@@ -102,7 +102,7 @@
   "code_commit_binding": {
     "runtime_process_git_commit": "9814ae6",
     "runtime_process_git_commit_full": "9814ae6f98b7397ffa23220470cb045bdf32fda0",
-    "sidecar_generated_at_git_head": "5aa9a8fb80bee2ce5f198556411ce7f5de6802db",
+    "sidecar_generated_at_git_head": "7bbd0f6d0ef4edbcce0f4a2d9e99b72e4de5e33c",
     "head_will_move_with_subsequent_task_commits_note": "sidecar_generated_at_git_head 如实记录本 sidecar 文件生成时刻的 git HEAD；随后提交任务文件会使 HEAD 前移，属正常版本演进，不重写本快照字段。",
     "runtime_commit_is_ancestor_of_head": true,
     "src_diff_9814ae6_to_head_stat": "",

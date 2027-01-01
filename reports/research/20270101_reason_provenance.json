@@ -15,7 +15,8 @@
     "TP1_HIT",
     "TP2_HIT",
     "TP3_HIT",
-    "TRUE_INITIAL_STOP"
+    "TRUE_INITIAL_STOP",
+    "UNKNOWN_STOP_CLASS"
   ],
   "required_six_classes_present": true,
   "csv_fields": [

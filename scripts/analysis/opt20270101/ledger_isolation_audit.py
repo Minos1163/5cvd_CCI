@@ -348,9 +348,8 @@ def _pair_purity_one(A: list, B: list, a_label: str, b_label: str) -> dict:
         if pa["channel"] != pb["channel"]:
             mm["channel_source_mismatch_n"] += 1
             pure = False
-        if pa["entry_time"] != pb["entry_time"]:
-            mm["entry_time_diff_n"] += 1
-            pure = False
+        # pair key 为 (symbol, entry_time, side)，common 中的键已保证两者 symbol/entry_time/side 完全一致，
+        # 因此不再保留永不触发的 entry_time / side 比较分支（对应计数键保留为 0 以维持输出字段结构）。
         if abs((pa["initial_notional"] or 0.0) - (pb["initial_notional"] or 0.0)) > 1e-6:
             mm["initial_notional_diff_n"] += 1
             pure = False
@@ -361,9 +360,6 @@ def _pair_purity_one(A: list, B: list, a_label: str, b_label: str) -> dict:
             pure = False
         if (pa["leverage"] or 0) != (pb["leverage"] or 0):
             mm["leverage_mismatch_n"] += 1
-            pure = False
-        if pa["side"] != pb["side"]:
-            mm["side_mismatch_n"] += 1
             pure = False
         if pure:
             pure_keys.append(k)
@@ -411,7 +407,7 @@ def _pair_purity_one(A: list, B: list, a_label: str, b_label: str) -> dict:
         "selection_only_sum_B_only_net": sum(b_map[k]["net_full"] for k in only_b_keys),
         "total_diff_net_b_minus_a": total_diff,
         "decomposition_residual": decomp_res,
-        "interpretation_note": "配对纯度 5 维（信号 channel、入场时点 entry_time、方向 side、初始名义 initial_notional、保证金 margin_used/杠杆 leverage）全部一致才计入 pure_pair。selection_effect（进不进场不同）= ΣB_only - ΣA_only；exit_effect（同进场不同出场）= Σ_paired(net_B-net_A)。两者之和精确等于总差，绝不把少开仓/槽位占用造成的选择效应包装成出场规则改善。",
+        "interpretation_note": "pair_key=(symbol, entry_time, side) 已保证入场时点与方向一致；配对纯度再核对信号 channel、初始名义 initial_notional、保证金 margin_used/杠杆 leverage 全部一致才计入 pure_pair（mismatch_reason_counts 中 entry_time_diff_n/side_mismatch_n 保留为 0 字段）。selection_effect（进不进场不同）= ΣB_only - ΣA_only；exit_effect（同进场不同出场）= Σ_paired(net_B-net_A)。两者之和精确等于总差，绝不把少开仓/槽位占用造成的选择效应包装成出场规则改善。",
     }
 
 
@@ -518,7 +514,7 @@ def compute_ledger_isolation(root) -> dict:
         },
     }
 
-    return {
+    out = {
         "audit_id": "20270101_ledger_isolation_s5_6",
         "orders_submitted": 0,
         "exchange_mutation_enabled": False,
@@ -545,6 +541,33 @@ def compute_ledger_isolation(root) -> dict:
         ],
     }
 
+    passed_checks = {
+        "no_cross_ledger_equity_sum": out["cross_ledger_summed_equity"] is None and out["equity_sum_ledger_count"] == 0,
+        "mirror_split_119_eq_98_plus_21": (
+            mirror_block["w_all_cohort"]["total"] == 119
+            and mirror_block["w_all_cohort"]["mirror"] == 98
+            and mirror_block["w_all_cohort"]["non_mirror"] == 21
+            and mirror_block["w_all_cohort"]["total_eq_mirror_plus_non_mirror"] is True
+        ),
+        "non_mirror_pairing_matches_a": mirror_block["non_mirror_pairing"]["matches_a_json"] is True,
+        "pairing_decomposition_residuals_zero": all(abs(v["decomposition_residual"]) < 1e-6 for v in pairing_purity.values()),
+        "collinearity_status_identified": collinearity["status"] == "COLLINEAR_NOT_IDENTIFIABLE",
+    }
+    for name, led in ledgers_out.items():
+        w_all = led["w_all_cohort_closed_positions"]
+        rb = led["recorded_at_realized_bridge"]
+        passed_checks[f"{name}_initial_equity_10000"] = led["initial_equity"] == 10000.0
+        passed_checks[f"{name}_matches_a_w_all_cohort"] = w_all["matches_a_w_all_cohort"] is True
+        passed_checks[f"{name}_realized_bridge_ok"] = bool(
+            rb["matches_a_delta_realized"] is True
+            and abs(rb["bridge_identity_residual"]) < 1e-6
+            and abs(rb["cum_replay_delta_minus_window_sum_residual"]) < 1e-6
+        )
+        passed_checks[f"{name}_position_closure_residual_ok"] = w_all["max_abs_position_closure_residual"] < 1e-6
+    out["passed_checks"] = passed_checks
+    out["passed"] = bool(all(passed_checks.values()))
+    return out
+
 
 def write_ledger_isolation(root, out_path=None) -> dict:
     root = Path(root)
@@ -562,12 +585,13 @@ def main(argv=None) -> int:
     root = Path(args.root).resolve()
     out = write_ledger_isolation(root, out_path=(Path(args.out).resolve() if args.out else None))
     print(json.dumps({
+        "passed": out["passed"],
         "cross_ledger_summed_equity": out["cross_ledger_summed_equity"],
         "equity_sum_ledger_count": out["equity_sum_ledger_count"],
         "ledgers_net_4dp": {k: v["w_all_cohort_closed_positions"]["net_pnl_full_4dp"] for k, v in out["ledgers"].items()},
         "collinearity_status": out["exit_mode_early_be_collinearity"]["status"],
     }, ensure_ascii=False))
-    return 0
+    return 0 if out["passed"] is True else 1
 
 
 if __name__ == "__main__":

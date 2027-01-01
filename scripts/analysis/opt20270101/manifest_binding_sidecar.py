@@ -57,7 +57,11 @@ CONTAMINATION_LEVEL_BY_TYPE = {
 
 
 def append_oos_event(log_path, event: dict) -> bool:
-    """以 append-only 方式追加一条 JSON 行；同 event_id 已存在则幂等返回 False（不重写旧字节）。"""
+    """以 append-only 方式追加一条 JSON 行；同 event_id 已存在则幂等返回 False（不重写旧字节）。
+
+    并发契约：调用方需串行执行（单写者/串行调用场景，如离线 CLI 与 pytest）。本函数刻意不创建
+    `.lock` 文件，以避免进程异常中断时在 `research/` 留下残留锁文件或 TOCTOU 清理竞争。
+    """
     if not isinstance(event, dict):
         raise ValueError("event must be a dict")
     for k in REQUIRED_EVENT_FIELDS:
@@ -153,8 +157,8 @@ def seed_initial_oos_events(log_path) -> int:
     return sum(1 for ev in events if append_oos_event(log_path, ev))
 
 
-def _git(root: Path, args: list[str]) -> str:
-    return subprocess.run(["git", *args], cwd=str(root), capture_output=True, text=True, check=True).stdout.strip()
+def _git(root: Path, args: list[str], *, timeout: float = 30.0) -> str:
+    return subprocess.run(["git", *args], cwd=str(root), capture_output=True, text=True, check=True, timeout=timeout).stdout.strip()
 
 
 def build_manifest_binding_sidecar(root, *, write: bool = False, out_path=None, extra_meta: dict | None = None) -> dict:
@@ -216,7 +220,7 @@ def build_manifest_binding_sidecar(root, *, write: bool = False, out_path=None, 
     runtime_commit_full = _git(root, ["rev-parse", f"{m['git_commit']}^{{commit}}"])
     src_diff_stat = _git(root, ["diff", "--stat", f"{m['git_commit']}..HEAD", "--", "src/"])
     src_diff_names = _git(root, ["diff", "--name-only", f"{m['git_commit']}..HEAD", "--", "src/"])
-    is_anc = subprocess.run(["git", "merge-base", "--is-ancestor", m["git_commit"], "HEAD"], cwd=str(root)).returncode == 0
+    is_anc = subprocess.run(["git", "merge-base", "--is-ancestor", m["git_commit"], "HEAD"], cwd=str(root), timeout=30).returncode == 0
 
     manifest_binding = {
         "manifest_path": MANIFEST_REL,

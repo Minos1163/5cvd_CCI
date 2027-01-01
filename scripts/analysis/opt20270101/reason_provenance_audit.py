@@ -59,6 +59,7 @@ ALLOWED_CORRECTED_CLASSES = frozenset({
     "Q4_DEFENSIVE_EXIT",
     "MAX_HOLD_EXIT",
     "OTHER_EXIT_REASON",
+    "UNKNOWN_STOP_CLASS",
 })
 
 NON_STOP_REASON_TO_CLASS = {
@@ -81,6 +82,7 @@ LOSS_ENGINE_BY_CLASS = {
     "Q4_DEFENSIVE_EXIT": "DEFENSIVE_QUADRANT_EXIT",
     "MAX_HOLD_EXIT": "TIME_EXIT_MAX_HOLD",
     "OTHER_EXIT_REASON": "OTHER_EXIT",
+    "UNKNOWN_STOP_CLASS": "OTHER_EXIT",
 }
 
 CSV_FIELDS = [
@@ -95,6 +97,11 @@ CSV_FIELDS = [
     "stop_provenance_effective", "ledger_stop_class_v2_raw", "a_corrected_reason",
     "a_corrected_reason_match", "is_winner", "entry_utc_day",
 ]
+
+
+def _fmt_pct6(v) -> str:
+    """安全格式化 stop_move_pct：None 时返回显式缺失标记，绝不抛 TypeError。"""
+    return "None(stop_move_pct_missing)" if v is None else f"{v:.6f}"
 
 
 def classify_exit_provenance(p: dict) -> dict:
@@ -146,17 +153,24 @@ def classify_exit_provenance(p: dict) -> dict:
                 cls = "POST_TP_BE_STOP"
                 prov_eff = "INFERRED_POST_TP_BE_FROM_TP_LEGS"
                 evidence_desc = "历史 v1 腿无 provenance；完整腿序列存在 TP 减仓腿且止损出场 → POST_TP_BE_STOP"
-            elif p["stop_move_pct"] is not None and p["stop_move_pct"] > 0.0:
+            elif p.get("stop_move_pct") is None:
+                cls = "UNKNOWN_STOP_CLASS"
+                prov_eff = "STOP_MOVE_PCT_MISSING_CONSERVATIVE_UNKNOWN"
+                evidence_desc = (
+                    "历史 v1 腿无 provenance、无 TP 减仓腿，且入场价/最终止损价缺失导致 stop_move_pct_missing，"
+                    "无法核验止损是否顺向位移 → 保守归入 UNKNOWN_STOP_CLASS（非真初始止损，is_true_initial_stop=False）"
+                )
+            elif p["stop_move_pct"] > 0.0:
                 cls = "PRE_TP_PROTECTIVE_STOP"
                 prov_eff = "INFERRED_PRE_TP_BE_FROM_STOP_MOVE"
                 evidence_desc = (
-                    f"历史 v1 腿无 provenance、无 TP 减仓腿；最终止损顺向位移 stop_move_pct={p['stop_move_pct']:.6f} > 0 "
+                    f"历史 v1 腿无 provenance、无 TP 减仓腿；最终止损顺向位移 stop_move_pct={_fmt_pct6(p['stop_move_pct'])} > 0 "
                     "（止损已推至入场价盈利侧保本区）→ PRE_TP_PROTECTIVE_STOP"
                 )
             elif raw_r == "INITIAL_STOP_HIT":
                 cls = "TRUE_INITIAL_STOP"
                 prov_eff = "INITIAL_INFERRED_LEGACY_FALLBACK"
-                evidence_desc = f"历史 v1 腿无 provenance、无 TP 减仓腿、stop_move_pct={p['stop_move_pct']:.6f} <= 0 → 回退 TRUE_INITIAL_STOP"
+                evidence_desc = f"历史 v1 腿无 provenance、无 TP 减仓腿、stop_move_pct={_fmt_pct6(p['stop_move_pct'])} <= 0 → 回退 TRUE_INITIAL_STOP"
             else:
                 cls = "POST_TP_BE_STOP"
                 prov_eff = "POST_TP_BE_INFERRED_LEGACY_LABEL"
@@ -166,7 +180,8 @@ def classify_exit_provenance(p: dict) -> dict:
             prov_eff = "UNKNOWN_NON_STANDARD_REASON"
             evidence_desc = f"历史 v1 腿未识别的原始原因 {raw_r} → OTHER_EXIT_REASON"
 
-    assert cls in ALLOWED_CORRECTED_CLASSES, cls
+    if cls not in ALLOWED_CORRECTED_CLASSES:
+        raise ValueError(f"classified stop class {cls!r} not in ALLOWED_CORRECTED_CLASSES")
     is_true = cls == "TRUE_INITIAL_STOP"
     loss_engine = LOSS_ENGINE_BY_CLASS[cls]
     if cls == "PRE_TP_PROTECTIVE_STOP":
@@ -272,7 +287,7 @@ def compute_reason_provenance(root):
         }
         csv_rows.append(row)
         internal_by_pid[pid] = {
-            "a_corrected_reason": c["corrected_reason"],
+            "computed_corrected_reason": c["corrected_reason"],
             "loss_engine": c["loss_engine"],
             "stop_class_v2": c["cls"],
             "classification_confidence": c["confidence"],
