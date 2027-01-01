@@ -1,7 +1,10 @@
 """Task 5 收口回执、SHA256SUMS、四状态与安全边界测试（100% 离线，禁止网络）。"""
 from __future__ import annotations
 
+import copy
+import hashlib
 import json
+import re
 import socket
 import subprocess
 from pathlib import Path
@@ -48,9 +51,13 @@ def test_compute_and_verify_sha256sums_roundtrip(tmp_path):
     text = fr.compute_sha256sums(tmp_path, ["a.txt", "sub/b.json"])
     assert "\r\n" not in text
     assert "a.txt" in text and "sub/b.json" in text
+    expected_a = hashlib.sha256(b"alpha\n").hexdigest()
+    assert f"{expected_a}  a.txt" in text.splitlines()
     result = fr.verify_sha256sums(tmp_path, text)
     assert result["ok"] is True and result["checked_n"] == 2
     assert result["self_listed"] is False and result["mismatches"] == []
+    missing_check = fr.verify_sha256sums(tmp_path, f"{expected_a}  missing_file.txt\n")
+    assert missing_check["ok"] is False and missing_check["missing"] == ["missing_file.txt"]
 
 
 def test_verify_sha256sums_detects_tampering(tmp_path):
@@ -103,6 +110,9 @@ def test_receipt_and_sums_independent_sha_consistency():
             assert item["size_bytes"] == (ROOT / item["path"]).stat().st_size
             assert item["sha256"] == disk_sha
     sums_text = (ROOT / SUMS_REL).read_text(encoding="utf-8")
+    report_disk_sha = fr.sha256_file(ROOT / REPORT_REL)
+    sums_report_line = next(ln for ln in sums_text.splitlines() if ln.endswith(f"  {REPORT_REL}"))
+    assert items[10]["sha256"] == report_disk_sha == sums_report_line.split("  ", 1)[0]
     verify = fr.verify_sha256sums(ROOT, sums_text)
     assert verify["ok"] is True and verify["self_listed"] is False and verify["checked_n"] >= 100
     rb = json.loads((ROOT / "reports/research/20270101_logs/sha256_readback_verification.json").read_text(encoding="utf-8"))
@@ -293,8 +303,25 @@ def test_collect_ls_remote_status_with_fake_runner():
     ls_cmd = info["command"]
     assert "ls-remote" in ls_cmd and info["remote_sha"] == sha
     assert info["matches"] is True and len(info["local_head"]) == 40
-    head_args = ["git", "rev-parse", "HEAD"]
-    assert head_args[-1] == "HEAD" and info["status"] == "PASS"
+    assert info["status"] == "PASS" and info["observed_remote_sha"] == sha
+
+    local_sha = sha
+    recorded_cmds = []
+
+    def recording_runner(cmd, **kwargs):
+        recorded_cmds.append(list(cmd))
+
+        class Res:
+            returncode = 0
+            stderr = ""
+
+        res = Res()
+        res.stdout = f"{local_sha}\n" if cmd[-1] == "HEAD" else f"{sha}\trefs/heads/20270101\n"
+        return res
+
+    res2 = fr.collect_ls_remote_status(ROOT, runner=recording_runner, expected_local_head=None)
+    assert any(cmd[-1] == "HEAD" for cmd in recorded_cmds)
+    assert res2["local_head"] == local_sha and res2["matches"] is True
 
 
 def test_push_verification_records_verified_ancestor_not_dynamic_head():
@@ -327,6 +354,8 @@ def test_pytest_log_parser_and_receipt_pytest_numbers(tmp_path):
     log_text = (ROOT / "reports/research/20270101_logs/pytest_final.log").read_text(encoding="utf-8")
     log_parsed = fr.parse_pytest_log(log_text)
     assert log_parsed["passed_n"] > 0 and log_parsed["failed_n"] == 0 and log_parsed["skipped_n"] == 0
+    assert pt["passed_n"] == log_parsed["passed_n"]
+    assert pt["log_file_sha256"] == fr.sha256_file(ROOT / "reports/research/20270101_logs/pytest_final.log")
 
 
 def test_protected_paths_criterion_hash_and_runtime_ast_offline():
@@ -337,10 +366,10 @@ def test_protected_paths_criterion_hash_and_runtime_ast_offline():
         cwd=ROOT, capture_output=True, text=True, check=True,
     )
     assert cp.stdout == ""
-    assert "configs/" in " ".join(protected) and "src/" in " ".join(protected)
-    assert fr.PROTECTED_PATHS == protected or set(protected).issubset(set(fr.PROTECTED_PATHS))
     assert fr.compute_criterion_hash() == "9b3a17eff99c445b9669cd01b24603ba883ee286e2d39d1b3c6c9a97f4fa97c4"
     env = fr.collect_environment_and_tool_status(ROOT, fetch_ci=False, expected_local_head=None)
+    assert "configs/" in env["protected_paths"] and "src/" in env["protected_paths"]
+    assert set(protected).issubset(set(env["protected_paths"]))
     assert env["protected_diff_n"] == 0 and env["runtime_import_ref_n"] == 0
     assert env["criterion_hash"] == "9b3a17eff99c445b9669cd01b24603ba883ee286e2d39d1b3c6c9a97f4fa97c4"
     lines = (ROOT / "research/strategy_brainstorm_20270101/oos_deviation_log.jsonl").read_text(encoding="utf-8").splitlines()
@@ -524,3 +553,258 @@ def test_spec2_observations_note_diffcheck_crlf_and_head_semantics():
     assert gp["head_is_snapshot_at_generation"] is True and gp["head_semantics"]
     report = (ROOT / REPORT_REL).read_text(encoding="utf-8")
     assert "生成时快照" in report and "CRLF" in report
+
+
+# ---------------------------------------------------------------- code quality reviewer 返工测试（I-1/I-2/I-3 与 Minor）
+
+
+def test_codequality_report_self_row_11_has_no_embedded_sha(tmp_path):
+    base = copy.deepcopy(_read_receipt())
+    fake_root = tmp_path
+    old_report = fake_root / REPORT_REL
+    old_report.parent.mkdir(parents=True, exist_ok=True)
+    old_report.write_bytes(b"previous report bytes\n")
+    old_sha = fr.sha256_file(old_report)
+    base["_root_str"] = str(fake_root)
+    md1 = fr.render_report_md(base)
+    old_report.write_bytes(b"different second generation old report bytes\n")
+    md2 = fr.render_report_md(base)
+    line1 = next(ln for ln in md1.splitlines() if ln.startswith("| 11 |"))
+    line2 = next(ln for ln in md2.splitlines() if ln.startswith("| 11 |"))
+    assert line1 == line2 and old_sha not in md1 and old_sha not in md2
+    assert not re.search(r"\b[0-9a-f]{64}\b", line1)
+    assert "自引用" in line1 and ("SHA256SUMS" in line1 or "receipt" in line1)
+
+    real_base = copy.deepcopy(_read_receipt())
+    real_base["_root_str"] = str(ROOT)
+    real_md = fr.render_report_md(real_base)
+    rendered_line11 = next(ln for ln in real_md.splitlines() if ln.startswith("| 11 |"))
+    assert not re.search(r"\b[0-9a-f]{64}\b", rendered_line11)
+    disk_line11 = next(ln for ln in (ROOT / REPORT_REL).read_text(encoding="utf-8").splitlines() if ln.startswith("| 11 |"))
+    assert not re.search(r"\b[0-9a-f]{64}\b", disk_line11)
+    receipt = _read_receipt()
+    sums_text = (ROOT / SUMS_REL).read_text(encoding="utf-8")
+    sums_sha = next(ln.split("  ", 1)[0] for ln in sums_text.splitlines() if ln.endswith(f"  {REPORT_REL}"))
+    assert receipt["mandatory_deliverables"][10]["sha256"] == fr.sha256_file(ROOT / REPORT_REL) == sums_sha
+
+
+def test_codequality_push_verified_mismatch_pending_render_and_open_items():
+    base = copy.deepcopy(_read_receipt())
+    base["_root_str"] = str(ROOT)
+    facts = base["research_findings"]
+
+    pv_ver = fr.evaluate_push_state({"remote_sha": "b" * 40, "local_head": "b" * 40}, expected_remote_sha="b" * 40)
+    assert pv_ver["observed_remote_sha"] == "b" * 40 and pv_ver["remote_sha"] == "b" * 40
+    r_ver = copy.deepcopy(base)
+    r_ver["git_and_push"]["push_verification"] = pv_ver
+    r_ver["non_green_and_open_items"] = fr.build_non_green_and_open_items(facts, pv_ver)
+    md_ver = fr.render_report_md(r_ver)
+    for bad in ("未 push 远端", "推送待执行", "远端当前基线 `5aa9a8f` 尚未含 Task 1–5 提交", "远端当前基线 5aa9a8f 尚未含 Task 1–5 提交"):
+        assert bad not in md_ver, bad
+    assert "已执行只读 `git ls-remote` 核验远端 SHA 与目标提交一致" in md_ver
+    sec6_git_line = next(ln for ln in md_ver.splitlines() if ln.startswith("- git / 远端："))
+    assert "b" * 40 in sec6_git_line and "None" not in sec6_git_line
+    assert not any(it["category"] == "push_pending" and it["status"] == "NOT_RUN" for it in r_ver["non_green_and_open_items"])
+
+    pv_mis = fr.evaluate_push_state({"remote_sha": "c" * 40, "local_head": "b" * 40}, expected_remote_sha="b" * 40)
+    assert pv_mis["observed_remote_sha"] == "c" * 40 and pv_mis["push_status"] == "MISMATCH"
+    r_mis = copy.deepcopy(base)
+    r_mis["git_and_push"]["push_verification"] = pv_mis
+    r_mis["non_green_and_open_items"] = fr.build_non_green_and_open_items(facts, pv_mis)
+    mis_item = next(it for it in r_mis["non_green_and_open_items"] if it["category"] == "push_pending")
+    assert mis_item["status"] == "FAIL" and mis_item["reason_code"] != "AWAITING_FINAL_PUSH_BY_MAIN_AGENT"
+    assert "MISMATCH" in fr.render_report_md(r_mis)
+
+    pv_pen = fr.evaluate_push_state({"remote_sha": None, "local_head": "a" * 40}, expected_remote_sha="a" * 40)
+    pv_pen["observed_remote_sha"] = pv_pen["remote_sha"] = "d" * 40
+    r_pen = copy.deepcopy(base)
+    r_pen["git_and_push"]["push_verification"] = pv_pen
+    r_pen["non_green_and_open_items"] = fr.build_non_green_and_open_items(facts, pv_pen)
+    pen_item = next(it for it in r_pen["non_green_and_open_items"] if it["category"] == "push_pending")
+    assert pen_item["status"] == "NOT_RUN" and pen_item["reason_code"] == "AWAITING_FINAL_PUSH_BY_MAIN_AGENT"
+    assert "d" * 40 in fr.render_report_md(r_pen)
+
+
+def test_codequality_ls_remote_timeout_oserror_and_offline_no_network(tmp_path, monkeypatch):
+    def timeout_runner(cmd, **kwargs):
+        raise subprocess.TimeoutExpired(cmd=cmd, timeout=30)
+
+    tinfo = fr.collect_ls_remote_status(tmp_path, runner=timeout_runner, expected_local_head="a" * 40)
+    assert tinfo["observed_remote_sha"] is None and tinfo["remote_sha"] is None
+    assert tinfo["status"] == "UNKNOWN" and tinfo["push_status"] == "UNKNOWN" and tinfo["reason_code"]
+    assert fr.evaluate_push_state(tinfo)["push_status"] != "VERIFIED"
+
+    def oserror_runner(cmd, **kwargs):
+        raise OSError("simulated git executable failure")
+
+    oinfo = fr.collect_ls_remote_status(tmp_path, runner=oserror_runner, expected_local_head="a" * 40)
+    assert oinfo["observed_remote_sha"] is None and oinfo["push_status"] == "UNKNOWN" and oinfo["reason_code"]
+
+    def forbidden_collect(*args, **kwargs):
+        raise AssertionError("offline=True 且未 refresh 时不得执行 git ls-remote")
+
+    monkeypatch.setattr(fr, "collect_ls_remote_status", forbidden_collect)
+    pv_off = fr.resolve_push_verification(tmp_path, offline=True, refresh_push_status=False)
+    assert pv_off["push_status"] == "PENDING_PUSH" and "observed_remote_sha" in pv_off
+
+    fake_ls = {
+        "status": "PASS", "remote_sha": "b" * 40, "observed_remote_sha": "b" * 40,
+        "local_head": "b" * 40, "matches": True, "checked_at_utc": "2027-01-02T00:00:00Z",
+        "command": ["git", "ls-remote", "origin", "20270101"], "returncode": 0,
+        "stdout_sha256": "0" * 64, "reason_code": "REMOTE_REF_READ_OK", "_raw_stdout": "b" * 40 + "\trefs/heads/20270101\n",
+    }
+    monkeypatch.setattr(fr, "collect_ls_remote_status", lambda *a, **kw: fake_ls)
+    monkeypatch.setattr(fr, "_is_ancestor", lambda *a, **kw: True)
+    pv_ref = fr.resolve_push_verification(tmp_path, offline=True, refresh_push_status=True)
+    assert pv_ref["push_status"] == "VERIFIED" and pv_ref["observed_remote_sha"] == "b" * 40
+
+
+def test_codequality_i3_dynamic_source_numbers_and_qualitative_labels(monkeypatch):
+    base_receipt = _read_receipt()
+    orig_load = fr._load_json
+    overrides = {}
+
+    bpath = "reports/research/20270101_baseline_reproduction.json"
+    bobj = copy.deepcopy(orig_load(ROOT, bpath))
+    bobj["w_all_independent_rebuild"]["net_4dp"] = -50.0
+    overrides[bpath] = bobj
+
+    spath = "reports/research/20270101_stale_kline_controls.json"
+    sobj = copy.deepcopy(orig_load(ROOT, spath))
+    sobj["dual_denominators"]["symbol_bar_expected"] = 99999
+    sobj["dual_denominators"]["symbol_bar_fresh"] = 88888
+    sobj["dual_denominators"]["market_cycle_expected"] = 777
+    sobj["dual_denominators"]["processing_cycle_unique_timestamps_n"] = 666
+    overrides[spath] = sobj
+
+    cpath = "reports/research/20270101_cost_funding_scenarios.json"
+    cobj = copy.deepcopy(orig_load(ROOT, cpath))
+    cobj["scenarios"]["base"]["net_mean"] = 123.4567
+    cobj["scenarios"]["base"]["scenario_net_ex_funding_mean"] = 123.4567
+    overrides[cpath] = cobj
+
+    rows_by_id = {r["candidate_id"]: r for r in base_receipt["research_findings"]["matrix"]["candidates"]}
+    for cid, patch in (
+        ("A4", {"ci_low": -9.8765, "ci_high": 1.2345}),
+        ("A8", {"net_mean": 2.3456, "ci_low": 0.4567, "ci_high": 3.4567}),
+    ):
+        rpath = rows_by_id[cid]["run_dir"] + "/result.json"
+        robj = copy.deepcopy(orig_load(ROOT, rpath))
+        robj["metrics"].update(patch)
+        overrides[rpath] = robj
+
+    def fake_load(root, rel):
+        if rel in overrides:
+            return copy.deepcopy(overrides[rel])
+        return orig_load(root, rel)
+
+    monkeypatch.setattr(fr, "_load_json", fake_load)
+    findings, internal = fr.collect_research_facts(ROOT, base_receipt["engineering_verification"]["pytest"])
+    c11, c12 = fr.build_checklists(internal)
+    dt = fr.build_decision_tree(internal)
+    by_branch = {b["branch"]: b for b in dt["branches"]}
+
+    assert findings["baseline"]["net_4dp"] == -50.0
+    assert "-50.0" in findings["baseline"]["diff_reason_zh"] and "-62.7701" not in findings["baseline"]["diff_reason_zh"]
+    n11_2_01 = next(it for it in c12 if it["item_id"] == "11.2-01")["note"]
+    assert "-50.0" in n11_2_01 and "-62.7701" not in n11_2_01
+    assert "123.4567" in by_branch[5]["observed_facts"] and "全部更负" not in by_branch[5]["observed_facts"]
+    assert "-2.6694" not in by_branch[5]["observed_facts"]
+    assert "-9.8765" in by_branch[4]["observed_facts"] and "1.2345" in by_branch[4]["observed_facts"]
+    assert "-0.6156" not in by_branch[4]["observed_facts"]
+    assert "2.3456" in by_branch[6]["observed_facts"]
+    labels = [x["label"] for x in dt["applicable_labels"]]
+    assert "NO_EDGE_OR_COST_BOUND" not in labels
+
+    rep = copy.deepcopy(base_receipt)
+    rep["_root_str"] = str(ROOT)
+    rep["research_findings"] = findings
+    rep["checklist_11_1"] = c11
+    rep["checklist_11_2"] = c12
+    rep["checklist_11_3_decision_tree"] = dt
+    md = fr.render_report_md(rep)
+    stale_line = next(ln for ln in md.splitlines() if ln.startswith("- 双分母严格分开："))
+    assert "88888/99999" in stale_line and "777" in stale_line
+    assert "10804" not in stale_line and "10812" not in stale_line
+    b5_line = next(ln for ln in md.splitlines() if ln.startswith("| 5 | `NO_EDGE_OR_COST_BOUND` |"))
+    assert "123.4567" in b5_line and "全部更负" not in b5_line
+    assert "-62.7701" not in md
+
+
+def test_codequality_pytest_negative_counts_and_fetch_ci_cli(tmp_path, monkeypatch):
+    neg = fr.parse_pytest_log("-2000 passed in 1.0s\nPYTEST_EXIT_CODE=0\n")
+    assert neg["passed_n"] == -2000 and fr.engineering_pytest_ok(neg) is False
+
+    captured = {}
+
+    def fake_build(root, **kwargs):
+        captured.update(kwargs)
+        return {"verification_ok": True}
+
+    monkeypatch.setattr(fr, "build_artifacts", fake_build)
+    assert fr.main(["--fetch-ci", "--root", str(tmp_path)]) == 0
+    assert captured["fetch_ci"] is True and captured["offline"] is False
+    assert fr.main(["--online-ci", "--root", str(tmp_path)]) == 0
+    assert captured["fetch_ci"] is True and captured["offline"] is False
+
+    called = []
+    monkeypatch.setattr(fr, "fetch_github_actions_runs", lambda root, timeout=15: (called.append(1) or (200, b'{"total_count": 0, "workflow_runs": []}')))
+    env = fr.collect_environment_and_tool_status(ROOT, fetch_ci=True, expected_local_head=None)
+    assert called == [1] and env["ci_total_count_observed"] == 0
+
+
+def test_codequality_md_cr_escape_eng_reasons_empty_ratios_and_manifest(tmp_path, monkeypatch):
+    assert fr._md_escape("a\rb\nc|d") == "a\\rb c\\|d"
+    out = tmp_path / "lf.txt"
+    fr.write_text_lf(out, "x\ry\r\nz\n")
+    assert b"\r" not in out.read_bytes()
+    probe = copy.deepcopy(_read_receipt())
+    probe["_root_str"] = str(ROOT)
+    assert "\r" not in fr.render_report_md(probe)
+    assert b"\r" not in (ROOT / REPORT_REL).read_bytes()
+
+    env = {"protected_diff_n": 0, "criterion_hash_matches": True, "runtime_import_ref_n": 0, "branch": "other-branch"}
+    reasons = fr.build_engineering_fail_reasons(env, True)
+    assert reasons and "GIT_BRANCH_MISMATCH" in reasons and "ALL_OFFLINE_ENGINEERING_CHECKS_PASSED" not in reasons
+
+    summary = _load_summary_for_matrix_test()
+    minimal_res = {
+        "name": "x", "run_id": "r", "status": "PASS", "strategy_edge_status": "NOT_ESTABLISHED",
+        "execution_integrity_status": "PASS", "confirmatory_status": "NOT_RUN", "n_positions": 0,
+        "trades_csv_row_n": 0, "n_skipped": 0, "intention_denominator_n": 0,
+        "metrics": {}, "folds": {}, "folds_sign_flip_flag": False,
+        "negative_controls": {"status": "PASS"}, "fee_tier": "UNKNOWN",
+        "pool_row_counts": {"pool_at_entry_false_n": 0, "basis": "test"},
+        "denominator_reconciliation": {"skipped_reason_code_histogram": {}},
+    }
+    monkeypatch.setattr(fr, "_a0_concentration_sample", lambda root: {})
+    monkeypatch.setattr(fr, "sha256_file", lambda p: "a" * 64)
+    monkeypatch.setattr(fr, "_load_json", lambda root, rel: summary if rel.endswith("candidate_matrix_summary.json") else minimal_res)
+    m_out, _ = fr._collect_matrix(tmp_path)
+    assert m_out["pool_at_entry_false_ratio_min_max_pct"] is None
+    assert m_out["pool_at_entry_ratio_min_max_reason_code"]
+
+    manifest = fr.write_delivery_manifest(tmp_path)
+    sums_entry = next(e for e in manifest["files"] if e["path"] == SUMS_REL)
+    assert sums_entry["exists"] is False and sums_entry["size_bytes"] is None
+
+    base = copy.deepcopy(_read_receipt())
+    base["_root_str"] = str(ROOT)
+    base["research_findings"]["fill_and_cost"]["public_funding_overlay_net_sum_usdt"] = -1.2345
+    md = fr.render_report_md(base)
+    assert "`-1.23450` USDT" in md and "+-1.23450" not in md
+
+
+def _load_summary_for_matrix_test():
+    return {
+        "runs": [{
+            "candidate_id": "A0", "run_dir": "runs/a0", "csv_readback_consistent": True,
+        }],
+        "param_wiring_audit": {}, "holm_exploration_ids": [], "holm_exploration_results": {},
+        "fixed_matrix_row_denominator_n": 1, "evaluated_matrix_row_n": 1, "not_evaluated_matrix_row_n": 0,
+        "prereg_canonical_sha256": "0" * 64, "prereg_file_sha256": "0" * 64,
+        "prereg_locked_at_utc": "t", "first_run_started_at_utc": "t2", "prereg_locked_before_first_matrix_run": True,
+        "matrix_csv_path": "dummy.csv", "matrix_csv_sha256": "0" * 64,
+        "holm_exploration_family_size_m": 0, "v2_confirmatory_family": {}, "superseded_runs": [],
+        "failed_run_overwrite_n": 0, "overwrites_performed_n": 0, "all_csv_readback_consistent": True,
+    }

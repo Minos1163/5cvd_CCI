@@ -1,9 +1,9 @@
 # AI300 20270101 离线策略研究与强制闭环 —— 最终执行总结报告（Task 5 / Phase 6 收口）
 
-- 生成时间（UTC）：`2027-01-01T15:44:44.203Z`
-- 分支：`20270101`；生成时快照 HEAD（`head_is_snapshot_at_generation=true`）：`62e9b3049d4d84bb9ff811f4f09fa08c72713e79`（生成时快照；最终提交与推送后由主 agent 用 `--refresh-push-status` 与 `git rev-parse HEAD` 更新/核验）
+- 生成时间（UTC）：`2027-01-01T15:59:19.899Z`
+- 分支：`20270101`；生成时快照 HEAD（`head_is_snapshot_at_generation=true`）：`3379652e5d94ecaacc37ec517ad05447d78ac640`（生成时快照；最终提交与推送后由主 agent 用 `--refresh-push-status` 与 `git rev-parse HEAD` 更新/核验）
 - 任务书：`docs/AI300_GitHub策略研究与强制闭环优化任务书_20270101.md`（实测 sha256 `8c5b531e59f74c63234e47f7e1a1e7fc22b8f57c4508448b7a6659a754ad133f` 与期望值一致）
-- 收口状态说明：dev-loop S2–S7、整体 final code reviewer 与远端 `git push` 均**待主 agent 在本 implementer 交接后继续执行**；本报告不对 final code reviewer 结果或远端推送状态提前下结论。
+- 收口状态说明：dev-loop S2–S7、整体 final code reviewer 与远端 `git push` 均**待主 agent 在本 implementer 交接后继续执行**（本报告不对 final code reviewer 结果或远端推送状态提前下结论）。
 
 ## 1. 结论先行：四个独立状态与安全布尔
 
@@ -31,7 +31,7 @@
 - **task2_health_m18_nc**（需求 AC3, AC4, AC5，状态 `PASS`）：8 条陈旧 K 线扫描与双分母、健康六维分离、M18 先锁 44 分母与半衰期、size-matched 置换与外部 intake 校验、S26-01 五桩替换。代码：`scripts/analysis/opt20270101/stale_kline_audit.py`、`scripts/analysis/opt20270101/health_state_separation.py`、`scripts/analysis/opt20270101/m18_criterion_governance.py`；证据：`reports/research/20270101_stale_kline_audit.csv`、`docs/research/20270101_data_health_audit.md`、`docs/research/20270101_criterion_governance_audit.md`；commit 实测数 2 个。
 - **task3_fill_cost_tree**（需求 AC6, AC2，状态 `PASS`）：1m/15m 双序与跳空压力、0.75x/1.25x 止损、四成本场景与 funding 不补 0、生产 cost_headroom 负控、8 标签决策树 22 用例回放。代码：`scripts/analysis/opt20270101/fill_model_stress.py`、`scripts/analysis/opt20270101/cost_funding_scenarios.py`、`scripts/analysis/opt20270101/readout_decision_tree.py`；证据：`docs/research/20270101_fill_model_stress.md`、`reports/research/20270101_fill_model_stress.json`、`reports/research/20270101_cost_funding_scenarios.json`；commit 实测数 2 个。
 - **task4_pit_github_matrix**（需求 AC7, AC8，状态 `PASS`）：GitHub 9 仓审查与注册表、prereg 先锁后跑、PIT harness/池 manifest、A0–A9 探索矩阵 q2 canonical 与 20 个 superseded 保留、参数接线审计。代码：`scripts/analysis/opt20270101/pit_harness.py`、`scripts/analysis/opt20270101/experiment_matrix.py`；证据：`docs/research/20270101_github_strategy_review.md`、`docs/research/20270101_exploratory_matrix_report.md`、`reports/research/20270101_candidate_matrix_summary.json`；commit 实测数 3 个。
-- **task5_final_closure**（需求 AC2, AC9，状态 `PASS`）：收口回执生成器、中文总结报告、SHA256SUMS 与独立回读、delivery manifest、AC2/AC9 单文件断言闭合（注：Task 5 产物提交 commit 见 git log，生成时本 commit 前的代码提交已实测）。代码：`scripts/analysis/opt20270101/final_receipt.py`、`tests/test_opt20270101_final_receipt.py`；证据：`reports/research/20270101_final_execution_receipt.json`、`reports/research/20270101_final_execution_report.md`、`reports/research/20270101_SHA256SUMS.txt`；commit 实测数 2 个。
+- **task5_final_closure**（需求 AC2, AC9，状态 `PASS`）：收口回执生成器、中文总结报告、SHA256SUMS 与独立回读、delivery manifest、AC2/AC9 单文件断言闭合（注：Task 5 产物提交 commit 见 git log，生成时本 commit 前的代码提交已实测）。代码：`scripts/analysis/opt20270101/final_receipt.py`、`tests/test_opt20270101_final_receipt.py`；证据：`reports/research/20270101_final_execution_receipt.json`、`reports/research/20270101_final_execution_report.md`、`reports/research/20270101_SHA256SUMS.txt`；commit 实测数 3 个。
 
 12 个必交文件路径见第 4 节表。其中 #10（本回执 JSON）、#11（本中文报告 MD）、#12（SHA256SUMS.txt）在 Task 5 统一生成：报告先定稿，再写含报告 sha 的回执，最后写覆盖回执与报告的最终 SHA256SUMS，严格单向无环。
 
@@ -41,7 +41,7 @@
 - 未重启 VPS 或任何本机线上 dry-run 进程（`vps_restarted=false`），未向 `oos_deviation_log.jsonl` 追加 restart 事件（仍 7 行、0 条 restart）。
 - 未改 `docs/plans/ai300_oos_prereg_v2.json` 或任何 prereg/历史报告/历史账本/run 目录（30 个 run 目录全保留，`overwrites_performed_n=0`）。
 - 未提前运行正式 H1/H4/H5 Holm 裁决（全程 `NOT_RUN`），A6/A7 未做确认性评估（`NOT_EVALUATED`）。
-- 未合并 main/master 主分支，未 `pip install`（未装 numpy/PyYAML，mypy 未装），未 push 远端（待主 agent 执行），未执行 ruff/mypy/GitHub Actions（如实标 `NOT_RUN`）。
+- 未合并 main/master 主分支，未 `pip install`（未装 numpy/PyYAML，mypy 未装）；未 push 远端（由主 agent 后续执行；本次观测远端 SHA `5aa9a8fb80bee2ce5f198556411ce7f5de6802db`）；ruff/mypy 未作为门禁运行，GitHub Actions 实测状态见 §6。
 
 ## 4. 12 必交文件与 SHA256 独立回读机制
 
@@ -56,9 +56,9 @@
 | 7 | `reports/research/20270101_baseline_reproduction.json` | True | 36783 | `6559a08a93ee5a98186bd49e01548f9897ff6515db9604e51607a5568cd3d73e` |
 | 8 | `reports/research/20270101_stale_kline_audit.csv` | True | 2937 | `6ec1db904bac5d4527270daf22d5b6dca639bdf1b9da31b00987479c2d13dcff` |
 | 9 | `reports/research/20270101_candidate_matrix.csv` | True | 15112 | `ae4851b2125ac66ade07192f069a79b6ca05290cec8ca12fe48a241a60bef4bb` |
-| 10 | `reports/research/20270101_final_execution_receipt.json` | True | 120375 | 本行 sha 由外部 `SHA256SUMS.txt` 承载（自引用不可内嵌）；测试现场 `verify_sha256sums` 复核 |
-| 11 | `reports/research/20270101_final_execution_report.md` | True | 73000 | `8aac0099c3107354c662141734917056fd96fedf90082d3e2d30c7d5f94c8141` |
-| 12 | `reports/research/20270101_SHA256SUMS.txt` | True | 19157 | SHA256SUMS 清单文件本身不列自身；由外部 sha256sum 与测试独立核对 |
+| 10 | `reports/research/20270101_final_execution_receipt.json` | True | 生成后见 receipt / SHA256SUMS | 本回执 sha 由外部 `SHA256SUMS.txt` 承载（自引用不可内嵌）；测试现场 `verify_sha256sums` 复核 |
+| 11 | `reports/research/20270101_final_execution_report.md` | True | 生成后见 receipt / SHA256SUMS | 本报告自引用，不在自列表填 sha（亦不读旧报告 sha）；权威 sha 由 receipt 的 #11 字段与外部 SHA256SUMS.txt 承载 |
+| 12 | `reports/research/20270101_SHA256SUMS.txt` | True | 生成后见 receipt / SHA256SUMS | SHA256SUMS 清单文件本身不列自身（自引用排除）；由外部 sha256sum 与测试独立核对 |
 
 SHA256SUMS 覆盖范围与无自引用循环设计：
 
@@ -126,11 +126,11 @@ SHA256SUMS.txt 覆盖：(1) 12 必交中除 #12 自身外的 11 个文件（含 
 | --- | --- | --- | --- |
 | 1 | `NO_GO_DATA` | partially_applicable | 账本 funding 费率未记录（UNKNOWN，未补 0）；真实 fee_tier=UNKNOWN；exact-stop 为纸面撮合约定非实盘成交证明；H4 合理顺序差异反号（fill_sensitivity_verdict=NOT_ESTABLISHED）；但 pre-v2 本地缓存 PIT 校验与 OHLC 重叠核对 0 差异、prereg/数据哈希绑定成立。 |
 | 2 | `NO_GO_GOVERNANCE` | not_triggered_for_offline_artifacts | 离线矩阵 prereg canonical sha=70f2fb84d2d52a7d6d95ceb699a08c1e20aef74e27a3a59a7d0b5367a491c76f 于 2027-01-01T13:09:27.045Z 锁定，早于首跑 2027-01-01T13:30:03.612Z；sidecar 证据链哈希绑定一致（治理合规结论保持 NOT_EVALUATED，因为线上 12-26 重启 manifest working_tree_dirty=True 且缺内嵌 prereg_hash）。 |
-| 3 | `FALSIFIED_OR_NEGATIVE_EXPECTANCY` | applicable_exploratory_caliber | 探索口径下净期望为负候选：A0, A1, A2, A3, A4, A5, A8, A9；其中 A2/A3/A5/A9 CI 完全在 0 以下且探索 Holm m=5 p_holm 触发 reject（显著负期望而非正 alpha）。标注：探索口径，非正式 v2 分类器裁决。 |
-| 4 | `NOT_ESTABLISHED / UNDERPOWERED` | applicable | CI 跨零候选 ['A4', 'A8']（如 A4 CI=[-0.6156, 0.0937]）；A6/A7 status=NOT_EVALUATED（全部绩效指标 None）；A0/A1/A5 等 strategy_edge_status=NOT_ESTABLISHED。 |
-| 5 | `NO_EDGE_OR_COST_BOUND` | applicable_descriptive_and_cost_scenarios | 基线 gross=-22.7842 已为负且成本后 -62.7701；四成本场景（base/P75/P90/severe_stress）ex-funding net_mean 全部更负（-2.6694/-3.7056/-4.5798/-10.4601）；A5 成本压力候选 net_mean=-3.3222。成本余量合成基线 PASS 的 5 类负控全部被生产函数正确判为非 PASS。 |
-| 6 | `NOT_ESTABLISHED` | applicable | 未发现任何探索候选成本后均值为正且 CI 下界为正：A4 均值 -0.2539 且 CI 上界 +0.0937 跨零、A8 均值 -0.1735 CI [-1.0712, 0.5921] 跨零；全部已评估候选标 NOT_ESTABLISHED。 |
-| 7 | `NO_GO_RISK` | partially_applicable | 无候选主效应通过故不触发晋级门槛，但左尾/尾部风险指标显著为负（基线 left_tail_5pct 约 -20 USDT），0.75x 紧止损 20/23 触发 0.5% 最小止损夹紧，A4/A8 fold 翻号。 |
+| 3 | `FALSIFIED_OR_NEGATIVE_EXPECTANCY` | applicable_exploratory_caliber | 探索口径下净期望为负候选（8 个）：A0, A1, A2, A3, A4, A5, A8, A9；Holm 探索拒绝 ID ['A2', 'A3', 'A5', 'A9'] 按源 summary 如实记录。标注：探索口径，非正式 v2 分类器裁决。 |
+| 4 | `NOT_ESTABLISHED / UNDERPOWERED` | applicable | CI 跨零候选 ['A4', 'A8']（A4 CI=[-0.6156, 0.0937]、A8 CI=[-1.0712, 0.5921]）；status=NOT_EVALUATED 候选 ['A6', 'A7']（核心绩效指标 None）；strategy_edge_status=NOT_ESTABLISHED 候选 ['A0', 'A1', 'A2', 'A3', 'A4', 'A5', 'A8', 'A9']。 |
+| 5 | `NO_EDGE_OR_COST_BOUND` | applicable_descriptive_and_cost_scenarios | 基线 gross=-22.7842、成本后 net_pnl_full=-62.7701；4 成本场景（base/P75/P90/severe_stress）ex-funding net_mean 实测 -2.6694/-3.7056/-4.5798/-10.4601，各成本场景 ex-funding net_mean 均为负；A5 成本压力候选 net_mean=-3.3222。成本余量合成基线 PASS，负控非 PASS 计数 5/5。 |
+| 6 | `NOT_ESTABLISHED` | applicable | 当前成本后均值为正且 CI 下界为正候选数=0，未触发正均值正 CI 下界分支；CI 跨零候选详情：A4 均值 -0.2539 CI=[-0.6156, 0.0937]、A8 均值 -0.1735 CI=[-1.0712, 0.5921]。 |
+| 7 | `NO_GO_RISK` | partially_applicable | 基线 left_tail_5pct 实测 -20.22 USDT（为负），0.75x 紧止损夹紧与 fold 稳定性需结合风险约束核对。 |
 | 8 | `ELIGIBLE_FOR_PAPER_SHADOW_APPROVAL_ONLY` | not_met | 无任何候选满足全部必要条件；正式确认家族 {H1,H4,H5} status=NOT_RUN；即使未来满足最多也只进入下一阶段 paper/shadow 审批，绝不自动进入 live。 |
 | 9 | `NO_GO` | always_applicable | live_permission 恒为 NO_GO（live_permission_bool=false），orders_submitted=0、exchange_mutation_enabled=false；无额外明确授权与独立安全审查绝不放开。 |
 
@@ -143,13 +143,12 @@ SHA256SUMS.txt 覆盖：(1) 12 必交中除 #12 自身外的 11 个文件（含 
 - `criterion_hash()` 实测 = `9b3a17eff99c445b9669cd01b24603ba883ee286e2d39d1b3c6c9a97f4fa97c4`（期望一致=True）；生产 `src/` AST 引用 `scripts.analysis.opt20270101` 文件数 `runtime_import_ref_n=0`。
 - 全部新生成 JSON 均用 `allow_nan=False` 序列化并由严格 `parse_constant` 拒绝非有限值；代码与文本统一 LF 字节。
 - `git diff --check`：提交区间返回码 `2`、输出行数 `62725`（`+` 行 CRLF 比例 `0.999809`）；工作区未暂存返回码 `0`（原始字节输出见 `reports/research/20270101_logs/git_diff_check.txt`）。
-  - 说明：返回码 2 的提交区间输出主要是历史已提交 blob 中的 CRLF（）被 git diff --check 判为 trailing whitespace：实测以 + 开头的告警内容行 31362 行，其中以 CRLF(
-) 结尾的 31356 行（比例 0.9998），这些 CR 字节在多数仓库文本中原已存在，并非本轮新增 6 万余行真实空格污染；原始输出已用二进制 bytes 原样保留（text=True 会剥掉  造成口径失真）。当前工作树未暂存 git diff --check 返回码为 0、输出行数 0。路径范围说明：以上区间与工作树检查均显式排除 reports/research/20270101_logs/（本目录存放 CRLF 原始证据日志本身，若纳入 diff 会把上一轮原始日志中的  当成新增 trailing whitespace 产生自引用循环放大；代码、报告、文档及其他路径均已覆盖）。
-  - 区间输出样本（原样披露）：`.gitignore:1: trailing whitespace. +__pycache__/ .gitignore:2: trailing whitespace. +*.py[cod] .gitignore:3: trailing whitespace. +.pytest_cache/ .gitignore:4: trailing whitespace. +.mypy_cache/ .gitignore:5: trailing whitespace. +.ruff_cache/ .gitignore:6: trailing whitespace. +.superpowers/ .gitignore:7: trailing whitespace. +.venv/ .gitignore:8: trailing whitespace. +venv/ .gitignore:9: trailing whitespace. +env/ .gitignore:10: trailing whitespace. +logs/ .gitignore:11: trailing whitespace. +/data/ .gitignore:12: trailing whitespace. +/reports/ .gitignore:13: trailing whitespace. +*.log .gitignore:14: trailing whitespace. +.env .gitignore:15: trailing whitespace. +.env.* .gitignore:16: trailing whitespace. +*.pem .gitignore:17: trailing whitespace. +*.key .gitignore:18: trailing whitespace. +*.p12 .gitignore:19: trailing whitespace. +*.pfx .gitignore:20: trailing whitespace. +id_rsa .gitignore:21: trailing whitespace. +id_ed25519 .gitignore:22: trailing whitespace. + .gitignore:23: trailing whitespace. +# WorkBuddy agent workspace (memory / session state; do not commit) .gitignore:24: trailing whitespace. +.workbuddy/ .gitignore:25: trailing whitespace. + .gitignore:26: trailing whitespace. +# AOCI agent host integration (machine-bound; do not commit) .gitignore:27: trailing whitespace. +.mcp.json .gitignore:28: trailing whitespace. +.mcp.json.backup.* docs/AI300_GitHub策略研究与强制闭环优化任务书_20270101.md:2: trailing whitespace`
+  - 说明：返回码 2 的提交区间输出主要是历史已提交 blob 中的 CRLF 换行（其中的 CR 字符）被 git diff --check 判为 trailing whitespace：实测以 + 开头的告警内容行 31362 行，其中以 CRLF 换行结尾的 31356 行（比例 0.9998），这些 CR 字节在多数仓库文本中原已存在，并非本轮新增真实空格污染；原始输出已用二进制 bytes 原样保留（text=True 会剥掉 CR 造成口径失真）。当前工作树未暂存 git diff --check 返回码为 0、输出行数 0。路径范围说明：以上区间与工作树检查均显式排除 reports/research/20270101_logs/（本目录存放 CRLF 原始证据日志本身，若纳入 diff 会把上一轮原始日志中的 CR 字符当成新增 trailing whitespace 产生自引用循环放大；代码、报告、文档及其他路径均已覆盖）。
+  - 区间输出样本（原样披露）：`.gitignore:1: trailing whitespace. +__pycache__/\r .gitignore:2: trailing whitespace. +*.py[cod]\r .gitignore:3: trailing whitespace. +.pytest_cache/\r .gitignore:4: trailing whitespace. +.mypy_cache/\r .gitignore:5: trailing whitespace. +.ruff_cache/\r .gitignore:6: trailing whitespace. +.superpowers/\r .gitignore:7: trailing whitespace. +.venv/\r .gitignore:8: trailing whitespace. +venv/\r .gitignore:9: trailing whitespace. +env/\r .gitignore:10: trailing whitespace. +logs/\r .gitignore:11: trailing whitespace. +/data/\r .gitignore:12: trailing whitespace. +/reports/\r .gitignore:13: trailing whitespace. +*.log\r .gitignore:14: trailing whitespace. +.env\r .gitignore:15: trailing whitespace. +.env.*\r .gitignore:16: trailing whitespace. +*.pem\r .gitignore:17: trailing whitespace. +*.key\r .gitignore:18: trailing whitespace. +*.p12\r .gitignore:19: trailing whitespace. +*.pfx\r .gitignore:20: trailing whitespace. +id_rsa\r .gitignore:21: trailing whitespace. +id_ed25519\r .gitignore:22: trailing whitespace. +\r .gitignore:23: trailing whitespace. +# WorkBuddy agent workspace (memory / session state; do not commit)\r .gitignore:24: trailing whitespace. +.workbuddy/\r .gitignore:25: trailing whitespace. +\r .gitignore:26: trailing whitespace. +# AOCI agent host integration (machine-bound; do not commit)\r .gitignore:27: trailing whitespace. +.mcp.json\r .gitignore:28: trailing whitespace. +.mcp.json.backup.*\r docs/AI300_GitHub策略研究与强制闭环优化任务书_20270101.md:2: trailing whitespace`
 - PyYAML 外部 YAML 解析：`NOT_RUN`（`PYYAML_NOT_INSTALLED_JSON_SUBSET_VERIFIED`；registry 是合法 YAML 1.2 JSON 子集，`json.loads` 已验证）。
 - ruff：`NOT_RUN`（`RUFF_BINARY_ON_SYSTEM_PATH_BUT_NO_REPO_CONFIG_OR_GATE`，二进制在系统 PATH=True，仓库配置数=0）；mypy：`NOT_RUN`（`MYPY_NOT_INSTALLED_AND_NOT_CONFIGURED`）。
 - GitHub CI：`NOT_RUN`（`NO_GITHUB_WORKFLOWS_AND_ZERO_RUNS`；只读未认证 GET Actions API 实测 `total_count=0`，仓库 `.github/workflows` 存在=False，原始响应存 `reports/research/20270101_logs/github_actions_runs_initial.json`，绝不写绿）。
-- git / 远端：当前分支 `20270101`、HEAD `62e9b3049d4d84bb9ff811f4f09fa08c72713e79`、tracked 干净 `False`；远端 `origin` 当前基线 `5aa9a8f` 尚未含 Task 1–5 提交，初始 push 状态 `PENDING_PUSH`（`AWAITING_FINAL_PUSH_BY_MAIN_AGENT`，观测远端 SHA `5aa9a8fb80bee2ce5f198556411ce7f5de6802db`），push 后须用 `--refresh-push-status` 只读 `git ls-remote` 并核对 `verified_remote_sha` 为当前 HEAD 祖先。
+- git / 远端：当前分支 `20270101`、生成时快照 HEAD `3379652e5d94ecaacc37ec517ad05447d78ac640`、生成时 tracked 干净 `False`（产物生成后 commit 前短暂为 False 属正常，最终干净树由全量 pytest 与测试断言核验）；push 状态 `PENDING_PUSH`（原因码 `AWAITING_FINAL_PUSH_BY_MAIN_AGENT`，观测远端 SHA `5aa9a8fb80bee2ce5f198556411ce7f5de6802db`），未 push 远端（由主 agent 后续执行；本次观测远端 SHA `5aa9a8fb80bee2ce5f198556411ce7f5de6802db`）。
 
 ## 7. 基线复现、9 测试漂移根因与 F10 双 sha
 
@@ -161,14 +160,14 @@ SHA256SUMS.txt 覆盖：(1) 12 必交中除 #12 自身外的 11 个文件（含 
 ## 8. 数据健康、reason/账本隔离、S26-01、M18、size-matched 与 intake
 
 - 8 条陈旧样本：CSV 行数 8，主 `status` 计数 {'FALLBACK': 8}（FALLBACK 优先级最高）、`is_stale=True` 行数 8、`shadow_mdh_status=STALE` 行数 8；5 档滞后负控非 LIVE 比例 `1.0` 判 STALE，含非 LIVE 或负控无效时 `consecutive_green_count` 归 0（示例 {'prev5_all_live_nc_valid': 6, 'prev5_has_stale': 0, 'prev5_all_live_nc_invalid': 0}）。
-- 双分母严格分开：标的-bar 槽位 `10804/10812`（新鲜/期望，缺 8 槽）与市场 cycle `636` 分开（处理墙钟去重时间戳 `637` 另注，不混入市场 cycle 分母）。
-- health 六维独立字段数 6：{'liveness': 'LIVE_AT_SAMPLE_CUTOFF', 'data_readiness': 'DEGRADED', 'cost_state': 'NO_EDGE_OR_COST_BOUND', 'strategy_verdict': 'NO_GO', 'oos_confirmation': 'NOT_EVALUATED', 'execution_permission': 'NO_GO'}；`not_run_zero_conversions=0`（NOT_RUN 时 cost_headroom=None 不转 0）；append-only 事件账本 8 条保留历史异常，不被后续 summary OK 快照抹掉。
+- 双分母严格分开：标的-bar 槽位 `10804/10812`（新鲜/期望，差 8 槽）与市场 cycle `636` 分开（处理墙钟去重时间戳 `637` 另注，不混入市场 cycle 分母）。
+- health 六维独立字段数 6：{'liveness': 'LIVE_AT_SAMPLE_CUTOFF', 'data_readiness': 'DEGRADED', 'cost_state': 'NO_EDGE_OR_COST_BOUND', 'strategy_verdict': 'NO_GO', 'oos_confirmation': 'NOT_EVALUATED', 'execution_permission': 'NO_GO'}；`not_run_zero_conversions=0`（NOT_RUN 时 cost_headroom=None 不转 0）；append-only 事件账本保留历史异常，不被后续 summary OK 快照抹掉。
 - sidecar 与 manifest/prereg/config/commit/start_ts 绑定一致（全部检查 True=True），治理合规结论 `governance_compliance_status=NOT_EVALUATED` 绝不自动判 PASS。
-- reason 双轨：CSV 23 行、`reason_raw` 改写数 0；四账本各自 `initial_equity={'main': 10000.0, 'ab_legacy': 10000.0, 'ab_trend_capture': 10000.0, 'scout_micro': 10000.0}`、跨账本 equity 加总=`None`（加总账本数 0）；AB 非镜像配对 21 对（零差 14 对，差值和 -39.2555）。
+- reason 双轨：CSV 23 行、`reason_raw` 改写数 0；四账本各自 `initial_equity={'main': 10000.0, 'ab_legacy': 10000.0, 'ab_trend_capture': 10000.0, 'scout_micro': 10000.0}`、跨账本 equity 值=`None`（加总账本数 0（跨账本不做 equity 加总））；AB 非镜像配对 21 对（零差 14 对，差值和 -39.2555）。
 - S26-01：5 桩（NC-COST-06, NC-DATA-10, NC-DEN-08, NC-STAT-09, NC-RISK-04）替换真业务函数后 `LITERAL_COMPARISON_STUB=0`、`business_assertion_red_n=53/53`（assertion_id 命中 53，5 类业务域 ['cost', 'data', 'denominator', 'risk', 'stat']），正控 20/20，`criterion_hash` 不变；ImportError/Timeout 不刷新 `last_true_red_at`（保持=True）。历史旧口径把 5 条字面量桩排除在 48 条业务断言之外（48+5=53）；本轮替换为真实业务函数后 LITERAL_COMPARISON_STUB=0、业务断言红 53/53。 12-26 旧回执 sha `324221a509b1c2f23bafd0c8c93f2bee770c290c88ce38d346a915c04fc94c51` 原样未覆盖（匹配=True）。
 - M18：先锁后跑（锁定 `2027-01-01T11:15:24Z`，`delta_min=6.0`）固定 `expected_n=44`：`PASS=18/WEAK_NEGATIVE=8/FAIL=8/NOT_EVALUATED=5/UNKNOWN=5`。WEAK_NEGATIVE 仅表示负控方向一致但 abs(delta)<delta_min（负控红强度不足），不是策略效果标签；五格 FAIL_EXPECTED_NEGATIVE_CONTROL/WEAK_NEGATIVE/MISS/NOT_EVALUATED/NOT_EVALUATED(invalid input) 穷尽互斥。
-- size-matched：I 类错误率 `0.1`、功效 `1.0`、重采样执行时 `unfilled_slots=0`；W_all 新 p=`0.78755`（约 0.78755）与旧 p=`0.7958`（约 0.7958）并列报告，均远大于 0.05（未拒绝/无显著正效应）。
-- intake：4 个外部 WorkBuddy 同名显示名 `author_id`（355257038860713984, 370086885118181376, 370932799051399168, 389111224417124352）互不合并且非我方 ID（True）；簇核对 9/7/6（9 宽簇、7 非前序广播非纸面、6 严格非重叠非接力），9 个簇接受 0、拒入 9（`REJECTED_MISSING_DENOMINATOR`）；全量 140 条接受 0、拒入 140，分母守恒。
+- size-matched：I 类错误率 `0.1`、功效 `1.0`、重采样执行时 `unfilled_slots=0`；W_all 新 p=`0.78755` 与旧 p=`0.7958` 并列报告，两者均大于 0.05（未拒绝/无显著正效应）。
+- intake：4 个外部 WorkBuddy 同名显示名 `author_id`（355257038860713984, 370086885118181376, 370932799051399168, 389111224417124352）互不合并且非我方 ID（True）；簇核对 9/7/6（9 宽簇、7 非前序广播非纸面、6 严格非重叠非接力），宽簇接受 0、拒入 9（`REJECTED_MISSING_DENOMINATOR`）；全量 140 条接受 0、拒入 140，分母守恒。
 
 ## 9. 成交/fill 压力、四成本 funding 场景与决策树
 
@@ -177,7 +176,7 @@ SHA256SUMS.txt 覆盖：(1) 12 必交中除 #12 自身外的 11 个文件（含 
 - H4 描述性顺序效应反号：legacy `-0.47414` / stop_first `-0.52397` / tp_first `0.14815` → `NOT_ESTABLISHED`。
 - 止损宽度压力：0.75x/1.25x 配对 `23`/`23`（0.75x fixed-qty clamp 数 `20`/23）；1.25x fixed-qty exact diff `-0.17678` → 25bps gap diff `0.16310` 反号 → `conclusion_robustness=NOT_ESTABLISHED`。
 - funding：账本 `ledger_funding_status=UNKNOWN`、`pnl=None`、补零数 `0`；公共 funding 独立叠加 `+0.19454` USDT（重叠结算 `10` 次 / `8` 笔，按初始数量 INITIAL_QUANTITY 基准）。
-- 四成本场景 ex-funding net_mean：base `-2.6694` / P75 `-3.7056` / P90 `-4.5798` / severe_stress `-10.4601`。生产 `classify_cost_headroom` 合成基线 `PASS`、5 类负控状态 {'cost_double': 'NO_EDGE_OR_COST_BOUND', 'mean_negative': 'NO_EDGE_OR_COST_BOUND', 'cost_missing': 'UNKNOWN', 'funding_missing': 'UNKNOWN', 'ci_crosses_zero': 'NOT_ESTABLISHED'}（全部非 PASS）。
+- 四成本场景 ex-funding net_mean：base `-2.6694` / P75 `-3.7056` / P90 `-4.5798` / severe_stress `-10.4601`。生产 `classify_cost_headroom` 合成基线 `PASS`、负控状态 {'cost_double': 'NO_EDGE_OR_COST_BOUND', 'mean_negative': 'NO_EDGE_OR_COST_BOUND', 'cost_missing': 'UNKNOWN', 'funding_missing': 'UNKNOWN', 'ci_crosses_zero': 'NOT_ESTABLISHED'}（全部非 PASS=True）。
 - readout 决策树：8 标签闭集 ['NO_GO_DATA', 'NO_GO_GOVERNANCE', 'FALSIFIED_OR_NEGATIVE_EXPECTANCY', 'UNDERPOWERED', 'NOT_ESTABLISHED', 'NO_EDGE_OR_COST_BOUND', 'NO_GO_RISK', 'ELIGIBLE_FOR_PAPER_SHADOW_APPROVAL_ONLY'] 全覆盖，模拟回放 `22` 用例全对（True），中期 W_all/score 依赖数 `0`，live_permission 恒 NO_GO。正式 H1/H4/H5 `formal_h1_h4_h5_status=NOT_RUN`。
 
 ## 10. GitHub 外部策略审查（license、证据分级、fail-open 与 clean-room）
@@ -201,8 +200,8 @@ SHA256SUMS.txt 覆盖：(1) 12 必交中除 #12 自身外的 11 个文件（含 
 
 ## 11. PIT、Universe 与 A0–A9 探索矩阵全表
 
-- PIT 边界：实验 bar open 最大 `1798271100` < v2 `start_ts=1798272000`（15m max `1798271100`、1h max `1798268400`、funding max `1798268400000` ms），v2 OOS 违规 `0`；30/30 标的 15m 与 1h 缓存成功（funding 亦 30/30）；与本地 cache 重叠 `14880` 根 15m bar，OHLC 不一致 `0`（现场重算）。
-- PIT 注入负控 `5/5` 捕获（比例 1.0）、正控 `5/5`、截断不变性违规 `0`、EMA 启动稳定 `True`（burn-in 后比较点 `100`）。
+- PIT 边界：实验 bar open 最大 `1798271100` < v2 `start_ts=1798272000`（15m max `1798271100`、1h max `1798268400`、funding max `1798268400000` ms），v2 OOS 违规 `0`；30/30 标的 15m 与 30/30 标的 1h 缓存成功（funding 30/30）；与本地 cache 重叠 `14880` 根 15m bar，OHLC 不一致 `0`（现场重算）。
+- PIT 注入负控 `5/5` 捕获（比例 1.0）、正控 `5`、截断不变性违规 `0`、EMA 启动稳定 `True`（burn-in 后比较点 `100`）。
 - 信号类型固定分母 v2：`9 = 6 PASS + 3 NOT_EVALUATED`，3 个未测类型与原因码：LEGACY_AI300_FULL_SCORER_CHAIN -> LEGACY_SCORER_CHAIN_REUSED_VIA_LOGGED_DECISIONS_NOT_REIMPLEMENTED_IN_HARNESS; CVD_ORDERFLOW_SIGNAL -> CVD_TICK_DATA_NOT_AVAILABLE_IN_PRE_V2_CACHE; ML_FEATURE_SIGNAL -> ML_MODEL_NOT_TRAINED_NOT_AUTHORIZED。
 - Universe：历史 manifest 最早 `2026-11-09T12:54:31Z`（`16` 段、`11` 个不同池集合，15/16 段与最新池不同）。首段之前按 `PRE_MANIFEST_UNOBSERVED_ADMITTED_NO_BACKFILL` 放行不回填；各已评估候选 `pool_at_entry=False` 占 trades.csv 行数比例范围 `37.2%–68.3%`（分母统一为 `trades_csv_row_n` 与源 `pool_row_counts.basis` 一致，分子 `pool_at_entry_false_n`，均来自首 manifest 前未观测段），已知段成交 `pool_at_entry=False=0`，掉池意向进 skipped（`OUT_OF_POOL_AT_ENTRY`）。hysteresis/掉池原因 `UNKNOWN_NOT_RECORDED_IN_MANIFEST`。
 
@@ -288,7 +287,7 @@ SHA256SUMS.txt 覆盖：(1) 12 必交中除 #12 自身外的 11 个文件（含 
 | sidecar_governance | 12-26 manifest sidecar 证据链哈希绑定成立但治理合规未裁决（working_tree_dirty=True、缺内嵌 prereg_hash 等） | NOT_EVALUATED | `SIDECAR_GOVERNANCE_COMPLIANCE_NOT_EVALUATED` | 主理人（用户）/OOS 治理裁决人 | 保持 governance_compliance_status=NOT_EVALUATED；readout 后由人类治理裁决是否采信 | 2027-01-11 16:00 BJT |
 | author_claims_unverified | 外部 GitHub 仓库 README/报告收益自述未由 AI300 独立复现 | UNKNOWN | `AUTHOR_RETURN_CLAIMS_UNVERIFIED_NOT_ALPHA` | 研究主理人 | 全部标记 UNVERIFIED_AUTHOR_CLAIM / G3，不作为策略有效性或仓位依据 | 独立本地复现通过前持续有效 |
 | fund_flow_empty | Minos1163/fund_flow 为空库（size_kb=0），无可审策略代码 | NOT_EVALUATED | `EMPTY_REPOSITORY_NO_STRATEGY_CODE` | 主理人（用户） | 如实记 NOT_EVALUATED 与原因码；若未来推送代码需另起 commit 固定审查 | 该仓库推送策略代码后 |
-| push_pending | 推送 origin/20270101 由主 agent 在 final reviewer 与 dev-loop S2–S7 后统一执行 | NOT_RUN | `AWAITING_FINAL_PUSH_BY_MAIN_AGENT` | 主 agent（收口编排者） | Task 5 implementer 绝不 push；主 agent 推送后用 --refresh-push-status 只读 ls-remote 更新回执 | 主 agent 完成审查并 push 后 |
+| push_pending | 推送 origin/20270101 由主 agent 在 final reviewer 与 dev-loop S2–S7 后统一执行（本次观测远端 SHA 5aa9a8fb80bee2ce5f198556411ce7f5de6802db） | NOT_RUN | `AWAITING_FINAL_PUSH_BY_MAIN_AGENT` | 主 agent（收口编排者） | Task 5 implementer 绝不 push；主 agent 推送后用 --refresh-push-status 只读 ls-remote 更新回执 | 主 agent 完成审查并 push 后 |
 
 ## 14. 子代理评审与 dev-loop 记录
 
@@ -296,6 +295,7 @@ SHA256SUMS.txt 覆盖：(1) 12 必交中除 #12 自身外的 11 个文件（含 
 - 已实测的关键质量修复 commits：Task 2 `d525646`；Task 3 `bf86849`；Task 4 `5e2fc54` 与 `7e74190`（另有 Task 4 首次质量修复提交见 git log）；Task 1–4 各轮 `red.log`/`green.log` 与全量 pytest 日志保留在 `.workbuddy/tdd_task*/`（gitignored 本地证据）。
 - Task 5 采用 TDD：先写 `tests/test_opt20270101_final_receipt.py` 跑出预期 `ImportError` 红（`.workbuddy/tdd_task5/red.log`），再实现 stdlib `final_receipt.py` 转绿。
 - dev-loop 进度：S0（需求澄清）与 S1（影响面与方案）已完成；S2–S7 映射核对/测试/实现/验收记录与整体 final code reviewer 由主 agent 在本 Task 5 完成后继续推进收口，当前处于收口进行中。
+- 远端推送核验：当前状态 `PENDING_PUSH`（观测远端 SHA `5aa9a8fb80bee2ce5f198556411ce7f5de6802db`），由主 agent 在审查后执行推送并用 `--refresh-push-status` 更新。
 
 ## 15. VPS 拉取与重启命令（四段 A/B/C/D，主 agent 最终回复将逐字引用）
 

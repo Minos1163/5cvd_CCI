@@ -1,6 +1,6 @@
 {
   "schema_version": "task5-final-execution-receipt-v1",
-  "generated_at_utc": "2027-01-01T15:44:44.203Z",
+  "generated_at_utc": "2027-01-01T15:59:19.899Z",
   "task_book_sha256": "8c5b531e59f74c63234e47f7e1a1e7fc22b8f57c4508448b7a6659a754ad133f",
   "task_book_sha256_expected": "8c5b531e59f74c63234e47f7e1a1e7fc22b8f57c4508448b7a6659a754ad133f",
   "engineering_status": "PASS",
@@ -133,8 +133,8 @@
       "index": 11,
       "path": "reports/research/20270101_final_execution_report.md",
       "exists": true,
-      "size_bytes": 73000,
-      "sha256": "5f8368b76c5f76a6f6fb9e0d789969342a99395f3e12532170b3d880cce12bee",
+      "size_bytes": 73630,
+      "sha256": "4a03795022d528c8e81dc1e980466fa001c5dff9ff450c6aca6b5e7632a4b5a6",
       "self_reference_excluded": false,
       "sha256_source": "INLINE_VERIFIED_AGAINST_DISK"
     },
@@ -640,31 +640,31 @@
         "branch": 3,
         "label": "FALSIFIED_OR_NEGATIVE_EXPECTANCY",
         "applicability": "applicable_exploratory_caliber",
-        "observed_facts": "探索口径下净期望为负候选：A0, A1, A2, A3, A4, A5, A8, A9；其中 A2/A3/A5/A9 CI 完全在 0 以下且探索 Holm m=5 p_holm 触发 reject（显著负期望而非正 alpha）。标注：探索口径，非正式 v2 分类器裁决。"
+        "observed_facts": "探索口径下净期望为负候选（8 个）：A0, A1, A2, A3, A4, A5, A8, A9；Holm 探索拒绝 ID ['A2', 'A3', 'A5', 'A9'] 按源 summary 如实记录。标注：探索口径，非正式 v2 分类器裁决。"
       },
       {
         "branch": 4,
         "label": "NOT_ESTABLISHED / UNDERPOWERED",
         "applicability": "applicable",
-        "observed_facts": "CI 跨零候选 ['A4', 'A8']（如 A4 CI=[-0.6156, 0.0937]）；A6/A7 status=NOT_EVALUATED（全部绩效指标 None）；A0/A1/A5 等 strategy_edge_status=NOT_ESTABLISHED。"
+        "observed_facts": "CI 跨零候选 ['A4', 'A8']（A4 CI=[-0.6156, 0.0937]、A8 CI=[-1.0712, 0.5921]）；status=NOT_EVALUATED 候选 ['A6', 'A7']（核心绩效指标 None）；strategy_edge_status=NOT_ESTABLISHED 候选 ['A0', 'A1', 'A2', 'A3', 'A4', 'A5', 'A8', 'A9']。"
       },
       {
         "branch": 5,
         "label": "NO_EDGE_OR_COST_BOUND",
         "applicability": "applicable_descriptive_and_cost_scenarios",
-        "observed_facts": "基线 gross=-22.7842 已为负且成本后 -62.7701；四成本场景（base/P75/P90/severe_stress）ex-funding net_mean 全部更负（-2.6694/-3.7056/-4.5798/-10.4601）；A5 成本压力候选 net_mean=-3.3222。成本余量合成基线 PASS 的 5 类负控全部被生产函数正确判为非 PASS。"
+        "observed_facts": "基线 gross=-22.7842、成本后 net_pnl_full=-62.7701；4 成本场景（base/P75/P90/severe_stress）ex-funding net_mean 实测 -2.6694/-3.7056/-4.5798/-10.4601，各成本场景 ex-funding net_mean 均为负；A5 成本压力候选 net_mean=-3.3222。成本余量合成基线 PASS，负控非 PASS 计数 5/5。"
       },
       {
         "branch": 6,
         "label": "NOT_ESTABLISHED",
         "applicability": "applicable",
-        "observed_facts": "未发现任何探索候选成本后均值为正且 CI 下界为正：A4 均值 -0.2539 且 CI 上界 +0.0937 跨零、A8 均值 -0.1735 CI [-1.0712, 0.5921] 跨零；全部已评估候选标 NOT_ESTABLISHED。"
+        "observed_facts": "当前成本后均值为正且 CI 下界为正候选数=0，未触发正均值正 CI 下界分支；CI 跨零候选详情：A4 均值 -0.2539 CI=[-0.6156, 0.0937]、A8 均值 -0.1735 CI=[-1.0712, 0.5921]。"
       },
       {
         "branch": 7,
         "label": "NO_GO_RISK",
         "applicability": "partially_applicable",
-        "observed_facts": "无候选主效应通过故不触发晋级门槛，但左尾/尾部风险指标显著为负（基线 left_tail_5pct 约 -20 USDT），0.75x 紧止损 20/23 触发 0.5% 最小止损夹紧，A4/A8 fold 翻号。"
+        "observed_facts": "基线 left_tail_5pct 实测 -20.22 USDT（为负），0.75x 紧止损夹紧与 fold 稳定性需结合风险约束核对。"
       },
       {
         "branch": 8,
@@ -686,19 +686,19 @@
       },
       {
         "label": "FALSIFIED_OR_NEGATIVE_EXPECTANCY",
-        "evidence": "探索口径 A0/A1/A2/A3/A4/A5/A8/A9 净均值均为负，A2/A3/A5/A9 探索 Holm 负侧显著拒绝"
+        "evidence": "探索口径净均值为负候选 ['A0', 'A1', 'A2', 'A3', 'A4', 'A5', 'A8', 'A9']（共 8 个），负侧显著结果不作正 alpha 解释"
       },
       {
         "label": "NOT_ESTABLISHED",
-        "evidence": "全部已评估探索候选 strategy_edge_status=NOT_ESTABLISHED，A4/A8 CI 跨零，fill/顺序结论 NOT_ESTABLISHED"
+        "evidence": "strategy_edge_status=NOT_ESTABLISHED 候选 ['A0', 'A1', 'A2', 'A3', 'A4', 'A5', 'A8', 'A9']，CI 跨零候选 ['A4', 'A8']"
       },
       {
         "label": "NO_EDGE_OR_COST_BOUND",
-        "evidence": "基线及四档成本场景扣成本后净均值全部为负，成本余量为负"
+        "evidence": "四档成本场景 ex-funding net_mean 均为负：-2.6694/-3.7056/-4.5798/-10.4601，基线净额 -62.7701"
       },
       {
         "label": "NO_GO_RISK",
-        "evidence": "左尾损失与 0.75x 止损夹紧/fold 翻号风险约束未通过（且主效应未通过）"
+        "evidence": "基线 left_tail_5pct=-20.22 USDT 为负，尾部风险约束不利"
       }
     ]
   },
@@ -709,6 +709,7 @@
       "wins": 8,
       "losses": 15,
       "net_4dp": -62.7701,
+      "gross_4dp": -22.7842,
       "exit_sim_sim_baseline_net_sum_exact": -61.39695963944961,
       "exit_sim_sim_baseline_net_sum_4dp": -61.397,
       "c_json_reference_baseline_sum": -61.397,
@@ -1779,6 +1780,7 @@
         37.2,
         68.3
       ],
+      "pool_at_entry_ratio_min_max_reason_code": null,
       "canonical_run_dirs_q2": [
         "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A0",
         "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A1",
@@ -2039,7 +2041,7 @@
     },
     {
       "category": "push_pending",
-      "item": "推送 origin/20270101 由主 agent 在 final reviewer 与 dev-loop S2–S7 后统一执行",
+      "item": "推送 origin/20270101 由主 agent 在 final reviewer 与 dev-loop S2–S7 后统一执行（本次观测远端 SHA 5aa9a8fb80bee2ce5f198556411ce7f5de6802db）",
       "status": "NOT_RUN",
       "reason_code": "AWAITING_FINAL_PUSH_BY_MAIN_AGENT",
       "owner": "主 agent（收口编排者）",
@@ -2227,14 +2229,15 @@
       ],
       "result_status": "PASS",
       "commit_shas": [
+        "3379652e5d94ecaacc37ec517ad05447d78ac640",
         "2c408aa635bf1fca061e2e1c56511c1acc851352",
         "392a95c07657df4913e63c3669fedbddb2d7db8e"
       ],
       "hashes": {
-        "scripts/analysis/opt20270101/final_receipt.py": "39a1805bc09e7b9c8a7a19ee7d19e680bd6d17e930bd1bed0550220086ed3295",
-        "tests/test_opt20270101_final_receipt.py": "c8d28338d4098a5dc44e04615f60f7b1d83c0b4646cac7a89eaa3c57a8073aae"
+        "scripts/analysis/opt20270101/final_receipt.py": "8417b0d813229fc287accef3334f1923f38f0cea9225fde85914b5321acd90b2",
+        "tests/test_opt20270101_final_receipt.py": "fe4d68301f7b51d5f7093066c372e549b6cc166579db293e5d065b1a1bf721ce"
       },
-      "rollback_method": "git revert 2c408aa635bf1fca061e2e1c56511c1acc851352（在独立分支用 revert 生成反向提交；回滚前打备份分支，禁止无备份 reset 或手工拼回参数）"
+      "rollback_method": "git revert 3379652e5d94ecaacc37ec517ad05447d78ac640（在独立分支用 revert 生成反向提交；回滚前打备份分支，禁止无备份 reset 或手工拼回参数）"
     }
   ],
   "engineering_verification": {
@@ -2296,24 +2299,25 @@
     "git_diff_check": {
       "range_exit_code": 2,
       "range_output_lines_n": 62725,
-      "range_output_sample": ".gitignore:1: trailing whitespace.\n+__pycache__/\r\n.gitignore:2: trailing whitespace.\n+*.py[cod]\r\n.gitignore:3: trailing whitespace.\n+.pytest_cache/\r\n.gitignore:4: trailing whitespace.\n+.mypy_cache/\r\n.gitignore:5: trailing whitespace.\n+.ruff_cache/\r\n.gitignore:6: trailing whitespace.\n+.superpowers/\r\n.gitignore:7: trailing whitespace.\n+.venv/\r\n.gitignore:8: trailing whitespace.\n+venv/\r\n.gitignore:9: trailing whitespace.\n+env/\r\n.gitignore:10: trailing whitespace.\n+logs/\r\n.gitignore:11: trailing whitespace.\n+/data/\r\n.gitignore:12: trailing whitespace.\n+/reports/\r\n.gitignore:13: trailing whitespace.\n+*.log\r\n.gitignore:14: trailing whitespace.\n+.env\r\n.gitignore:15: trailing whitespace.\n+.env.*\r\n.gitignore:16: trailing whitespace.\n+*.pem\r\n.gitignore:17: trailing whitespace.\n+*.key\r\n.gitignore:18: trailing whitespace.\n+*.p12\r\n.gitignore:19: trailing whitespace.\n+*.pfx\r\n.gitignore:20: trailing whitespace.\n+id_rsa\r\n.gitignore:21: trailing whitespace.\n+id_ed25519\r\n.gitignore:22: trailing whitespace.\n+\r\n.gitignore:23: trailing whitespace.\n+# WorkBuddy agent workspace (memory / session state; do not commit)\r\n.gitignore:24: trailing whitespace.\n+.workbuddy/\r\n.gitignore:25: trailing whitespace.\n+\r\n.gitignore:26: trailing whitespace.\n+# AOCI agent host integration (machine-bound; do not commit)\r\n.gitignore:27: trailing whitespace.\n+.mcp.json\r\n.gitignore:28: trailing whitespace.\n+.mcp.json.backup.*\r\ndocs/AI300_GitHub策略研究与强制闭环优化任务书_20270101.md:2: trailing whitespace",
+      "range_output_sample": ".gitignore:1: trailing whitespace.\n+__pycache__/\\r\n.gitignore:2: trailing whitespace.\n+*.py[cod]\\r\n.gitignore:3: trailing whitespace.\n+.pytest_cache/\\r\n.gitignore:4: trailing whitespace.\n+.mypy_cache/\\r\n.gitignore:5: trailing whitespace.\n+.ruff_cache/\\r\n.gitignore:6: trailing whitespace.\n+.superpowers/\\r\n.gitignore:7: trailing whitespace.\n+.venv/\\r\n.gitignore:8: trailing whitespace.\n+venv/\\r\n.gitignore:9: trailing whitespace.\n+env/\\r\n.gitignore:10: trailing whitespace.\n+logs/\\r\n.gitignore:11: trailing whitespace.\n+/data/\\r\n.gitignore:12: trailing whitespace.\n+/reports/\\r\n.gitignore:13: trailing whitespace.\n+*.log\\r\n.gitignore:14: trailing whitespace.\n+.env\\r\n.gitignore:15: trailing whitespace.\n+.env.*\\r\n.gitignore:16: trailing whitespace.\n+*.pem\\r\n.gitignore:17: trailing whitespace.\n+*.key\\r\n.gitignore:18: trailing whitespace.\n+*.p12\\r\n.gitignore:19: trailing whitespace.\n+*.pfx\\r\n.gitignore:20: trailing whitespace.\n+id_rsa\\r\n.gitignore:21: trailing whitespace.\n+id_ed25519\\r\n.gitignore:22: trailing whitespace.\n+\\r\n.gitignore:23: trailing whitespace.\n+# WorkBuddy agent workspace (memory / session state; do not commit)\\r\n.gitignore:24: trailing whitespace.\n+.workbuddy/\\r\n.gitignore:25: trailing whitespace.\n+\\r\n.gitignore:26: trailing whitespace.\n+# AOCI agent host integration (machine-bound; do not commit)\\r\n.gitignore:27: trailing whitespace.\n+.mcp.json\\r\n.gitignore:28: trailing whitespace.\n+.mcp.json.backup.*\\r\ndocs/AI300_GitHub策略研究与强制闭环优化任务书_20270101.md:2: trailing whitespace",
       "plus_lines_n": 31362,
       "plus_lines_crlf_n": 31356,
       "plus_lines_crlf_ratio": 0.999809,
       "worktree_exit_code": 0,
       "worktree_output_lines_n": 0,
-      "explanation_zh": "返回码 2 的提交区间输出主要是历史已提交 blob 中的 CRLF（\r）被 git diff --check 判为 trailing whitespace：实测以 + 开头的告警内容行 31362 行，其中以 CRLF(\r\n) 结尾的 31356 行（比例 0.9998），这些 CR 字节在多数仓库文本中原已存在，并非本轮新增 6 万余行真实空格污染；原始输出已用二进制 bytes 原样保留（text=True 会剥掉 \r 造成口径失真）。当前工作树未暂存 git diff --check 返回码为 0、输出行数 0。路径范围说明：以上区间与工作树检查均显式排除 reports/research/20270101_logs/（本目录存放 CRLF 原始证据日志本身，若纳入 diff 会把上一轮原始日志中的 \r 当成新增 trailing whitespace 产生自引用循环放大；代码、报告、文档及其他路径均已覆盖）。",
+      "explanation_zh": "返回码 2 的提交区间输出主要是历史已提交 blob 中的 CRLF 换行（其中的 CR 字符）被 git diff --check 判为 trailing whitespace：实测以 + 开头的告警内容行 31362 行，其中以 CRLF 换行结尾的 31356 行（比例 0.9998），这些 CR 字节在多数仓库文本中原已存在，并非本轮新增真实空格污染；原始输出已用二进制 bytes 原样保留（text=True 会剥掉 CR 造成口径失真）。当前工作树未暂存 git diff --check 返回码为 0、输出行数 0。路径范围说明：以上区间与工作树检查均显式排除 reports/research/20270101_logs/（本目录存放 CRLF 原始证据日志本身，若纳入 diff 会把上一轮原始日志中的 CR 字符当成新增 trailing whitespace 产生自引用循环放大；代码、报告、文档及其他路径均已覆盖）。",
       "raw_log_path": "reports/research/20270101_logs/git_diff_check.txt"
     }
   },
   "git_and_push": {
     "branch": "20270101",
-    "head": "62e9b3049d4d84bb9ff811f4f09fa08c72713e79",
+    "head": "3379652e5d94ecaacc37ec517ad05447d78ac640",
     "head_is_snapshot_at_generation": true,
     "head_semantics": "本字段为回执生成时刻的本地 HEAD 快照，不断言永久等于后续动态 HEAD；推送后由主 agent 用 --refresh-push-status 核验 verified_remote_sha 为当前 HEAD 祖先。",
     "baseline_commit": "9814ae6f98b7397ffa23220470cb045bdf32fda0",
     "checkpoint_commit": "5aa9a8fb80bee2ce5f198556411ce7f5de6802db",
     "tracked_worktree_clean_at_build": false,
+    "tracked_worktree_clean_note": "如实反映回执生成瞬间 tracked 工作树状态；生成产物后、提交前短暂为 False 属正常，最终干净树由干净树全量 pytest 与测试核验。",
     "protected_base_commit": "9814ae6f98b7397ffa23220470cb045bdf32fda0",
     "protected_paths": [
       "src/",
@@ -2359,12 +2363,13 @@
     "push_verification": {
       "push_status": "PENDING_PUSH",
       "push_verified": false,
-      "remote_sha": null,
-      "local_head_at_check": "62e9b3049d4d84bb9ff811f4f09fa08c72713e79",
-      "expected_remote_sha": "62e9b3049d4d84bb9ff811f4f09fa08c72713e79",
+      "remote_sha": "5aa9a8fb80bee2ce5f198556411ce7f5de6802db",
+      "observed_remote_sha": "5aa9a8fb80bee2ce5f198556411ce7f5de6802db",
+      "local_head_at_check": "3379652e5d94ecaacc37ec517ad05447d78ac640",
+      "expected_remote_sha": "3379652e5d94ecaacc37ec517ad05447d78ac640",
       "verified_remote_sha": null,
       "verified_against_local_head": null,
-      "checked_at_utc": "2027-01-01T15:44:42.705Z",
+      "checked_at_utc": "2027-01-01T15:59:18.344Z",
       "command": [
         "git",
         "ls-remote",
@@ -2372,10 +2377,8 @@
         "20270101"
       ],
       "reason_code": "AWAITING_FINAL_PUSH_BY_MAIN_AGENT",
-      "observed_remote_sha": "5aa9a8fb80bee2ce5f198556411ce7f5de6802db",
       "observed_remote_matches_local_head": false,
-      "ls_remote_initial_stdout_sha256": "8e7089fbcb36d372d50ce7c2ba2f854eb05182ae6df4d85c5b828452f5478748",
-      "note": "初始 ls-remote 观测远端仍在检查点（未含本轮本地提交），推送尚未执行故 push_status=PENDING_PUSH；推送后由主 agent 运行 --refresh-push-status 核验 VERIFIED 并确认 verified_remote_sha 为当前 HEAD 祖先。"
+      "note": "offline=True 且未请求 --refresh-push-status：本次未执行 git ls-remote，仅只读本地 HEAD 与已有记录（记录远端 SHA 5aa9a8fb80bee2ce5f198556411ce7f5de6802db）；push_status 保持 PENDING_PUSH，推送后由主 agent 运行 --refresh-push-status 只读核验。"
     }
   },
   "vps_handoff": {

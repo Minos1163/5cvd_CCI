@@ -83,7 +83,7 @@ def canonical_sha256(obj) -> str:
 def write_text_lf(path, text: str) -> None:
     p = Path(path)
     p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_bytes(text.replace("\r\n", "\n").encode("utf-8"))
+    p.write_bytes(text.replace("\r\n", "\n").replace("\r", "\n").encode("utf-8"))
 
 
 def write_json_lf(path, obj) -> None:
@@ -103,7 +103,8 @@ def _utc_now_iso() -> str:
 
 
 def _run(cmd, cwd=None, timeout=60) -> subprocess.CompletedProcess:
-    return subprocess.run(cmd, cwd=str(cwd) if cwd else None, capture_output=True, text=True, timeout=timeout)
+    return subprocess.run(cmd, cwd=str(cwd) if cwd else None, capture_output=True, text=True,
+                          encoding="utf-8", errors="replace", timeout=timeout)
 
 
 def _git(root: Path, args, timeout=60) -> subprocess.CompletedProcess:
@@ -311,15 +312,47 @@ def collect_ls_remote_status(root, remote: str = REMOTE, branch: str = BRANCH,
     root = Path(root)
     cmd = ["git", "ls-remote", remote, branch]
     run_fn = runner or subprocess.run
-    cp = run_fn(cmd, cwd=str(root), capture_output=True, text=True, timeout=timeout)
-    local_head = expected_local_head or _git(root, ["rev-parse", "HEAD"]).stdout.strip()
+    local_head = expected_local_head
+    if local_head is None:
+        try:
+            hcp = run_fn(["git", "rev-parse", "HEAD"], cwd=str(root), capture_output=True, text=True,
+                         encoding="utf-8", errors="replace", timeout=timeout)
+            local_head = (hcp.stdout or "").strip() if hcp.returncode == 0 else None
+            local_head = local_head or None
+        except (subprocess.TimeoutExpired, OSError):
+            local_head = None
+    try:
+        cp = run_fn(cmd, cwd=str(root), capture_output=True, text=True,
+                    encoding="utf-8", errors="replace", timeout=timeout)
+    except subprocess.TimeoutExpired as exc:
+        return {
+            "status": "UNKNOWN", "push_status": "UNKNOWN",
+            "remote_sha": None, "observed_remote_sha": None,
+            "local_head": local_head, "matches": False,
+            "checked_at_utc": _utc_now_iso(), "command": cmd, "returncode": None,
+            "stdout_sha256": sha256_bytes(b""),
+            "reason_code": "LS_REMOTE_TIMEOUT_DEGRADED_UNKNOWN",
+            "error_detail": f"{type(exc).__name__}: {exc}", "_raw_stdout": "",
+        }
+    except OSError as exc:
+        return {
+            "status": "UNKNOWN", "push_status": "UNKNOWN",
+            "remote_sha": None, "observed_remote_sha": None,
+            "local_head": local_head, "matches": False,
+            "checked_at_utc": _utc_now_iso(), "command": cmd, "returncode": None,
+            "stdout_sha256": sha256_bytes(b""),
+            "reason_code": "LS_REMOTE_OSERROR_DEGRADED_UNKNOWN",
+            "error_detail": f"{type(exc).__name__}: {exc}", "_raw_stdout": "",
+        }
     stdout = cp.stdout or ""
     parts = stdout.strip().split()
     remote_sha = parts[0] if cp.returncode == 0 and parts and re.fullmatch(r"[0-9a-fA-F]{40}", parts[0]) else None
     matches = remote_sha is not None and remote_sha == local_head
     return {
         "status": "PASS" if remote_sha else "UNKNOWN",
+        "push_status": "VERIFIED" if matches else ("MISMATCH" if remote_sha else "PENDING_PUSH"),
         "remote_sha": remote_sha,
+        "observed_remote_sha": remote_sha,
         "local_head": local_head,
         "matches": matches,
         "checked_at_utc": _utc_now_iso(),
@@ -335,7 +368,12 @@ def evaluate_push_state(push_info: dict, expected_remote_sha: str | None = None)
     remote_sha = push_info.get("remote_sha")
     local_head = push_info.get("local_head")
     expected = expected_remote_sha if expected_remote_sha is not None else local_head
-    if not remote_sha:
+    if push_info.get("push_status") == "UNKNOWN" or push_info.get("reason_code") in (
+        "LS_REMOTE_TIMEOUT_DEGRADED_UNKNOWN", "LS_REMOTE_OSERROR_DEGRADED_UNKNOWN",
+    ):
+        status, verified = "UNKNOWN", False
+        reason = push_info.get("reason_code") or "LS_REMOTE_FAILED_DEGRADED_UNKNOWN"
+    elif not remote_sha:
         status, verified, reason = "PENDING_PUSH", False, "REMOTE_REF_NOT_FOUND_PENDING_PUSH"
     elif remote_sha == expected:
         status, verified, reason = "VERIFIED", True, "LS_REMOTE_SHA_MATCHES_EXPECTED"
@@ -345,6 +383,7 @@ def evaluate_push_state(push_info: dict, expected_remote_sha: str | None = None)
         "push_status": status,
         "push_verified": verified,
         "remote_sha": remote_sha,
+        "observed_remote_sha": remote_sha,
         "local_head_at_check": local_head,
         "expected_remote_sha": expected,
         "verified_remote_sha": remote_sha if verified else None,
@@ -360,6 +399,63 @@ def _is_ancestor(root: Path, ancestor: str, descendant: str) -> bool:
     return cp.returncode == 0
 
 
+def resolve_push_verification(root, offline: bool = True, refresh_push_status: bool = False) -> dict:
+    """仅在显式 refresh 或离线关闭时执行 ls-remote；offline 默认只读本地与已保存记录。"""
+    root = Path(root)
+    if refresh_push_status or not offline:
+        ls_info = collect_ls_remote_status(root)
+        pv = evaluate_push_state(ls_info, expected_remote_sha=ls_info.get("local_head"))
+        raw = ls_info.get("_raw_stdout") or ""
+        if raw:
+            rel = LS_FINAL_REL if refresh_push_status else LS_INITIAL_REL
+            write_text_lf(root / rel, raw)
+            pv["ls_remote_raw_sha256"] = sha256_bytes(raw.encode("utf-8"))
+            pv["ls_remote_stdout_path"] = rel
+        current_head_now = _git(root, ["rev-parse", "HEAD"]).stdout.strip()
+        pv["current_head_at_write"] = current_head_now
+        pv["verified_is_ancestor_of_current_head"] = (
+            _is_ancestor(root, pv["verified_remote_sha"], current_head_now)
+            if pv.get("verified_remote_sha") else None
+        )
+        return pv
+
+    head_cp = _git(root, ["rev-parse", "HEAD"])
+    local_head = head_cp.stdout.strip() if head_cp.returncode == 0 and head_cp.stdout.strip() else None
+    observed = None
+    saved = root / LS_INITIAL_REL
+    if saved.is_file():
+        for tok in saved.read_text(encoding="utf-8", errors="replace").split():
+            if re.fullmatch(r"[0-9a-fA-F]{40}", tok):
+                observed = tok
+                break
+    pv = evaluate_push_state({"remote_sha": None, "local_head": local_head}, expected_remote_sha=local_head)
+    pv["remote_sha"] = observed
+    pv["observed_remote_sha"] = observed
+    pv["observed_remote_matches_local_head"] = (observed is not None and observed == local_head)
+    pv["reason_code"] = "AWAITING_FINAL_PUSH_BY_MAIN_AGENT"
+    obs_txt = observed if observed is not None else "未观测到"
+    pv["note"] = (
+        f"offline=True 且未请求 --refresh-push-status：本次未执行 git ls-remote，仅只读本地 HEAD 与已有记录（记录远端 SHA {obs_txt}）；"
+        "push_status 保持 PENDING_PUSH，推送后由主 agent 运行 --refresh-push-status 只读核验。"
+    )
+    return pv
+
+
+def build_engineering_fail_reasons(env: dict, pytest_ok: bool) -> list[str]:
+    reasons = []
+    if not pytest_ok:
+        reasons.append("PYTEST_NOT_CLEAN_OR_PASSED_LT_1434_OR_EXIT_UNKNOWN")
+    if env["protected_diff_n"] != 0:
+        reasons.append("PROTECTED_PATH_DIFF_NONZERO")
+    if not env["criterion_hash_matches"]:
+        reasons.append("CRITERION_HASH_CHANGED")
+    if env["runtime_import_ref_n"] != 0:
+        reasons.append("RUNTIME_IMPORT_REFERENCE_FOUND")
+    if env["branch"] != BRANCH:
+        reasons.append("GIT_BRANCH_MISMATCH")
+    return reasons
+
+
 # ---------------------------------------------------------------- pytest 日志解析
 
 def parse_pytest_log(text: str, exit_code: int | None = None) -> dict:
@@ -369,14 +465,14 @@ def parse_pytest_log(text: str, exit_code: int | None = None) -> dict:
     lines = [ln.strip() for ln in text.splitlines()]
     summary_candidates = [
         ln for ln in lines
-        if re.search(r"\d+\s+(passed|failed|skipped)\b", ln) and re.search(r"\bin\s+[\d.]+s\b", ln)
+        if re.search(r"-?\d+\s+(passed|failed|skipped)\b", ln) and re.search(r"\bin\s+[\d.]+s\b", ln)
     ]
     if not summary_candidates:
-        summary_candidates = [ln for ln in lines if re.search(r"\d+\s+(passed|failed)\b", ln)]
+        summary_candidates = [ln for ln in lines if re.search(r"-?\d+\s+(passed|failed)\b", ln)]
     summary = summary_candidates[-1] if summary_candidates else ""
     counts = {"passed": 0, "failed": 0, "skipped": 0}
     errors = 0
-    for n, word in re.findall(r"(\d+)\s+(passed|failed|skipped|errors?)\b", summary):
+    for n, word in re.findall(r"(-?\d+)\s+(passed|failed|skipped|errors?)\b", summary):
         if word == "error" or word == "errors":
             errors += int(n)
         else:
@@ -396,7 +492,10 @@ def parse_pytest_log(text: str, exit_code: int | None = None) -> dict:
 
 def engineering_pytest_ok(pt: dict) -> bool:
     return (
-        pt["failed_n"] == 0
+        pt["failed_n"] >= 0
+        and pt["skipped_n"] >= 0
+        and pt["error_n"] >= 0
+        and pt["failed_n"] == 0
         and pt["skipped_n"] == 0
         and pt["error_n"] == 0
         and pt["passed_n"] >= 1434
@@ -659,7 +758,7 @@ def build_checklists(facts: dict) -> tuple[list, list]:
         _item("11.2-01", "A0 baseline 与原始报告差异已解释", "PASS",
               ["reports/research/20270101_baseline_reproduction.json", "reports/research/20270101_fill_model_stress.json"],
               "A0_BRIDGE_EXPLAINED",
-              "账本 W_all net_pnl_full=-62.7701 与 exit_sim 固定入场模拟基线 -61.3970 差 -1.3731 USDT，源于模拟器出场/口径与账本真实腿的口径差（w_all_reference_bridge 已逐笔披露）。"),
+              f"账本 W_all net_pnl_full={b['net_4dp']:.4f} 与 exit_sim 固定入场模拟基线 {b['exit_sim_baseline_net_sum_4dp']:.4f} 差 {b['ledger_minus_exit_sim_diff_4dp']:+.4f} USDT，源于模拟器出场/口径与账本真实腿的口径差（w_all_reference_bridge 已逐笔披露）。"),
         _item("11.2-02", "A1–A9 每个候选有 prereg", "PASS",
               ["docs/research/20270101_candidate_registry.yaml", "research/strategy_brainstorm_20270101/prereg.json"],
               "CANDIDATES_PREREG_LOCKED",
@@ -695,7 +794,7 @@ def build_checklists(facts: dict) -> tuple[list, list]:
         _item("11.2-10", "funding 缺失不按 0 处理（账本 funding 标 UNKNOWN）", "PASS",
               ["reports/research/20270101_cost_funding_scenarios.json"],
               "FUNDING_UNKNOWN_NOT_ZERO_FILLED",
-              f"账本 funding 状态 {cs['funding_status']}、pnl=None、补零数={cs['missing_zero_fill_n']}；公共 funding 叠加独立列示（+0.19454 USDT，10 次结算/8 笔重叠，初始数量基准假设）。真实费率历史字段缺失本身列入开放项。"),
+              f"账本 funding 状态 {cs['funding_status']}、pnl=None、补零数={cs['missing_zero_fill_n']}；公共 funding 叠加独立列示（{cs['public_funding_overlay_net_sum_usdt']:+.5f} USDT，{cs['public_funding_overlap_events_n']} 次结算/{cs['public_funding_overlap_positions_n']} 笔重叠，初始数量基准假设）。真实费率历史字段缺失本身列入开放项。"),
         _item("11.2-11", "1m 与 15m 撮合双序已报告", "PASS",
               ["docs/research/20270101_fill_model_stress.md", "reports/research/20270101_fill_model_stress.json"],
               "FILL_DOUBLE_ORDER_REPORTED",
@@ -749,24 +848,74 @@ def build_checklists(facts: dict) -> tuple[list, list]:
 
 def build_decision_tree(facts: dict) -> dict:
     m = facts["matrix_summary"]
-    rows = facts["matrix_summary"]["candidates"]
+    rows = m["candidates"]
+    b = facts["baseline"]
+    cinfo = facts.get("cost") or {}
+    fill_j = facts.get("fill") or {}
+
+    def fnum(v, nd: int = 4) -> str:
+        return f"{v:.{nd}f}" if v is not None else "None"
+
     neg_ids = [r["candidate_id"] for r in rows if r["net_mean"] is not None and r["net_mean"] < 0]
-    ci_cross_zero = [r["candidate_id"] for r in rows if r["ci_low"] is not None and r["ci_high"] is not None and r["ci_low"] <= 0 <= r["ci_high"]]
+    not_est_ids = [r["candidate_id"] for r in rows if r["strategy_edge_status"] == "NOT_ESTABLISHED"]
+    not_eval_ids = [r["candidate_id"] for r in rows if r["status"] == "NOT_EVALUATED"]
+    ci_rows = [r for r in rows if r["ci_low"] is not None and r["ci_high"] is not None and r["ci_low"] <= 0 <= r["ci_high"]]
+    ci_cross_zero = [r["candidate_id"] for r in ci_rows]
+    ci_desc = "、".join(f"{r['candidate_id']} CI=[{fnum(r['ci_low'])}, {fnum(r['ci_high'])}]" for r in ci_rows) or "无"
+    ci_with_mean_desc = "、".join(
+        f"{r['candidate_id']} 均值 {fnum(r['net_mean'])} CI=[{fnum(r['ci_low'])}, {fnum(r['ci_high'])}]" for r in ci_rows
+    ) or "无"
+
+    csm = cinfo.get("scenario_ex_funding_net_mean") or {}
+    cs_names = list(csm.keys())
+    cs_vals = [csm[k] for k in cs_names if csm[k] is not None]
+    cs_all_neg = bool(cs_vals) and len(cs_vals) == len(cs_names) and all(v < 0 for v in cs_vals)
+    cs_vals_txt = "/".join(fnum(v) for v in cs_vals) or "无有效数值"
+    if cs_all_neg:
+        cs_qual = "各成本场景 ex-funding net_mean 均为负"
+    elif cs_vals and all(v >= 0 for v in cs_vals):
+        cs_qual = "各成本场景 ex-funding net_mean 均非负，成本约束标签不按全负触发"
+    else:
+        cs_qual = "成本场景 ex-funding net_mean 非全部为负（含正数或混合符号），不按全负成本约束判定"
+
+    pos_ci_rows = [r for r in rows if r["net_mean"] is not None and r["net_mean"] > 0 and r["ci_low"] is not None and r["ci_low"] > 0]
+    pos_ci_desc = "、".join(
+        f"{r['candidate_id']} net_mean={fnum(r['net_mean'])} CI=[{fnum(r['ci_low'])}, {fnum(r['ci_high'])}]" for r in pos_ci_rows
+    )
+    a5_net = next((r["net_mean"] for r in rows if r["candidate_id"] == "A5"), None)
+    nc_statuses = cinfo.get("cost_headroom_negative_control_statuses") or {}
+    nc_non_pass_n = sum(1 for v in nc_statuses.values() if v != "PASS")
+    legacy_variant = (fill_j.get("variant_summaries") or {}).get("paper_stop_exact_legacy_order") or {}
+    left_tail = legacy_variant.get("left_tail_5pct")
+    left_tail_txt = fnum(left_tail, 2)
+
     branches = [
         {"branch": 1, "label": "NO_GO_DATA", "applicability": "partially_applicable",
          "observed_facts": "账本 funding 费率未记录（UNKNOWN，未补 0）；真实 fee_tier=UNKNOWN；exact-stop 为纸面撮合约定非实盘成交证明；H4 合理顺序差异反号（fill_sensitivity_verdict=NOT_ESTABLISHED）；但 pre-v2 本地缓存 PIT 校验与 OHLC 重叠核对 0 差异、prereg/数据哈希绑定成立。"},
         {"branch": 2, "label": "NO_GO_GOVERNANCE", "applicability": "not_triggered_for_offline_artifacts",
          "observed_facts": f"离线矩阵 prereg canonical sha={m['prereg_canonical_sha256']} 于 {m['prereg_locked_at_utc']} 锁定，早于首跑 {m['first_run_started_at_utc']}；sidecar 证据链哈希绑定一致（治理合规结论保持 NOT_EVALUATED，因为线上 12-26 重启 manifest working_tree_dirty=True 且缺内嵌 prereg_hash）。"},
-        {"branch": 3, "label": "FALSIFIED_OR_NEGATIVE_EXPECTANCY", "applicability": "applicable_exploratory_caliber",
-         "observed_facts": f"探索口径下净期望为负候选：{', '.join(neg_ids)}；其中 A2/A3/A5/A9 CI 完全在 0 以下且探索 Holm m=5 p_holm 触发 reject（显著负期望而非正 alpha）。标注：探索口径，非正式 v2 分类器裁决。"},
-        {"branch": 4, "label": "NOT_ESTABLISHED / UNDERPOWERED", "applicability": "applicable",
-         "observed_facts": f"CI 跨零候选 {ci_cross_zero}（如 A4 CI=[-0.6156, 0.0937]）；A6/A7 status=NOT_EVALUATED（全部绩效指标 None）；A0/A1/A5 等 strategy_edge_status=NOT_ESTABLISHED。"},
-        {"branch": 5, "label": "NO_EDGE_OR_COST_BOUND", "applicability": "applicable_descriptive_and_cost_scenarios",
-         "observed_facts": "基线 gross=-22.7842 已为负且成本后 -62.7701；四成本场景（base/P75/P90/severe_stress）ex-funding net_mean 全部更负（-2.6694/-3.7056/-4.5798/-10.4601）；A5 成本压力候选 net_mean=-3.3222。成本余量合成基线 PASS 的 5 类负控全部被生产函数正确判为非 PASS。"},
-        {"branch": 6, "label": "NOT_ESTABLISHED", "applicability": "applicable",
-         "observed_facts": "未发现任何探索候选成本后均值为正且 CI 下界为正：A4 均值 -0.2539 且 CI 上界 +0.0937 跨零、A8 均值 -0.1735 CI [-1.0712, 0.5921] 跨零；全部已评估候选标 NOT_ESTABLISHED。"},
-        {"branch": 7, "label": "NO_GO_RISK", "applicability": "partially_applicable",
-         "observed_facts": "无候选主效应通过故不触发晋级门槛，但左尾/尾部风险指标显著为负（基线 left_tail_5pct 约 -20 USDT），0.75x 紧止损 20/23 触发 0.5% 最小止损夹紧，A4/A8 fold 翻号。"},
+        {"branch": 3, "label": "FALSIFIED_OR_NEGATIVE_EXPECTANCY",
+         "applicability": "applicable_exploratory_caliber" if neg_ids else "not_triggered_no_negative_net_mean",
+         "observed_facts": f"探索口径下净期望为负候选（{len(neg_ids)} 个）：{', '.join(neg_ids) or '无'}；Holm 探索拒绝 ID {m.get('holm_exploration_reject_ids')} 按源 summary 如实记录。标注：探索口径，非正式 v2 分类器裁决。"},
+        {"branch": 4, "label": "NOT_ESTABLISHED / UNDERPOWERED",
+         "applicability": "applicable" if ci_cross_zero else "not_triggered_no_ci_crossing_zero",
+         "observed_facts": f"CI 跨零候选 {ci_cross_zero}（{ci_desc}）；status=NOT_EVALUATED 候选 {not_eval_ids}（核心绩效指标 None）；strategy_edge_status=NOT_ESTABLISHED 候选 {not_est_ids}。"},
+        {"branch": 5, "label": "NO_EDGE_OR_COST_BOUND",
+         "applicability": "applicable_descriptive_and_cost_scenarios" if cs_all_neg else "conditional_cost_means_not_all_negative",
+         "observed_facts": (
+             f"基线 gross={fnum(b.get('gross_4dp'))}、成本后 net_pnl_full={fnum(b.get('net_4dp'))}；"
+             f"{len(cs_names)} 成本场景（{'/'.join(cs_names)}）ex-funding net_mean 实测 {cs_vals_txt}，{cs_qual}；"
+             f"A5 成本压力候选 net_mean={fnum(a5_net)}。成本余量合成基线 {cinfo.get('cost_headroom_baseline_status')}，"
+             f"负控非 PASS 计数 {nc_non_pass_n}/{len(nc_statuses)}。"
+         )},
+        {"branch": 6, "label": "NOT_ESTABLISHED",
+         "applicability": "applicable" if not pos_ci_rows else "positive_mean_and_ci_low_candidates_present",
+         "observed_facts": (
+             f"当前成本后均值为正且 CI 下界为正候选数={len(pos_ci_rows)}"
+             + (f"（{pos_ci_desc}），命中候选不能仅凭点估计晋级。" if pos_ci_rows else f"，未触发正均值正 CI 下界分支；CI 跨零候选详情：{ci_with_mean_desc}。")
+         )},
+        {"branch": 7, "label": "NO_GO_RISK", "applicability": "partially_applicable" if (left_tail is not None and left_tail < 0) else "conditional_tail_not_negative",
+         "observed_facts": f"基线 left_tail_5pct 实测 {left_tail_txt} USDT（{'为负' if left_tail is not None and left_tail < 0 else '非负或未观测'}），0.75x 紧止损夹紧与 fold 稳定性需结合风险约束核对。"},
         {"branch": 8, "label": "ELIGIBLE_FOR_PAPER_SHADOW_APPROVAL_ONLY", "applicability": "not_met",
          "observed_facts": "无任何候选满足全部必要条件；正式确认家族 {H1,H4,H5} status=NOT_RUN；即使未来满足最多也只进入下一阶段 paper/shadow 审批，绝不自动进入 live。"},
         {"branch": 9, "label": "NO_GO", "applicability": "always_applicable",
@@ -774,11 +923,19 @@ def build_decision_tree(facts: dict) -> dict:
     ]
     applicable_labels = [
         {"label": "NO_GO_DATA", "evidence": "账本 funding UNKNOWN、fee_tier UNKNOWN、exact-stop 纸面约定、H4 顺序反号（执行/成本可信度未完全达标）"},
-        {"label": "FALSIFIED_OR_NEGATIVE_EXPECTANCY", "evidence": "探索口径 A0/A1/A2/A3/A4/A5/A8/A9 净均值均为负，A2/A3/A5/A9 探索 Holm 负侧显著拒绝"},
-        {"label": "NOT_ESTABLISHED", "evidence": "全部已评估探索候选 strategy_edge_status=NOT_ESTABLISHED，A4/A8 CI 跨零，fill/顺序结论 NOT_ESTABLISHED"},
-        {"label": "NO_EDGE_OR_COST_BOUND", "evidence": "基线及四档成本场景扣成本后净均值全部为负，成本余量为负"},
-        {"label": "NO_GO_RISK", "evidence": "左尾损失与 0.75x 止损夹紧/fold 翻号风险约束未通过（且主效应未通过）"},
     ]
+    if neg_ids:
+        applicable_labels.append({"label": "FALSIFIED_OR_NEGATIVE_EXPECTANCY",
+                                  "evidence": f"探索口径净均值为负候选 {neg_ids}（共 {len(neg_ids)} 个），负侧显著结果不作正 alpha 解释"})
+    if not_est_ids:
+        applicable_labels.append({"label": "NOT_ESTABLISHED",
+                                  "evidence": f"strategy_edge_status=NOT_ESTABLISHED 候选 {not_est_ids}，CI 跨零候选 {ci_cross_zero}"})
+    if cs_all_neg:
+        applicable_labels.append({"label": "NO_EDGE_OR_COST_BOUND",
+                                  "evidence": f"四档成本场景 ex-funding net_mean 均为负：{cs_vals_txt}，基线净额 {fnum(b.get('net_4dp'))}"})
+    if left_tail is not None and left_tail < 0:
+        applicable_labels.append({"label": "NO_GO_RISK",
+                                  "evidence": f"基线 left_tail_5pct={left_tail_txt} USDT 为负，尾部风险约束不利"})
     return {
         "overall_decision_tree_label": "NO_GO",
         "scope_note": "这是探索层与离线治理事实的汇总标签，正式 v2 readout（2027-01-11 16:00 BJT 后）前不替代 H1/H4/H5 正式 Holm 裁决。",
@@ -892,7 +1049,12 @@ def _collect_matrix(root: Path) -> tuple[dict, list]:
         "failed_run_overwrite_n": summary["failed_run_overwrite_n"],
         "overwrites_performed_n": summary["overwrites_performed_n"],
         "all_csv_readback_consistent": summary["all_csv_readback_consistent"],
-        "pool_at_entry_false_ratio_min_max_pct": [round(min(ratio_list) * 100, 1), round(max(ratio_list) * 100, 1)],
+        "pool_at_entry_false_ratio_min_max_pct": (
+            [round(min(ratio_list) * 100, 1), round(max(ratio_list) * 100, 1)] if ratio_list else None
+        ),
+        "pool_at_entry_ratio_min_max_reason_code": (
+            None if ratio_list else "POOL_AT_ENTRY_FALSE_RATIO_EMPTY_NO_OBSERVED_DENOMINATOR"
+        ),
         "canonical_run_dirs_q2": [r["run_dir"] for r in summary["runs"]],
     }
     return matrix_out, summary
@@ -986,17 +1148,22 @@ def collect_research_facts(root: Path, pytest_info: dict) -> tuple[dict, dict]:
     f10 = next(x for x in base["f01_f14_hash_checks"] if x["id"] == "F10")
     w_rebuild = base["w_all_independent_rebuild"]
     sim_base_sum = fill_j["ledger_baseline_reference"]["sim_baseline_net_sum"]
+    bridge_diff = round(w_rebuild["net_4dp"] - sim_base_sum, 4)
     bridge = {
         "status": base["baseline_status"],
         "n": w_rebuild["n"],
         "wins": w_rebuild["wins"],
         "losses": w_rebuild["losses"],
         "net_4dp": w_rebuild["net_4dp"],
+        "gross_4dp": w_rebuild.get("gross_4dp"),
         "exit_sim_sim_baseline_net_sum_exact": sim_base_sum,
         "exit_sim_sim_baseline_net_sum_4dp": round(sim_base_sum, 4),
         "c_json_reference_baseline_sum": fill_j["c_json_and_logs_crosscheck"]["c_json_reference_baseline_sum"],
-        "ledger_minus_exit_sim_diff_4dp": round(w_rebuild["net_4dp"] - sim_base_sum, 4),
-        "diff_reason_zh": "账本 net_pnl_full=-62.7701 为主账本逐仓实际记录口径；exit_sim 固定入场 legacy 模拟基线 -61.3970 由模拟器重放出场路径得到，两者差 -1.3731 USDT 属账本真实出场记录与模拟出场口径差（非随机误差）。",
+        "ledger_minus_exit_sim_diff_4dp": bridge_diff,
+        "diff_reason_zh": (
+            f"账本 net_pnl_full={w_rebuild['net_4dp']:.4f} 为主账本逐仓实际记录口径；exit_sim 固定入场 legacy 模拟基线 "
+            f"{sim_base_sum:.4f} 由模拟器重放出场路径得到，两者差 {bridge_diff:+.4f} USDT 属账本真实出场记录与模拟出场口径差（非随机误差）。"
+        ),
         "closure_residual": w_rebuild["closure_max_abs_residual"],
         "isolated_semantic_identical": base["isolated_reruns"]["a_diff"]["semantic_and_metric_fields_identical"],
         "isolated_byte_identical_c": base["isolated_reruns"]["c"]["byte_identical"],
@@ -1116,7 +1283,16 @@ def collect_research_facts(root: Path, pytest_info: dict) -> tuple[dict, dict]:
         },
         "reason": reason_j, "s2601": findings["s2601"], "m18": findings["m18"],
         "registry": m_summary["registry_validation"], "pit_summary": {"nc_ratio": pit_out["pit_nc_capture_ratio"]},
-        "fill": fill_j, "cost": {"funding_status": cost_j["ledger_funding_status"], "missing_zero_fill_n": cost_j["missing_funding_zero_fill_n"]},
+        "fill": fill_j, "cost": {
+            "funding_status": cost_j["ledger_funding_status"],
+            "missing_zero_fill_n": cost_j["missing_funding_zero_fill_n"],
+            "public_funding_overlay_net_sum_usdt": findings["fill_and_cost"]["public_funding_overlay_net_sum_usdt"],
+            "public_funding_overlap_events_n": findings["fill_and_cost"]["public_funding_overlap_events_n"],
+            "public_funding_overlap_positions_n": findings["fill_and_cost"]["public_funding_overlap_positions_n"],
+            "scenario_ex_funding_net_mean": findings["fill_and_cost"]["cost_scenario_ex_funding_net_mean"],
+            "cost_headroom_baseline_status": findings["fill_and_cost"]["cost_headroom_baseline_status"],
+            "cost_headroom_negative_control_statuses": findings["fill_and_cost"]["cost_headroom_negative_control_statuses"],
+        },
         "matrix_summary": matrix_out,
     }
     return findings, internal
@@ -1155,7 +1331,7 @@ def _collect_fill_cost_facts(fs: dict, cs: dict, tree: dict) -> dict:
         "public_funding_overlap_events_n": cs["funding_overlay_summary"]["total_settlement_overlap_events"],
         "public_funding_overlap_positions_n": cs["funding_overlay_summary"]["positions_with_overlap_n"],
         "cost_scenario_ex_funding_net_mean": {
-            k: v["scenario_net_ex_funding_mean"] for k, v in cs["scenarios"].items()
+            k: v.get("net_mean", v.get("scenario_net_ex_funding_mean")) for k, v in cs["scenarios"].items()
         },
         "cost_headroom_baseline_status": cg["baseline_pass"]["status"],
         "cost_headroom_negative_control_statuses": {k: v["status"] for k, v in cg["controls"].items()},
@@ -1209,7 +1385,7 @@ def _collect_github_facts(gh: dict) -> dict:
 
 # ---------------------------------------------------------------- 未完成项与任务台账
 
-def build_non_green_and_open_items(f: dict) -> list:
+def build_non_green_and_open_items(f: dict, push_verification: dict | None = None) -> list:
     untested_names = ", ".join(f"{u['signal_type']}({u['reason_code']})" for u in f["pit_and_universe"]["signal_type_untested"])
     m = f["matrix"]
     items = [
@@ -1294,10 +1470,23 @@ def build_non_green_and_open_items(f: dict) -> list:
         ("fund_flow_empty", "Minos1163/fund_flow 为空库（size_kb=0），无可审策略代码", "NOT_EVALUATED",
          "EMPTY_REPOSITORY_NO_STRATEGY_CODE", "主理人（用户）",
          "如实记 NOT_EVALUATED 与原因码；若未来推送代码需另起 commit 固定审查", "该仓库推送策略代码后"),
-        ("push_pending", "推送 origin/20270101 由主 agent 在 final reviewer 与 dev-loop S2–S7 后统一执行", "NOT_RUN",
-         "AWAITING_FINAL_PUSH_BY_MAIN_AGENT", "主 agent（收口编排者）",
-         "Task 5 implementer 绝不 push；主 agent 推送后用 --refresh-push-status 只读 ls-remote 更新回执", "主 agent 完成审查并 push 后"),
     ]
+    pv = push_verification or {}
+    pstat = pv.get("push_status") or "PENDING_PUSH"
+    obs_sha = pv.get("observed_remote_sha", pv.get("remote_sha"))
+    obs_txt = obs_sha if obs_sha is not None else "未观测到"
+    if pstat == "PENDING_PUSH":
+        items.append(("push_pending", f"推送 origin/20270101 由主 agent 在 final reviewer 与 dev-loop S2–S7 后统一执行（本次观测远端 SHA {obs_txt}）", "NOT_RUN",
+                      "AWAITING_FINAL_PUSH_BY_MAIN_AGENT", "主 agent（收口编排者）",
+                      "Task 5 implementer 绝不 push；主 agent 推送后用 --refresh-push-status 只读 ls-remote 更新回执", "主 agent 完成审查并 push 后"))
+    elif pstat == "MISMATCH":
+        items.append(("push_pending", f"远端 push 核验不一致（MISMATCH，观测远端 SHA {obs_txt}，目标 {pv.get('expected_remote_sha')}）", "FAIL",
+                      pv.get("reason_code") or "REMOTE_SHA_MISMATCH_AFTER_PUSH", "主 agent（收口编排者）",
+                      "核对远端分支与本地目标提交差异，由主 agent 按审查结论处理后再以 --refresh-push-status 只读复核", "远端 SHA 与目标一致后"))
+    elif pstat != "VERIFIED":
+        items.append(("push_pending", f"远端 push 状态未知（push_status={pstat}，观测远端 SHA {obs_txt}）", "UNKNOWN",
+                      pv.get("reason_code") or "LS_REMOTE_FAILED_DEGRADED_UNKNOWN", "主 agent（收口编排者）",
+                      "ls-remote 超时或失败时不得当作 VERIFIED；恢复后由主 agent 显式运行 --refresh-push-status 复核", "只读 ls-remote 成功观测远端后"))
     return [
         {
             "category": cat, "item": item, "status": st, "reason_code": rc,
@@ -1461,7 +1650,7 @@ def write_delivery_manifest(root: Path) -> dict:
         entries.append({
             "path": rel,
             "exists": p.is_file(),
-            "size_bytes": p.stat().st_size if p.is_file() else 0,
+            "size_bytes": p.stat().st_size if p.is_file() else None,
             "in_s1_c1_c32": in_s1,
             "note": "S1 C1–C32 清单内文件" if in_s1 else "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件",
         })
@@ -1490,18 +1679,38 @@ def write_delivery_manifest(root: Path) -> dict:
 # ---------------------------------------------------------------- 中文报告生成
 
 def _md_escape(text) -> str:
-    return str(text).replace("|", "\\|").replace("\n", " ")
+    return str(text).replace("\r", "\\r").replace("|", "\\|").replace("\n", " ")
 
 
 def render_report_md(r: dict) -> str:
     L = []
     w = L.append
+    pv = r["git_and_push"]["push_verification"]
+    pstat = pv["push_status"]
+    obs_sha = pv["observed_remote_sha"]
+    obs_txt = obs_sha if obs_sha is not None else "未观测到"
+    if pstat == "VERIFIED":
+        top_push = "远端 `git ls-remote` 只读核验状态为 `VERIFIED`（远端 SHA 与目标提交一致）"
+        sec3_push = f"已执行只读 `git ls-remote` 核验远端 SHA 与目标提交一致（`push_status=VERIFIED`，观测远端 SHA `{obs_txt}`）"
+        sec14_push = f"- 远端推送核验：已执行只读 `git ls-remote` 核验远端 SHA 与目标提交一致（观测远端 SHA `{obs_txt}`，状态 `VERIFIED`）；implementer 本人未执行 push。"
+    elif pstat == "MISMATCH":
+        top_push = f"远端推送核验为 `MISMATCH`（观测远端 SHA `{obs_txt}`，与目标不一致，需主 agent 处理）"
+        sec3_push = f"远端 push 核验状态为 `MISMATCH`（观测远端 SHA `{obs_txt}` 与目标不一致）"
+        sec14_push = f"- 远端推送核验：状态 `MISMATCH`，观测远端 SHA `{obs_txt}`，详见 §6 与开放项 FAIL 记录。"
+    elif pstat == "UNKNOWN":
+        top_push = f"远端推送核验为 `UNKNOWN`（未成功观测远端，远端 SHA `{obs_txt}`）"
+        sec3_push = f"远端 `git ls-remote` 未成功观测（状态 `UNKNOWN`，远端 SHA `{obs_txt}`）"
+        sec14_push = f"- 远端推送核验：状态 `UNKNOWN`（观测远端 SHA `{obs_txt}`），待恢复只读连接后复核。"
+    else:
+        top_push = "dev-loop S2–S7、整体 final code reviewer 与远端 `git push` 均**待主 agent 在本 implementer 交接后继续执行**（本报告不对 final code reviewer 结果或远端推送状态提前下结论）"
+        sec3_push = f"未 push 远端（由主 agent 后续执行；本次观测远端 SHA `{obs_txt}`）"
+        sec14_push = f"- 远端推送核验：当前状态 `PENDING_PUSH`（观测远端 SHA `{obs_txt}`），由主 agent 在审查后执行推送并用 `--refresh-push-status` 更新。"
     w("# AI300 20270101 离线策略研究与强制闭环 —— 最终执行总结报告（Task 5 / Phase 6 收口）")
     w("")
     w(f"- 生成时间（UTC）：`{r['generated_at_utc']}`")
     w(f"- 分支：`{r['git_and_push']['branch']}`；生成时快照 HEAD（`head_is_snapshot_at_generation=true`）：`{r['git_and_push']['head']}`（生成时快照；最终提交与推送后由主 agent 用 `--refresh-push-status` 与 `git rev-parse HEAD` 更新/核验）")
     w(f"- 任务书：`{TASK_BOOK_REL}`（实测 sha256 `{r['task_book_sha256']}` 与期望值一致）")
-    w(f"- 收口状态说明：dev-loop S2–S7、整体 final code reviewer 与远端 `git push` 均**待主 agent 在本 implementer 交接后继续执行**；本报告不对 final code reviewer 结果或远端推送状态提前下结论。")
+    w(f"- 收口状态说明：{top_push}。")
     w("")
 
     w("## 1. 结论先行：四个独立状态与安全布尔")
@@ -1536,7 +1745,7 @@ def render_report_md(r: dict) -> str:
     w("- 未重启 VPS 或任何本机线上 dry-run 进程（`vps_restarted=false`），未向 `oos_deviation_log.jsonl` 追加 restart 事件（仍 7 行、0 条 restart）。")
     w("- 未改 `docs/plans/ai300_oos_prereg_v2.json` 或任何 prereg/历史报告/历史账本/run 目录（30 个 run 目录全保留，`overwrites_performed_n=0`）。")
     w("- 未提前运行正式 H1/H4/H5 Holm 裁决（全程 `NOT_RUN`），A6/A7 未做确认性评估（`NOT_EVALUATED`）。")
-    w("- 未合并 main/master 主分支，未 `pip install`（未装 numpy/PyYAML，mypy 未装），未 push 远端（待主 agent 执行），未执行 ruff/mypy/GitHub Actions（如实标 `NOT_RUN`）。")
+    w(f"- 未合并 main/master 主分支，未 `pip install`（未装 numpy/PyYAML，mypy 未装）；{sec3_push}；ruff/mypy 未作为门禁运行，GitHub Actions 实测状态见 §6。")
     w("")
 
     w("## 4. 12 必交文件与 SHA256 独立回读机制")
@@ -1546,9 +1755,15 @@ def render_report_md(r: dict) -> str:
     for i, rel in enumerate(mandatory_files(), start=1):
         p = Path(r["_root_str"]) / rel
         sz = p.stat().st_size if p.is_file() else 0
-        if i in (10, 12):
-            note = "本行 sha 由外部 `SHA256SUMS.txt` 承载（自引用不可内嵌）；测试现场 `verify_sha256sums` 复核" if i == 10 else "SHA256SUMS 清单文件本身不列自身；由外部 sha256sum 与测试独立核对"
-            w(f"| {i} | `{rel}` | {p.is_file()} | {sz} | {_md_escape(note)} |")
+        if i in (10, 11, 12):
+            if i == 10:
+                note = "本回执 sha 由外部 `SHA256SUMS.txt` 承载（自引用不可内嵌）；测试现场 `verify_sha256sums` 复核"
+            elif i == 11:
+                note = "本报告自引用，不在自列表填 sha（亦不读旧报告 sha）；权威 sha 由 receipt 的 #11 字段与外部 SHA256SUMS.txt 承载"
+            else:
+                note = "SHA256SUMS 清单文件本身不列自身（自引用排除）；由外部 sha256sum 与测试独立核对"
+            sz_txt = "生成后见 receipt / SHA256SUMS"
+            w(f"| {i} | `{rel}` | {p.is_file()} | {sz_txt} | {_md_escape(note)} |")
         else:
             w(f"| {i} | `{rel}` | {p.is_file()} | {sz} | `{sha256_file(p) if p.is_file() else ''}` |")
     w("")
@@ -1593,13 +1808,13 @@ def render_report_md(r: dict) -> str:
     w(f"- `criterion_hash()` 实测 = `{gp['criterion_hash']}`（期望一致={gp['criterion_hash_matches']}）；生产 `src/` AST 引用 `scripts.analysis.opt20270101` 文件数 `runtime_import_ref_n={ev['runtime_import_ref_n']}`。")
     w("- 全部新生成 JSON 均用 `allow_nan=False` 序列化并由严格 `parse_constant` 拒绝非有限值；代码与文本统一 LF 字节。")
     w(f"- `git diff --check`：提交区间返回码 `{ev['git_diff_check']['range_exit_code']}`、输出行数 `{ev['git_diff_check']['range_output_lines_n']}`（`+` 行 CRLF 比例 `{ev['git_diff_check']['plus_lines_crlf_ratio']}`）；工作区未暂存返回码 `{ev['git_diff_check']['worktree_exit_code']}`（原始字节输出见 `{GIT_DIFF_CHECK_REL}`）。")
-    w(f"  - 说明：{ev['git_diff_check']['explanation_zh']}")
+    w(f"  - 说明：{_md_escape(ev['git_diff_check']['explanation_zh'])}")
     if ev["git_diff_check"]["range_output_sample"]:
         w(f"  - 区间输出样本（原样披露）：`{_md_escape(ev['git_diff_check']['range_output_sample'])}`")
     w(f"- PyYAML 外部 YAML 解析：`NOT_RUN`（`PYYAML_NOT_INSTALLED_JSON_SUBSET_VERIFIED`；registry 是合法 YAML 1.2 JSON 子集，`json.loads` 已验证）。")
     w(f"- ruff：`{tools['ruff_status']}`（`{tools['ruff_reason_code']}`，二进制在系统 PATH={tools['ruff_binary_on_path']}，仓库配置数={len(tools['ruff_repo_config_files_found'])}）；mypy：`{tools['mypy_status']}`（`{tools['mypy_reason_code']}`）。")
     w(f"- GitHub CI：`{tools['ci_status']}`（`{tools['ci_reason_code']}`；只读未认证 GET Actions API 实测 `total_count={tools['ci_total_count_observed']}`，仓库 `.github/workflows` 存在={tools['github_workflows_dir_exists']}，原始响应存 `{CI_JSON_REL}`，绝不写绿）。")
-    w(f"- git / 远端：当前分支 `{gp['branch']}`、HEAD `{gp['head']}`、tracked 干净 `{gp['tracked_worktree_clean_at_build']}`；远端 `origin` 当前基线 `5aa9a8f` 尚未含 Task 1–5 提交，初始 push 状态 `{gp['push_verification']['push_status']}`（`{gp['push_verification']['reason_code']}`，观测远端 SHA `{gp['push_verification'].get('observed_remote_sha')}`），push 后须用 `--refresh-push-status` 只读 `git ls-remote` 并核对 `verified_remote_sha` 为当前 HEAD 祖先。")
+    w(f"- git / 远端：当前分支 `{gp['branch']}`、生成时快照 HEAD `{gp['head']}`、生成时 tracked 干净 `{gp['tracked_worktree_clean_at_build']}`（产物生成后 commit 前短暂为 False 属正常，最终干净树由全量 pytest 与测试断言核验）；push 状态 `{pstat}`（原因码 `{pv['reason_code']}`，观测远端 SHA `{obs_txt}`），{sec3_push}。")
     w("")
 
     f = r["research_findings"]
@@ -1622,14 +1837,17 @@ def render_report_md(r: dict) -> str:
     w("## 8. 数据健康、reason/账本隔离、S26-01、M18、size-matched 与 intake")
     w("")
     w(f"- 8 条陈旧样本：CSV 行数 {st['csv_row_count']}，主 `status` 计数 {st['csv_status_counts']}（FALLBACK 优先级最高）、`is_stale=True` 行数 {st['csv_is_stale_true_n']}、`shadow_mdh_status=STALE` 行数 {st['csv_shadow_mdh_stale_n']}；5 档滞后负控非 LIVE 比例 `{st['non_live_detection_rate']}` 判 STALE，含非 LIVE 或负控无效时 `consecutive_green_count` 归 0（示例 {st['consecutive_green_count_examples']}）。")
-    w(f"- 双分母严格分开：标的-bar 槽位 `10804/10812`（新鲜/期望，缺 8 槽）与市场 cycle `636` 分开（处理墙钟去重时间戳 `637` 另注，不混入市场 cycle 分母）。")
-    w(f"- health 六维独立字段数 {hl['health_dimensions_n']}：{hl['health_dimension_statuses']}；`not_run_zero_conversions={hl['not_run_zero_conversions']}`（NOT_RUN 时 cost_headroom=None 不转 0）；append-only 事件账本 8 条保留历史异常，不被后续 summary OK 快照抹掉。")
+    w(f"- 双分母严格分开：标的-bar 槽位 `{st['symbol_bar_fresh']}/{st['symbol_bar_expected']}`（新鲜/期望，差 {st['symbol_bar_expected'] - st['symbol_bar_fresh']} 槽）与市场 cycle `{st['market_cycle_expected']}` 分开（处理墙钟去重时间戳 `{st['processing_cycle_wallclock_unique_n']}` 另注，不混入市场 cycle 分母）。")
+    w(f"- health 六维独立字段数 {hl['health_dimensions_n']}：{hl['health_dimension_statuses']}；`not_run_zero_conversions={hl['not_run_zero_conversions']}`（NOT_RUN 时 cost_headroom=None 不转 0）；append-only 事件账本保留历史异常，不被后续 summary OK 快照抹掉。")
     w(f"- sidecar 与 manifest/prereg/config/commit/start_ts 绑定一致（全部检查 True={hl['sidecar_binding_all_true']}），治理合规结论 `governance_compliance_status={hl['sidecar_governance_status']}` 绝不自动判 PASS。")
-    w(f"- reason 双轨：CSV {hl['reason_csv_rows']} 行、`reason_raw` 改写数 {hl['reason_raw_rewritten_n']}；四账本各自 `initial_equity={hl['ledger_initial_equities']}`、跨账本 equity 加总=`{hl['cross_ledger_summed_equity']}`（加总账本数 0）；AB 非镜像配对 {hl['ab_non_mirror_pairs']} 对（零差 {hl['ab_non_mirror_zero_diff_n']} 对，差值和 {hl['ab_non_mirror_sum_diff']}）。")
+    ledger_sum_note = f"加总账本数 {hl['equity_sum_ledger_count']}" if hl['equity_sum_ledger_count'] else f"加总账本数 {hl['equity_sum_ledger_count']}（跨账本不做 equity 加总）"
+    w(f"- reason 双轨：CSV {hl['reason_csv_rows']} 行、`reason_raw` 改写数 {hl['reason_raw_rewritten_n']}；四账本各自 `initial_equity={hl['ledger_initial_equities']}`、跨账本 equity 值=`{hl['cross_ledger_summed_equity']}`（{ledger_sum_note}）；AB 非镜像配对 {hl['ab_non_mirror_pairs']} 对（零差 {hl['ab_non_mirror_zero_diff_n']} 对，差值和 {hl['ab_non_mirror_sum_diff']}）。")
     w(f"- S26-01：5 桩（{', '.join(s26['replaced_case_ids'])}）替换真业务函数后 `LITERAL_COMPARISON_STUB={s26['literal_comparison_stub_n']}`、`business_assertion_red_n={s26['business_assertion_red_n']}/{s26['cases_n']}`（assertion_id 命中 {s26['assertion_matched_n']}，5 类业务域 {s26['business_domain_categories']}），正控 {s26['positive_passed']}/{s26['positive_total']}，`criterion_hash` 不变；ImportError/Timeout 不刷新 `last_true_red_at`（保持={s26['import_timeout_keep_last_true_red_at']}）。{s26['historical_48_to_53_note']} 12-26 旧回执 sha `{s26['historical_20261226_receipt_sha256']}` 原样未覆盖（匹配={s26['historical_20261226_receipt_preserved']}）。")
     w(f"- M18：先锁后跑（锁定 `{m18['locked_at_utc']}`，`delta_min={m18['delta_min']}`）固定 `expected_n={m18['expected_n']}`：`PASS={m18['pass_n']}/WEAK_NEGATIVE={m18['weak_negative_n']}/FAIL={m18['fail_n']}/NOT_EVALUATED={m18['not_evaluated_n']}/UNKNOWN={m18['unknown_n']}`。{m18['weakened_label_semantics_note']}")
-    w(f"- size-matched：I 类错误率 `{sm['type1_error_rate']}`、功效 `{sm['power_rate']}`、重采样执行时 `unfilled_slots={sm['unfilled_slots']}`；W_all 新 p=`{sm['w_all_new_p']:.5f}`（约 0.78755）与旧 p=`{sm['w_all_old_p_from_a']}`（约 0.7958）并列报告，均远大于 0.05（未拒绝/无显著正效应）。")
-    w(f"- intake：4 个外部 WorkBuddy 同名显示名 `author_id`（{', '.join(ik['four_author_ids'])}）互不合并且非我方 ID（{ik['author_id_all_distinct_and_not_ours']}）；簇核对 9/7/6（9 宽簇、7 非前序广播非纸面、6 严格非重叠非接力），9 个簇接受 {ik['accepted_n']}、拒入 {ik['rejected_n']}（`REJECTED_MISSING_DENOMINATOR`）；全量 {ik['total_items']} 条接受 {ik['total_accepted_n']}、拒入 {ik['total_rejected_n']}，分母守恒。")
+    p_both_gt = (sm['w_all_new_p'] is not None and sm['w_all_old_p_from_a'] is not None and sm['w_all_new_p'] > 0.05 and sm['w_all_old_p_from_a'] > 0.05)
+    p_judge = "两者均大于 0.05（未拒绝/无显著正效应）" if p_both_gt else "至少一个新/旧 p 值不大于 0.05（按实测数值解读，不作均大于 0.05 结论）"
+    w(f"- size-matched：I 类错误率 `{sm['type1_error_rate']}`、功效 `{sm['power_rate']}`、重采样执行时 `unfilled_slots={sm['unfilled_slots']}`；W_all 新 p=`{sm['w_all_new_p']:.5f}` 与旧 p=`{sm['w_all_old_p_from_a']}` 并列报告，{p_judge}。")
+    w(f"- intake：{len(ik['four_author_ids'])} 个外部 WorkBuddy 同名显示名 `author_id`（{', '.join(ik['four_author_ids'])}）互不合并且非我方 ID（{ik['author_id_all_distinct_and_not_ours']}）；簇核对 {ik['wide_clusters_n']}/{ik['non_prev_broadcast_non_paper_n']}/{ik['strict_non_overlap_n']}（{ik['wide_clusters_n']} 宽簇、{ik['non_prev_broadcast_non_paper_n']} 非前序广播非纸面、{ik['strict_non_overlap_n']} 严格非重叠非接力），宽簇接受 {ik['accepted_n']}、拒入 {ik['rejected_n']}（`REJECTED_MISSING_DENOMINATOR`）；全量 {ik['total_items']} 条接受 {ik['total_accepted_n']}、拒入 {ik['total_rejected_n']}，分母守恒。")
     w("")
 
     fc = f["fill_and_cost"]
@@ -1641,9 +1859,10 @@ def render_report_md(r: dict) -> str:
     hod = fc["h4_order_paired_net_mean_diff"]
     w(f"- H4 描述性顺序效应反号：legacy `{hod['paper_stop_exact_legacy_order']:.5f}` / stop_first `{hod['stop_first']:.5f}` / tp_first `{hod['tp_first']:.5f}` → `{fc['fill_sensitivity_verdict']}`。")
     w(f"- 止损宽度压力：0.75x/1.25x 配对 `{fc['stop_0_75x_paired_n']}`/`{fc['stop_1_25x_paired_n']}`（0.75x fixed-qty clamp 数 `{fc['tight_0_75x_clamped_n']}`/23）；1.25x fixed-qty exact diff `{fc['wide_1_25x_fixed_qty_exact_diff']:.5f}` → 25bps gap diff `{fc['wide_1_25x_fixed_qty_gap25_diff']:.5f}` 反号 → `conclusion_robustness={fc['conclusion_robustness']}`。")
-    w(f"- funding：账本 `ledger_funding_status={fc['ledger_funding_status']}`、`pnl=None`、补零数 `{fc['missing_funding_zero_fill_n']}`；公共 funding 独立叠加 `+{fc['public_funding_overlay_net_sum_usdt']:.5f}` USDT（重叠结算 `{fc['public_funding_overlap_events_n']}` 次 / `{fc['public_funding_overlap_positions_n']}` 笔，按初始数量 INITIAL_QUANTITY 基准）。")
+    w(f"- funding：账本 `ledger_funding_status={fc['ledger_funding_status']}`、`pnl=None`、补零数 `{fc['missing_funding_zero_fill_n']}`；公共 funding 独立叠加 `{fc['public_funding_overlay_net_sum_usdt']:+.5f}` USDT（重叠结算 `{fc['public_funding_overlap_events_n']}` 次 / `{fc['public_funding_overlap_positions_n']}` 笔，按初始数量 INITIAL_QUANTITY 基准）。")
     csm = fc["cost_scenario_ex_funding_net_mean"]
-    w(f"- 四成本场景 ex-funding net_mean：base `{csm['base']:.4f}` / P75 `{csm['P75']:.4f}` / P90 `{csm['P90']:.4f}` / severe_stress `{csm['severe_stress']:.4f}`。生产 `classify_cost_headroom` 合成基线 `{fc['cost_headroom_baseline_status']}`、5 类负控状态 {fc['cost_headroom_negative_control_statuses']}（全部非 PASS）。")
+    nc_all_nonpass = all(v != "PASS" for v in fc["cost_headroom_negative_control_statuses"].values())
+    w(f"- 四成本场景 ex-funding net_mean：base `{csm['base']:.4f}` / P75 `{csm['P75']:.4f}` / P90 `{csm['P90']:.4f}` / severe_stress `{csm['severe_stress']:.4f}`。生产 `classify_cost_headroom` 合成基线 `{fc['cost_headroom_baseline_status']}`、负控状态 {fc['cost_headroom_negative_control_statuses']}（全部非 PASS={nc_all_nonpass}）。")
     w(f"- readout 决策树：8 标签闭集 {fc['decision_tree_labels_closed_set']} 全覆盖，模拟回放 `{fc['decision_tree_replay_case_n']}` 用例全对（{fc['decision_tree_all_expected_matched']}），中期 W_all/score 依赖数 `{fc['decision_tree_midterm_dependency_n']}`，live_permission 恒 NO_GO。正式 H1/H4/H5 `formal_h1_h4_h5_status={fc['formal_h1_h4_h5_status']}`。")
     w("")
 
@@ -1665,10 +1884,12 @@ def render_report_md(r: dict) -> str:
     m = f["matrix"]
     w("## 11. PIT、Universe 与 A0–A9 探索矩阵全表")
     w("")
-    w(f"- PIT 边界：实验 bar open 最大 `{pit['experiment_max_bar_open_ts']}` < v2 `start_ts={pit['v2_start_ts']}`（15m max `{pit['max_15m_open_ts']}`、1h max `{pit['max_1h_open_ts']}`、funding max `{pit['max_funding_ms']}` ms），v2 OOS 违规 `{pit['v2_oos_bar_violation_count']}`；30/30 标的 15m 与 1h 缓存成功（funding 亦 30/30）；与本地 cache 重叠 `{pit['overlap_local_cache_15m_bars_n']}` 根 15m bar，OHLC 不一致 `{pit['overlap_local_cache_ohlc_diff_n']}`（现场重算）。")
-    w(f"- PIT 注入负控 `{pit['pit_nc_captured_n']}/{pit['pit_nc_expected_n']}` 捕获（比例 {pit['pit_nc_capture_ratio']}）、正控 `{pit['clean_positive_controls_passed']}/5`、截断不变性违规 `{pit['truncation_violation_count']}`、EMA 启动稳定 `{pit['ema_startup_stability_pass']}`（burn-in 后比较点 `{pit['ema_compared_points_after_burn_in']}`）。")
-    w(f"- 信号类型固定分母 v2：`{pit['signal_type_expected_n']} = {pit['signal_type_pass_n']} PASS + {pit['signal_type_not_evaluated_n']} NOT_EVALUATED`，3 个未测类型与原因码：{'; '.join(u['signal_type'] + ' -> ' + u['reason_code'] for u in pit['signal_type_untested'])}。")
-    w(f"- Universe：历史 manifest 最早 `{pit['manifest_earliest_sampled_at_utc']}`（`{pit['manifest_segment_count']}` 段、`{pit['distinct_pool_symbol_sets_n']}` 个不同池集合，15/16 段与最新池不同）。首段之前按 `PRE_MANIFEST_UNOBSERVED_ADMITTED_NO_BACKFILL` 放行不回填；各已评估候选 `pool_at_entry=False` 占 trades.csv 行数比例范围 `{m['pool_at_entry_false_ratio_min_max_pct'][0]}%–{m['pool_at_entry_false_ratio_min_max_pct'][1]}%`（分母统一为 `trades_csv_row_n` 与源 `pool_row_counts.basis` 一致，分子 `pool_at_entry_false_n`，均来自首 manifest 前未观测段），已知段成交 `pool_at_entry=False=0`，掉池意向进 skipped（`OUT_OF_POOL_AT_ENTRY`）。hysteresis/掉池原因 `UNKNOWN_NOT_RECORDED_IN_MANIFEST`。")
+    w(f"- PIT 边界：实验 bar open 最大 `{pit['experiment_max_bar_open_ts']}` < v2 `start_ts={pit['v2_start_ts']}`（15m max `{pit['max_15m_open_ts']}`、1h max `{pit['max_1h_open_ts']}`、funding max `{pit['max_funding_ms']}` ms），v2 OOS 违规 `{pit['v2_oos_bar_violation_count']}`；{pit['symbols_fetched_15m_n']}/{pit['symbols_targeted_n']} 标的 15m 与 {pit['symbols_fetched_1h_n']}/{pit['symbols_targeted_n']} 标的 1h 缓存成功（funding {pit['symbols_with_funding_n']}/{pit['symbols_targeted_n']}）；与本地 cache 重叠 `{pit['overlap_local_cache_15m_bars_n']}` 根 15m bar，OHLC 不一致 `{pit['overlap_local_cache_ohlc_diff_n']}`（现场重算）。")
+    w(f"- PIT 注入负控 `{pit['pit_nc_captured_n']}/{pit['pit_nc_expected_n']}` 捕获（比例 {pit['pit_nc_capture_ratio']}）、正控 `{pit['clean_positive_controls_passed']}`、截断不变性违规 `{pit['truncation_violation_count']}`、EMA 启动稳定 `{pit['ema_startup_stability_pass']}`（burn-in 后比较点 `{pit['ema_compared_points_after_burn_in']}`）。")
+    w(f"- 信号类型固定分母 v2：`{pit['signal_type_expected_n']} = {pit['signal_type_pass_n']} PASS + {pit['signal_type_not_evaluated_n']} NOT_EVALUATED`，{pit['signal_type_not_evaluated_n']} 个未测类型与原因码：{'; '.join(u['signal_type'] + ' -> ' + u['reason_code'] for u in pit['signal_type_untested'])}。")
+    mm_pct = m["pool_at_entry_false_ratio_min_max_pct"]
+    mm_txt = f"`{mm_pct[0]}%–{mm_pct[1]}%`" if mm_pct else "未观测到有效比值（min/max=None）"
+    w(f"- Universe：历史 manifest 最早 `{pit['manifest_earliest_sampled_at_utc']}`（`{pit['manifest_segment_count']}` 段、`{pit['distinct_pool_symbol_sets_n']}` 个不同池集合，{pit['historical_segments_differing_from_latest_n']}/{pit['manifest_segment_count']} 段与最新池不同）。首段之前按 `PRE_MANIFEST_UNOBSERVED_ADMITTED_NO_BACKFILL` 放行不回填；各已评估候选 `pool_at_entry=False` 占 trades.csv 行数比例范围 {mm_txt}（分母统一为 `trades_csv_row_n` 与源 `pool_row_counts.basis` 一致，分子 `pool_at_entry_false_n`，均来自首 manifest 前未观测段），已知段成交 `pool_at_entry=False=0`，掉池意向进 skipped（`OUT_OF_POOL_AT_ENTRY`）。hysteresis/掉池原因 `UNKNOWN_NOT_RECORDED_IN_MANIFEST`。")
     w("")
     w("| 候选 | status | strategy_edge | n_positions（主臂/持仓数） | trades_csv_rows（CSV行/腿数） | skipped | 意向分母（源 intention_denominator_n） | net_mean | net_sum | CI [low, high] | MDE | fold train/val/lockbox net_mean | 翻号 | NC 状态 |")
     w("| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |")
@@ -1729,6 +1950,7 @@ def render_report_md(r: dict) -> str:
     w("- 已实测的关键质量修复 commits：Task 2 `d525646`；Task 3 `bf86849`；Task 4 `5e2fc54` 与 `7e74190`（另有 Task 4 首次质量修复提交见 git log）；Task 1–4 各轮 `red.log`/`green.log` 与全量 pytest 日志保留在 `.workbuddy/tdd_task*/`（gitignored 本地证据）。")
     w("- Task 5 采用 TDD：先写 `tests/test_opt20270101_final_receipt.py` 跑出预期 `ImportError` 红（`.workbuddy/tdd_task5/red.log`），再实现 stdlib `final_receipt.py` 转绿。")
     w("- dev-loop 进度：S0（需求澄清）与 S1（影响面与方案）已完成；S2–S7 映射核对/测试/实现/验收记录与整体 final code reviewer 由主 agent 在本 Task 5 完成后继续推进收口，当前处于收口进行中。")
+    w(sec14_push)
     w("")
 
     w("## 15. VPS 拉取与重启命令（四段 A/B/C/D，主 agent 最终回复将逐字引用）")
@@ -1766,17 +1988,17 @@ def _git_diff_check_info(root: Path) -> dict:
     plus_crlf = [ln for ln in plus_lines if ln.endswith(b"\r\n") or ln.rstrip(b"\n").endswith(b"\r")]
     crlf_ratio = (len(plus_crlf) / len(plus_lines)) if plus_lines else 0.0
     explanation = (
-        f"返回码 {cp_range.returncode} 的提交区间输出主要是历史已提交 blob 中的 CRLF（\r）被 git diff --check 判为 trailing whitespace："
-        f"实测以 + 开头的告警内容行 {len(plus_lines)} 行，其中以 CRLF(\r\n) 结尾的 {len(plus_crlf)} 行（比例 {crlf_ratio:.4f}），"
-        "这些 CR 字节在多数仓库文本中原已存在，并非本轮新增 6 万余行真实空格污染；原始输出已用二进制 bytes 原样保留（text=True 会剥掉 \r 造成口径失真）。"
+        f"返回码 {cp_range.returncode} 的提交区间输出主要是历史已提交 blob 中的 CRLF 换行（其中的 CR 字符）被 git diff --check 判为 trailing whitespace："
+        f"实测以 + 开头的告警内容行 {len(plus_lines)} 行，其中以 CRLF 换行结尾的 {len(plus_crlf)} 行（比例 {crlf_ratio:.4f}），"
+        "这些 CR 字节在多数仓库文本中原已存在，并非本轮新增真实空格污染；原始输出已用二进制 bytes 原样保留（text=True 会剥掉 CR 造成口径失真）。"
         f"当前工作树未暂存 git diff --check 返回码为 {cp_wt.returncode}、输出行数 {len([x for x in cp_wt.stdout.splitlines() if x.strip()])}。"
         "路径范围说明：以上区间与工作树检查均显式排除 reports/research/20270101_logs/（本目录存放 CRLF 原始证据日志本身，"
-        "若纳入 diff 会把上一轮原始日志中的 \r 当成新增 trailing whitespace 产生自引用循环放大；代码、报告、文档及其他路径均已覆盖）。"
+        "若纳入 diff 会把上一轮原始日志中的 CR 字符当成新增 trailing whitespace 产生自引用循环放大；代码、报告、文档及其他路径均已覆盖）。"
     )
     return {
         "range_exit_code": cp_range.returncode,
         "range_output_lines_n": len(non_empty_r),
-        "range_output_sample": cp_range.stdout[:1500].decode("utf-8", errors="replace"),
+        "range_output_sample": cp_range.stdout[:1500].decode("utf-8", errors="replace").replace("\r", "\\r"),
         "plus_lines_n": len(plus_lines),
         "plus_lines_crlf_n": len(plus_crlf),
         "plus_lines_crlf_ratio": round(crlf_ratio, 6),
@@ -1811,30 +2033,9 @@ def build_artifacts(root, pytest_log_path=None, offline: bool = True, fetch_ci: 
     pt["pytest_ignore_file"] = "tests/test_verify_five_factor_orthogonality.py"
     pt["pytest_ignore_reason_code"] = "MISSING_OPTIONAL_DEP_NUMPY_NOT_INSTALLED"
 
-    env = collect_environment_and_tool_status(root, fetch_ci=fetch_ci and not offline, timeout=15)
+    env = collect_environment_and_tool_status(root, fetch_ci=bool(fetch_ci), timeout=15)
     diff_check = _git_diff_check_info(root)
-
-    ls_info = collect_ls_remote_status(root)
-    if refresh_push_status:
-        write_text_lf(root / LS_FINAL_REL, ls_info["_raw_stdout"])
-        ls_sha = sha256_bytes(ls_info["_raw_stdout"].encode("utf-8"))
-        pv = evaluate_push_state(ls_info, expected_remote_sha=ls_info["local_head"])
-        pv["ls_remote_raw_sha256"] = ls_sha
-        pv["ls_remote_stdout_path"] = LS_FINAL_REL
-        current_head_now = _git(root, ["rev-parse", "HEAD"]).stdout.strip()
-        pv["current_head_at_write"] = current_head_now
-        if pv["verified_remote_sha"]:
-            pv["verified_is_ancestor_of_current_head"] = _is_ancestor(root, pv["verified_remote_sha"], current_head_now)
-        else:
-            pv["verified_is_ancestor_of_current_head"] = None
-    else:
-        write_text_lf(root / LS_INITIAL_REL, ls_info["_raw_stdout"])
-        pv = evaluate_push_state({"remote_sha": None, "local_head": ls_info["local_head"]}, expected_remote_sha=ls_info["local_head"])
-        pv["reason_code"] = "AWAITING_FINAL_PUSH_BY_MAIN_AGENT"
-        pv["observed_remote_sha"] = ls_info["remote_sha"]
-        pv["observed_remote_matches_local_head"] = ls_info["matches"]
-        pv["ls_remote_initial_stdout_sha256"] = sha256_bytes(ls_info["_raw_stdout"].encode("utf-8"))
-        pv["note"] = "初始 ls-remote 观测远端仍在检查点（未含本轮本地提交），推送尚未执行故 push_status=PENDING_PUSH；推送后由主 agent 运行 --refresh-push-status 核验 VERIFIED 并确认 verified_remote_sha 为当前 HEAD 祖先。"
+    pv = resolve_push_verification(root, offline=offline, refresh_push_status=refresh_push_status)
 
     pytest_ok = engineering_pytest_ok(pt)
     eng_ok = (
@@ -1845,15 +2046,7 @@ def build_artifacts(root, pytest_log_path=None, offline: bool = True, fetch_ci: 
         and env["branch"] == BRANCH
     )
     engineering_status = "PASS" if eng_ok else "FAIL"
-    eng_fail_reasons = []
-    if not pytest_ok:
-        eng_fail_reasons.append("PYTEST_NOT_CLEAN_OR_PASSED_LT_1434_OR_EXIT_UNKNOWN")
-    if env["protected_diff_n"] != 0:
-        eng_fail_reasons.append("PROTECTED_PATH_DIFF_NONZERO")
-    if not env["criterion_hash_matches"]:
-        eng_fail_reasons.append("CRITERION_HASH_CHANGED")
-    if env["runtime_import_ref_n"] != 0:
-        eng_fail_reasons.append("RUNTIME_IMPORT_REFERENCE_FOUND")
+    eng_fail_reasons = build_engineering_fail_reasons(env, pytest_ok)
 
     task_sha = sha256_file(root / TASK_BOOK_REL)
     if task_sha != EXPECTED_TASK_BOOK_SHA256:
@@ -1862,7 +2055,7 @@ def build_artifacts(root, pytest_log_path=None, offline: bool = True, fetch_ci: 
     facts, internal = collect_research_facts(root, pt)
     c11, c12 = build_checklists(internal)
     tree_info = build_decision_tree(internal)
-    non_green = build_non_green_and_open_items(facts)
+    non_green = build_non_green_and_open_items(facts, pv)
     task_ledger = build_task_ledger(root)
     vps = build_vps_handoff()
 
@@ -1879,7 +2072,7 @@ def build_artifacts(root, pytest_log_path=None, offline: bool = True, fetch_ci: 
         "task_book_sha256": task_sha,
         "task_book_sha256_expected": EXPECTED_TASK_BOOK_SHA256,
         "engineering_status": engineering_status,
-        "engineering_status_reason_codes": eng_fail_reasons or ["ALL_OFFLINE_ENGINEERING_CHECKS_PASSED"],
+        "engineering_status_reason_codes": (eng_fail_reasons if engineering_status == "FAIL" else ["ALL_OFFLINE_ENGINEERING_CHECKS_PASSED"]),
         "research_status": "NO_GO",
         "research_status_detail": "EXPLORATORY_CANDIDATES_NOT_ESTABLISHED_OR_NEGATIVE_EXPECTANCY_CONFIRMATORY_NOT_RUN",
         "strategy_verdict": "NO_GO",
@@ -1930,6 +2123,7 @@ def build_artifacts(root, pytest_log_path=None, offline: bool = True, fetch_ci: 
             "baseline_commit": BASELINE_COMMIT,
             "checkpoint_commit": CHECKPOINT_COMMIT,
             "tracked_worktree_clean_at_build": env["tracked_worktree_clean"],
+            "tracked_worktree_clean_note": "如实反映回执生成瞬间 tracked 工作树状态；生成产物后、提交前短暂为 False 属正常，最终干净树由干净树全量 pytest 与测试核验。",
             "protected_base_commit": BASELINE_COMMIT,
             "protected_paths": env["protected_paths"],
             "protected_diff_n": env["protected_diff_n"],
@@ -2018,16 +2212,19 @@ def build_artifacts(root, pytest_log_path=None, offline: bool = True, fetch_ci: 
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(description="生成 AI300 20270101 Task 5 收口回执、报告与 SHA256SUMS")
     p.add_argument("--offline", action="store_true", default=True, help="离线模式（默认）：CI 用已保存响应，不重复请求 GitHub API")
-    p.add_argument("--fetch-ci", action="store_true", help="只读 GET GitHub Actions runs 并保存原始响应")
+    p.add_argument("--fetch-ci", action="store_true", help="只读 GET GitHub Actions runs 并保存原始响应（显式传该开关时自动解除 CI 离线限制）")
+    p.add_argument("--online-ci", action="store_true", help="同 --fetch-ci：在线只读查询 GitHub Actions runs")
     p.add_argument("--from-pytest-log", default=None, help="全量 pytest 日志路径")
     p.add_argument("--refresh-push-status", action="store_true", help="执行只读 git ls-remote 更新 push_verification 并重算无环哈希链")
     p.add_argument("--root", default=str(Path(__file__).resolve().parents[3]))
     args = p.parse_args(argv)
+    fetch_ci_flag = bool(args.fetch_ci or args.online_ci)
+    offline_eff = bool(args.offline and not fetch_ci_flag)
     res = build_artifacts(
         Path(args.root),
         pytest_log_path=args.from_pytest_log,
-        offline=args.offline,
-        fetch_ci=args.fetch_ci,
+        offline=offline_eff,
+        fetch_ci=fetch_ci_flag,
         refresh_push_status=args.refresh_push_status,
     )
     sys.stdout.write(json.dumps(res, ensure_ascii=False, indent=2, allow_nan=False) + "\n")
