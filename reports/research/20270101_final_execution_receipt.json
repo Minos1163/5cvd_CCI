@@ -1,0 +1,2286 @@
+{
+  "schema_version": "task5-final-execution-receipt-v1",
+  "generated_at_utc": "2027-01-01T15:27:00.076Z",
+  "task_book_sha256": "8c5b531e59f74c63234e47f7e1a1e7fc22b8f57c4508448b7a6659a754ad133f",
+  "task_book_sha256_expected": "8c5b531e59f74c63234e47f7e1a1e7fc22b8f57c4508448b7a6659a754ad133f",
+  "engineering_status": "PASS",
+  "engineering_status_reason_codes": [
+    "ALL_OFFLINE_ENGINEERING_CHECKS_PASSED"
+  ],
+  "research_status": "NO_GO",
+  "research_status_detail": "EXPLORATORY_CANDIDATES_NOT_ESTABLISHED_OR_NEGATIVE_EXPECTANCY_CONFIRMATORY_NOT_RUN",
+  "strategy_verdict": "NO_GO",
+  "live_permission": "NO_GO",
+  "live_permission_bool": false,
+  "orders_submitted": 0,
+  "exchange_mutation_enabled": false,
+  "production_strategy_parameters_changed": false,
+  "vps_restarted": false,
+  "status_semantics": {
+    "engineering_status": "PASS 仅代表离线工程、治理与测试完整性通过（pytest 0 failed/0 skipped、passed=1657>=1434、保护路径 0 diff、criterion_hash 不变、AST 0 引用、SHA256 回读一致），不代表策略有效或可上实盘。",
+    "research_status": "NO_GO：探索候选均未建立正期望（且多呈负期望显著亏损），A1 真实 M18 负控 MISS，正式确认性 readout 未到；细标签 EXPLORATORY_CANDIDATES_NOT_ESTABLISHED_OR_NEGATIVE_EXPECTANCY_CONFIRMATORY_NOT_RUN。",
+    "strategy_verdict": "NO_GO：无任何策略主张通过预注册确认与风险门槛，禁止宣布盈利或晋级。",
+    "live_permission": "NO_GO：live 权限恒关闭（live_permission_bool=false）；只有正式确认性 readout 与另行独立安全审批全部通过后才可能讨论，本轮绝不放开。"
+  },
+  "self_sha256_note": "receipt JSON 无法内嵌自身字节的 sha256（自引用哈希在数学上不可实现）；#10 的权威 sha256 由最终生成的 SHA256SUMS.txt 承载，#12 由外部工具直接 sha256sum 校验。",
+  "sha256sums_scope_note": "SHA256SUMS.txt 覆盖：(1) 12 必交中除 #12 自身外的 11 个文件（含 #10 本回执 JSON 与 #11 中文报告 MD）；(2) docs/research/20270101_* 全部 .md/.yaml/.json；(3) reports/research/ 顶层全部 20270101_*.json 与 20270101_*.csv（不含 runs/ 与 20270101_logs/）；(4) 全部 30 个 run 目录内每个 result.json 与 readback_verification.json（各 run 的大 trades/skipped CSV 的 sha256 已内嵌在对应 result.json 与 summary 中逐项核验，完整文件清单与字节数另见 delivery_file_manifest.json）；(5) research/strategy_brainstorm_20270101/ 下全部已提交 .json/.jsonl/.md（含 prereg、receipt、锁、M18/PIT 分母 manifest、两个 pre-v2 市场缓存与 GitHub 审查缓存）；(6) tests/test_opt20270101_*.py 与 scripts/analysis/opt20270101/*.py。明确排除：SHA256SUMS.txt 自身、delivery_file_manifest.json、reports/research/20270101_logs/（避免回执/日志循环哈希）、根 logs/、.devloop/、.workbuddy/。自引用数学说明：receipt 的 sha256 无法内嵌于自身字节，#10 的权威 sha 由 SHA256SUMS.txt 承载并由独立函数回读磁盘重算；#12（SHA256SUMS）由外部使用者直接 sha256sum 校验。独立回读结果写入 logs/sha256_readback_verification.json（该文件不在 SHA256SUMS 内，改它不引起任何哈希变化），测试同时现场调用 verify_sha256sums 复核。",
+  "mandatory_files": [
+    "docs/research/20270101_initial_repo_inventory.md",
+    "docs/research/20270101_github_strategy_review.md",
+    "docs/research/20270101_candidate_registry.yaml",
+    "docs/research/20270101_experiment_prereg_template.json",
+    "docs/research/20270101_data_health_audit.md",
+    "docs/research/20270101_fill_model_stress.md",
+    "reports/research/20270101_baseline_reproduction.json",
+    "reports/research/20270101_stale_kline_audit.csv",
+    "reports/research/20270101_candidate_matrix.csv",
+    "reports/research/20270101_final_execution_receipt.json",
+    "reports/research/20270101_final_execution_report.md",
+    "reports/research/20270101_SHA256SUMS.txt"
+  ],
+  "mandatory_deliverables": [
+    {
+      "index": 1,
+      "path": "docs/research/20270101_initial_repo_inventory.md",
+      "exists": true,
+      "size_bytes": 15038,
+      "sha256": "0f34eb7832ef3cfa0d0c779444172b3adcab04dd5bb411ba9ee8ef9110b813b7",
+      "self_reference_excluded": false,
+      "sha256_source": "INLINE_VERIFIED_AGAINST_DISK"
+    },
+    {
+      "index": 2,
+      "path": "docs/research/20270101_github_strategy_review.md",
+      "exists": true,
+      "size_bytes": 31874,
+      "sha256": "f97d8588a29f836ed7991776c014645f7bcfc4e9e816ac22b9e4dcae6187587d",
+      "self_reference_excluded": false,
+      "sha256_source": "INLINE_VERIFIED_AGAINST_DISK"
+    },
+    {
+      "index": 3,
+      "path": "docs/research/20270101_candidate_registry.yaml",
+      "exists": true,
+      "size_bytes": 41815,
+      "sha256": "6420a61f7dbd840bfa4c9c154e010c992b999d23ff89e158dd7d053943085e4f",
+      "self_reference_excluded": false,
+      "sha256_source": "INLINE_VERIFIED_AGAINST_DISK"
+    },
+    {
+      "index": 4,
+      "path": "docs/research/20270101_experiment_prereg_template.json",
+      "exists": true,
+      "size_bytes": 5775,
+      "sha256": "dca7c6ff56374f07a237fb227868d445c185f0070719eae091597e2430d7a9e3",
+      "self_reference_excluded": false,
+      "sha256_source": "INLINE_VERIFIED_AGAINST_DISK"
+    },
+    {
+      "index": 5,
+      "path": "docs/research/20270101_data_health_audit.md",
+      "exists": true,
+      "size_bytes": 22576,
+      "sha256": "a64efc54d25f53915e550c1e7ab7474be3163731d4e1987ffb48bb183ea090ab",
+      "self_reference_excluded": false,
+      "sha256_source": "INLINE_VERIFIED_AGAINST_DISK"
+    },
+    {
+      "index": 6,
+      "path": "docs/research/20270101_fill_model_stress.md",
+      "exists": true,
+      "size_bytes": 65853,
+      "sha256": "51618841f3ac3cf0a370929329ff9bfb4003d174c673f91e035b0eb0d75cbe91",
+      "self_reference_excluded": false,
+      "sha256_source": "INLINE_VERIFIED_AGAINST_DISK"
+    },
+    {
+      "index": 7,
+      "path": "reports/research/20270101_baseline_reproduction.json",
+      "exists": true,
+      "size_bytes": 36783,
+      "sha256": "6559a08a93ee5a98186bd49e01548f9897ff6515db9604e51607a5568cd3d73e",
+      "self_reference_excluded": false,
+      "sha256_source": "INLINE_VERIFIED_AGAINST_DISK"
+    },
+    {
+      "index": 8,
+      "path": "reports/research/20270101_stale_kline_audit.csv",
+      "exists": true,
+      "size_bytes": 2937,
+      "sha256": "6ec1db904bac5d4527270daf22d5b6dca639bdf1b9da31b00987479c2d13dcff",
+      "self_reference_excluded": false,
+      "sha256_source": "INLINE_VERIFIED_AGAINST_DISK"
+    },
+    {
+      "index": 9,
+      "path": "reports/research/20270101_candidate_matrix.csv",
+      "exists": true,
+      "size_bytes": 15112,
+      "sha256": "ae4851b2125ac66ade07192f069a79b6ca05290cec8ca12fe48a241a60bef4bb",
+      "self_reference_excluded": false,
+      "sha256_source": "INLINE_VERIFIED_AGAINST_DISK"
+    },
+    {
+      "index": 10,
+      "path": "reports/research/20270101_final_execution_receipt.json",
+      "exists": true,
+      "size_bytes": null,
+      "sha256": null,
+      "self_reference_excluded": true,
+      "sha256_source": "SHA256SUMS.txt"
+    },
+    {
+      "index": 11,
+      "path": "reports/research/20270101_final_execution_report.md",
+      "exists": true,
+      "size_bytes": 68961,
+      "sha256": "44445f5f280f74df71df39cf5bbf495d56c840dda9fb4acc4c9ca37fcc979c0d",
+      "self_reference_excluded": false,
+      "sha256_source": "INLINE_VERIFIED_AGAINST_DISK"
+    },
+    {
+      "index": 12,
+      "path": "reports/research/20270101_SHA256SUMS.txt",
+      "exists": true,
+      "size_bytes": null,
+      "sha256": null,
+      "self_reference_excluded": true,
+      "sha256_source": "EXTERNAL_SHA256_OF_SHA256SUMS_FILE"
+    }
+  ],
+  "mandatory_files_exist_n": 12,
+  "mandatory_files_missing": [],
+  "checklist_11_1": [
+    {
+      "item_id": "11.1-01",
+      "text": "AI300 仓库身份、分支、commit、工作区状态已核对",
+      "status": "PASS",
+      "evidence_paths": [
+        "docs/research/20270101_initial_repo_inventory.md",
+        "docs/research/20270101_github_strategy_review.md"
+      ],
+      "reason_code": "REPO_IDENTITY_VERIFIED",
+      "note": "origin=Minos1163/5cvd_CCI（private=false），分支 20270101，基线 9814ae6、检查点 5aa9a8f；工作区 tracked 状态现场核验。",
+      "owner": "离线研发收口（Task 5）"
+    },
+    {
+      "item_id": "11.1-02",
+      "text": "原始 W_all baseline 可复现",
+      "status": "PASS",
+      "evidence_paths": [
+        "reports/research/20270101_baseline_reproduction.json"
+      ],
+      "reason_code": "W_ALL_BASELINE_REPRODUCED",
+      "note": "W_all 23 笔 net_pnl_full=-62.7701（8 胜 15 负），A/C 隔离重跑核心指标 diff=0，baseline_status=BASELINE_REPRODUCED。",
+      "owner": "离线研发收口（Task 5）"
+    },
+    {
+      "item_id": "11.1-03",
+      "text": "账本闭合残差在预期范围内",
+      "status": "PASS",
+      "evidence_paths": [
+        "reports/research/20270101_baseline_reproduction.json"
+      ],
+      "reason_code": "LEDGER_CLOSURE_WITHIN_TOLERANCE",
+      "note": "gross-cost-net 最大闭合残差 3.55e-15 USDT，PnL 只认 net_pnl_full。",
+      "owner": "离线研发收口（Task 5）"
+    },
+    {
+      "item_id": "11.1-04",
+      "text": "每笔 trade 使用 `net_pnl_full`",
+      "status": "PASS",
+      "evidence_paths": [
+        "reports/research/20270101_baseline_reproduction.json",
+        "reports/research/20270101_reason_provenance.json"
+      ],
+      "reason_code": "NET_PNL_FULL_CALIBER_USED",
+      "note": "基线复算、reason provenance、四账本审计与矩阵均声明并以 net_pnl_full 为盈亏口径。",
+      "owner": "离线研发收口（Task 5）"
+    },
+    {
+      "item_id": "11.1-05",
+      "text": "含所有 REDUCE 与 CLOSE legs",
+      "status": "PASS",
+      "evidence_paths": [
+        "reports/research/20270101_baseline_reproduction.json",
+        "reports/research/20270101_fill_model_stress.json"
+      ],
+      "reason_code": "ALL_REDUCE_AND_CLOSE_LEGS_INCLUDED",
+      "note": "W_all 23 个 position_id 聚合全部 REDUCE 与 CLOSE 腿，7 个两两互斥出场桶完备覆盖 23 笔（8 赢家 + 15 非盈）。",
+      "owner": "离线研发收口（Task 5）"
+    },
+    {
+      "item_id": "11.1-06",
+      "text": "原因码 raw/corrected 双轨保留",
+      "status": "PASS",
+      "evidence_paths": [
+        "reports/research/20270101_reason_provenance.csv",
+        "reports/research/20270101_reason_provenance.json"
+      ],
+      "reason_code": "REASON_DUAL_TRACK_PRESERVED",
+      "note": "修正原因 CSV 23 行，raw_reason_counts 与 corrected_reason_counts 双列并存，19 笔新仓 PROVENANCE_V2 + 4 笔 LEGACY_FALLBACK。",
+      "owner": "离线研发收口（Task 5）"
+    },
+    {
+      "item_id": "11.1-07",
+      "text": "历史字段未覆盖（`reason_raw` 改写数=0）",
+      "status": "PASS",
+      "evidence_paths": [
+        "reports/research/20270101_reason_provenance.json"
+      ],
+      "reason_code": "REASON_RAW_UNCHANGED",
+      "note": "原始 reason 字段改写数实测为 0；BNB 误标行 reason_raw=INITIAL_STOP_HIT 原样保留、corrected_reason 独立成列。",
+      "owner": "离线研发收口（Task 5）"
+    },
+    {
+      "item_id": "11.1-08",
+      "text": "stale kline 8 条全部被审计扫描器命中",
+      "status": "PASS",
+      "evidence_paths": [
+        "reports/research/20270101_stale_kline_audit.csv",
+        "reports/research/20270101_stale_kline_controls.json"
+      ],
+      "reason_code": "STALE_8_ALL_HIT",
+      "note": "CSV 实测行数 8，主 status=FALLBACK 共 8 条、is_stale=True 且 shadow_mdh_status=STALE，重抓 OHLC 核对 8/8。",
+      "owner": "离线研发收口（Task 5）"
+    },
+    {
+      "item_id": "11.1-09",
+      "text": "stale kline 审计能生成独立事件记录",
+      "status": "PASS",
+      "evidence_paths": [
+        "reports/research/20270101_health_event_ledger.jsonl",
+        "reports/research/20270101_stale_kline_controls.json"
+      ],
+      "reason_code": "HEALTH_EVENT_LEDGER_APPEND_ONLY",
+      "note": "append-only 健康事件账本落盘 8 条事件，issue_key 折叠后 8 项历史非 LIVE 事实保留。",
+      "owner": "离线研发收口（Task 5）"
+    },
+    {
+      "item_id": "11.1-10",
+      "text": "缺失、过期与 fallback 状态可区分",
+      "status": "PASS",
+      "evidence_paths": [
+        "reports/research/20270101_stale_kline_controls.json"
+      ],
+      "reason_code": "STALE_MISSING_FALLBACK_ENUM_SEPARATE",
+      "note": "主新鲜度枚举 LIVE/STALE/GAP/MISSING/CONFLICT/FALLBACK/UNKNOWN 互斥并按优先级裁决（FALLBACK 主状态不被 STALE 覆盖）。",
+      "owner": "离线研发收口（Task 5）"
+    },
+    {
+      "item_id": "11.1-11",
+      "text": "冲突与未评估（UNKNOWN）状态可区分",
+      "status": "PASS",
+      "evidence_paths": [
+        "docs/research/20270101_data_health_audit.md",
+        "reports/research/20270101_stale_kline_controls.json"
+      ],
+      "reason_code": "CONFLICT_AND_UNKNOWN_DISTINGUISHED",
+      "note": "CONFLICT 与 UNKNOWN 为独立枚举值；健康六维中 cost/oos 等未评估分别用 NO_EDGE_OR_COST_BOUND / NOT_EVALUATED 表达。",
+      "owner": "离线研发收口（Task 5）"
+    },
+    {
+      "item_id": "11.1-12",
+      "text": "health 真实记录 `NOT_RUN`（NOT_RUN 不转为 0）",
+      "status": "PASS",
+      "evidence_paths": [
+        "reports/research/20270101_health_state_separation.json",
+        "scripts/analysis/opt20270101/health_state_separation.py"
+      ],
+      "reason_code": "NOT_RUN_NOT_CONVERTED_TO_ZERO",
+      "note": "cost_state 为 NOT_RUN 时 cost_headroom=None，实测 not_run_zero_conversions=0；代码第 111-115 行实现 NOT_RUN 分支与合成回放测试。",
+      "owner": "离线研发收口（Task 5）"
+    },
+    {
+      "item_id": "11.1-13",
+      "text": "不会以 summary 最后快照覆盖历史异常",
+      "status": "PASS",
+      "evidence_paths": [
+        "reports/research/20270101_stale_kline_controls.json",
+        "reports/research/20270101_health_event_ledger.jsonl"
+      ],
+      "reason_code": "HISTORICAL_ANOMALY_PRESERVED_IN_EVENT_LEDGER",
+      "note": "事件 fold 保留 ever_non_live=True（全部 8 项），consecutive_green_count 在含非 LIVE 或负控无效时归 0（规则实测样本通过）。",
+      "owner": "离线研发收口（Task 5）"
+    },
+    {
+      "item_id": "11.1-14",
+      "text": "manifest sidecar 与 prereg hash 独立回读匹配",
+      "status": "PASS",
+      "evidence_paths": [
+        "reports/research/20270101_manifest_binding_sidecar.json"
+      ],
+      "reason_code": "PREREG_HASH_BOUND",
+      "note": "prereg 文件 sha 与 canonical hash 均匹配（caf7f71bb973…），同时治理合规状态保持 NOT_EVALUATED 不冒充 PASS。",
+      "owner": "离线研发收口（Task 5）"
+    },
+    {
+      "item_id": "11.1-15",
+      "text": "manifest sidecar 与 start timestamp 独立回读匹配",
+      "status": "PASS",
+      "evidence_paths": [
+        "reports/research/20270101_manifest_binding_sidecar.json"
+      ],
+      "reason_code": "START_TIMESTAMP_BOUND",
+      "note": "process_start 行号 396、epoch=1798271536 与 manifest started_at 及 v2 start_ts=1798272000 核验一致。",
+      "owner": "离线研发收口（Task 5）"
+    },
+    {
+      "item_id": "11.1-16",
+      "text": "manifest sidecar 与 commit、config hash 独立回读匹配",
+      "status": "PASS",
+      "evidence_paths": [
+        "reports/research/20270101_manifest_binding_sidecar.json"
+      ],
+      "reason_code": "COMMIT_AND_CONFIG_HASH_BOUND",
+      "note": "manifest 记录 commit 9814ae6 与 src 未变核验一致；config LF sha 与 manifest 匹配、CRLF 原始 sha 单独留档匹配。",
+      "owner": "离线研发收口（Task 5）"
+    },
+    {
+      "item_id": "11.1-17",
+      "text": "正控都成功",
+      "status": "PASS",
+      "evidence_paths": [
+        "reports/research/20270101_s2601_negative_controls_retest.json",
+        "reports/research/20270101_m18_governance.json",
+        "reports/research/20270101_fill_model_stress.json"
+      ],
+      "reason_code": "POSITIVE_CONTROLS_ALL_PASS",
+      "note": "S26-01 正控 20/20、PIT 正控 5/5、fill 基线 parity 23/23 全部通过。",
+      "owner": "离线研发收口（Task 5）"
+    },
+    {
+      "item_id": "11.1-18",
+      "text": "工程负控都成功且必败样本命中预期 assertion ID",
+      "status": "PASS",
+      "evidence_paths": [
+        "reports/research/20270101_s2601_negative_controls_retest.json",
+        "research/strategy_brainstorm_20270101/pit_nc_manifest.json"
+      ],
+      "reason_code": "ENGINEERING_NEG_CONTROLS_HIT_ASSERTION_IDS",
+      "note": "S26-01 业务断言红 53/53 且 assertion_matched_n=53、ImportError/Timeout 旁支 0；PIT 注入负控 5/5 捕获。注：策略层 A1 真实 BTC M18 移位负控为 MISS（negative_control_status=FAIL），已在 §11.2/专节如实披露，不在此混淆为工程注入失败。",
+      "owner": "离线研发收口（Task 5）"
+    },
+    {
+      "item_id": "11.1-19",
+      "text": "测试夹具改造没有非预期改变生产 criterion hash",
+      "status": "PASS",
+      "evidence_paths": [
+        "reports/research/20270101_s2601_negative_controls_retest.json"
+      ],
+      "reason_code": "CRITERION_HASH_UNCHANGED",
+      "note": "criterion_hash=9b3a17eff99c445b9669cd01b24603ba883ee286e2d39d1b3c6c9a97f4fa97c4 现场实测一致，受保护路径相对 9814ae6 diff=0。",
+      "owner": "离线研发收口（Task 5）"
+    },
+    {
+      "item_id": "11.1-20",
+      "text": "所有新增程序只读历史数据、无交易所写权限、无策略执行副作用",
+      "status": "PASS",
+      "evidence_paths": [
+        "scripts/analysis/opt20270101/baseline_reproduction.py",
+        "reports/research/20270101_final_execution_receipt.json"
+      ],
+      "reason_code": "OFFLINE_READONLY_NO_RUNTIME_IMPORT",
+      "note": "生产 src/ AST 扫描对 scripts.analysis.opt20270101 引用数=0，orders_submitted=0、exchange_mutation_enabled=false、vps_restarted=false。",
+      "owner": "离线研发收口（Task 5）"
+    }
+  ],
+  "checklist_11_2": [
+    {
+      "item_id": "11.2-01",
+      "text": "A0 baseline 与原始报告差异已解释",
+      "status": "PASS",
+      "evidence_paths": [
+        "reports/research/20270101_baseline_reproduction.json",
+        "reports/research/20270101_fill_model_stress.json"
+      ],
+      "reason_code": "A0_BRIDGE_EXPLAINED",
+      "note": "账本 W_all net_pnl_full=-62.7701 与 exit_sim 固定入场模拟基线 -61.3970 差 -1.3731 USDT，源于模拟器出场/口径与账本真实腿的口径差（w_all_reference_bridge 已逐笔披露）。",
+      "owner": "离线研发收口（Task 5）"
+    },
+    {
+      "item_id": "11.2-02",
+      "text": "A1–A9 每个候选有 prereg",
+      "status": "PASS",
+      "evidence_paths": [
+        "docs/research/20270101_candidate_registry.yaml",
+        "research/strategy_brainstorm_20270101/prereg.json"
+      ],
+      "reason_code": "CANDIDATES_PREREG_LOCKED",
+      "note": "注册表 A0–A9 共 10 个唯一 ID，矩阵 prereg canonical sha=70f2fb84d2d52a7d… 先锁后跑。",
+      "owner": "离线研发收口（Task 5）"
+    },
+    {
+      "item_id": "11.2-03",
+      "text": "每个候选有数学定义",
+      "status": "PASS",
+      "evidence_paths": [
+        "docs/research/20270101_candidate_registry.yaml"
+      ],
+      "reason_code": "MATH_FORMULA_PRESENT",
+      "note": "候选注册表逐项含 math_formula 与 formula_variables 字段，10/10 非空。",
+      "owner": "离线研发收口（Task 5）"
+    },
+    {
+      "item_id": "11.2-04",
+      "text": "每个候选有数据需求说明",
+      "status": "PASS",
+      "evidence_paths": [
+        "docs/research/20270101_candidate_registry.yaml"
+      ],
+      "reason_code": "DATA_REQUIREMENTS_PRESENT",
+      "note": "候选注册表逐项含 data_requirements 字段，并冻结 pre-v2 15m/1h/funding 本地缓存。",
+      "owner": "离线研发收口（Task 5）"
+    },
+    {
+      "item_id": "11.2-05",
+      "text": "每个候选有明确失效条件",
+      "status": "PASS",
+      "evidence_paths": [
+        "docs/research/20270101_candidate_registry.yaml"
+      ],
+      "reason_code": "FAILURE_REGIMES_PRESENT",
+      "note": "候选注册表逐项含 failure_regimes 与 tailwind_regimes，外部收益主张标 UNVERIFIED_AUTHOR_CLAIM。",
+      "owner": "离线研发收口（Task 5）"
+    },
+    {
+      "item_id": "11.2-06",
+      "text": "point-in-time universe 与 as-of 已测试",
+      "status": "PASS",
+      "evidence_paths": [
+        "reports/research/20270101_candidate_matrix_summary.json",
+        "research/strategy_brainstorm_20270101/pit_universe_manifest.json"
+      ],
+      "reason_code": "PIT_UNIVERSE_ASOF_TESTED",
+      "note": "历史池 16 段/11 个池集合，首 manifest（2026-11-09T12:54:31Z）前 PRE_MANIFEST_UNOBSERVED_ADMITTED_NO_BACKFILL 不回填；已知段 OUT_OF_POOL 成交=0，PIT as-of/负控捕获率 1.0。",
+      "owner": "离线研发收口（Task 5）"
+    },
+    {
+      "item_id": "11.2-07",
+      "text": "publication time 与 bar closure 已测试",
+      "status": "PASS",
+      "evidence_paths": [
+        "reports/research/20270101_candidate_matrix_summary.json",
+        "tests/test_opt20270101_pit_matrix.py"
+      ],
+      "reason_code": "PUBLICATION_AND_CLOSURE_TESTED",
+      "note": "5 类 PIT 负控（未来 bar、回填旧值、乱序、缺格、特征 bar 前移）5/5 命中预期 assertion，bar 收盘/发布延迟不变量违规 0。",
+      "owner": "离线研发收口（Task 5）"
+    },
+    {
+      "item_id": "11.2-08",
+      "text": "next-open fill 时点边界已测试",
+      "status": "PASS",
+      "evidence_paths": [
+        "reports/research/20270101_candidate_matrix_summary.json",
+        "tests/test_opt20270101_fill_cost_tree.py"
+      ],
+      "reason_code": "NEXT_OPEN_FILL_TIMING_TESTED",
+      "note": "fill_assumption 执行时点为 signal bar close decision、next bar open fill；时间平移负控（A9 ±1 bar、A8 +3600s）均抛错捕获。",
+      "owner": "离线研发收口（Task 5）"
+    },
+    {
+      "item_id": "11.2-09",
+      "text": "交易成本按 leg 记录",
+      "status": "PASS",
+      "evidence_paths": [
+        "reports/research/20270101_cost_scenario_ledger.csv",
+        "reports/research/20270101_cost_funding_scenarios.json"
+      ],
+      "reason_code": "COST_RECORDED_BY_LEG",
+      "note": "成本账本 23 持仓 × 4 场景 = 92 行长表逐 leg 拆 entry/exit fee 与 slippage；CSV 独立回读一致。",
+      "owner": "离线研发收口（Task 5）"
+    },
+    {
+      "item_id": "11.2-10",
+      "text": "funding 缺失不按 0 处理（账本 funding 标 UNKNOWN）",
+      "status": "PASS",
+      "evidence_paths": [
+        "reports/research/20270101_cost_funding_scenarios.json"
+      ],
+      "reason_code": "FUNDING_UNKNOWN_NOT_ZERO_FILLED",
+      "note": "账本 funding 状态 UNKNOWN、pnl=None、补零数=0；公共 funding 叠加独立列示（+0.19454 USDT，10 次结算/8 笔重叠，初始数量基准假设）。真实费率历史字段缺失本身列入开放项。",
+      "owner": "离线研发收口（Task 5）"
+    },
+    {
+      "item_id": "11.2-11",
+      "text": "1m 与 15m 撮合双序已报告",
+      "status": "PASS",
+      "evidence_paths": [
+        "docs/research/20270101_fill_model_stress.md",
+        "reports/research/20270101_fill_model_stress.json"
+      ],
+      "reason_code": "FILL_DOUBLE_ORDER_REPORTED",
+      "note": "paper_stop_exact/stop_first/tp_first 及 10bps/25bps 跳空均落盘；H4 描述性顺序效应 -0.47414/-0.52397/+0.14815 跨序反号 NOT_ESTABLISHED。",
+      "owner": "离线研发收口（Task 5）"
+    },
+    {
+      "item_id": "11.2-12",
+      "text": "gap fill stress 已报告",
+      "status": "PASS",
+      "evidence_paths": [
+        "docs/research/20270101_fill_model_stress.md",
+        "reports/research/20270101_fill_model_stress_variants.csv"
+      ],
+      "reason_code": "GAP_STRESS_REPORTED",
+      "note": "0.75x/1.25x 止损压力各 23/23 配对闭合（0.75x 最小止损夹紧 20/23）；1.25x fixed-qty exact -0.17678 至 25bps gap +0.16310 反号 NOT_ESTABLISHED。",
+      "owner": "离线研发收口（Task 5）"
+    },
+    {
+      "item_id": "11.2-13",
+      "text": "结果按 cluster/block 计算 CI 和 MDE",
+      "status": "PASS",
+      "evidence_paths": [
+        "reports/research/20270101_candidate_matrix.csv",
+        "reports/research/20270101_candidate_matrix_summary.json"
+      ],
+      "reason_code": "CLUSTER_CI_MDE_COMPUTED",
+      "note": "矩阵各已评估行给出 cluster_n、kish_n_eff、cluster bootstrap CI 与 MDE；A4/A8 CI 跨零，其余多行负侧 CI。",
+      "owner": "离线研发收口（Task 5）"
+    },
+    {
+      "item_id": "11.2-14",
+      "text": "结果按 cluster/block 计算功效（参考功效口径）",
+      "status": "PASS",
+      "evidence_paths": [
+        "reports/research/20270101_candidate_matrix_summary.json",
+        "docs/research/20270101_exploratory_matrix_report.md"
+      ],
+      "reason_code": "POWER_REFERENCE_COMPUTED",
+      "note": "矩阵含 power_reference_status 与 MDE 参考阈值 1.4048（注：PASS 仅为 POWER_REFERENCES_MET_EXPLORATORY_ONLY，不代表策略有效）。",
+      "owner": "离线研发收口（Task 5）"
+    },
+    {
+      "item_id": "11.2-15",
+      "text": "多重比较进入固定分母（探索 Holm m=5；正式 v2 Holm 未跑如实标 NOT_RUN）",
+      "status": "PASS",
+      "evidence_paths": [
+        "reports/research/20270101_candidate_matrix_summary.json"
+      ],
+      "reason_code": "HOLM_FIXED_FAMILY_SEPARATED",
+      "note": "探索家族固定 m=5 ['A2','A3','A4','A5','A9']，4 个 Holm reject（A2/A3/A5/A9）全部是负期望显著亏损；v2 {H1,H4,H5} 未到 readout 保持 NOT_RUN 不冒充完成。",
+      "owner": "离线研发收口（Task 5）"
+    },
+    {
+      "item_id": "11.2-16",
+      "text": "失败试验和不可评估案例进入固定分母",
+      "status": "PASS",
+      "evidence_paths": [
+        "reports/research/20270101_candidate_matrix_summary.json",
+        "reports/research/20270101_m18_governance.json"
+      ],
+      "reason_code": "FAILURES_AND_NOT_EVALUATED_IN_DENOMINATOR",
+      "note": "A0–A9 固定 10 行（A6/A7 NOT_EVALUATED 占 2 行分母）；M18 固定 expected_n=44（18+8+8+5+5=44）；PIT 信号类型 9=6 PASS+3 NOT_EVALUATED。",
+      "owner": "离线研发收口（Task 5）"
+    },
+    {
+      "item_id": "11.2-17",
+      "text": "每个候选报告完整 trade list（或明确的空表/腿表）",
+      "status": "PASS",
+      "evidence_paths": [
+        "reports/research/20270101_candidate_matrix_summary.json"
+      ],
+      "reason_code": "TRADE_LIST_CSV_COMPLETE",
+      "note": "30 个 run 目录（q2 canonical 10 个 + q0/q1 superseded 20 个）均保留 trades CSV，q2 CSV 独立回读重算指标 diff=0（A4 为腿表 4815 行，A6/A7 空表 0 行）。",
+      "owner": "离线研发收口（Task 5）"
+    },
+    {
+      "item_id": "11.2-18",
+      "text": "每个候选报告 no-trade opportunity list（skipped CSV）",
+      "status": "PASS",
+      "evidence_paths": [
+        "reports/research/20270101_candidate_matrix_summary.json"
+      ],
+      "reason_code": "SKIPPED_OPPORTUNITY_LIST_COMPLETE",
+      "note": "各 run 均有 skipped_opportunities.csv 与 reason_code 直方图对账（A9 意向分母 68044=15342+52702；A8 skipped 190=15 funding UNKNOWN+175 掉池）。",
+      "owner": "离线研发收口（Task 5）"
+    },
+    {
+      "item_id": "11.2-19",
+      "text": "收益没有完全依赖一笔交易、一个交易日或少数币种",
+      "status": "NOT_EVALUATED",
+      "evidence_paths": [
+        "reports/research/20270101_candidate_matrix_summary.json",
+        "docs/research/20270101_exploratory_matrix_report.md"
+      ],
+      "reason_code": "TOP3_CONCENTRATION_RATIO_NOT_COMPUTED_AND_NET_EXPECTANCY_NEGATIVE",
+      "note": "已计算并报告单票/单日/单币/单周剔除敏感性（fragility_sensitivity_diagnostic_only：剔除后净额仍为负），但未单独计算精确的 top1/top3 盈利日或币种集中度占比指标；且所有已评估探索候选净期望均为负，不存在可归属的正 alpha 集中度结论。owner=研究主理人/回测工程（下一轮离线任务）。",
+      "owner": "研究主理人/回测工程（下一轮离线任务）"
+    },
+    {
+      "item_id": "11.2-20",
+      "text": "每个策略主张至少有一个明确能推翻它的测试",
+      "status": "PASS",
+      "evidence_paths": [
+        "reports/research/20270101_candidate_matrix_summary.json",
+        "docs/research/20270101_github_strategy_review.md"
+      ],
+      "reason_code": "FALSIFICATION_TESTS_DEFINED_AND_RUN",
+      "note": "各候选配置配对打乱/未来窗口/时间平移负控、M18 移位负控与 fold/成本压力；A1 真实 M18 MISS、A2/A3/A5/A9 负侧显著亏损直接否证正 alpha 主张。",
+      "owner": "离线研发收口（Task 5）"
+    }
+  ],
+  "checklist_11_3_decision_tree": {
+    "overall_decision_tree_label": "NO_GO",
+    "scope_note": "这是探索层与离线治理事实的汇总标签，正式 v2 readout（2027-01-11 16:00 BJT 后）前不替代 H1/H4/H5 正式 Holm 裁决。",
+    "branches": [
+      {
+        "branch": 1,
+        "label": "NO_GO_DATA",
+        "applicability": "partially_applicable",
+        "observed_facts": "账本 funding 费率未记录（UNKNOWN，未补 0）；真实 fee_tier=UNKNOWN；exact-stop 为纸面撮合约定非实盘成交证明；H4 合理顺序差异反号（fill_sensitivity_verdict=NOT_ESTABLISHED）；但 pre-v2 本地缓存 PIT 校验与 OHLC 重叠核对 0 差异、prereg/数据哈希绑定成立。"
+      },
+      {
+        "branch": 2,
+        "label": "NO_GO_GOVERNANCE",
+        "applicability": "not_triggered_for_offline_artifacts",
+        "observed_facts": "离线矩阵 prereg canonical sha=70f2fb84d2d52a7d6d95ceb699a08c1e20aef74e27a3a59a7d0b5367a491c76f 于 2027-01-01T13:09:27.045Z 锁定，早于首跑 2027-01-01T13:30:03.612Z；sidecar 证据链哈希绑定一致（治理合规结论保持 NOT_EVALUATED，因为线上 12-26 重启 manifest working_tree_dirty=True 且缺内嵌 prereg_hash）。"
+      },
+      {
+        "branch": 3,
+        "label": "FALSIFIED_OR_NEGATIVE_EXPECTANCY",
+        "applicability": "applicable_exploratory_caliber",
+        "observed_facts": "探索口径下净期望为负候选：A0, A1, A2, A3, A4, A5, A8, A9；其中 A2/A3/A5/A9 CI 完全在 0 以下且探索 Holm m=5 p_holm 触发 reject（显著负期望而非正 alpha）。标注：探索口径，非正式 v2 分类器裁决。"
+      },
+      {
+        "branch": 4,
+        "label": "NOT_ESTABLISHED / UNDERPOWERED",
+        "applicability": "applicable",
+        "observed_facts": "CI 跨零候选 ['A4', 'A8']（如 A4 CI=[-0.6156, 0.0937]）；A6/A7 status=NOT_EVALUATED（全部绩效指标 None）；A0/A1/A5 等 strategy_edge_status=NOT_ESTABLISHED。"
+      },
+      {
+        "branch": 5,
+        "label": "NO_EDGE_OR_COST_BOUND",
+        "applicability": "applicable_descriptive_and_cost_scenarios",
+        "observed_facts": "基线 gross=-22.7842 已为负且成本后 -62.7701；四成本场景（base/P75/P90/severe_stress）ex-funding net_mean 全部更负（-2.6694/-3.7056/-4.5798/-10.4601）；A5 成本压力候选 net_mean=-3.3222。成本余量合成基线 PASS 的 5 类负控全部被生产函数正确判为非 PASS。"
+      },
+      {
+        "branch": 6,
+        "label": "NOT_ESTABLISHED",
+        "applicability": "applicable",
+        "observed_facts": "未发现任何探索候选成本后均值为正且 CI 下界为正：A4 均值 -0.2539 且 CI 上界 +0.0937 跨零、A8 均值 -0.1735 CI [-1.0712, 0.5921] 跨零；全部已评估候选标 NOT_ESTABLISHED。"
+      },
+      {
+        "branch": 7,
+        "label": "NO_GO_RISK",
+        "applicability": "partially_applicable",
+        "observed_facts": "无候选主效应通过故不触发晋级门槛，但左尾/尾部风险指标显著为负（基线 left_tail_5pct 约 -20 USDT），0.75x 紧止损 20/23 触发 0.5% 最小止损夹紧，A4/A8 fold 翻号。"
+      },
+      {
+        "branch": 8,
+        "label": "ELIGIBLE_FOR_PAPER_SHADOW_APPROVAL_ONLY",
+        "applicability": "not_met",
+        "observed_facts": "无任何候选满足全部必要条件；正式确认家族 {H1,H4,H5} status=NOT_RUN；即使未来满足最多也只进入下一阶段 paper/shadow 审批，绝不自动进入 live。"
+      },
+      {
+        "branch": 9,
+        "label": "NO_GO",
+        "applicability": "always_applicable",
+        "observed_facts": "live_permission 恒为 NO_GO（live_permission_bool=false），orders_submitted=0、exchange_mutation_enabled=false；无额外明确授权与独立安全审查绝不放开。"
+      }
+    ],
+    "applicable_labels": [
+      {
+        "label": "NO_GO_DATA",
+        "evidence": "账本 funding UNKNOWN、fee_tier UNKNOWN、exact-stop 纸面约定、H4 顺序反号（执行/成本可信度未完全达标）"
+      },
+      {
+        "label": "FALSIFIED_OR_NEGATIVE_EXPECTANCY",
+        "evidence": "探索口径 A0/A1/A2/A3/A4/A5/A8/A9 净均值均为负，A2/A3/A5/A9 探索 Holm 负侧显著拒绝"
+      },
+      {
+        "label": "NOT_ESTABLISHED",
+        "evidence": "全部已评估探索候选 strategy_edge_status=NOT_ESTABLISHED，A4/A8 CI 跨零，fill/顺序结论 NOT_ESTABLISHED"
+      },
+      {
+        "label": "NO_EDGE_OR_COST_BOUND",
+        "evidence": "基线及四档成本场景扣成本后净均值全部为负，成本余量为负"
+      },
+      {
+        "label": "NO_GO_RISK",
+        "evidence": "左尾损失与 0.75x 止损夹紧/fold 翻号风险约束未通过（且主效应未通过）"
+      }
+    ]
+  },
+  "research_findings": {
+    "baseline": {
+      "status": "BASELINE_REPRODUCED",
+      "n": 23,
+      "wins": 8,
+      "losses": 15,
+      "net_4dp": -62.7701,
+      "exit_sim_sim_baseline_net_sum_exact": -61.39695963944961,
+      "exit_sim_sim_baseline_net_sum_4dp": -61.397,
+      "c_json_reference_baseline_sum": -61.397,
+      "ledger_minus_exit_sim_diff_4dp": -1.3731,
+      "diff_reason_zh": "账本 net_pnl_full=-62.7701 为主账本逐仓实际记录口径；exit_sim 固定入场 legacy 模拟基线 -61.3970 由模拟器重放出场路径得到，两者差 -1.3731 USDT 属账本真实出场记录与模拟出场口径差（非随机误差）。",
+      "closure_residual": 3.552713678800501e-15,
+      "isolated_semantic_identical": true,
+      "isolated_byte_identical_c": true,
+      "isolated_all_diff_paths": [
+        "section1_run_and_rules_stability.git_and_working_tree.local_HEAD",
+        "section1_run_and_rules_stability.git_and_working_tree.local_untracked_files_count"
+      ],
+      "isolated_env_diff_paths": [],
+      "isolated_env_diff_explanation": "诚实披露：F01 封存时 git HEAD 尚为 9814ae6（S6 基线测试隔离提交 5aa9a8f 及本轮任务提交尚未落盘），因此除任务书白名单的 local_untracked_files_count 外，git_and_working_tree.local_HEAD 也随提交前移。该差异不隐瞒、不判为业务指标差异：仅在通过 git merge-base 祖先链验证且 9814ae6..HEAD 对 src/ 的 diff 为空时视为已核实的环境元数据差异；若出现任何其他路径差异则 unexpected_diff_paths 非空且 baseline_status=BASELINE_REPRODUCTION_FAIL。",
+      "f10_expected_sha256": "40d86e574861ed13831e30893d7d725f385252db0a4260f4dbf5d1baf25a904c",
+      "f10_working_tree_sha256": "56ef6c04ada5e95b009051aabd1b64e1b8b35bbb2dbe284b1d75951015a0235d",
+      "f10_working_tree_matches_expected": false,
+      "f10_sealed_blob_matches": true,
+      "f10_recorded_before_ts_note": "commit 5aa9a8f 为封口历史窗口测试在 window_cost_headroom 增加 recorded_before_ts=end_ts 过滤，改变整文件 sha256；纯函数 classify_cost_headroom 源码 AST 逐节点完全一致，因此工作树 sha 不符如实保留 False。",
+      "f01_f14_total": 14,
+      "f01_f14_working_tree_matched_n": 13,
+      "test_drift_9_roots": {
+        "recorded_at_after_window_seal_mixed_in_count": 6,
+        "moving_HEAD_baseline_drift_count": 2,
+        "QNT_snapshot_overwritten_empty_object_count": 1,
+        "fix_commit_sha": "5aa9a8fb80bee2ce5f198556411ce7f5de6802db",
+        "fix_summary_zh": "6 项封口后 recorded_at 混入（common.window_positions/select_window_legs/cost_headroom/cooldown 加 recorded_before_ts 过滤）；2 项移动 HEAD 基线锚定到固定 commit ce494bc；1 项 QNT catchup 快照被覆写成 {} 改用冻结 fixture（sha f72ce96a…）。",
+        "current_full_pytest_passed_n": 1657
+      },
+      "ledger_net_4dp": -62.7701,
+      "exit_sim_baseline_net_sum_4dp": -61.397
+    },
+    "stale_kline": {
+      "csv_row_count": 8,
+      "csv_status_counts": {
+        "FALLBACK": 8
+      },
+      "csv_is_stale_true_n": 8,
+      "csv_shadow_mdh_stale_n": 8,
+      "status_counts": {
+        "LIVE": 11013,
+        "STALE": 0,
+        "GAP": 0,
+        "MISSING": 0,
+        "CONFLICT": 0,
+        "FALLBACK": 8,
+        "UNKNOWN": 0
+      },
+      "non_live_detection_rate": 1.0,
+      "consecutive_green_count_examples": {
+        "prev5_all_live_nc_valid": 6,
+        "prev5_has_stale": 0,
+        "prev5_all_live_nc_invalid": 0
+      },
+      "symbol_bar_expected": 10812,
+      "symbol_bar_fresh": 10804,
+      "market_cycle_expected": 636,
+      "processing_cycle_wallclock_unique_n": 637,
+      "event_ledger_total": 8
+    },
+    "health_and_ledgers": {
+      "health_dimensions_n": 6,
+      "health_dimension_statuses": {
+        "liveness": "LIVE_AT_SAMPLE_CUTOFF",
+        "data_readiness": "DEGRADED",
+        "cost_state": "NO_EDGE_OR_COST_BOUND",
+        "strategy_verdict": "NO_GO",
+        "oos_confirmation": "NOT_EVALUATED",
+        "execution_permission": "NO_GO"
+      },
+      "not_run_zero_conversions": 0,
+      "sidecar_evidence_chain_status": "EVIDENCE_CHAIN_BOUND",
+      "sidecar_binding_all_true": true,
+      "sidecar_governance_status": "NOT_EVALUATED",
+      "reason_csv_rows": 23,
+      "reason_raw_rewritten_n": 0,
+      "ledger_initial_equities": {
+        "main": 10000.0,
+        "ab_legacy": 10000.0,
+        "ab_trend_capture": 10000.0,
+        "scout_micro": 10000.0
+      },
+      "cross_ledger_summed_equity": null,
+      "equity_sum_ledger_count": 0,
+      "ab_non_mirror_pairs": 21,
+      "ab_non_mirror_zero_diff_n": 14,
+      "ab_non_mirror_sum_diff": -39.2555
+    },
+    "s2601": {
+      "cases_n": 53,
+      "literal_comparison_stub_n": 0,
+      "business_assertion_red_n": 53,
+      "assertion_matched_n": 53,
+      "positive_passed": 20,
+      "positive_total": 20,
+      "import_timeout_keep_last_true_red_at": true,
+      "replaced_case_ids": [
+        "NC-COST-06",
+        "NC-DATA-10",
+        "NC-DEN-08",
+        "NC-STAT-09",
+        "NC-RISK-04"
+      ],
+      "business_domain_categories": [
+        "cost",
+        "data",
+        "denominator",
+        "risk",
+        "stat"
+      ],
+      "historical_48_to_53_note": "历史旧口径把 5 条字面量桩排除在 48 条业务断言之外（48+5=53）；本轮替换为真实业务函数后 LITERAL_COMPARISON_STUB=0、业务断言红 53/53。",
+      "historical_20261226_receipt_sha256": "324221a509b1c2f23bafd0c8c93f2bee770c290c88ce38d346a915c04fc94c51",
+      "historical_20261226_receipt_preserved": true
+    },
+    "m18": {
+      "expected_n": 44,
+      "evaluated_n": 39,
+      "pass_n": 18,
+      "fail_n": 8,
+      "weak_negative_n": 8,
+      "not_evaluated_n": 5,
+      "unknown_n": 5,
+      "pass_rate": 0.4090909090909091,
+      "pass_rate_denominator": "expected_n",
+      "closure_formula": "expected_n == pass_n + fail_n + weak_negative_n + not_evaluated_n + unknown_n；evaluated_n = pass_n + fail_n + weak_negative_n + unknown_n，故 evaluated_n + not_evaluated_n == expected_n",
+      "overflow_results_excluded_n": 0,
+      "delta_min": 6.0,
+      "locked_at_utc": "2027-01-01T11:15:24Z",
+      "weakened_label_semantics_note": "WEAK_NEGATIVE 仅表示负控方向一致但 abs(delta)<delta_min（负控红强度不足），不是策略效果标签；五格 FAIL_EXPECTED_NEGATIVE_CONTROL/WEAK_NEGATIVE/MISS/NOT_EVALUATED/NOT_EVALUATED(invalid input) 穷尽互斥。"
+    },
+    "size_matched": {
+      "type1_error_rate": 0.1,
+      "power_rate": 1.0,
+      "unfilled_slots": 0,
+      "w_all_new_p": 0.7875531117220694,
+      "w_all_old_p_from_a": 0.7958,
+      "w_all_legacy_recomputed_p": 0.7958010497375656
+    },
+    "intake": {
+      "four_author_ids": [
+        "355257038860713984",
+        "370086885118181376",
+        "370932799051399168",
+        "389111224417124352"
+      ],
+      "author_id_all_distinct_and_not_ours": true,
+      "wide_clusters_n": 9,
+      "non_prev_broadcast_non_paper_n": 7,
+      "strict_non_overlap_n": 6,
+      "accepted_n": 0,
+      "rejected_n": 9,
+      "total_items": 140,
+      "total_accepted_n": 0,
+      "total_rejected_n": 140
+    },
+    "fill_and_cost": {
+      "variant_net_mean": {
+        "paper_stop_exact_legacy_order": -2.669433027802157,
+        "stop_first": -2.6734516916219278,
+        "tp_first": -2.7017401307369675,
+        "stop_first_open_plus_slippage_10bps": -3.216985843480895,
+        "stop_first_open_plus_slippage_25bps": -4.0322870712694545,
+        "public_1m_path_constrained": -2.669433027802157
+      },
+      "paper_exact_stop_anchors_zh": "paper_trading.py:478/487 止损触发即以 stop_price 纸面成交，exit_sim.py:213 exact-stop 同为纸面模拟约定，非实盘真实成交证明。",
+      "dual_touch_15m_count": 0,
+      "ambiguous_1m_count": 0,
+      "h4_order_paired_net_mean_diff": {
+        "paper_stop_exact_legacy_order": -0.4741417327898258,
+        "stop_first": -0.5239682405280722,
+        "tp_first": 0.14815291914904224
+      },
+      "fill_sensitivity_verdict": "NOT_ESTABLISHED",
+      "stop_0_75x_paired_n": 23,
+      "stop_1_25x_paired_n": 23,
+      "tight_0_75x_clamped_n": 20,
+      "wide_1_25x_fixed_qty_exact_diff": -0.17678073501493025,
+      "wide_1_25x_fixed_qty_gap25_diff": 0.16309943363815538,
+      "conclusion_robustness": "NOT_ESTABLISHED",
+      "ledger_funding_status": "UNKNOWN",
+      "ledger_funding_pnl": null,
+      "missing_funding_zero_fill_n": 0,
+      "public_funding_overlay_net_sum_usdt": 0.19454367415883692,
+      "public_funding_overlap_events_n": 10,
+      "public_funding_overlap_positions_n": 8,
+      "cost_scenario_ex_funding_net_mean": {
+        "base": -2.669433027802157,
+        "P75": -3.7055672580667616,
+        "P90": -4.579807723566449,
+        "severe_stress": -10.460097654385828
+      },
+      "cost_headroom_baseline_status": "PASS",
+      "cost_headroom_negative_control_statuses": {
+        "cost_double": "NO_EDGE_OR_COST_BOUND",
+        "mean_negative": "NO_EDGE_OR_COST_BOUND",
+        "cost_missing": "UNKNOWN",
+        "funding_missing": "UNKNOWN",
+        "ci_crosses_zero": "NOT_ESTABLISHED"
+      },
+      "decision_tree_labels_closed_set": [
+        "NO_GO_DATA",
+        "NO_GO_GOVERNANCE",
+        "FALSIFIED_OR_NEGATIVE_EXPECTANCY",
+        "UNDERPOWERED",
+        "NOT_ESTABLISHED",
+        "NO_EDGE_OR_COST_BOUND",
+        "NO_GO_RISK",
+        "ELIGIBLE_FOR_PAPER_SHADOW_APPROVAL_ONLY"
+      ],
+      "decision_tree_replay_case_n": 22,
+      "decision_tree_all_expected_matched": true,
+      "decision_tree_midterm_dependency_n": 0,
+      "formal_h1_h4_h5_status": "NOT_RUN"
+    },
+    "github_review": {
+      "repos": [
+        {
+          "repo": "freqtrade/freqtrade",
+          "ref_commit_sha": "c09558cf2dedba07e7b8baed327f86dce0eee35f",
+          "api_license_spdx": "GPL-3.0",
+          "license_spdx": "GPL-3.0",
+          "license_cross_check_status": "MATCH",
+          "private": false,
+          "size_kb": 837048,
+          "status": "PASS",
+          "reason_code": null
+        },
+        {
+          "repo": "iterativv/NostalgiaForInfinity",
+          "ref_commit_sha": "e2422aed801762b742ea41965227872318f8a261",
+          "api_license_spdx": "GPL-3.0",
+          "license_spdx": "GPL-3.0",
+          "license_cross_check_status": "MATCH",
+          "private": false,
+          "size_kb": 449634,
+          "status": "PASS",
+          "reason_code": null
+        },
+        {
+          "repo": "Rikj000/MoniGoMani",
+          "ref_commit_sha": "6572c167c2e8fab999ded4ce2b5c035868f89e95",
+          "api_license_spdx": "GPL-3.0",
+          "license_spdx": "GPL-3.0",
+          "license_cross_check_status": "MATCH",
+          "private": false,
+          "size_kb": 271688,
+          "status": "PASS",
+          "reason_code": null
+        },
+        {
+          "repo": "nateemma/strategies",
+          "ref_commit_sha": "c950789da558b89490044288bc20a305235fc96f",
+          "api_license_spdx": "GPL-3.0",
+          "license_spdx": "GPL-3.0",
+          "license_cross_check_status": "MATCH",
+          "private": false,
+          "size_kb": 1772271,
+          "status": "PASS",
+          "reason_code": null
+        },
+        {
+          "repo": "hummingbot/hummingbot",
+          "ref_commit_sha": "3351adad0a09f6a57a202219d3e52fe794672421",
+          "api_license_spdx": "Apache-2.0",
+          "license_spdx": "Apache-2.0",
+          "license_cross_check_status": "MATCH",
+          "private": false,
+          "size_kb": 570555,
+          "status": "PASS",
+          "reason_code": null
+        },
+        {
+          "repo": "nautechsystems/nautilus_trader",
+          "ref_commit_sha": "e6276456cd6365eac04fc7821f25a0a8e1456f5a",
+          "api_license_spdx": "LGPL-3.0",
+          "license_spdx": "LGPL-3.0",
+          "license_cross_check_status": "MATCH",
+          "private": false,
+          "size_kb": 375264,
+          "status": "PASS",
+          "reason_code": null
+        },
+        {
+          "repo": "polakowo/vectorbt",
+          "ref_commit_sha": "68f943b5fe6bc35427124b0b9c62e41dcf6dad69",
+          "api_license_spdx": "NOASSERTION",
+          "license_spdx": "UNKNOWN",
+          "license_cross_check_status": "UNKNOWN",
+          "private": false,
+          "size_kb": 781906,
+          "status": "PASS",
+          "reason_code": null
+        },
+        {
+          "repo": "Minos1163/fund_flow",
+          "ref_commit_sha": null,
+          "api_license_spdx": "UNKNOWN",
+          "license_spdx": null,
+          "license_cross_check_status": "UNKNOWN",
+          "private": false,
+          "size_kb": 0,
+          "status": "NOT_EVALUATED",
+          "reason_code": "EMPTY_REPOSITORY_NO_STRATEGY_CODE"
+        },
+        {
+          "repo": "Minos1163/5cvd_CCI",
+          "ref_commit_sha": "b2a6c2b6a4f991aad3f693b6590cbe4bbc220326",
+          "api_license_spdx": "UNKNOWN",
+          "license_spdx": "UNKNOWN",
+          "license_cross_check_status": "UNKNOWN",
+          "private": false,
+          "size_kb": 6714,
+          "status": "PASS",
+          "reason_code": null
+        }
+      ],
+      "seven_external_repos": [
+        {
+          "repo": "freqtrade/freqtrade",
+          "ref_commit_sha": "c09558cf2dedba07e7b8baed327f86dce0eee35f",
+          "api_license_spdx": "GPL-3.0",
+          "license_spdx": "GPL-3.0",
+          "license_cross_check_status": "MATCH",
+          "private": false,
+          "size_kb": 837048,
+          "status": "PASS",
+          "reason_code": null
+        },
+        {
+          "repo": "iterativv/NostalgiaForInfinity",
+          "ref_commit_sha": "e2422aed801762b742ea41965227872318f8a261",
+          "api_license_spdx": "GPL-3.0",
+          "license_spdx": "GPL-3.0",
+          "license_cross_check_status": "MATCH",
+          "private": false,
+          "size_kb": 449634,
+          "status": "PASS",
+          "reason_code": null
+        },
+        {
+          "repo": "Rikj000/MoniGoMani",
+          "ref_commit_sha": "6572c167c2e8fab999ded4ce2b5c035868f89e95",
+          "api_license_spdx": "GPL-3.0",
+          "license_spdx": "GPL-3.0",
+          "license_cross_check_status": "MATCH",
+          "private": false,
+          "size_kb": 271688,
+          "status": "PASS",
+          "reason_code": null
+        },
+        {
+          "repo": "nateemma/strategies",
+          "ref_commit_sha": "c950789da558b89490044288bc20a305235fc96f",
+          "api_license_spdx": "GPL-3.0",
+          "license_spdx": "GPL-3.0",
+          "license_cross_check_status": "MATCH",
+          "private": false,
+          "size_kb": 1772271,
+          "status": "PASS",
+          "reason_code": null
+        },
+        {
+          "repo": "hummingbot/hummingbot",
+          "ref_commit_sha": "3351adad0a09f6a57a202219d3e52fe794672421",
+          "api_license_spdx": "Apache-2.0",
+          "license_spdx": "Apache-2.0",
+          "license_cross_check_status": "MATCH",
+          "private": false,
+          "size_kb": 570555,
+          "status": "PASS",
+          "reason_code": null
+        },
+        {
+          "repo": "nautechsystems/nautilus_trader",
+          "ref_commit_sha": "e6276456cd6365eac04fc7821f25a0a8e1456f5a",
+          "api_license_spdx": "LGPL-3.0",
+          "license_spdx": "LGPL-3.0",
+          "license_cross_check_status": "MATCH",
+          "private": false,
+          "size_kb": 375264,
+          "status": "PASS",
+          "reason_code": null
+        },
+        {
+          "repo": "polakowo/vectorbt",
+          "ref_commit_sha": "68f943b5fe6bc35427124b0b9c62e41dcf6dad69",
+          "api_license_spdx": "NOASSERTION",
+          "license_spdx": "UNKNOWN",
+          "license_cross_check_status": "UNKNOWN",
+          "private": false,
+          "size_kb": 781906,
+          "status": "PASS",
+          "reason_code": null
+        }
+      ],
+      "vectorbt_license_spdx": "UNKNOWN",
+      "vectorbt_license_cross_check_status": "UNKNOWN",
+      "vectorbt_license_title_detected": "Apache 2.0 with Commons Clause (Fair Code, non-OSI Sell restriction)",
+      "fund_flow_status": "NOT_EVALUATED",
+      "fund_flow_reason_code": "EMPTY_REPOSITORY_NO_STRATEGY_CODE",
+      "repo_5cvd_private": false,
+      "repo_5cvd_unauth_http_status": 200,
+      "repo_5cvd_license_spdx": "UNKNOWN",
+      "repo_5cvd_section_3_10_explanation": "Task book §3.10 searched public repo keywords AI300 / AI8 / AIBOT (repository search matches name/description/topic by default, not repo contents/readme unless in:readme specified). Repo name `5cvd_CCI` contains none of those literal tokens, so keyword search missed it even though public unauthenticated API currently returns HTTP 200 private=false. Also gh CLI in this environment is NOT authenticated (gh auth status exit != 0), so an earlier connected-GitHub-App token's visibility may differ from current environment; we never assume historical private state — report live verified fields verbatim. Local origin URL points to this exact repo; GitHub remote presence of user repo does NOT alter v2 OOS freeze (OOS_PARAMETER_FREEZE unchanged).",
+      "gh_cli_authenticated": false,
+      "gh_cli_reason_code": "GH_CLI_NOT_AUTHENTICATED",
+      "nate_funding_carry_failopen_facts": {
+        "scanned_matching_lines": [
+          {
+            "line_number": 92,
+            "text": "f[\"fz\"] = ((f[\"funding\"] - m) / s).fillna(0.0)"
+          },
+          {
+            "line_number": 99,
+            "text": "return merged[\"fz\"].fillna(0.0)"
+          },
+          {
+            "line_number": 121,
+            "text": "return pd.Series(m[\"risk_on\"].fillna(1).values, index=dataframe.index)"
+          },
+          {
+            "line_number": 131,
+            "text": "& (dataframe[\"risk_on\"] == 1)"
+          }
+        ],
+        "observed_fillna_zero_or_funding_zero_default": true,
+        "observed_risk_on_default_1_candidate_line": true,
+        "contrast_with_ai300_fail_closed": "FundingCarry.py defaults missing funding/BTC inputs instead of failing closed; AI300 Task 4 enforces UNKNOWN (never fill 0) and NOT_APPLICABLE_PROVEN only when settlement schedule proves 0 settlements."
+      },
+      "nate_regime_verdict_evidence_zh": "nateemma/strategies regime/VERDICT.md 作者自报 VERDICT: FAIL（跨不相交区间无择时工具稳定胜出；证据等级 G3/UNVERIFIED_AUTHOR_CLAIM）。",
+      "author_claims_label": "UNVERIFIED_AUTHOR_CLAIM",
+      "clean_room_policy": "Mathematical formulas re-expressed independently in pure Python with attribution; NO verbatim GPL/NOASSERTION/custom/UNKNOWN license code copied into AI300. Author backtest/return claims labeled G3_UNVERIFIED_AUTHOR_CLAIM never treated as alpha."
+    },
+    "pit_and_universe": {
+      "experiment_max_bar_open_ts": 1798271100,
+      "max_15m_open_ts": 1798271100,
+      "max_1h_open_ts": 1798268400,
+      "max_funding_ms": 1798268400000,
+      "v2_start_ts": 1798272000,
+      "v2_oos_bar_violation_count": 0,
+      "symbols_targeted_n": 30,
+      "symbols_fetched_15m_n": 30,
+      "symbols_fetched_1h_n": 30,
+      "symbols_with_funding_n": 30,
+      "overlap_local_cache_15m_bars_n": 14880,
+      "overlap_local_cache_ohlc_diff_n": 0,
+      "pit_nc_captured_n": 5,
+      "pit_nc_expected_n": 5,
+      "pit_nc_capture_ratio": 1.0,
+      "clean_positive_controls_passed": 5,
+      "truncation_violation_count": 0,
+      "ema_startup_stability_pass": true,
+      "ema_compared_points_after_burn_in": 100,
+      "signal_type_expected_n": 9,
+      "signal_type_pass_n": 6,
+      "signal_type_not_evaluated_n": 3,
+      "signal_type_untested": [
+        {
+          "signal_type": "LEGACY_AI300_FULL_SCORER_CHAIN",
+          "reason_code": "LEGACY_SCORER_CHAIN_REUSED_VIA_LOGGED_DECISIONS_NOT_REIMPLEMENTED_IN_HARNESS"
+        },
+        {
+          "signal_type": "CVD_ORDERFLOW_SIGNAL",
+          "reason_code": "CVD_TICK_DATA_NOT_AVAILABLE_IN_PRE_V2_CACHE"
+        },
+        {
+          "signal_type": "ML_FEATURE_SIGNAL",
+          "reason_code": "ML_MODEL_NOT_TRAINED_NOT_AUTHORIZED"
+        }
+      ],
+      "manifest_earliest_sampled_at_utc": "2026-11-09T12:54:31Z",
+      "manifest_segment_count": 16,
+      "distinct_pool_symbol_sets_n": 11,
+      "historical_segments_differing_from_latest_n": 15,
+      "pre_manifest_policy": "NO_MANIFEST_SEGMENT_YET_EMPTY_POOL_NO_BACKFILL_OF_LATEST_POOL",
+      "pre_manifest_label": "PRE_MANIFEST_UNOBSERVED_ADMITTED_NO_BACKFILL"
+    },
+    "matrix": {
+      "fixed_matrix_row_denominator_n": 10,
+      "evaluated_matrix_row_n": 8,
+      "not_evaluated_matrix_row_n": 2,
+      "prereg_canonical_sha256": "70f2fb84d2d52a7d6d95ceb699a08c1e20aef74e27a3a59a7d0b5367a491c76f",
+      "prereg_file_sha256": "b5939a065a80e0d3aaefe603afb0fc27fd178b4a45f01b8add764cde7b7ed172",
+      "prereg_locked_at_utc": "2027-01-01T13:09:27.045Z",
+      "first_run_started_at_utc": "2027-01-01T13:30:03.612Z",
+      "prereg_locked_before_first_matrix_run": true,
+      "matrix_csv_sha256_actual": "ae4851b2125ac66ade07192f069a79b6ca05290cec8ca12fe48a241a60bef4bb",
+      "matrix_csv_sha256_declared": "ae4851b2125ac66ade07192f069a79b6ca05290cec8ca12fe48a241a60bef4bb",
+      "candidates": [
+        {
+          "candidate_id": "A0",
+          "name": "A0 pre-v2 logged non-mirror baseline",
+          "run_id": "20270101_prereg_70f2fb84d2d5_q2_A0",
+          "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A0",
+          "status": "NOT_ESTABLISHED",
+          "strategy_edge_status": "NOT_ESTABLISHED",
+          "execution_integrity_status": "PASS",
+          "confirmatory_status": "NOT_RUN",
+          "n_trades_or_legs": 436,
+          "n_positions": 436,
+          "trades_csv_row_n": 436,
+          "n_skipped": 2,
+          "intention_denominator_n": 438,
+          "net_mean": -0.6443066925270253,
+          "net_sum": -280.91771794178305,
+          "ci_low": -0.9290822475581881,
+          "ci_high": -0.3677173202242321,
+          "mde": 0.4286266175917804,
+          "cluster_n": 333,
+          "kish_n_eff": 273.1264367816092,
+          "fold_net_means": {
+            "train": -0.4783691905026686,
+            "val": -0.7661074733726337,
+            "lockbox": -0.6986723798859004
+          },
+          "folds_sign_flipped": false,
+          "negative_control_status": "PASS",
+          "m18_negative_control_result": null,
+          "fee_tier": "UNKNOWN",
+          "csv_readback_consistent": true,
+          "skipped_reason_code_histogram": {
+            "DUPLICATE_DECISION_DEDUPED": 2
+          },
+          "ledger_initial_plus_net_sum": null,
+          "a9_potential_total": null,
+          "pool_at_entry_false_ratio": 0.37155963302752293,
+          "fragility_exclude_winner_net_sum": -291.82791934246217
+        },
+        {
+          "candidate_id": "A1",
+          "name": "A1 BTC 1h regime context MEASUREMENT (does not filter entries)",
+          "run_id": "20270101_prereg_70f2fb84d2d5_q2_A1",
+          "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A1",
+          "status": "NOT_ESTABLISHED",
+          "strategy_edge_status": "NOT_ESTABLISHED",
+          "execution_integrity_status": "PASS",
+          "confirmatory_status": "NOT_RUN",
+          "n_trades_or_legs": 436,
+          "n_positions": 436,
+          "trades_csv_row_n": 436,
+          "n_skipped": 2,
+          "intention_denominator_n": 438,
+          "net_mean": -0.6443066925270253,
+          "net_sum": -280.91771794178305,
+          "ci_low": -0.9293910876547434,
+          "ci_high": -0.3566423416216343,
+          "mde": 0.41809709383434934,
+          "cluster_n": 333,
+          "kish_n_eff": 273.1264367816092,
+          "fold_net_means": {
+            "train": -0.4783691905026686,
+            "val": -0.7661074733726337,
+            "lockbox": -0.6986723798859004
+          },
+          "folds_sign_flipped": false,
+          "negative_control_status": "FAIL",
+          "m18_negative_control_result": "MISS",
+          "fee_tier": "UNKNOWN",
+          "csv_readback_consistent": true,
+          "skipped_reason_code_histogram": {
+            "DUPLICATE_DECISION_DEDUPED": 2
+          },
+          "ledger_initial_plus_net_sum": null,
+          "a9_potential_total": null,
+          "pool_at_entry_false_ratio": 0.37155963302752293,
+          "fragility_exclude_winner_net_sum": -291.82791934246217
+        },
+        {
+          "candidate_id": "A2",
+          "name": "A2 1h trend + 15m EMA20 pullback/reclaim entry (fixed legacy exit)",
+          "run_id": "20270101_prereg_70f2fb84d2d5_q2_A2",
+          "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A2",
+          "status": "NOT_ESTABLISHED",
+          "strategy_edge_status": "NOT_ESTABLISHED",
+          "execution_integrity_status": "PASS",
+          "confirmatory_status": "NOT_RUN",
+          "n_trades_or_legs": 12585,
+          "n_positions": 12585,
+          "trades_csv_row_n": 12585,
+          "n_skipped": 9838,
+          "intention_denominator_n": 22423,
+          "net_mean": -0.380617285213136,
+          "net_sum": -4790.068534407316,
+          "ci_low": -0.4158955246006744,
+          "ci_high": -0.3462424478876525,
+          "mde": 0.0504008234150573,
+          "cluster_n": 3117,
+          "kish_n_eff": 2686.0379038412616,
+          "fold_net_means": {
+            "train": -0.3919803487812746,
+            "val": -0.3278868219791336,
+            "lockbox": -0.4146245383704488
+          },
+          "folds_sign_flipped": false,
+          "negative_control_status": "PASS",
+          "m18_negative_control_result": null,
+          "fee_tier": "UNKNOWN",
+          "csv_readback_consistent": true,
+          "skipped_reason_code_histogram": {
+            "OUTSIDE_ELIGIBLE_ENTRY_WINDOW": 4,
+            "OUT_OF_POOL_AT_ENTRY": 2391,
+            "POSITION_ALREADY_OPEN": 7443
+          },
+          "ledger_initial_plus_net_sum": null,
+          "a9_potential_total": null,
+          "pool_at_entry_false_ratio": 0.6830353595550258,
+          "fragility_exclude_winner_net_sum": -4794.355662728432
+        },
+        {
+          "candidate_id": "A3",
+          "name": "A3 Donchian 20/10 + 2xATR stop benchmark family",
+          "run_id": "20270101_prereg_70f2fb84d2d5_q2_A3",
+          "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A3",
+          "status": "NOT_ESTABLISHED",
+          "strategy_edge_status": "NOT_ESTABLISHED",
+          "execution_integrity_status": "PASS",
+          "confirmatory_status": "NOT_RUN",
+          "n_trades_or_legs": 9077,
+          "n_positions": 9077,
+          "trades_csv_row_n": 9077,
+          "n_skipped": 22821,
+          "intention_denominator_n": 31898,
+          "net_mean": -0.38744031210735924,
+          "net_sum": -3516.7957129984998,
+          "ci_low": -0.49178999366700243,
+          "ci_high": -0.2675298658767664,
+          "mde": 0.15931572705183308,
+          "cluster_n": 3082,
+          "kish_n_eff": 2654.122636343137,
+          "fold_net_means": {
+            "train": -0.4289508782091581,
+            "val": -0.41472865981087526,
+            "lockbox": -0.1947453112247517
+          },
+          "folds_sign_flipped": false,
+          "negative_control_status": "PASS",
+          "m18_negative_control_result": null,
+          "fee_tier": "UNKNOWN",
+          "csv_readback_consistent": true,
+          "skipped_reason_code_histogram": {
+            "OUTSIDE_ELIGIBLE_ENTRY_WINDOW": 2,
+            "OUT_OF_POOL_AT_ENTRY": 3474,
+            "POSITION_ALREADY_OPEN": 19345
+          },
+          "ledger_initial_plus_net_sum": null,
+          "a9_potential_total": null,
+          "pool_at_entry_false_ratio": 0.6829348903822849,
+          "fragility_exclude_winner_net_sum": -3656.6296374016283
+        },
+        {
+          "candidate_id": "A4",
+          "name": "A4 residual long-short cross-sectional sleeve (TC & MR independent arms)",
+          "run_id": "20270101_prereg_70f2fb84d2d5_q2_A4",
+          "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A4",
+          "status": "NOT_ESTABLISHED",
+          "strategy_edge_status": "NOT_ESTABLISHED",
+          "execution_integrity_status": "PASS",
+          "confirmatory_status": "NOT_RUN",
+          "n_trades_or_legs": 681,
+          "n_positions": 681,
+          "trades_csv_row_n": 4815,
+          "n_skipped": 0,
+          "intention_denominator_n": 4815,
+          "net_mean": -0.2539016662510501,
+          "net_sum": -172.90703471696511,
+          "ci_low": -0.6155870899728322,
+          "ci_high": 0.09372609046618204,
+          "mde": 0.5437791886557322,
+          "cluster_n": 620,
+          "kish_n_eff": 576.1006211180124,
+          "fold_net_means": {
+            "train": -0.36048774007747075,
+            "val": 0.5426064861030668,
+            "lockbox": -0.7502019411877091
+          },
+          "folds_sign_flipped": true,
+          "negative_control_status": "PASS",
+          "m18_negative_control_result": null,
+          "fee_tier": "UNKNOWN",
+          "csv_readback_consistent": true,
+          "skipped_reason_code_histogram": {},
+          "ledger_initial_plus_net_sum": null,
+          "a9_potential_total": null,
+          "pool_at_entry_false_ratio": 4.393538913362702,
+          "fragility_exclude_winner_net_sum": -211.55206938482465
+        },
+        {
+          "candidate_id": "A5",
+          "name": "A5 cost & tradeability experiment on fixed A0 signals (primary P90)",
+          "run_id": "20270101_prereg_70f2fb84d2d5_q2_A5",
+          "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A5",
+          "status": "NOT_ESTABLISHED",
+          "strategy_edge_status": "NOT_ESTABLISHED",
+          "execution_integrity_status": "PASS",
+          "confirmatory_status": "NOT_RUN",
+          "n_trades_or_legs": 436,
+          "n_positions": 436,
+          "trades_csv_row_n": 436,
+          "n_skipped": 2,
+          "intention_denominator_n": 438,
+          "net_mean": -3.322153737918018,
+          "net_sum": -1448.4590297322559,
+          "ci_low": -3.707188465334308,
+          "ci_high": -2.964639018661553,
+          "mde": 0.5313757528251446,
+          "cluster_n": 333,
+          "kish_n_eff": 273.1264367816092,
+          "fold_net_means": {
+            "train": -2.868191374250229,
+            "val": -3.181835710371602,
+            "lockbox": -3.871566619065195
+          },
+          "folds_sign_flipped": false,
+          "negative_control_status": "PASS",
+          "m18_negative_control_result": null,
+          "fee_tier": "UNKNOWN",
+          "csv_readback_consistent": true,
+          "skipped_reason_code_histogram": {
+            "DUPLICATE_DECISION_DEDUPED": 2
+          },
+          "ledger_initial_plus_net_sum": null,
+          "a9_potential_total": null,
+          "pool_at_entry_false_ratio": 0.37155963302752293,
+          "fragility_exclude_winner_net_sum": -1456.686957917253
+        },
+        {
+          "candidate_id": "A6",
+          "name": "A6 H5 sizing (risk_pct=0.006, cap=4.0) — NOT_EVALUATED static audit only",
+          "run_id": "20270101_prereg_70f2fb84d2d5_q2_A6",
+          "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A6",
+          "status": "NOT_EVALUATED",
+          "strategy_edge_status": "NOT_EVALUATED",
+          "execution_integrity_status": "NOT_EVALUATED",
+          "confirmatory_status": "NOT_EVALUATED",
+          "n_trades_or_legs": 0,
+          "n_positions": 0,
+          "trades_csv_row_n": 0,
+          "n_skipped": 0,
+          "intention_denominator_n": 0,
+          "net_mean": null,
+          "net_sum": null,
+          "ci_low": null,
+          "ci_high": null,
+          "mde": null,
+          "cluster_n": null,
+          "kish_n_eff": null,
+          "fold_net_means": {
+            "train": null,
+            "val": null,
+            "lockbox": null
+          },
+          "folds_sign_flipped": null,
+          "negative_control_status": "NOT_RUN",
+          "m18_negative_control_result": null,
+          "fee_tier": "UNKNOWN",
+          "csv_readback_consistent": true,
+          "skipped_reason_code_histogram": {},
+          "ledger_initial_plus_net_sum": null,
+          "a9_potential_total": null,
+          "pool_at_entry_false_ratio": null,
+          "fragility_exclude_winner_net_sum": null
+        },
+        {
+          "candidate_id": "A7",
+          "name": "A7 H4 early_be_1r — NOT_EVALUATED static audit & published descriptive reference only",
+          "run_id": "20270101_prereg_70f2fb84d2d5_q2_A7",
+          "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A7",
+          "status": "NOT_EVALUATED",
+          "strategy_edge_status": "NOT_EVALUATED",
+          "execution_integrity_status": "NOT_EVALUATED",
+          "confirmatory_status": "NOT_EVALUATED",
+          "n_trades_or_legs": 0,
+          "n_positions": 0,
+          "trades_csv_row_n": 0,
+          "n_skipped": 0,
+          "intention_denominator_n": 0,
+          "net_mean": null,
+          "net_sum": null,
+          "ci_low": null,
+          "ci_high": null,
+          "mde": null,
+          "cluster_n": null,
+          "kish_n_eff": null,
+          "fold_net_means": {
+            "train": null,
+            "val": null,
+            "lockbox": null
+          },
+          "folds_sign_flipped": null,
+          "negative_control_status": "NOT_RUN",
+          "m18_negative_control_result": null,
+          "fee_tier": "UNKNOWN",
+          "csv_readback_consistent": true,
+          "skipped_reason_code_histogram": {},
+          "ledger_initial_plus_net_sum": null,
+          "a9_potential_total": null,
+          "pool_at_entry_false_ratio": null,
+          "fragility_exclude_winner_net_sum": null
+        },
+        {
+          "candidate_id": "A8",
+          "name": "A8 cross-sectional funding carry long-short sleeve",
+          "run_id": "20270101_prereg_70f2fb84d2d5_q2_A8",
+          "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A8",
+          "status": "NOT_ESTABLISHED",
+          "strategy_edge_status": "NOT_ESTABLISHED",
+          "execution_integrity_status": "PASS",
+          "confirmatory_status": "NOT_RUN",
+          "n_trades_or_legs": 1904,
+          "n_positions": 1904,
+          "trades_csv_row_n": 1904,
+          "n_skipped": 190,
+          "intention_denominator_n": 2094,
+          "net_mean": -0.17346562180445343,
+          "net_sum": -330.27854391567934,
+          "ci_low": -1.071160123392088,
+          "ci_high": 0.5921411238030565,
+          "mde": 1.1596525213990139,
+          "cluster_n": 1113,
+          "kish_n_eff": 904.0438902743142,
+          "fold_net_means": {
+            "train": -0.2550598973733585,
+            "val": 0.039193932108328715,
+            "lockbox": -0.21176645402371022
+          },
+          "folds_sign_flipped": true,
+          "negative_control_status": "PASS",
+          "m18_negative_control_result": null,
+          "fee_tier": "UNKNOWN",
+          "csv_readback_consistent": true,
+          "skipped_reason_code_histogram": {
+            "FUNDING_COVERAGE_UNKNOWN_NOT_ZERO_FILLED": 15,
+            "OUT_OF_POOL_AT_ENTRY": 175
+          },
+          "ledger_initial_plus_net_sum": 9669.72145608432,
+          "a9_potential_total": null,
+          "pool_at_entry_false_ratio": 0.6586134453781513,
+          "fragility_exclude_winner_net_sum": -536.150327852906
+        },
+        {
+          "candidate_id": "A9",
+          "name": "A9 failed-breakout reversal (independent risk budget, full potential denominator)",
+          "run_id": "20270101_prereg_70f2fb84d2d5_q2_A9",
+          "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A9",
+          "status": "NOT_ESTABLISHED",
+          "strategy_edge_status": "NOT_ESTABLISHED",
+          "execution_integrity_status": "PASS",
+          "confirmatory_status": "NOT_RUN",
+          "n_trades_or_legs": 15342,
+          "n_positions": 15342,
+          "trades_csv_row_n": 15342,
+          "n_skipped": 52702,
+          "intention_denominator_n": 68044,
+          "net_mean": -1.0644045695904634,
+          "net_sum": -16330.094906656888,
+          "ci_low": -1.1643138359897398,
+          "ci_high": -0.9541954304410922,
+          "mde": 0.16137951061721503,
+          "cluster_n": 3140,
+          "kish_n_eff": 2923.3564012121815,
+          "fold_net_means": {
+            "train": -1.088734165992946,
+            "val": -0.9107698052581565,
+            "lockbox": -1.185588431301898
+          },
+          "folds_sign_flipped": false,
+          "negative_control_status": "PASS",
+          "m18_negative_control_result": null,
+          "fee_tier": "UNKNOWN",
+          "csv_readback_consistent": true,
+          "skipped_reason_code_histogram": {
+            "BREAKOUT_VOLUME_BELOW_PREREG_MIN": 9121,
+            "CLOSE_DID_NOT_REENTER_WITHIN_K": 11425,
+            "COOLDOWN_ACTIVE_AFTER_SIGNAL": 30230,
+            "INSUFFICIENT_K_WINDOW_BARS_PRE_V2_CUTOFF": 1,
+            "OUT_OF_POOL_AT_ENTRY": 1925
+          },
+          "ledger_initial_plus_net_sum": null,
+          "a9_potential_total": 68044,
+          "pool_at_entry_false_ratio": 0.6769651935862339,
+          "fragility_exclude_winner_net_sum": -16504.278910970937
+        }
+      ],
+      "holm_exploration_ids": [
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A9"
+      ],
+      "holm_exploration_family_size_m": 5,
+      "holm_exploration_results": {
+        "A2": {
+          "p_raw": 0.001996007984031936,
+          "p_for_holm": 0.001996007984031936,
+          "p_holm": 0.00998003992015968,
+          "holm_reject_alpha_05": true,
+          "alpha_used": 0.05,
+          "used_conservative_p_one_for_non_evaluated": false
+        },
+        "A3": {
+          "p_raw": 0.001996007984031936,
+          "p_for_holm": 0.001996007984031936,
+          "p_holm": 0.00998003992015968,
+          "holm_reject_alpha_05": true,
+          "alpha_used": 0.05,
+          "used_conservative_p_one_for_non_evaluated": false
+        },
+        "A4": {
+          "p_raw": 0.16966067864271456,
+          "p_for_holm": 0.16966067864271456,
+          "p_holm": 0.16966067864271456,
+          "holm_reject_alpha_05": false,
+          "alpha_used": 0.05,
+          "used_conservative_p_one_for_non_evaluated": false
+        },
+        "A5": {
+          "p_raw": 0.001996007984031936,
+          "p_for_holm": 0.001996007984031936,
+          "p_holm": 0.00998003992015968,
+          "holm_reject_alpha_05": true,
+          "alpha_used": 0.05,
+          "used_conservative_p_one_for_non_evaluated": false
+        },
+        "A9": {
+          "p_raw": 0.001996007984031936,
+          "p_for_holm": 0.001996007984031936,
+          "p_holm": 0.00998003992015968,
+          "holm_reject_alpha_05": true,
+          "alpha_used": 0.05,
+          "used_conservative_p_one_for_non_evaluated": false
+        }
+      },
+      "holm_exploration_reject_ids": [
+        "A2",
+        "A3",
+        "A5",
+        "A9"
+      ],
+      "v2_confirmatory_family": {
+        "name": "v2_confirmatory_family",
+        "members": [
+          "H1",
+          "H4",
+          "H5"
+        ],
+        "m": 3,
+        "status": "NOT_RUN",
+        "holm_called_on_v2_family": false,
+        "v2_holm_p_adj": {
+          "H1": null,
+          "H4": null,
+          "H5": null
+        },
+        "readout_after_bjt": "2027-01-11 16:00 BJT",
+        "reason_code": "V2_PREREG_LOCKED_FORMAL_READOUT_AFTER_2027_01_11_16_00_BJT"
+      },
+      "param_wiring_status_counts": {
+        "WIRED": 87,
+        "V2_PREREG_SOURCED_CROSS_CHECKED": 5,
+        "NON_RULE_METADATA": 50,
+        "REFERENCE_ALIAS": 6
+      },
+      "param_wiring_total_keys": 148,
+      "superseded_runs_count": 20,
+      "superseded_runs_all_preserved_on_disk": true,
+      "failed_run_overwrite_n": 0,
+      "overwrites_performed_n": 0,
+      "all_csv_readback_consistent": true,
+      "pool_at_entry_false_ratio_min_max_pct": [
+        37.2,
+        439.4
+      ],
+      "canonical_run_dirs_q2": [
+        "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A0",
+        "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A1",
+        "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A2",
+        "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A3",
+        "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A4",
+        "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A5",
+        "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A6",
+        "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A7",
+        "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A8",
+        "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A9"
+      ]
+    }
+  },
+  "non_green_and_open_items": [
+    {
+      "category": "formal_confirmatory",
+      "item": "正式 v2 H1/H4/H5 确认性 Holm 与 readout",
+      "status": "NOT_RUN",
+      "reason_code": "V2_PREREG_LOCKED_FORMAL_READOUT_AFTER_2027_01_11_16_00_BJT",
+      "owner": "主理人（用户）+ readout 治理裁决人",
+      "next_step": "等待 v2 OOS 冻结窗口结束后按 locked prereg 原规则独立 readout，禁止中途改参或提前 Holm 裁决",
+      "earliest_unblock_time_bjt_or_condition": "2027-01-11 16:00 BJT"
+    },
+    {
+      "category": "a6_a7",
+      "item": "A6/A7 确认性评估（当前 NOT_EVALUATED，留 10 行固定分母）",
+      "status": "NOT_EVALUATED",
+      "reason_code": "V2_PREREG_LOCKED_FORMAL_READOUT_AFTER_2027_01_11_16_00_BJT",
+      "owner": "研究主理人/回测工程（下一轮离线任务）",
+      "next_step": "readout 后按对应正式家族与预注册口径评估，当前绩效指标保持 None 不补 0",
+      "earliest_unblock_time_bjt_or_condition": "2027-01-11 16:00 BJT"
+    },
+    {
+      "category": "a1_m18_nc",
+      "item": "A1 真实 BTC pre-v2 M18 移位负控未捕获（m18_negative_control_result=MISS）",
+      "status": "FAIL",
+      "reason_code": "A1_REAL_BTC_M18_SHIFT_NEGATIVE_CONTROL_MISS",
+      "owner": "研究主理人（策略研究负责人）",
+      "next_step": "保留 MISS 披露，不把 regime 上下文当择时 alpha；任何新 regime 假设须独立新预注册与样本外检验",
+      "earliest_unblock_time_bjt_or_condition": "下一轮独立离线预注册研究"
+    },
+    {
+      "category": "negative_alpha",
+      "item": "全部已评估探索候选净期望为负且 strategy_edge_status=NOT_ESTABLISHED",
+      "status": "NO_GO",
+      "reason_code": "EXPLORATORY_CANDIDATES_NEGATIVE_EXPECTANCY_NOT_ESTABLISHED",
+      "owner": "研究主理人/回测工程（下一轮离线任务）",
+      "next_step": "不晋级任何候选；仅在真实成本/funding 可见后另立新假设预注册",
+      "earliest_unblock_time_bjt_or_condition": "下一轮独立离线预注册研究"
+    },
+    {
+      "category": "holm_negative_reject",
+      "item": "探索 Holm 4 个 reject（A2/A3/A5/A9）均为负侧显著亏损而非正 alpha",
+      "status": "NO_GO",
+      "reason_code": "HOLM_REJECT_IS_NEGATIVE_EXPECTANCY_NOT_POSITIVE_ALPHA",
+      "owner": "研究主理人",
+      "next_step": "在报告与对外摘要中固定标注负侧显著，禁止把 Holm reject 数当盈利证据",
+      "earliest_unblock_time_bjt_or_condition": "立即生效的长期披露纪律"
+    },
+    {
+      "category": "h4_order_flip",
+      "item": "H4 方法跨合理成交顺序 paired diff 反号（fill_sensitivity_verdict=NOT_ESTABLISHED）",
+      "status": "UNKNOWN",
+      "reason_code": "H4_REASONABLE_ORDER_PAIRED_DIFF_SIGN_FLIP",
+      "owner": "研究主理人/回测工程",
+      "next_step": "等待实盘/高精度盘口成交数据或 post-readout 正式 H4 家族检验；结论保持 NOT_ESTABLISHED",
+      "earliest_unblock_time_bjt_or_condition": "2027-01-11 16:00 BJT"
+    },
+    {
+      "category": "stop_1_25_gap_flip",
+      "item": "1.25x 宽止损 fixed-qty 在 exact 与 25bps gap 下 paired diff 反号",
+      "status": "UNKNOWN",
+      "reason_code": "STOP_1_25X_FIXED_QTY_EXACT_TO_GAP_SIGN_FLIP",
+      "owner": "研究主理人/回测工程",
+      "next_step": "成交与滑点模型未获实盘观测校准前不据此放宽止损",
+      "earliest_unblock_time_bjt_or_condition": "有真实盘口/成交观测数据后"
+    },
+    {
+      "category": "fold_sign_flip",
+      "item": "A4/A8 fold 跨 train/val/lockbox 翻号（folds_sign_flip_flag=True）",
+      "status": "UNKNOWN",
+      "reason_code": "A4_A8_TIME_FOLD_SIGN_FLIP",
+      "owner": "研究主理人/回测工程",
+      "next_step": "检查时段稳定性与参数先验，禁止用全样本平均掩盖 fold 翻号",
+      "earliest_unblock_time_bjt_or_condition": "下一轮离线分段稳健性研究"
+    },
+    {
+      "category": "stop_0_75_clamp",
+      "item": "0.75x 紧止损 20/23 触发 min_stop_pct=0.5% 下限夹紧，改变压力测试经济含义",
+      "status": "UNKNOWN",
+      "reason_code": "STOP_0_75X_MIN_STOP_PCT_CLAMP_20_OF_23",
+      "owner": "研究主理人/回测工程",
+      "next_step": "补充不夹紧敏感性对照或在预注册中显式建模夹紧比例",
+      "earliest_unblock_time_bjt_or_condition": "下一轮离线成交压力研究"
+    },
+    {
+      "category": "pit_untested_types",
+      "item": "3 类信号未在 PIT harness 内独立复算：LEGACY_AI300_FULL_SCORER_CHAIN(LEGACY_SCORER_CHAIN_REUSED_VIA_LOGGED_DECISIONS_NOT_REIMPLEMENTED_IN_HARNESS), CVD_ORDERFLOW_SIGNAL(CVD_TICK_DATA_NOT_AVAILABLE_IN_PRE_V2_CACHE), ML_FEATURE_SIGNAL(ML_MODEL_NOT_TRAINED_NOT_AUTHORIZED)",
+      "status": "NOT_EVALUATED",
+      "reason_code": "THREE_SIGNAL_TYPES_NOT_EVALUATED_IN_PIT_HARNESS",
+      "owner": "研究主理人/回测工程（数据工程配合 CVD/模型）",
+      "next_step": "补齐 CVD tick 数据或独立训练授权与 legacy scorer harness 后扩展测试；未测类型永不当无偏 PASS",
+      "earliest_unblock_time_bjt_or_condition": "下一轮离线任务且需外部数据/授权"
+    },
+    {
+      "category": "ledger_funding_unknown",
+      "item": "账本 23 笔 paper_trades 无 funding 字段，账本 funding 费率历史不可回溯",
+      "status": "UNKNOWN",
+      "reason_code": "LEDGER_FUNDING_RATE_NOT_RECORDED_IN_PAPER_TRADES",
+      "owner": "数据治理（待交易所/本地记录补字段）",
+      "next_step": "本地账本 funding 恒记 UNKNOWN 不补 0；公共 funding 叠加仅作旁列假设（初始数量基准）",
+      "earliest_unblock_time_bjt_or_condition": "账本落盘新增实测 funding 字段之后"
+    },
+    {
+      "category": "fee_tier_unknown",
+      "item": "真实账户 maker/taker 费率档未核实（fee_tier=UNKNOWN），当前费率为 5bps/边模型假设",
+      "status": "UNKNOWN",
+      "reason_code": "REAL_ACCOUNT_FEE_TIER_UNKNOWN_ASSUMED_5BPS",
+      "owner": "主理人（用户）/数据治理",
+      "next_step": "主理人只读提供 VIP 费率档或在只读账户权限下核实 fee tier 后重跑成本场景",
+      "earliest_unblock_time_bjt_or_condition": "主理人提供费率档证据后"
+    },
+    {
+      "category": "exact_stop_paper_only",
+      "item": "exact-stop（paper_trading.py:478/487、exit_sim.py:213）为纸面成交约定非实盘成交证明",
+      "status": "UNKNOWN",
+      "reason_code": "EXACT_STOP_PAPER_CONVENTION_NOT_LIVE_FILL_PROOF",
+      "owner": "研究主理人/回测工程",
+      "next_step": "所有成交压力结论标注纸面模型限制，实盘 stop-market 滑点未观测",
+      "earliest_unblock_time_bjt_or_condition": "有真实实盘成交回报样本后"
+    },
+    {
+      "category": "modelled_slippage_spread",
+      "item": "滑点/买卖价差/冲击与 UNTRADEABLE 未成交机会成本均为模型代理（MODELLED_NOT_OBSERVED）",
+      "status": "UNKNOWN",
+      "reason_code": "SLIPPAGE_SPREAD_IMPACT_MODELLED_NOT_OBSERVED",
+      "owner": "研究主理人/回测工程",
+      "next_step": "使用订单簿/逐笔成交数据校准代理；当前按保守假设披露",
+      "earliest_unblock_time_bjt_or_condition": "有盘口与逐笔数据缓存后"
+    },
+    {
+      "category": "pre_manifest_pool_unobserved",
+      "item": "首份 manifest（2026-11-09T12:54:31Z）之前池成员不可观测段（约 2026-09-01 至 11-09）",
+      "status": "UNKNOWN",
+      "reason_code": "PRE_MANIFEST_UNOBSERVED_ADMITTED_NO_BACKFILL",
+      "owner": "数据治理/研究主理人",
+      "next_step": "不回填今日池；保留 PRE_MANIFEST_UNOBSERVED_ADMITTED_NO_BACKFILL 标签与 pool_at_entry=False 计数",
+      "earliest_unblock_time_bjt_or_condition": "存在该时段历史池快照备份才可解锁（否则永久 UNKNOWN）"
+    },
+    {
+      "category": "hysteresis_reason_unknown",
+      "item": "历史池调整 hysteresis 与标的掉池原因未写入 manifest",
+      "status": "UNKNOWN",
+      "reason_code": "UNKNOWN_NOT_RECORDED_IN_MANIFEST",
+      "owner": "数据治理（待生产 manifest 增字段，须 readout 后治理）",
+      "next_step": "readout 后由运维治理在 manifest 记录调仓原因/进出池分数；本轮不改生产",
+      "earliest_unblock_time_bjt_or_condition": "2027-01-11 16:00 BJT"
+    },
+    {
+      "category": "vectorbt_license",
+      "item": "polakowo/vectorbt license 为 NOASSERTION（Commons Clause + Apache-2.0）交叉核验未完成",
+      "status": "UNKNOWN",
+      "reason_code": "VECTORBT_LICENSE_NOASSERTION_COMMONS_CLAUSE_CROSS_CHECK_UNKNOWN",
+      "owner": "合规/法务复核人（主理人指定）",
+      "next_step": "未获明确授权复核前零代码移植，仅参考方法思想（clean-room）",
+      "earliest_unblock_time_bjt_or_condition": "合规复核给出书面结论后"
+    },
+    {
+      "category": "gh_auth",
+      "item": "gh CLI 未登录，认证态私有库/代码搜索与认证 API 复核未执行",
+      "status": "NOT_RUN",
+      "reason_code": "GH_CLI_NOT_AUTHENTICATED",
+      "owner": "主理人（用户）",
+      "next_step": "若仍需私有库/认证检索，由主理人本机执行 gh auth login 后重跑只读 GitHub 审查（本轮不强求）",
+      "earliest_unblock_time_bjt_or_condition": "主理人完成 gh 认证后"
+    },
+    {
+      "category": "pyyaml_missing",
+      "item": "环境未安装 PyYAML，candidate_registry.yaml 外部 YAML 解析器未运行",
+      "status": "NOT_RUN",
+      "reason_code": "PYYAML_NOT_INSTALLED_JSON_SUBSET_VERIFIED",
+      "owner": "离线研发（工程）",
+      "next_step": "已用 stdlib json.loads 验证其为合法 YAML 1.2 JSON 子集；绝不 pip install 改环境",
+      "earliest_unblock_time_bjt_or_condition": "环境预装 PyYAML 的隔离环境复核时"
+    },
+    {
+      "category": "numpy_ignore",
+      "item": "tests/test_verify_five_factor_orthogonality.py 因未装 numpy 被 canonical 命令 --ignore",
+      "status": "NOT_RUN",
+      "reason_code": "MISSING_OPTIONAL_DEP_NUMPY_NOT_INSTALLED",
+      "owner": "离线研发（工程）",
+      "next_step": "如实单独披露未收集文件与原因码，不 pip install、不计入 skipped_n、不删测试",
+      "earliest_unblock_time_bjt_or_condition": "有预装 numpy 的 CI/隔离环境时"
+    },
+    {
+      "category": "ruff_not_run",
+      "item": "ruff 未作为项目门禁运行",
+      "status": "NOT_RUN",
+      "reason_code": "RUFF_BINARY_ON_SYSTEM_PATH_BUT_NO_REPO_CONFIG_OR_GATE",
+      "owner": "离线研发（工程）",
+      "next_step": "仓库无 ruff/pyproject/setup.cfg/tox 配置且无 CI 门禁，保持 NOT_RUN 不冒充绿",
+      "earliest_unblock_time_bjt_or_condition": "仓库正式引入 ruff 配置与门禁后"
+    },
+    {
+      "category": "mypy_not_run",
+      "item": "mypy 未安装且仓库无 mypy 配置",
+      "status": "NOT_RUN",
+      "reason_code": "MYPY_NOT_INSTALLED_AND_NOT_CONFIGURED",
+      "owner": "离线研发（工程）",
+      "next_step": "保持 NOT_RUN；若后续引入类型门禁再单独配置运行",
+      "earliest_unblock_time_bjt_or_condition": "仓库引入 mypy 配置与环境后"
+    },
+    {
+      "category": "github_ci_zero_runs",
+      "item": "仓库无 .github/workflows，GitHub Actions API 返回 total_count=0、workflow_runs=[]",
+      "status": "NOT_RUN",
+      "reason_code": "NO_GITHUB_WORKFLOWS_AND_ZERO_RUNS",
+      "owner": "主理人（用户）/仓库管理员",
+      "next_step": "绝不把 Actions 0 run 写成绿；本地全量 pytest 日志与退出码作为离线证据",
+      "earliest_unblock_time_bjt_or_condition": "仓库建立并触发 GitHub Actions 后"
+    },
+    {
+      "category": "prereg_a9_qty_text_typo",
+      "item": "locked prereg.json 内 A9 risk_budget_rule 文本串 /entry_price 量纲位置笔误（locked 文件不改）",
+      "status": "UNKNOWN",
+      "reason_code": "LOCKED_PREREG_A9_RISK_BUDGET_RULE_TEXT_DIMENSION_TYPO",
+      "owner": "研究主理人（下一轮新 prereg 版本修订）",
+      "next_step": "locked prereg 字节保持不动；代码实际公式 qty=min(max_notional/entry_price, risk_amt/stop_dist) 已在代码/MD/result.json 更正说明",
+      "earliest_unblock_time_bjt_or_condition": "下一轮新版本 prereg 预注册时"
+    },
+    {
+      "category": "sidecar_governance",
+      "item": "12-26 manifest sidecar 证据链哈希绑定成立但治理合规未裁决（working_tree_dirty=True、缺内嵌 prereg_hash 等）",
+      "status": "NOT_EVALUATED",
+      "reason_code": "SIDECAR_GOVERNANCE_COMPLIANCE_NOT_EVALUATED",
+      "owner": "主理人（用户）/OOS 治理裁决人",
+      "next_step": "保持 governance_compliance_status=NOT_EVALUATED；readout 后由人类治理裁决是否采信",
+      "earliest_unblock_time_bjt_or_condition": "2027-01-11 16:00 BJT"
+    },
+    {
+      "category": "author_claims_unverified",
+      "item": "外部 GitHub 仓库 README/报告收益自述未由 AI300 独立复现",
+      "status": "UNKNOWN",
+      "reason_code": "AUTHOR_RETURN_CLAIMS_UNVERIFIED_NOT_ALPHA",
+      "owner": "研究主理人",
+      "next_step": "全部标记 UNVERIFIED_AUTHOR_CLAIM / G3，不作为策略有效性或仓位依据",
+      "earliest_unblock_time_bjt_or_condition": "独立本地复现通过前持续有效"
+    },
+    {
+      "category": "fund_flow_empty",
+      "item": "Minos1163/fund_flow 为空库（size_kb=0），无可审策略代码",
+      "status": "NOT_EVALUATED",
+      "reason_code": "EMPTY_REPOSITORY_NO_STRATEGY_CODE",
+      "owner": "主理人（用户）",
+      "next_step": "如实记 NOT_EVALUATED 与原因码；若未来推送代码需另起 commit 固定审查",
+      "earliest_unblock_time_bjt_or_condition": "该仓库推送策略代码后"
+    },
+    {
+      "category": "push_pending",
+      "item": "推送 origin/20270101 由主 agent 在 final reviewer 与 dev-loop S2–S7 后统一执行",
+      "status": "NOT_RUN",
+      "reason_code": "AWAITING_FINAL_PUSH_BY_MAIN_AGENT",
+      "owner": "主 agent（收口编排者）",
+      "next_step": "Task 5 implementer 绝不 push；主 agent 推送后用 --refresh-push-status 只读 ls-remote 更新回执",
+      "earliest_unblock_time_bjt_or_condition": "主 agent 完成审查并 push 后"
+    }
+  ],
+  "task_ledger": [
+    {
+      "task_id": "baseline_fix",
+      "requirement_ids": [
+        "AC1",
+        "K2"
+      ],
+      "code_paths": [
+        "scripts/analysis/opt20261220/common.py",
+        "scripts/analysis/cost_headroom.py"
+      ],
+      "summary": "封口历史窗口 recorded_before_ts 过滤、基线锚定固定 commit ce494bc、冻结 QNT 快照 fixture，修复基线 9 测试漂移",
+      "test_ids": [
+        "tests/test_opt20261220*",
+        "tests/test_opt20261226_offline_studies.py"
+      ],
+      "evidence_paths": [
+        "reports/research/20270101_baseline_reproduction.json"
+      ],
+      "result_status": "PASS",
+      "commit_shas": [
+        "5aa9a8fb80bee2ce5f198556411ce7f5de6802db",
+        "9814ae6f98b7397ffa23220470cb045bdf32fda0",
+        "ce494bc3bea9343df5f476f60074daf9571cb9a9"
+      ],
+      "hashes": {
+        "scripts/analysis/opt20261220/common.py": "4259a3f83c2a72f9e0acdf44963cd7c7d758e4250940664028f96867512a9c45",
+        "scripts/analysis/cost_headroom.py": "56ef6c04ada5e95b009051aabd1b64e1b8b35bbb2dbe284b1d75951015a0235d"
+      },
+      "rollback_method": "git revert 5aa9a8fb80bee2ce5f198556411ce7f5de6802db（在独立分支用 revert 生成反向提交；回滚前打备份分支，禁止无备份 reset 或手工拼回参数）"
+    },
+    {
+      "task_id": "task1_phase0_baseline",
+      "requirement_ids": [
+        "AC1",
+        "AC4",
+        "AC2"
+      ],
+      "code_paths": [
+        "scripts/analysis/opt20270101/baseline_reproduction.py",
+        "scripts/analysis/opt20270101/manifest_binding_sidecar.py"
+      ],
+      "summary": "F01–F14 哈希核验、F10 封存 blob 验证、A/C 临时目录隔离重跑、W_all 基线复算、manifest sidecar 绑定与 reason/四账本审计",
+      "test_ids": [
+        "tests/test_opt20270101_baseline_audits.py"
+      ],
+      "evidence_paths": [
+        "reports/research/20270101_baseline_reproduction.json",
+        "docs/research/20270101_initial_repo_inventory.md"
+      ],
+      "result_status": "PASS",
+      "commit_shas": [
+        "c03d1a4ca30c1e44ee53781cf2d0828239df3e6b",
+        "90e82b9b3da7cdfbb14e115a0e209be70e959935",
+        "10bfdacafbb55ccf4508c0b4a6687f2b9e21bf02"
+      ],
+      "hashes": {
+        "scripts/analysis/opt20270101/baseline_reproduction.py": "7578234c89ecab51dba52d76f4f802b30b6ae62a4f20a912dc318f024a6a73f5",
+        "scripts/analysis/opt20270101/manifest_binding_sidecar.py": "3f714c11f33c9cb3dd34d9fcf47be5fa5ffa735d3b3466b11b418180aff45ecd"
+      },
+      "rollback_method": "git revert c03d1a4ca30c1e44ee53781cf2d0828239df3e6b（在独立分支用 revert 生成反向提交；回滚前打备份分支，禁止无备份 reset 或手工拼回参数）"
+    },
+    {
+      "task_id": "task2_health_m18_nc",
+      "requirement_ids": [
+        "AC3",
+        "AC4",
+        "AC5"
+      ],
+      "code_paths": [
+        "scripts/analysis/opt20270101/stale_kline_audit.py",
+        "scripts/analysis/opt20270101/health_state_separation.py",
+        "scripts/analysis/opt20270101/m18_criterion_governance.py"
+      ],
+      "summary": "8 条陈旧 K 线扫描与双分母、健康六维分离、M18 先锁 44 分母与半衰期、size-matched 置换与外部 intake 校验、S26-01 五桩替换",
+      "test_ids": [
+        "tests/test_opt20270101_health_m18_nc.py",
+        "tests/test_opt20270101_baseline_audits.py"
+      ],
+      "evidence_paths": [
+        "reports/research/20270101_stale_kline_audit.csv",
+        "docs/research/20270101_data_health_audit.md",
+        "docs/research/20270101_criterion_governance_audit.md"
+      ],
+      "result_status": "PASS",
+      "commit_shas": [
+        "d525646fab435a574e0b7679688487eb346a2c07",
+        "4ad686974f7e5096668f639239091d7a924edbed"
+      ],
+      "hashes": {
+        "scripts/analysis/opt20270101/stale_kline_audit.py": "94cd5a39d4100606aacf9f0678b37c4363e9e9b6f181d6b632ccd2d70f0282de",
+        "scripts/analysis/opt20270101/health_state_separation.py": "a7d7ec38f66d198b1221a3718364419c4f705416e13ded1634c571975cf1ff40",
+        "scripts/analysis/opt20270101/m18_criterion_governance.py": "b1760da2d5e7f06441a401fc828e4bff7a7f59aba0487b55fe5cfb93d5cd255b"
+      },
+      "rollback_method": "git revert d525646fab435a574e0b7679688487eb346a2c07（在独立分支用 revert 生成反向提交；回滚前打备份分支，禁止无备份 reset 或手工拼回参数）"
+    },
+    {
+      "task_id": "task3_fill_cost_tree",
+      "requirement_ids": [
+        "AC6",
+        "AC2"
+      ],
+      "code_paths": [
+        "scripts/analysis/opt20270101/fill_model_stress.py",
+        "scripts/analysis/opt20270101/cost_funding_scenarios.py",
+        "scripts/analysis/opt20270101/readout_decision_tree.py"
+      ],
+      "summary": "1m/15m 双序与跳空压力、0.75x/1.25x 止损、四成本场景与 funding 不补 0、生产 cost_headroom 负控、8 标签决策树 22 用例回放",
+      "test_ids": [
+        "tests/test_opt20270101_fill_cost_tree.py"
+      ],
+      "evidence_paths": [
+        "docs/research/20270101_fill_model_stress.md",
+        "reports/research/20270101_fill_model_stress.json",
+        "reports/research/20270101_cost_funding_scenarios.json"
+      ],
+      "result_status": "PASS",
+      "commit_shas": [
+        "bf8684910df4de2fa88102b5c1e47bef83c125bd",
+        "8b828725f2431c2e2f13ac4c763743a284462af0"
+      ],
+      "hashes": {
+        "scripts/analysis/opt20270101/fill_model_stress.py": "394fc467efccb3f6f0b28ac7f388748c00f65ce91d82321193adec1711f37aed",
+        "scripts/analysis/opt20270101/cost_funding_scenarios.py": "972e908a5fd5e0a89dc46535e63a3d762ef4a1b6fd6a4326ac743817204acacb",
+        "scripts/analysis/opt20270101/readout_decision_tree.py": "27bda27cd51e0c30bee2a307e5c7e0d925222903032eec4fa6ce73381660a880"
+      },
+      "rollback_method": "git revert bf8684910df4de2fa88102b5c1e47bef83c125bd（在独立分支用 revert 生成反向提交；回滚前打备份分支，禁止无备份 reset 或手工拼回参数）"
+    },
+    {
+      "task_id": "task4_pit_github_matrix",
+      "requirement_ids": [
+        "AC7",
+        "AC8"
+      ],
+      "code_paths": [
+        "scripts/analysis/opt20270101/pit_harness.py",
+        "scripts/analysis/opt20270101/experiment_matrix.py"
+      ],
+      "summary": "GitHub 9 仓审查与注册表、prereg 先锁后跑、PIT harness/池 manifest、A0–A9 探索矩阵 q2 canonical 与 20 个 superseded 保留、参数接线审计",
+      "test_ids": [
+        "tests/test_opt20270101_pit_matrix.py"
+      ],
+      "evidence_paths": [
+        "docs/research/20270101_github_strategy_review.md",
+        "docs/research/20270101_exploratory_matrix_report.md",
+        "reports/research/20270101_candidate_matrix_summary.json"
+      ],
+      "result_status": "PASS",
+      "commit_shas": [
+        "7e74190e2def2e54e2f76b5c01de14451d2e6fb2",
+        "5e2fc54ce2a4f306977b8cd99ceffae4c7ba3907",
+        "52eb39f1d9f1f8b06d77b7929eb311a943c89a8e"
+      ],
+      "hashes": {
+        "scripts/analysis/opt20270101/pit_harness.py": "6690e62b0b5546bcce7c384e5fd19ad29df9934cf22b6a6053ef46a96f460698",
+        "scripts/analysis/opt20270101/experiment_matrix.py": "d58925879f2e69f1b0ce544cc59d16c7496c1f1e1474d0d7f0a2ebb919239a53"
+      },
+      "rollback_method": "git revert 7e74190e2def2e54e2f76b5c01de14451d2e6fb2（在独立分支用 revert 生成反向提交；回滚前打备份分支，禁止无备份 reset 或手工拼回参数）"
+    },
+    {
+      "task_id": "task5_final_closure",
+      "requirement_ids": [
+        "AC2",
+        "AC9"
+      ],
+      "code_paths": [
+        "scripts/analysis/opt20270101/final_receipt.py",
+        "tests/test_opt20270101_final_receipt.py"
+      ],
+      "summary": "收口回执生成器、中文总结报告、SHA256SUMS 与独立回读、delivery manifest、AC2/AC9 单文件断言闭合（注：Task 5 产物提交 commit 见 git log，生成时本 commit 前的代码提交已实测）",
+      "test_ids": [
+        "tests/test_opt20270101_final_receipt.py"
+      ],
+      "evidence_paths": [
+        "reports/research/20270101_final_execution_receipt.json",
+        "reports/research/20270101_final_execution_report.md",
+        "reports/research/20270101_SHA256SUMS.txt"
+      ],
+      "result_status": "PASS",
+      "commit_shas": [
+        "392a95c07657df4913e63c3669fedbddb2d7db8e"
+      ],
+      "hashes": {
+        "scripts/analysis/opt20270101/final_receipt.py": "08803d8bc158f20580d9a1df452680d8fb0f9b57071c036594aaae4ab690267d",
+        "tests/test_opt20270101_final_receipt.py": "838c8b394581ec6de8e7d877308048a239225fb09c491c281411ba1c3983063e"
+      },
+      "rollback_method": "git revert 392a95c07657df4913e63c3669fedbddb2d7db8e（在独立分支用 revert 生成反向提交；回滚前打备份分支，禁止无备份 reset 或手工拼回参数）"
+    }
+  ],
+  "engineering_verification": {
+    "pytest": {
+      "passed_n": 1657,
+      "failed_n": 0,
+      "skipped_n": 0,
+      "error_n": 0,
+      "exit_code": 0,
+      "summary_line": "1657 passed in 124.70s (0:02:04)",
+      "duration_seconds": 124.7,
+      "log_sha256_note": "sha recorded by caller after file finalized",
+      "log_file_sha256": "268d48f455252ead6a7ea095de71bfab831a0232c5c6e98b645075033e6855bc",
+      "log_path": "reports/research/20270101_logs/pytest_final.log",
+      "passed": 1657,
+      "failed": 0,
+      "skipped": 0,
+      "pytest_ignore_file": "tests/test_verify_five_factor_orthogonality.py",
+      "pytest_ignore_reason_code": "MISSING_OPTIONAL_DEP_NUMPY_NOT_INSTALLED"
+    },
+    "tools": {
+      "ruff_status": "NOT_RUN",
+      "ruff_reason_code": "RUFF_BINARY_ON_SYSTEM_PATH_BUT_NO_REPO_CONFIG_OR_GATE",
+      "ruff_binary_on_path": true,
+      "ruff_repo_config_files_found": [],
+      "mypy_status": "NOT_RUN",
+      "mypy_reason_code": "MYPY_NOT_INSTALLED_AND_NOT_CONFIGURED",
+      "mypy_binary_on_path": false,
+      "ci_status": "NOT_RUN",
+      "ci_reason_code": "NO_GITHUB_WORKFLOWS_AND_ZERO_RUNS",
+      "ci_total_count_observed": 0,
+      "github_workflows_dir_exists": false
+    },
+    "protected_base_commit": "9814ae6f98b7397ffa23220470cb045bdf32fda0",
+    "protected_paths": [
+      "src/",
+      "scripts/run_live_dry_run.py",
+      "scripts/vps_dry_run_healthcheck.py",
+      "scripts/analysis/opt20261226/exit_sim.py",
+      "configs/",
+      "docs/plans/ai300_oos_prereg_v2.json"
+    ],
+    "protected_diff_n": 0,
+    "protected_per_path_diff_n": {
+      "src/": 0,
+      "scripts/run_live_dry_run.py": 0,
+      "scripts/vps_dry_run_healthcheck.py": 0,
+      "scripts/analysis/opt20261226/exit_sim.py": 0,
+      "configs/": 0,
+      "docs/plans/ai300_oos_prereg_v2.json": 0
+    },
+    "runtime_import_ref_n": 0,
+    "runtime_import_refs": [],
+    "python_version": "3.13.14 (main, Jun 11 2026, 04:04:46) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "json_allow_nan_false_used": true,
+    "pyyaml_external_parse_status": "NOT_RUN",
+    "pyyaml_reason_code": "PYYAML_NOT_INSTALLED_JSON_SUBSET_VERIFIED",
+    "git_diff_check": {
+      "range_exit_code": 2,
+      "range_output_lines_n": 62725,
+      "range_output_sample": ".gitignore:1: trailing whitespace.\n+__pycache__/\n.gitignore:2: trailing whitespace.\n+*.py[cod]\n.gitignore:3: trailing whitespace.\n+.pytest_cache/\n.gitignore:4: trailing whitespace.\n+.mypy_cache/\n.gitignore:5: trailing whitespace.\n+.ruff_cache/\n.gitignore:6: trailing whitespace.\n+.superpowers/\n.gitignore:7: trailing whitespace.\n+.venv/\n.gitignore:8: trailing whitespace.\n+venv/\n.gitignore:9: trailing whitespace.\n+env/\n.gitignore:10: trailing whitespace.\n+logs/\n.gitignore:11: trailing whitespace.\n+/data/\n.gitignore:12: trailing whitespace.\n+/reports/\n.gitignore:13: trailing whitespace.\n+*.log\n.gitignore:14: trailing whitespace.\n+.env\n.gitignore:15: trailing whitespace.\n+.env.*\n.gitignore:16: trailing whitespace.\n+*.pem\n.gitignore:17: trailing whitespace.\n+*.key\n.gitignore:18: trailing whitespace.\n+*.p12\n.gitignore:19: trailing whitespace.\n+*.pfx\n.gitignore:20: trailing whitespace.\n+id_rsa\n.gitignore:21: trailing whitespace.\n+id_ed25519\n.gitignore:22: trailing whitespace.\n+\n.gitignore:23: trailing whitespace.\n+# WorkBuddy agent workspace (memory / session state; do not commit)\n.gitignore:24: trailing whitespace.\n+.workbuddy/\n.gitignore:25: trailing whitespace.\n+\n.gitignore:26: trailing whitespace.\n+# AOCI agent host integration (machine-bound; do not commit)\n.gitignore:27: trailing whitespace.\n+.mcp.json\n.gitignore:28: trailing whitespace.\n+.mcp.json.backup.*\ndocs/AI300_GitHub策略研究与强制闭环优化任务书_20270101.md:2: trailing whitespace.\n+> **版本**：2027-01-01 / `AI300-GITHUB-STRATEGY-RESEARCH",
+      "worktree_exit_code": 0,
+      "worktree_output_lines_n": 0,
+      "raw_log_path": "reports/research/20270101_logs/git_diff_check.txt"
+    }
+  },
+  "git_and_push": {
+    "branch": "20270101",
+    "head": "392a95c07657df4913e63c3669fedbddb2d7db8e",
+    "baseline_commit": "9814ae6f98b7397ffa23220470cb045bdf32fda0",
+    "checkpoint_commit": "5aa9a8fb80bee2ce5f198556411ce7f5de6802db",
+    "tracked_worktree_clean_at_build": true,
+    "protected_base_commit": "9814ae6f98b7397ffa23220470cb045bdf32fda0",
+    "protected_paths": [
+      "src/",
+      "scripts/run_live_dry_run.py",
+      "scripts/vps_dry_run_healthcheck.py",
+      "scripts/analysis/opt20261226/exit_sim.py",
+      "configs/",
+      "docs/plans/ai300_oos_prereg_v2.json"
+    ],
+    "protected_diff_n": 0,
+    "protected_per_path_diff_n": {
+      "src/": 0,
+      "scripts/run_live_dry_run.py": 0,
+      "scripts/vps_dry_run_healthcheck.py": 0,
+      "scripts/analysis/opt20261226/exit_sim.py": 0,
+      "configs/": 0,
+      "docs/plans/ai300_oos_prereg_v2.json": 0
+    },
+    "criterion_hash": "9b3a17eff99c445b9669cd01b24603ba883ee286e2d39d1b3c6c9a97f4fa97c4",
+    "criterion_hash_expected": "9b3a17eff99c445b9669cd01b24603ba883ee286e2d39d1b3c6c9a97f4fa97c4",
+    "criterion_hash_matches": true,
+    "pytest_ignore_note": "tests/test_verify_five_factor_orthogonality.py 因环境未安装 numpy 按 canonical 命令 --ignore 未收集（MISSING_OPTIONAL_DEP_NUMPY_NOT_INSTALLED），不计入 skipped_n，绝不 pip install。",
+    "pytest": {
+      "passed_n": 1657,
+      "failed_n": 0,
+      "skipped_n": 0,
+      "error_n": 0,
+      "exit_code": 0,
+      "summary_line": "1657 passed in 124.70s (0:02:04)",
+      "duration_seconds": 124.7,
+      "log_sha256_note": "sha recorded by caller after file finalized",
+      "log_file_sha256": "268d48f455252ead6a7ea095de71bfab831a0232c5c6e98b645075033e6855bc",
+      "log_path": "reports/research/20270101_logs/pytest_final.log",
+      "passed": 1657,
+      "failed": 0,
+      "skipped": 0,
+      "pytest_ignore_file": "tests/test_verify_five_factor_orthogonality.py",
+      "pytest_ignore_reason_code": "MISSING_OPTIONAL_DEP_NUMPY_NOT_INSTALLED"
+    },
+    "ruff_status": "NOT_RUN",
+    "mypy_status": "NOT_RUN",
+    "ci_status": "NOT_RUN",
+    "push_verification": {
+      "push_status": "PENDING_PUSH",
+      "push_verified": false,
+      "remote_sha": null,
+      "local_head_at_check": "392a95c07657df4913e63c3669fedbddb2d7db8e",
+      "expected_remote_sha": "392a95c07657df4913e63c3669fedbddb2d7db8e",
+      "verified_remote_sha": null,
+      "verified_against_local_head": null,
+      "checked_at_utc": "2027-01-01T15:26:58.608Z",
+      "command": [
+        "git",
+        "ls-remote",
+        "origin",
+        "20270101"
+      ],
+      "reason_code": "AWAITING_FINAL_PUSH_BY_MAIN_AGENT",
+      "observed_remote_sha": "5aa9a8fb80bee2ce5f198556411ce7f5de6802db",
+      "observed_remote_matches_local_head": false,
+      "ls_remote_initial_stdout_sha256": "8e7089fbcb36d372d50ce7c2ba2f854eb05182ae6df4d85c5b828452f5478748",
+      "note": "初始 ls-remote 观测远端仍在检查点（未含本轮本地提交），推送尚未执行故 push_status=PENDING_PUSH；推送后由主 agent 运行 --refresh-push-status 核验 VERIFIED 并确认 verified_remote_sha 为当前 HEAD 祖先。"
+    }
+  },
+  "vps_handoff": {
+    "discipline_note": "当前处于 v2 OOS 冻结窗口（至 2027-01-11 16:00 BJT readout）。默认只拉取代码到独立 worktree 或安全快进，不重启正在运行的 dry-run 进程；任何重启必须主理人显式书面批准。VPS 上真实路径与 systemd unit 名未在本机核实，命令用变量占位并要求先只读核实（不要假设 unit 一定叫 ai300-dry-run.service 或 aibot.service，仓库里两份 unit 都存在且声明参数与 10-31 实跑不符）。",
+    "sections": {
+      "A": "# A. 只读盘点（先执行，不改任何进程/仓库/交易状态）\nREPO_DIR=\"${REPO_DIR:-/root/AIBOT}\"   # 占位默认路径：先核实实际仓库路径\nUNIT=\"${UNIT:-}\"                        # 不假设 unit 名；先只读核实（仓库内两份 unit 参数与 10-31 实跑不符）\ndate -u\necho \"REPO_DIR=$REPO_DIR\"; ls -ld \"$REPO_DIR\"\ncd \"$REPO_DIR\" && {\n  git rev-parse --show-toplevel\n  git rev-parse HEAD\n  git branch --show-current\n  git status --porcelain\n}\nif [ -z \"$UNIT\" ]; then\n  systemctl list-units --type=service | grep -iE 'ai300|aibot|dry' || true\n  echo \"请先从上面输出确认真实 UNIT 名并 export UNIT=<真实unit名>；未确认前不要执行 C 段\"\nelse\n  systemctl cat \"$UNIT\" || true\nfi\nps -eo pid,lstart,cmd | grep -E 'run_live_dry_run|python' | grep -v grep || true\ngrep -h 'process_start' logs/*/*/runtime.out* 2>/dev/null | tail -n 5 || true\necho \"请核对最近 process_start 行中的 config/tier/delay/symbols 与 manifest 实跑口径\"\nsha256sum scripts/run_live_dry_run.py scripts/analysis/cost_headroom.py configs/entry_chain.dry_run_regime_shadow.json docs/plans/ai300_oos_prereg_v2.json 2>/dev/null | tee /tmp/ai300_pre_pull_sha256_$(date +%s).txt\necho \"只读提示：运行中的 Python 进程继续执行已加载的旧代码；不重启则不会加载新拉取的代码；dry-run 下 orders_submitted 必须为 0、exchange_mutation_enabled 必须为 false。",
+      "B": "# B. 拉取 20270101（默认不重启线上进程）\ncd \"$REPO_DIR\" || exit 1\nTS=$(date +%s)\ngit status --porcelain > \"/tmp/ai300_pre_20270101_status_${TS}.txt\"\ngit diff > \"/tmp/ai300_pre_20270101_${TS}.patch\"\ngit diff --cached > \"/tmp/ai300_pre_20270101_staged_${TS}.patch\"\ngit ls-files --others --exclude-standard -z > \"/tmp/ai300_pre_20270101_untracked_${TS}.zlist\"\ngit ls-files --others --exclude-standard -z | tar --null --files-from=- --create --gzip --file=\"/tmp/ai300_untracked_${TS}.tgz\" 2>/dev/null || true\necho \"本地未提交补丁/status/untracked 清单已备份至 /tmp/ai300_pre_20270101_*_${TS}（绝不 git checkout -- / git reset --hard）\"\ngit fetch origin 20270101\ngit ls-remote origin 20270101\nEXPECTED_SHA=\"${EXPECTED_SHA:-}\"\nif [ -z \"$EXPECTED_SHA\" ]; then\n  echo \"REFUSED: 请先将 EXPECTED_SHA 设为主 agent 最终回复给出的 40 位交付 commit SHA\"\n  exit 1\nfi\nREMOTE_NOW=$(git ls-remote origin 20270101 | awk '{print $1}')\nif [ \"$REMOTE_NOW\" != \"$EXPECTED_SHA\" ]; then\n  echo \"REFUSED: 远端 20270101 SHA=$REMOTE_NOW 与期望 EXPECTED_SHA=$EXPECTED_SHA 不一致，停止拉取\"\n  exit 1\nfi\n# 首选：独立只读 worktree 拉取核对，完全不触碰在线进程工作树\nif [ ! -e /root/AI300-20270101-review ]; then\n  git worktree add /root/AI300-20270101-review \"$EXPECTED_SHA\"\nfi\ncd /root/AI300-20270101-review && git rev-parse HEAD && git diff --name-only 9814ae6f98b7397ffa23220470cb045bdf32fda0 -- src/ scripts/run_live_dry_run.py scripts/vps_dry_run_healthcheck.py configs/\n# 若主理人明确要求在原在线目录更新：仅在工作树干净且可快进时 ff-only（仍然不重启进程）\n# cd \"$REPO_DIR\" && [ -z \"$(git status --porcelain)\" ] && git merge --ff-only origin/20270101\n# 注意：不重启进程则运行中 Python 进程不加载新代码，且 src/ 相对 9814ae6 为 0 diff。\n# config_sha256 存在 CRLF 原始字节 sha 与 LF 规范化 sha 两口径（见 manifest_binding_sidecar.json），对账时勿混用。",
+      "C": "# C. 受控重启模板（默认禁止执行！当前 v2 OOS 冻结窗口至 2027-01-11 16:00 BJT readout）\n# 以下命令带默认拒绝守卫；未获主理人书面批准前绝不可执行或删除守卫。\n# 重启会污染 OOS，重启后必须记录 OOS restart 偏离事件并知会 readout 治理。\nALLOW_OOS_RESTART=\"${ALLOW_OOS_RESTART:-NO}\"\nif [ \"$ALLOW_OOS_RESTART\" != \"YES_EXPLICIT_APPROVED_BY_OWNER\" ]; then\n  echo \"REFUSED: OOS freeze window until 2027-01-11 16:00 BJT readout; explicit written approval by owner required.\"\n  exit 1\nfi\nif [ -z \"${UNIT:-}\" ]; then\n  echo \"REFUSED: UNIT 未设置；请先执行 A 段 systemctl list-units 核实真实 unit 名\"\n  exit 1\nfi\nsystemctl restart \"$UNIT\"\nsleep 15\n# 分离 liveness（进程存活）与 data readiness（数据新鲜度/口径就绪）只读检查\nsystemctl is-active \"$UNIT\"\nsystemctl status \"$UNIT\" --no-pager | head -n 30\nps -eo pid,lstart,cmd | grep -E 'run_live_dry_run' | grep -v grep\njournalctl -u \"$UNIT\" --since \"-5 min\" --no-pager | grep -E 'process_start|ERROR|Traceback' | tail -n 30\njournalctl -u \"$UNIT\" --since \"-5 min\" --no-pager | grep 'process_start' | tail -n 1\n# 用仓库只读体检脚本核对 liveness 与 freshness/readiness（先核实 config 路径）\nls -l scripts/vps_dry_run_healthcheck.py .venv/bin/python configs/\n.venv/bin/python scripts/vps_dry_run_healthcheck.py --config configs/entry_chain.dry_run_regime_shadow.json || true\n# 确认仍为 dry-run：orders_submitted=0、exchange_mutation_enabled=false；异常时立即停止并联系主理人\n# 追加 OOS restart 偏离事件（append-only，不改旧字节；先只读确认日志路径与函数存在）\nLOG_REL=\"research/strategy_brainstorm_20270101/oos_deviation_log.jsonl\"\ntest -f \"$LOG_REL\" && test -f scripts/analysis/opt20270101/manifest_binding_sidecar.py || { echo \"REFUSED: OOS log or sidecar module missing; do NOT run append\"; exit 1; }\npython3 - \"$LOG_REL\" <<'PY'\nimport sys, uuid, datetime\nfrom pathlib import Path\nsys.path.insert(0, str(Path.cwd()))\nfrom scripts.analysis.opt20270101.manifest_binding_sidecar import append_oos_event\nevent_id = f\"restart-{uuid.uuid4().hex[:12]}\"\nok = append_oos_event(sys.argv[1], {\n    \"event_id\": event_id,\n    \"event_type\": \"restart\",\n    \"recorded_at_utc\": datetime.datetime.now(datetime.timezone.utc).isoformat(),\n    \"actor\": \"owner_explicit_approved_vps_restart\",\n    \"summary\": \"VPS dry-run restart approved in writing by owner; OOS contamination disclosed\",\n    \"risk_tag\": \"OOS_CONTAMINATION_RISK\",\n    \"contamination_risk_level\": \"HIGH\",\n    \"vps_restarted\": True,\n})\nprint(\"oos_event_appended_or_idempotent:\", ok, event_id)\nPY\necho \"提醒：event_id 唯一幂等；risk_tag=OOS_CONTAMINATION_RISK；contamination_risk_level=HIGH；追加后须知会 readout 治理裁决 OOS 有效性。冻结窗口内不重启即无 restart 事件。",
+      "D": "# D. 观察与回滚纪律（只读观察；任何回滚重启同样须书面批准）\njournalctl -u \"${UNIT}\" --since \"-15 min\" --no-pager | tail -n 100 || true\ntail -n 100 \"$REPO_DIR/logs/$(date -u +%Y-%m)/$(date -u +%Y-%m-%d)/runtime.out\" 2>/dev/null || true\n# 观察要点：无异常重启循环、无 Traceback、process_start 口径正确、仍为 dry-run（orders_submitted=0）。\n# 代码回滚原则（优先 git revert；绝不无备份 reset）：\n# 1) 独立离线 worktree 内回滚：git revert <bad_commit_sha>（生成新提交，不改历史），或用\n#    git checkout <known_good_sha> -- <exact_files> 仅恢复到离线 worktree 指定文件。\n# 2) 若主理人批准在原目录回退 commit：先建备份分支/标签，再操作：\n#    BACKUP_BRANCH=\"backup/pre-rollback-$(date +%Y%m%d%H%M%S)\" && git branch \"$BACKUP_BRANCH\" HEAD\n#    git tag \"backup-pre-rollback-$(date +%Y%m%d%H%M%S)\" HEAD\n#    然后再考虑 git reset --hard <known_good_sha>（必须先确认 \"$BACKUP_BRANCH\" 存在且工作树已备份）。\n# 3) 任何回滚若涉及重启线上进程，同样必须主理人显式书面批准（去掉 C 段守卫）并按 C 段记 OOS restart 偏离。\n# 4) 本轮候选代码只停留在独立分支 20270101，不合并 main/master 主分支，不在 OOS 冻结窗口切换策略参数。"
+    }
+  }
+}

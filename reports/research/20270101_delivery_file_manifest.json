@@ -1,0 +1,1557 @@
+{
+  "artifact_id": "20270101_delivery_file_manifest",
+  "generated_at_utc": "2027-01-01T15:27:00.571Z",
+  "source_rule": "git diff --name-only 5aa9a8f..HEAD 并集本轮新增 20270101 产物、30 个 run 目录全部文件、brainstorm 研究文件、代码测试文件与 20270101_logs 日志；标记是否精确命中 S1 C1–C32 表内路径。",
+  "files_count": 221,
+  "in_s1_c1_c32_count": 39,
+  "outside_s1_c1_c32_count": 182,
+  "files": [
+    {
+      "path": "docs/research/20270101_candidate_registry.yaml",
+      "exists": true,
+      "size_bytes": 41815,
+      "in_s1_c1_c32": true,
+      "note": "S1 C1–C32 清单内文件"
+    },
+    {
+      "path": "docs/research/20270101_criterion_governance_audit.md",
+      "exists": true,
+      "size_bytes": 23204,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "docs/research/20270101_data_health_audit.md",
+      "exists": true,
+      "size_bytes": 22576,
+      "in_s1_c1_c32": true,
+      "note": "S1 C1–C32 清单内文件"
+    },
+    {
+      "path": "docs/research/20270101_experiment_prereg_template.json",
+      "exists": true,
+      "size_bytes": 5775,
+      "in_s1_c1_c32": true,
+      "note": "S1 C1–C32 清单内文件"
+    },
+    {
+      "path": "docs/research/20270101_exploratory_matrix_report.md",
+      "exists": true,
+      "size_bytes": 66756,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "docs/research/20270101_fill_model_stress.md",
+      "exists": true,
+      "size_bytes": 65853,
+      "in_s1_c1_c32": true,
+      "note": "S1 C1–C32 清单内文件"
+    },
+    {
+      "path": "docs/research/20270101_github_strategy_review.md",
+      "exists": true,
+      "size_bytes": 31874,
+      "in_s1_c1_c32": true,
+      "note": "S1 C1–C32 清单内文件"
+    },
+    {
+      "path": "docs/research/20270101_initial_repo_inventory.md",
+      "exists": true,
+      "size_bytes": 15038,
+      "in_s1_c1_c32": true,
+      "note": "S1 C1–C32 清单内文件"
+    },
+    {
+      "path": "reports/research/20270101_SHA256SUMS.txt",
+      "exists": true,
+      "size_bytes": 19157,
+      "in_s1_c1_c32": true,
+      "note": "S1 C1–C32 清单内文件"
+    },
+    {
+      "path": "reports/research/20270101_baseline_reproduction.json",
+      "exists": true,
+      "size_bytes": 36783,
+      "in_s1_c1_c32": true,
+      "note": "S1 C1–C32 清单内文件"
+    },
+    {
+      "path": "reports/research/20270101_candidate_matrix.csv",
+      "exists": true,
+      "size_bytes": 15112,
+      "in_s1_c1_c32": true,
+      "note": "S1 C1–C32 清单内文件"
+    },
+    {
+      "path": "reports/research/20270101_candidate_matrix_summary.json",
+      "exists": true,
+      "size_bytes": 184345,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/20270101_cost_funding_scenarios.json",
+      "exists": true,
+      "size_bytes": 79191,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/20270101_cost_scenario_ledger.csv",
+      "exists": true,
+      "size_bytes": 80271,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/20270101_delivery_file_manifest.json",
+      "exists": true,
+      "size_bytes": 59088,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/20270101_external_intake_audit.json",
+      "exists": true,
+      "size_bytes": 12923,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/20270101_fill_model_stress.json",
+      "exists": true,
+      "size_bytes": 93356,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/20270101_fill_model_stress_variants.csv",
+      "exists": true,
+      "size_bytes": 2799102,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/20270101_final_execution_receipt.json",
+      "exists": true,
+      "size_bytes": 113797,
+      "in_s1_c1_c32": true,
+      "note": "S1 C1–C32 清单内文件"
+    },
+    {
+      "path": "reports/research/20270101_final_execution_report.md",
+      "exists": true,
+      "size_bytes": 68961,
+      "in_s1_c1_c32": true,
+      "note": "S1 C1–C32 清单内文件"
+    },
+    {
+      "path": "reports/research/20270101_health_event_ledger.jsonl",
+      "exists": true,
+      "size_bytes": 3939,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/20270101_health_state_separation.json",
+      "exists": true,
+      "size_bytes": 9602,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/20270101_ledger_isolation.json",
+      "exists": true,
+      "size_bytes": 39458,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/20270101_logs/git_diff_check.txt",
+      "exists": true,
+      "size_bytes": 4749198,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/20270101_logs/github_actions_runs_initial.json",
+      "exists": true,
+      "size_bytes": 36,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/20270101_logs/ls_remote_initial.txt",
+      "exists": true,
+      "size_bytes": 61,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/20270101_logs/pytest_baseline_after_s6_fix.log",
+      "exists": true,
+      "size_bytes": 1643,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/20270101_logs/pytest_final.log",
+      "exists": true,
+      "size_bytes": 1972,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/20270101_logs/sha256_readback_verification.json",
+      "exists": true,
+      "size_bytes": 391,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/20270101_m18_governance.json",
+      "exists": true,
+      "size_bytes": 62549,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/20270101_manifest_binding_sidecar.json",
+      "exists": true,
+      "size_bytes": 8177,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/20270101_readout_decision_tree.json",
+      "exists": true,
+      "size_bytes": 57449,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/20270101_reason_provenance.csv",
+      "exists": true,
+      "size_bytes": 18583,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/20270101_reason_provenance.json",
+      "exists": true,
+      "size_bytes": 10076,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/20270101_s2601_negative_controls_retest.json",
+      "exists": true,
+      "size_bytes": 5369,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/20270101_size_matched_spearman.json",
+      "exists": true,
+      "size_bytes": 4041,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/20270101_stale_kline_audit.csv",
+      "exists": true,
+      "size_bytes": 2937,
+      "in_s1_c1_c32": true,
+      "note": "S1 C1–C32 清单内文件"
+    },
+    {
+      "path": "reports/research/20270101_stale_kline_controls.json",
+      "exists": true,
+      "size_bytes": 17795,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A0/readback_verification.json",
+      "exists": true,
+      "size_bytes": 1322,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A0/result.json",
+      "exists": true,
+      "size_bytes": 29739,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A0/skipped_opportunities.csv",
+      "exists": true,
+      "size_bytes": 539,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A0/trades.csv",
+      "exists": true,
+      "size_bytes": 411982,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A1/readback_verification.json",
+      "exists": true,
+      "size_bytes": 1322,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A1/result.json",
+      "exists": true,
+      "size_bytes": 38056,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A1/skipped_opportunities.csv",
+      "exists": true,
+      "size_bytes": 539,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A1/trades.csv",
+      "exists": true,
+      "size_bytes": 415674,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A2/readback_verification.json",
+      "exists": true,
+      "size_bytes": 1406,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A2/result.json",
+      "exists": true,
+      "size_bytes": 30633,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A2/skipped_opportunities.csv",
+      "exists": true,
+      "size_bytes": 1931470,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A2/trades.csv",
+      "exists": true,
+      "size_bytes": 12341689,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A3/readback_verification.json",
+      "exists": true,
+      "size_bytes": 1406,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A3/result.json",
+      "exists": true,
+      "size_bytes": 93255,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A3/skipped_opportunities.csv",
+      "exists": true,
+      "size_bytes": 3787938,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A3/trades.csv",
+      "exists": true,
+      "size_bytes": 8116360,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A4/readback_verification.json",
+      "exists": true,
+      "size_bytes": 1353,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A4/result.json",
+      "exists": true,
+      "size_bytes": 174328,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A4/skipped_opportunities.csv",
+      "exists": true,
+      "size_bytes": 173,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A4/trades.csv",
+      "exists": true,
+      "size_bytes": 4419492,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A5/readback_verification.json",
+      "exists": true,
+      "size_bytes": 1322,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A5/result.json",
+      "exists": true,
+      "size_bytes": 38239,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A5/skipped_opportunities.csv",
+      "exists": true,
+      "size_bytes": 539,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A5/tradeability_untradeable_skipped.csv",
+      "exists": true,
+      "size_bytes": 73585,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A5/trades.csv",
+      "exists": true,
+      "size_bytes": 415990,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A6/readback_verification.json",
+      "exists": true,
+      "size_bytes": 1278,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A6/result.json",
+      "exists": true,
+      "size_bytes": 12460,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A6/skipped_opportunities.csv",
+      "exists": true,
+      "size_bytes": 173,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A6/trades.csv",
+      "exists": true,
+      "size_bytes": 1030,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A7/readback_verification.json",
+      "exists": true,
+      "size_bytes": 1278,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A7/result.json",
+      "exists": true,
+      "size_bytes": 13554,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A7/skipped_opportunities.csv",
+      "exists": true,
+      "size_bytes": 173,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A7/trades.csv",
+      "exists": true,
+      "size_bytes": 1030,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A8/readback_verification.json",
+      "exists": true,
+      "size_bytes": 1377,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A8/result.json",
+      "exists": true,
+      "size_bytes": 48554,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A8/skipped_opportunities.csv",
+      "exists": true,
+      "size_bytes": 37214,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A8/trades.csv",
+      "exists": true,
+      "size_bytes": 1582315,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A9/potential_breakout_events.csv",
+      "exists": true,
+      "size_bytes": 10146818,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A9/readback_verification.json",
+      "exists": true,
+      "size_bytes": 1519,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A9/result.json",
+      "exists": true,
+      "size_bytes": 30932,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A9/skipped_opportunities.csv",
+      "exists": true,
+      "size_bytes": 11518921,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_A9/trades.csv",
+      "exists": true,
+      "size_bytes": 14619035,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A0/readback_verification.json",
+      "exists": true,
+      "size_bytes": 1449,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A0/result.json",
+      "exists": true,
+      "size_bytes": 35805,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A0/skipped_opportunities.csv",
+      "exists": true,
+      "size_bytes": 539,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A0/trades.csv",
+      "exists": true,
+      "size_bytes": 413440,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A1/readback_verification.json",
+      "exists": true,
+      "size_bytes": 1449,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A1/result.json",
+      "exists": true,
+      "size_bytes": 44810,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A1/skipped_opportunities.csv",
+      "exists": true,
+      "size_bytes": 539,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A1/trades.csv",
+      "exists": true,
+      "size_bytes": 417132,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A2/readback_verification.json",
+      "exists": true,
+      "size_bytes": 1533,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A2/result.json",
+      "exists": true,
+      "size_bytes": 35093,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A2/skipped_opportunities.csv",
+      "exists": true,
+      "size_bytes": 1931470,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A2/trades.csv",
+      "exists": true,
+      "size_bytes": 12419053,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A3/readback_verification.json",
+      "exists": true,
+      "size_bytes": 1533,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A3/result.json",
+      "exists": true,
+      "size_bytes": 100432,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A3/skipped_opportunities.csv",
+      "exists": true,
+      "size_bytes": 4368288,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A3/trades.csv",
+      "exists": true,
+      "size_bytes": 8082234,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A4/readback_verification.json",
+      "exists": true,
+      "size_bytes": 1480,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A4/result.json",
+      "exists": true,
+      "size_bytes": 182161,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A4/skipped_opportunities.csv",
+      "exists": true,
+      "size_bytes": 173,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A4/trades.csv",
+      "exists": true,
+      "size_bytes": 4446420,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A5/readback_verification.json",
+      "exists": true,
+      "size_bytes": 1449,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A5/result.json",
+      "exists": true,
+      "size_bytes": 43168,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A5/skipped_opportunities.csv",
+      "exists": true,
+      "size_bytes": 539,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A5/tradeability_untradeable_skipped.csv",
+      "exists": true,
+      "size_bytes": 73585,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A5/trades.csv",
+      "exists": true,
+      "size_bytes": 417448,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A6/readback_verification.json",
+      "exists": true,
+      "size_bytes": 1405,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A6/result.json",
+      "exists": true,
+      "size_bytes": 16316,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A6/skipped_opportunities.csv",
+      "exists": true,
+      "size_bytes": 173,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A6/trades.csv",
+      "exists": true,
+      "size_bytes": 1030,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A7/readback_verification.json",
+      "exists": true,
+      "size_bytes": 1405,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A7/result.json",
+      "exists": true,
+      "size_bytes": 17516,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A7/skipped_opportunities.csv",
+      "exists": true,
+      "size_bytes": 173,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A7/trades.csv",
+      "exists": true,
+      "size_bytes": 1030,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A8/readback_verification.json",
+      "exists": true,
+      "size_bytes": 1504,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A8/result.json",
+      "exists": true,
+      "size_bytes": 54180,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A8/skipped_opportunities.csv",
+      "exists": true,
+      "size_bytes": 37214,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A8/trades.csv",
+      "exists": true,
+      "size_bytes": 1593601,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A9/potential_breakout_events.csv",
+      "exists": true,
+      "size_bytes": 10146818,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A9/readback_verification.json",
+      "exists": true,
+      "size_bytes": 1646,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A9/result.json",
+      "exists": true,
+      "size_bytes": 38273,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A9/skipped_opportunities.csv",
+      "exists": true,
+      "size_bytes": 11518921,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A9/trades.csv",
+      "exists": true,
+      "size_bytes": 14712509,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A0/readback_verification.json",
+      "exists": true,
+      "size_bytes": 1449,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A0/result.json",
+      "exists": true,
+      "size_bytes": 44623,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A0/skipped_opportunities.csv",
+      "exists": true,
+      "size_bytes": 539,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A0/trades.csv",
+      "exists": true,
+      "size_bytes": 413440,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A1/readback_verification.json",
+      "exists": true,
+      "size_bytes": 1449,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A1/result.json",
+      "exists": true,
+      "size_bytes": 49091,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A1/skipped_opportunities.csv",
+      "exists": true,
+      "size_bytes": 539,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A1/trades.csv",
+      "exists": true,
+      "size_bytes": 417132,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A2/readback_verification.json",
+      "exists": true,
+      "size_bytes": 1533,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A2/result.json",
+      "exists": true,
+      "size_bytes": 38256,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A2/skipped_opportunities.csv",
+      "exists": true,
+      "size_bytes": 1931470,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A2/trades.csv",
+      "exists": true,
+      "size_bytes": 12419053,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A3/readback_verification.json",
+      "exists": true,
+      "size_bytes": 1533,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A3/result.json",
+      "exists": true,
+      "size_bytes": 106957,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A3/skipped_opportunities.csv",
+      "exists": true,
+      "size_bytes": 4368288,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A3/trades.csv",
+      "exists": true,
+      "size_bytes": 8082234,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A4/readback_verification.json",
+      "exists": true,
+      "size_bytes": 1480,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A4/result.json",
+      "exists": true,
+      "size_bytes": 188996,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A4/skipped_opportunities.csv",
+      "exists": true,
+      "size_bytes": 173,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A4/trades.csv",
+      "exists": true,
+      "size_bytes": 4446420,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A5/readback_verification.json",
+      "exists": true,
+      "size_bytes": 1449,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A5/result.json",
+      "exists": true,
+      "size_bytes": 49626,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A5/skipped_opportunities.csv",
+      "exists": true,
+      "size_bytes": 539,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A5/tradeability_untradeable_skipped.csv",
+      "exists": true,
+      "size_bytes": 73585,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A5/trades.csv",
+      "exists": true,
+      "size_bytes": 417448,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A6/readback_verification.json",
+      "exists": true,
+      "size_bytes": 1405,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A6/result.json",
+      "exists": true,
+      "size_bytes": 19497,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A6/skipped_opportunities.csv",
+      "exists": true,
+      "size_bytes": 173,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A6/trades.csv",
+      "exists": true,
+      "size_bytes": 1030,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A7/readback_verification.json",
+      "exists": true,
+      "size_bytes": 1405,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A7/result.json",
+      "exists": true,
+      "size_bytes": 20768,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A7/skipped_opportunities.csv",
+      "exists": true,
+      "size_bytes": 173,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A7/trades.csv",
+      "exists": true,
+      "size_bytes": 1030,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A8/readback_verification.json",
+      "exists": true,
+      "size_bytes": 1504,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A8/result.json",
+      "exists": true,
+      "size_bytes": 58232,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A8/skipped_opportunities.csv",
+      "exists": true,
+      "size_bytes": 37214,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A8/trades.csv",
+      "exists": true,
+      "size_bytes": 1593601,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A9/potential_breakout_events.csv",
+      "exists": true,
+      "size_bytes": 10146818,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A9/readback_verification.json",
+      "exists": true,
+      "size_bytes": 1646,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A9/result.json",
+      "exists": true,
+      "size_bytes": 42125,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A9/skipped_opportunities.csv",
+      "exists": true,
+      "size_bytes": 11518921,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A9/trades.csv",
+      "exists": true,
+      "size_bytes": 14712509,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "research/strategy_brainstorm_20270101/README.md",
+      "exists": true,
+      "size_bytes": 19712,
+      "in_s1_c1_c32": true,
+      "note": "S1 C1–C32 清单内文件"
+    },
+    {
+      "path": "research/strategy_brainstorm_20270101/cost_scenarios_prereg.json",
+      "exists": true,
+      "size_bytes": 27526,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "research/strategy_brainstorm_20270101/first_matrix_run_lock.json",
+      "exists": true,
+      "size_bytes": 616,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "research/strategy_brainstorm_20270101/github_review_cache/github_evidence_bundle.json",
+      "exists": true,
+      "size_bytes": 349849,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "research/strategy_brainstorm_20270101/github_review_cache/github_repo_evidence_Minos1163__5cvd_CCI.json",
+      "exists": true,
+      "size_bytes": 6900,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "research/strategy_brainstorm_20270101/github_review_cache/github_repo_evidence_Minos1163__fund_flow.json",
+      "exists": true,
+      "size_bytes": 1304,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "research/strategy_brainstorm_20270101/github_review_cache/github_repo_evidence_Rikj000__MoniGoMani.json",
+      "exists": true,
+      "size_bytes": 56845,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "research/strategy_brainstorm_20270101/github_review_cache/github_repo_evidence_freqtrade__freqtrade.json",
+      "exists": true,
+      "size_bytes": 66473,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "research/strategy_brainstorm_20270101/github_review_cache/github_repo_evidence_hummingbot__hummingbot.json",
+      "exists": true,
+      "size_bytes": 25309,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "research/strategy_brainstorm_20270101/github_review_cache/github_repo_evidence_iterativv__NostalgiaForInfinity.json",
+      "exists": true,
+      "size_bytes": 46171,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "research/strategy_brainstorm_20270101/github_review_cache/github_repo_evidence_nateemma__strategies.json",
+      "exists": true,
+      "size_bytes": 80255,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "research/strategy_brainstorm_20270101/github_review_cache/github_repo_evidence_nautechsystems__nautilus_trader.json",
+      "exists": true,
+      "size_bytes": 22311,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "research/strategy_brainstorm_20270101/github_review_cache/github_repo_evidence_polakowo__vectorbt.json",
+      "exists": true,
+      "size_bytes": 29954,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "research/strategy_brainstorm_20270101/m18_denominator_manifest.json",
+      "exists": true,
+      "size_bytes": 23839,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "research/strategy_brainstorm_20270101/m18_prereg.json",
+      "exists": true,
+      "size_bytes": 2099,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "research/strategy_brainstorm_20270101/market_cache/funding_history_w_all_20270101.json",
+      "exists": true,
+      "size_bytes": 38585,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "research/strategy_brainstorm_20270101/market_cache/klines_15m_stale8_20270101.json",
+      "exists": true,
+      "size_bytes": 688503,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "research/strategy_brainstorm_20270101/market_cache/klines_1m_w_all_fill_stress_20270101.json",
+      "exists": true,
+      "size_bytes": 3639387,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "research/strategy_brainstorm_20270101/market_cache/pre_v2_bars_20270101.json",
+      "exists": true,
+      "size_bytes": 44375345,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "research/strategy_brainstorm_20270101/market_cache/pre_v2_funding_20270101.json",
+      "exists": true,
+      "size_bytes": 1875105,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "research/strategy_brainstorm_20270101/oos_deviation_log.jsonl",
+      "exists": true,
+      "size_bytes": 5486,
+      "in_s1_c1_c32": true,
+      "note": "S1 C1–C32 清单内文件"
+    },
+    {
+      "path": "research/strategy_brainstorm_20270101/pit_nc_manifest.json",
+      "exists": true,
+      "size_bytes": 2721,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "research/strategy_brainstorm_20270101/pit_signal_type_denominator.json",
+      "exists": true,
+      "size_bytes": 6151,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "research/strategy_brainstorm_20270101/pit_signal_type_denominator_v2.json",
+      "exists": true,
+      "size_bytes": 10152,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "research/strategy_brainstorm_20270101/pit_universe_manifest.json",
+      "exists": true,
+      "size_bytes": 75000,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "research/strategy_brainstorm_20270101/prereg.json",
+      "exists": true,
+      "size_bytes": 40047,
+      "in_s1_c1_c32": true,
+      "note": "S1 C1–C32 清单内文件"
+    },
+    {
+      "path": "research/strategy_brainstorm_20270101/prereg_lock_receipt.json",
+      "exists": true,
+      "size_bytes": 863,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "scripts/analysis/opt20261220/negative_controls.py",
+      "exists": true,
+      "size_bytes": 43328,
+      "in_s1_c1_c32": true,
+      "note": "S1 C1–C32 清单内文件"
+    },
+    {
+      "path": "scripts/analysis/opt20261226/offline_studies_extra.py",
+      "exists": true,
+      "size_bytes": 57364,
+      "in_s1_c1_c32": true,
+      "note": "S1 C1–C32 清单内文件"
+    },
+    {
+      "path": "scripts/analysis/opt20270101/__init__.py",
+      "exists": true,
+      "size_bytes": 423,
+      "in_s1_c1_c32": true,
+      "note": "S1 C1–C32 清单内文件"
+    },
+    {
+      "path": "scripts/analysis/opt20270101/baseline_reproduction.py",
+      "exists": true,
+      "size_bytes": 64196,
+      "in_s1_c1_c32": true,
+      "note": "S1 C1–C32 清单内文件"
+    },
+    {
+      "path": "scripts/analysis/opt20270101/candidate_registry_audit.py",
+      "exists": true,
+      "size_bytes": 11367,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "scripts/analysis/opt20270101/candidate_signals.py",
+      "exists": true,
+      "size_bytes": 42005,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "scripts/analysis/opt20270101/cost_funding_scenarios.py",
+      "exists": true,
+      "size_bytes": 50518,
+      "in_s1_c1_c32": true,
+      "note": "S1 C1–C32 清单内文件"
+    },
+    {
+      "path": "scripts/analysis/opt20270101/experiment_matrix.py",
+      "exists": true,
+      "size_bytes": 301834,
+      "in_s1_c1_c32": true,
+      "note": "S1 C1–C32 清单内文件"
+    },
+    {
+      "path": "scripts/analysis/opt20270101/external_intake_validator.py",
+      "exists": true,
+      "size_bytes": 22586,
+      "in_s1_c1_c32": true,
+      "note": "S1 C1–C32 清单内文件"
+    },
+    {
+      "path": "scripts/analysis/opt20270101/fetch_pre_v2_research_cache.py",
+      "exists": true,
+      "size_bytes": 28852,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "scripts/analysis/opt20270101/fetch_public_market_cache.py",
+      "exists": true,
+      "size_bytes": 33927,
+      "in_s1_c1_c32": true,
+      "note": "S1 C1–C32 清单内文件"
+    },
+    {
+      "path": "scripts/analysis/opt20270101/fill_model_stress.py",
+      "exists": true,
+      "size_bytes": 103072,
+      "in_s1_c1_c32": true,
+      "note": "S1 C1–C32 清单内文件"
+    },
+    {
+      "path": "scripts/analysis/opt20270101/final_receipt.py",
+      "exists": true,
+      "size_bytes": 137487,
+      "in_s1_c1_c32": true,
+      "note": "S1 C1–C32 清单内文件"
+    },
+    {
+      "path": "scripts/analysis/opt20270101/github_strategy_review_fetch.py",
+      "exists": true,
+      "size_bytes": 47680,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "scripts/analysis/opt20270101/health_state_separation.py",
+      "exists": true,
+      "size_bytes": 21086,
+      "in_s1_c1_c32": true,
+      "note": "S1 C1–C32 清单内文件"
+    },
+    {
+      "path": "scripts/analysis/opt20270101/ledger_isolation_audit.py",
+      "exists": true,
+      "size_bytes": 36556,
+      "in_s1_c1_c32": true,
+      "note": "S1 C1–C32 清单内文件"
+    },
+    {
+      "path": "scripts/analysis/opt20270101/m18_criterion_governance.py",
+      "exists": true,
+      "size_bytes": 43472,
+      "in_s1_c1_c32": true,
+      "note": "S1 C1–C32 清单内文件"
+    },
+    {
+      "path": "scripts/analysis/opt20270101/manifest_binding_sidecar.py",
+      "exists": true,
+      "size_bytes": 23519,
+      "in_s1_c1_c32": true,
+      "note": "S1 C1–C32 清单内文件"
+    },
+    {
+      "path": "scripts/analysis/opt20270101/performance_metrics.py",
+      "exists": true,
+      "size_bytes": 31005,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "scripts/analysis/opt20270101/pit_harness.py",
+      "exists": true,
+      "size_bytes": 49927,
+      "in_s1_c1_c32": true,
+      "note": "S1 C1–C32 清单内文件"
+    },
+    {
+      "path": "scripts/analysis/opt20270101/prereg_common.py",
+      "exists": true,
+      "size_bytes": 38212,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "scripts/analysis/opt20270101/readout_decision_tree.py",
+      "exists": true,
+      "size_bytes": 26700,
+      "in_s1_c1_c32": true,
+      "note": "S1 C1–C32 清单内文件"
+    },
+    {
+      "path": "scripts/analysis/opt20270101/reason_provenance_audit.py",
+      "exists": true,
+      "size_bytes": 28234,
+      "in_s1_c1_c32": true,
+      "note": "S1 C1–C32 清单内文件"
+    },
+    {
+      "path": "scripts/analysis/opt20270101/stale_kline_audit.py",
+      "exists": true,
+      "size_bytes": 51204,
+      "in_s1_c1_c32": true,
+      "note": "S1 C1–C32 清单内文件"
+    },
+    {
+      "path": "scripts/analysis/opt20270101/stats_size_matched.py",
+      "exists": true,
+      "size_bytes": 15676,
+      "in_s1_c1_c32": true,
+      "note": "S1 C1–C32 清单内文件"
+    },
+    {
+      "path": "tests/test_opt20270101_baseline_audits.py",
+      "exists": true,
+      "size_bytes": 28023,
+      "in_s1_c1_c32": true,
+      "note": "S1 C1–C32 清单内文件"
+    },
+    {
+      "path": "tests/test_opt20270101_fill_cost_tree.py",
+      "exists": true,
+      "size_bytes": 57579,
+      "in_s1_c1_c32": true,
+      "note": "S1 C1–C32 清单内文件"
+    },
+    {
+      "path": "tests/test_opt20270101_final_receipt.py",
+      "exists": true,
+      "size_bytes": 20423,
+      "in_s1_c1_c32": true,
+      "note": "S1 C1–C32 清单内文件"
+    },
+    {
+      "path": "tests/test_opt20270101_health_m18_nc.py",
+      "exists": true,
+      "size_bytes": 46981,
+      "in_s1_c1_c32": true,
+      "note": "S1 C1–C32 清单内文件"
+    },
+    {
+      "path": "tests/test_opt20270101_pit_matrix.py",
+      "exists": true,
+      "size_bytes": 111958,
+      "in_s1_c1_c32": true,
+      "note": "S1 C1–C32 清单内文件"
+    }
+  ]
+}
