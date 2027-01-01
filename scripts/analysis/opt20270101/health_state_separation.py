@@ -56,7 +56,7 @@ A_JSON_REL = "reports/analysis/weekly_20270101/attribution_20261226_20270101.jso
 
 def canonical_sha256(obj: Any) -> str:
     import hashlib
-    return hashlib.sha256(json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")).hexdigest()
+    return hashlib.sha256(json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False).encode("utf-8")).hexdigest()
 
 
 def build_health_state(

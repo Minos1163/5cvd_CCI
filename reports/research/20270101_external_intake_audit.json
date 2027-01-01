@@ -36,7 +36,9 @@
       "WATERMARK_STALE"
     ],
     "author_aggregation_key": "author_id (not author_name)",
-    "item_receipt_key": "item_id (not title/content)",
+    "item_receipt_key": "item_id (not title/content); batch keeps first per item_id in receipts_by_item_id and explicitly rejects later duplicates with DUPLICATE_ITEM_ID in receipts (len(items) == accepted_n + rejected_n)",
+    "denominator_rule": "must be finite positive non-bool number (> 0)",
+    "watermark_rule": "finite non-bool number required; None -> MISSING_WATERMARK, non-finite/bool/non-numeric -> INVALID_WATERMARK with watermark_status=UNKNOWN",
     "never_fabricate_external_denominator": true
   },
   "our_agent_id": "370128143530328064",

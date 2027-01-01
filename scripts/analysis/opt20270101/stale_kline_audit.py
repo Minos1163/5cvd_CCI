@@ -21,15 +21,16 @@
 ``STATUS_ENUM = ("LIVE", "STALE", "GAP", "MISSING", "CONFLICT", "FALLBACK", "UNKNOWN")``
 优先级（从高到低，写死 ``STATUS_PRIORITY``）：
 ``UNKNOWN > CONFLICT > FALLBACK > MISSING > GAP > STALE > LIVE``
-- UNKNOWN：缺 kline 且未显式确认缺失（或缺 kline 时间戳/处理墙钟，无法判定发布时间）。
+- UNKNOWN：缺 kline 且未显式确认缺失（或缺 kline 时间戳/处理墙钟，无法判定发布时间）；
+  或 ``last_open > expected_closed``（未收盘 forming bar / 超前或未来 bar，原因码 ``UNEXPECTED_NEWER_OR_UNCLOSED_BAR_OPEN``）。
 - CONFLICT：同 open 时间戳出现不同 OHLC 版本，或重抓公开 K 线与决策记录同 open bar OHLC 不一致；
   保留全部版本 sha256 列表（``evidence_sha256_versions``），不覆盖不丢证。
 - FALLBACK：显式 warmup/cache fallback（``cache_fallback=True``）或复用启动静态预热快照（非当前应得 bar）。
   正交布尔 ``is_stale`` / ``is_fallback`` 同时输出：真实 8 条全部 ``status="FALLBACK"``、``is_stale=True``、``is_fallback=True``。
 - MISSING：显式确认应有 bar/序列缺失且无任何可用当根数据（``explicit_missing=True``）。
-- GAP：相邻 bar open 间隔 > 900s 的内部网格空洞，且最新 bar 本身新鲜（``last_open >= expected_closed``）。
+- GAP：相邻 bar open 间隔 > 900s 的内部网格空洞，且最新 bar 本身新鲜（``last_open == expected_closed``）。
 - STALE：非 fallback、无空洞，但最新 bar open 早于期望最新已收盘 open（``last_open < expected_closed``）。
-- LIVE：最新已收盘 bar 就位、连续、单版本一致、非 fallback。
+- LIVE：仅当 ``last_open == expected_closed``（已收盘且已过 post_close_delay）且连续、单版本一致、非 fallback。
 """
 from __future__ import annotations
 
@@ -92,7 +93,7 @@ CSV_COLUMNS = [
 
 
 def canonical_sha256(obj: Any) -> str:
-    raw = json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+    raw = json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False).encode("utf-8")
     return hashlib.sha256(raw).hexdigest()
 
 
@@ -210,6 +211,10 @@ def classify_bar_freshness(
     if decision_ts is None or (kline is None and not explicit_missing) or (kline is not None and kt is None) or expected_closed is None:
         status = "UNKNOWN"
         reason_code = "MISSING_KLINE_OR_WALLCLOCK_NOT_EXPLICIT_ABSENT"
+    elif last_open is not None and expected_closed is not None and last_open > expected_closed:
+        # 未收盘 forming bar 或超前/未来 bar（含未过 post_close_delay 提前读到刚收盘 bar）绝不默认 LIVE。
+        status = "UNKNOWN"
+        reason_code = "UNEXPECTED_NEWER_OR_UNCLOSED_BAR_OPEN"
     elif has_conflict:
         status = "CONFLICT"
         reason_code = "MULTIPLE_OHLC_VERSIONS_SAME_OPEN"
@@ -219,15 +224,18 @@ def classify_bar_freshness(
     elif explicit_missing and (kline is None or last_open is None):
         status = "MISSING"
         reason_code = "EXPECTED_SERIES_OR_BAR_CONFIRMED_ABSENT"
-    elif internal_gap and last_open is not None and expected_closed is not None and last_open >= expected_closed:
+    elif internal_gap and last_open is not None and expected_closed is not None and last_open == expected_closed:
         status = "GAP"
         reason_code = "INTERNAL_GRID_GAP_BUT_LATEST_BAR_FRESH"
     elif last_open is not None and expected_closed is not None and last_open < expected_closed:
         status = "STALE"
         reason_code = "LATEST_BAR_OPEN_OLDER_THAN_EXPECTED_CLOSED_OPEN"
-    else:
+    elif last_open is not None and expected_closed is not None and last_open == expected_closed:
         status = "LIVE"
         reason_code = "EXPECTED_CLOSED_BAR_PRESENT_CONTIGUOUS_NON_FALLBACK"
+    else:
+        status = "UNKNOWN"
+        reason_code = "UNEXPECTED_BAR_OPEN_FRESHNESS_STATE"
 
     assert status in STATUS_ENUM and sum(1 for s in (status,) if s in STATUS_ENUM) == 1
 
@@ -350,7 +358,8 @@ def scan_stale_decisions(
         exc_type = (warmup or {}).get("error") if cache_obs else None
         unk_reason = "" if exc_type else ("LEAN_CROPPED_NON_FIRST_ROW" if is_stale else "")
         lag_min_wall = round((ts - kt) / 60.0, 2) if kt is not None else None
-        lag_min_close = round((ts - (kt + INTERVAL_S)) / 60.0, 2) if kt is not None else None
+        # 相对期望最新已收盘 bar 收盘（expected_closed + 900）的分钟差（决策通常在该收盘后 delay 秒做出，故正常约 0.17 min）。
+        lag_min_close = round((ts - (exp_closed + INTERVAL_S)) / 60.0, 2) if exp_closed is not None else None
         detail = {
             "symbol": sym,
             "decision_timestamp": ts,
@@ -778,7 +787,17 @@ def seed_health_event_ledger(ledger_path: str | Path, stale_rows_or_events: Sequ
             "note": "真实历史 OPEN 事实：该标的该期望收盘 bar 槽位被 12-26 15:30 静态快照替代；离线账本不回填篡改线上日志。",
         })
 
-    to_add = [ev for ev in candidates if ev["event_id"] not in existing_ids]
+    for ev in candidates:
+        eid = ev.get("event_id")
+        if not isinstance(eid, str) or not eid.strip():
+            raise ValueError(f"health event ledger event_id must be a non-empty string, got {eid!r}")
+    seen = set(existing_ids)
+    to_add: list[dict] = []
+    for ev in candidates:
+        eid = ev["event_id"]
+        if eid not in seen:
+            to_add.append(ev)
+            seen.add(eid)
     if not to_add:
         return 0
     prefix = b"\n" if (old_bytes and not old_bytes.endswith(b"\n")) else b""
@@ -790,13 +809,21 @@ def seed_health_event_ledger(ledger_path: str | Path, stale_rows_or_events: Sequ
 
 def build_stale_audit_artifacts(root: str | Path = _REPO_ROOT, *, refresh_cache: bool = False) -> dict:
     root = Path(root)
+    cache_path = root / DEFAULT_CACHE_REL
+    network_used = False
+    if refresh_cache:
+        scan = scan_stale_decisions(root)
+        cache = refresh_stale_kline_cache(root, scan["non_live_rows"], cache_path=cache_path)
+        network_used = True
+    else:
+        if not cache_path.exists():
+            raise FileNotFoundError(
+                f"Frozen stale-kline cache not found: {cache_path}; "
+                "run explicitly with --refresh-cache once to generate the frozen cache (offline runs never auto-fetch)."
+            )
+        cache = json.loads(cache_path.read_text(encoding="utf-8"))
     scan = scan_stale_decisions(root)
     stale_rows = scan["non_live_rows"]
-    cache_path = root / DEFAULT_CACHE_REL
-    if refresh_cache or not cache_path.exists():
-        cache = refresh_stale_kline_cache(root, stale_rows, cache_path=cache_path)
-    else:
-        cache = json.loads(cache_path.read_text(encoding="utf-8"))
 
     verified = verify_stale_rows_against_cache(stale_rows, cache)
     trade_counts, trade_info = cross_check_trades_on_stale_signals(root, stale_rows)
@@ -827,7 +854,7 @@ def build_stale_audit_artifacts(root: str | Path = _REPO_ROOT, *, refresh_cache:
     controls_doc = {
         "artifact_id": "20270101_stale_kline_controls",
         "generated_by": "scripts/analysis/opt20270101/stale_kline_audit.py",
-        "network_used_in_this_run": bool(refresh_cache),
+        "network_used_in_this_run": bool(network_used),
         "caliber_primary": {
             "name": "physical_closed_bar_publication_rule",
             "formula": "expected_latest_closed_open = ((int(decision_ts - post_close_delay_s)) // 900) * 900 - 900",

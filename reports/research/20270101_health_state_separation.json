@@ -113,7 +113,7 @@
   "input_sha256": [
     "ddb13026aba959018323b4486f00a2db34d377e8e8c2850faa1b6e46d44d73d4",
     "9e31f7b33301da9138b20d1e64bb2a2f965bb068ef11867a34f98678ab4fdb37",
-    "cd5c5d93b1b61b4f27dc5066b7cce33322aa79524ba62b02dc575d560aaea9ac",
+    "6ec1db904bac5d4527270daf22d5b6dca639bdf1b9da31b00987479c2d13dcff",
     "913d2897c33fa1982c957570aa9b1622f8f0a350462056a4bbaef1e8c3ead6ef",
     "014523f4c72d1df1cb71806b5cffc3300c2d564f645265fa21339b91a22549b7",
     "892123fdca47f30d45fda1d1cd71d92513c815fe679690f4a59931b7de4b4ec4",
@@ -125,7 +125,7 @@
   "input_files_sha256": {
     "reports/analysis/weekly_20270101/attribution_20261226_20270101.json": "ddb13026aba959018323b4486f00a2db34d377e8e8c2850faa1b6e46d44d73d4",
     "research/strategy_brainstorm_20270101/market_cache/klines_15m_stale8_20270101.json": "9e31f7b33301da9138b20d1e64bb2a2f965bb068ef11867a34f98678ab4fdb37",
-    "reports/research/20270101_stale_kline_audit.csv": "cd5c5d93b1b61b4f27dc5066b7cce33322aa79524ba62b02dc575d560aaea9ac",
+    "reports/research/20270101_stale_kline_audit.csv": "6ec1db904bac5d4527270daf22d5b6dca639bdf1b9da31b00987479c2d13dcff",
     "logs/2026-12/2026-12-26/paper_trades.jsonl": "913d2897c33fa1982c957570aa9b1622f8f0a350462056a4bbaef1e8c3ead6ef",
     "logs/2026-12/2026-12-27/paper_trades.jsonl": "014523f4c72d1df1cb71806b5cffc3300c2d564f645265fa21339b91a22549b7",
     "logs/2026-12/2026-12-28/paper_trades.jsonl": "892123fdca47f30d45fda1d1cd71d92513c815fe679690f4a59931b7de4b4ec4",

@@ -77,11 +77,18 @@ def size_matched_cluster_permutation_spearman(
         "每个大小为 s 的目的簇仅从大小同为 s 的源簇池有放回抽 1 源簇并打乱其 s 个 y 值赋序；"
         "有放回可能重复抽中同一源簇，零假设性质已披露；p=(1+hits)/(n_perm+1) 双侧 |rho_perm|>=|rho_obs|。"
     )
-    if math.isnan(obs) or n_perm <= 0 or len(keys) < 2:
+    if not math.isfinite(obs) or n_perm <= 0 or len(keys) < 2:
+        if not math.isfinite(obs):
+            skip_reason = "OBS_SPEARMAN_NAN_OR_NON_FINITE"
+        elif n_perm <= 0:
+            skip_reason = "N_PERM_LE_0"
+        else:
+            skip_reason = "TOO_FEW_BLOCKS_LT_2"
         return {
             **base, "p_value": float("nan"), "p_cluster_perm": float("nan"),
-            "unfilled_slots": 0 if n_perm <= 0 or len(keys) < 2 else n * max(0, int(n_perm)),
+            "unfilled_slots": 0,
             "all_slots_filled": False, "unfilled_zero_sentinel_slots": 0,
+            "resample_executed": False, "resample_skipped_reason": skip_reason,
             "resampling_note": resampling_note,
         }
 
@@ -120,6 +127,7 @@ def size_matched_cluster_permutation_spearman(
         "unfilled_slots": unfilled_slots,
         "unfilled_zero_sentinel_slots": unfilled_slots,
         "all_slots_filled": all_filled,
+        "resample_executed": True, "resample_skipped_reason": None,
         "resampling_note": resampling_note,
     }
 

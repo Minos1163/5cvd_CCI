@@ -2,21 +2,24 @@
 
 核心规则：
 - 四栏闭集 ``INTAKE_FOUR_COLUMNS = ("口径", "分母", "样本", "能否复算")``。
-- 缺 ``author_id`` 拒入正库 ``REJECTED_MISSING_AUTHOR_ID``；缺结构化分母拒入 ``REJECTED_MISSING_DENOMINATOR``
-  （绝不替外部作者编造分母；原文提及数字但无结构化分母只存 ``denominator_text_mention`` 参考字段）。
+- 缺 ``author_id`` 拒入正库 ``REJECTED_MISSING_AUTHOR_ID``；缺结构化分母或分母非有限正数（须为非 bool 数值、有限且 > 0，
+  0/负数/NaN/inf/字符串/布尔均无效）拒入 ``REJECTED_MISSING_DENOMINATOR``（绝不替外部作者编造分母）。
   优先级先 author_id 后分母；两者都缺时 ``reason_code=REJECTED_MISSING_AUTHOR_ID`` 且 ``all_problems`` 同时列出两者。
 - 缺 ``item_id`` 或四栏其余栏缺失 → ``REJECTED_INCOMPLETE_FOUR_COLUMNS``。
-- 内容寻址 ``content_sha256``：对作者+正文/主张+时间窗 canonical JSON 求 sha256；若调用方传入 ``content_sha256``
+- 内容寻址 ``content_sha256``：对作者+正文/主张+时间窗 canonical JSON 求 sha256（``allow_nan=False``）；若调用方传入 ``content_sha256``
   则复核一致，不一致记 ``CONTENT_HASH_MISMATCH``。
-- 水位：``watermark_ms < reference_watermark_ms`` → ``watermark_status="STALE"``（即使内容齐也不收进正库）；
-  水位齐全且 ``>= reference_watermark_ms`` 且其他字段全合规 → ``watermark_status="CURRENT"``、可入正库。
-- 身份与合并纪律：回执严格按 ``item_id`` 索引（不按标题/正文合并）；作者聚合严格按 ``author_id``（绝不按 ``author_name``）。
+- 水位：``watermark_ms`` 必须为有限非 bool 数值；缺失（None）记 ``MISSING_WATERMARK``，存在但非数值/NaN/inf/bool 记 ``INVALID_WATERMARK``，
+  均判 ``watermark_status="UNKNOWN"`` 且拒入；``watermark_ms < reference_watermark_ms`` → ``"STALE"``；仅有限且 ``>= reference`` 才判 ``"CURRENT"``。
+- 身份与合并纪律：回执严格按 ``item_id`` 索引（不按标题/正文合并）；同批次重复 ``item_id`` 不静默覆盖——首条保留在 ``receipts_by_item_id``，
+  后续重复项显式判 ``DUPLICATE_ITEM_ID`` 拒入并逐条保留在 ``receipts`` 列表，保证 ``len(items) == accepted_n + rejected_n``；
+  作者聚合严格按 ``author_id``（绝不按 ``author_name``）。
 """
 from __future__ import annotations
 
 from collections import Counter
 import hashlib
 import json
+import math
 from pathlib import Path
 import re
 import sys
@@ -83,7 +86,7 @@ def canonical_content_sha256(item: Mapping[str, Any]) -> str:
         "claim": item.get("core_claim") or item.get("claim") or "",
         "window": item.get("window"),
     }
-    raw = json.dumps(content_obj, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+    raw = json.dumps(content_obj, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False).encode("utf-8")
     return hashlib.sha256(raw).hexdigest()
 
 
@@ -100,10 +103,15 @@ def validate_intake_item(item: Mapping[str, Any], *, reference_watermark_ms: int
     if author_missing:
         _add("REJECTED_MISSING_AUTHOR_ID")
 
-    # 2. 分母（缺失/None/空串/显式未给出标记）
+    # 2. 分母（必须为有限正数：非 bool 数值、math.isfinite 且 > 0；0/负数/NaN/inf/非数值均视为无有效分母）
     den_val = _col(item, "分母")
-    den_key_present = any(k in item for k in INTAKE_KEY_ALIASES["分母"])
-    den_missing = (not den_key_present) or _is_blank(den_val) or bool(item.get("denominator_missing") is True)
+    den_valid = (
+        isinstance(den_val, (int, float))
+        and not isinstance(den_val, bool)
+        and math.isfinite(float(den_val))
+        and float(den_val) > 0
+    )
+    den_missing = (not den_valid) or bool(item.get("denominator_missing") is True)
     if den_missing:
         _add("REJECTED_MISSING_DENOMINATOR")
 
@@ -126,12 +134,12 @@ def validate_intake_item(item: Mapping[str, Any], *, reference_watermark_ms: int
     if given_sha is not None and str(given_sha).strip() and str(given_sha) != computed_sha:
         _add("CONTENT_HASH_MISMATCH")
 
-    # 5. 水位回执
+    # 5. 水位回执（有限非 bool 数值才可判 CURRENT/STALE；NaN/inf/bool/非数值判 UNKNOWN 并拒入）
     wm = item.get("watermark_ms")
-    wm_numeric = isinstance(wm, (int, float)) and not isinstance(wm, bool)
+    wm_numeric = isinstance(wm, (int, float)) and not isinstance(wm, bool) and math.isfinite(float(wm))
     if not wm_numeric:
         watermark_status = "UNKNOWN"
-        _add("MISSING_WATERMARK")
+        _add("MISSING_WATERMARK" if wm is None else "INVALID_WATERMARK")
     elif float(wm) < float(reference_watermark_ms):
         watermark_status = "STALE"
         _add("WATERMARK_STALE")
@@ -160,23 +168,39 @@ def validate_intake_item(item: Mapping[str, Any], *, reference_watermark_ms: int
 
 
 def validate_intake_batch(items: Sequence[Mapping[str, Any]], *, reference_watermark_ms: int) -> dict:
-    """逐 item 独立回执：receipts_by_item_id 严格按 item_id 键索引，绝不按标题/作者合并丢 item。"""
+    """逐 item 独立回执：首条 item_id 键索引不覆盖；重复 item_id 显式拒入并保留于 receipts，输入条数恒守恒。"""
     receipts_by_item_id: dict[str, dict] = {}
     receipts_without_item_id: list[dict] = []
+    receipts_all: list[dict] = []
     for it in items:
         rec = validate_intake_item(it, reference_watermark_ms=reference_watermark_ms)
         iid = rec.get("item_id")
         if iid is None or (isinstance(iid, str) and not iid.strip()):
             receipts_without_item_id.append(rec)
+            receipts_all.append(rec)
         else:
-            receipts_by_item_id[str(iid)] = rec
-    accepted_n = sum(1 for r in receipts_by_item_id.values() if r["accepted_into_trusted_pool"]) + sum(1 for r in receipts_without_item_id if r["accepted_into_trusted_pool"])
+            key = str(iid)
+            if key in receipts_by_item_id:
+                dup_rec = dict(rec)
+                dup_rec["accepted_into_trusted_pool"] = False
+                dup_rec["intake_status"] = "REJECTED"
+                dup_rec["reason_code"] = "DUPLICATE_ITEM_ID"
+                dup_rec["all_problems"] = list(rec["all_problems"])
+                if "DUPLICATE_ITEM_ID" not in dup_rec["all_problems"]:
+                    dup_rec["all_problems"].append("DUPLICATE_ITEM_ID")
+                receipts_all.append(dup_rec)
+            else:
+                receipts_by_item_id[key] = rec
+                receipts_all.append(rec)
+    accepted_n = sum(1 for r in receipts_all if r["accepted_into_trusted_pool"])
     return {
         "receipts_by_item_id": receipts_by_item_id,
         "receipts_without_item_id": receipts_without_item_id,
+        "receipts": receipts_all,
+        "input_items_n": len(items),
         "distinct_item_id_keys_n": len(receipts_by_item_id),
         "accepted_n": accepted_n,
-        "rejected_n": len(receipts_by_item_id) + len(receipts_without_item_id) - accepted_n,
+        "rejected_n": len(receipts_all) - accepted_n,
     }
 
 
@@ -329,7 +353,7 @@ def build_external_intake_report(root: str | Path = _REPO_ROOT) -> dict:
 
     # 全 140 条 item 回放
     batch140 = validate_intake_batch([_item_to_intake_input(it) for it in items], reference_watermark_ms=ref_wm)
-    recs140 = list(batch140["receipts_by_item_id"].values()) + list(batch140["receipts_without_item_id"])
+    recs140 = batch140["receipts"]
     reason_counts_140 = Counter(r["reason_code"] for r in recs140)
     all_problems_counts_140 = Counter(p for r in recs140 for p in r["all_problems"])
     wm_counts_140 = Counter(r["watermark_status"] for r in recs140)
@@ -352,7 +376,9 @@ def build_external_intake_report(root: str | Path = _REPO_ROOT) -> dict:
         "rules_summary": {
             "priority_order": ["REJECTED_MISSING_AUTHOR_ID", "REJECTED_MISSING_DENOMINATOR", "REJECTED_INCOMPLETE_FOUR_COLUMNS", "CONTENT_HASH_MISMATCH", "WATERMARK_STALE"],
             "author_aggregation_key": "author_id (not author_name)",
-            "item_receipt_key": "item_id (not title/content)",
+            "item_receipt_key": "item_id (not title/content); batch keeps first per item_id in receipts_by_item_id and explicitly rejects later duplicates with DUPLICATE_ITEM_ID in receipts (len(items) == accepted_n + rejected_n)",
+            "denominator_rule": "must be finite positive non-bool number (> 0)",
+            "watermark_rule": "finite non-bool number required; None -> MISSING_WATERMARK, non-finite/bool/non-numeric -> INVALID_WATERMARK with watermark_status=UNKNOWN",
             "never_fabricate_external_denominator": True,
         },
         "our_agent_id": OUR_ID,

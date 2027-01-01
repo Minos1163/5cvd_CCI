@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import csv
 import json
+import math
 import subprocess
 import sys
 import tempfile
@@ -32,6 +33,10 @@ from scripts.analysis.opt20270101.health_state_separation import (
     build_health_state,
     verify_trading_path_non_interference,
 )
+import scripts.analysis.opt20270101.stale_kline_audit as stale_mod
+import scripts.analysis.opt20270101.health_state_separation as hs_mod
+import scripts.analysis.opt20270101.external_intake_validator as ei_mod
+import scripts.analysis.opt20261226.offline_studies_extra as ose_mod
 from scripts.analysis.opt20270101.m18_criterion_governance import (
     assess_half_life,
     canonical_sha256,
@@ -531,6 +536,273 @@ def test_external_intake_four_columns_author_denominator_watermark_and_no_merge(
     assert all140["total_items"] == 140 and all140["accepted_n"] + all140["rejected_n"] == 140
     assert all140["rejection_reason_counts"].get("REJECTED_MISSING_DENOMINATOR", 0) > 100
     assert rep["watermark_synthetic_examples"]["stale_example"]["watermark_status"] == "STALE"
+
+
+def test_stale_classify_forming_and_future_bar_never_live() -> None:
+    c = 1798416000  # 900 整数倍收盘边界
+    bar_exact = {"timestamp": c - 900, "open": 1.0, "high": 2.0, "low": 0.5, "close": 1.5}
+    bar_forming = {"timestamp": c, "open": 1.5, "high": 2.0, "low": 1.0, "close": 1.8}
+    bar_future = {"timestamp": c + 900, "open": 1.5, "high": 2.0, "low": 1.0, "close": 1.8}
+
+    # 精确边界：expected_closed 收盘 + delay 时刻判 LIVE
+    r_boundary = classify_bar_freshness(kline=bar_exact, decision_ts=c + 10)
+    assert r_boundary["status"] == "LIVE" and r_boundary["expected_latest_closed_open_ts"] == c - 900
+    # 收盘 + 9s（未过 post_close_delay）时 expected 仍上一根，读到 C-900 属超前未确认发布 -> 非 LIVE UNKNOWN
+    r_before_delay = classify_bar_freshness(kline=bar_exact, decision_ts=c + 9)
+    assert r_before_delay["status"] != "LIVE"
+    # 当前 forming bar（open=C 尚未收盘）与领先 1 bar / 未来 bar 均不得判 LIVE
+    for b in (bar_forming, bar_future):
+        r = classify_bar_freshness(kline=b, decision_ts=c + 10)
+        assert r["status"] in STATUS_ENUM and r["status"] != "LIVE"
+        assert r["status"] == "UNKNOWN"
+        assert r["reason_code"] == "UNEXPECTED_NEWER_OR_UNCLOSED_BAR_OPEN"
+
+
+def _setup_stale_build_tmp(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> tuple[list, dict]:
+    calls: list = []
+    fake_cache = {
+        "source_url": "https://example.invalid/mock-klines",
+        "fetched_at_utc": "2027-01-01T00:00:00Z",
+        "cache_canonical_sha256": "0" * 64,
+        "bars_by_symbol": {},
+        "per_request_params_and_response_sha256": [],
+    }
+
+    def _fake_refresh(root, stale_rows=None, *, cache_path=None, **kw):
+        calls.append(("refresh", str(cache_path)))
+        Path(cache_path).parent.mkdir(parents=True, exist_ok=True)
+        Path(cache_path).write_text(json.dumps(fake_cache), encoding="utf-8")
+        return fake_cache
+
+    monkeypatch.setattr(stale_mod, "refresh_stale_kline_cache", _fake_refresh)
+    monkeypatch.setattr(urllib.request, "urlopen", lambda *a, **k: (_ for _ in ()).throw(AssertionError("network forbidden")))
+
+    scan_stub = {
+        "non_live_rows": [], "non_live_n": 0, "status_counts": {s: 0 for s in STATUS_ENUM},
+        "symbol_bar_expected": 10, "symbol_bar_fresh": 10,
+        "market_cycle_expected": 636, "market_cycle_present_in_decision_kline_opens": 636,
+        "processing_cycle_unique_timestamps_n": 0, "missing_symbol_bar_slots_equal_8_expected_opens": True,
+    }
+    monkeypatch.setattr(stale_mod, "scan_stale_decisions", lambda root, **kw: scan_stub)
+    monkeypatch.setattr(stale_mod, "verify_stale_rows_against_cache", lambda rows, cache: [])
+    monkeypatch.setattr(stale_mod, "cross_check_trades_on_stale_signals", lambda root, rows: ([], {"mock": True}))
+    monkeypatch.setattr(stale_mod, "run_stale_synthetic_controls", lambda: {
+        "non_live_detection_rate": 1.0, "all_controls_pass": True,
+    })
+    a_path = tmp_path / stale_mod.A_JSON_REL
+    a_path.parent.mkdir(parents=True, exist_ok=True)
+    a_path.write_text(json.dumps({
+        "section8_data_quality_and_health": {
+            "kline_grid_and_staleness": {"global_union_distinct_kline_ts_present": 636},
+            "data_health_and_healthcheck_fields": {"consecutive_green_count_note": "note"},
+        }
+    }), encoding="utf-8")
+    ledger_p = tmp_path / stale_mod.DEFAULT_LEDGER_REL
+    ledger_p.parent.mkdir(parents=True, exist_ok=True)
+    ledger_p.write_bytes(b"")
+    return calls, fake_cache
+
+
+def test_stale_build_no_implicit_network_and_missing_cache_error(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    # 1) refresh_cache=False 且缓存不存在：抛 FileNotFoundError 且 0 次网络抓取调用
+    calls, fake_cache = _setup_stale_build_tmp(tmp_path, monkeypatch)
+    with pytest.raises(FileNotFoundError, match="--refresh-cache"):
+        stale_mod.build_stale_audit_artifacts(tmp_path, refresh_cache=False)
+    assert calls == []
+
+    # 2) refresh_cache=False 且缓存已存在：只读缓存，0 次抓取，network_used_in_this_run=False
+    cache_p = tmp_path / stale_mod.DEFAULT_CACHE_REL
+    cache_p.parent.mkdir(parents=True, exist_ok=True)
+    cache_p.write_text(json.dumps(fake_cache), encoding="utf-8")
+    doc_cached = stale_mod.build_stale_audit_artifacts(tmp_path, refresh_cache=False)
+    assert calls == []
+    assert doc_cached["network_used_in_this_run"] is False
+
+    # 3) refresh_cache=True：显式调用抓取 1 次，network_used_in_this_run=True
+    doc_refresh = stale_mod.build_stale_audit_artifacts(tmp_path, refresh_cache=True)
+    assert len(calls) == 1
+    assert doc_refresh["network_used_in_this_run"] is True
+
+
+@pytest.mark.parametrize("bad_dir", [None, "bad", "1", 0, float("nan"), float("inf"), float("-inf"), True, False, 2, -2, 0.5, [1]])
+def test_m18_invalid_direction_returns_unknown_without_raising(bad_dir) -> None:
+    prereg = json.loads((ROOT / "research/strategy_brainstorm_20270101/m18_prereg.json").read_text(encoding="utf-8"))
+    for case in (
+        {"case_id": "bad-dir-top", "direction": bad_dir, "delta": 20.0, "evaluated": True},
+        {"case_id": "bad-dir-payload", "input_payload": {"direction": bad_dir, "delta": 20.0, "evaluated": True}},
+        {"case_id": "bad-dir-none-delta", "direction": bad_dir, "delta": None, "evaluated": False},
+    ):
+        r = evaluate_m18_case(case, prereg)
+        assert r["criterion_result"] == "UNKNOWN"
+        assert r["sub_status"] == "INVALID_INPUT_TYPE_OR_DOMAIN"
+        assert r["negative_control_red_passed"] is False
+        # 结果必须可被严格 JSON（禁止 NaN/Infinity 字面量）序列化
+        json.dumps(r, allow_nan=False)
+
+
+@pytest.mark.parametrize("bad_stat_key,bad_val", [
+    ("SE_null", float("nan")), ("SE_null", float("inf")),
+    ("q95_abs_delta_null", float("nan")), ("q95_abs_delta_null", float("inf")),
+    ("delta_floor", float("nan")), ("delta_floor", float("inf")),
+    ("kappa", float("nan")), ("kappa", float("inf")),
+])
+def test_m18_non_finite_delta_min_returns_unknown(bad_stat_key: str, bad_val: float) -> None:
+    prereg = json.loads((ROOT / "research/strategy_brainstorm_20270101/m18_prereg.json").read_text(encoding="utf-8"))
+    p2 = dict(prereg, **{bad_stat_key: bad_val})
+    r = evaluate_m18_case({"case_id": "bad-dmin", "direction": 1, "delta": 20.0}, p2)
+    assert r["criterion_result"] == "UNKNOWN" and r["sub_status"] == "INVALID_INPUT_TYPE_OR_DOMAIN"
+    r_null = evaluate_m18_case({"case_id": "bad-null-param", "direction": -1, "delta": -20.0}, prereg, {"SE_null": float("nan")})
+    assert r_null["criterion_result"] == "UNKNOWN" and r_null["sub_status"] == "INVALID_INPUT_TYPE_OR_DOMAIN"
+    json.dumps(r, allow_nan=False)
+    json.dumps(r_null, allow_nan=False)
+
+
+def test_m18_non_finite_delta_and_valid_pm_one_directions() -> None:
+    prereg = json.loads((ROOT / "research/strategy_brainstorm_20270101/m18_prereg.json").read_text(encoding="utf-8"))
+    for bad_delta in (float("nan"), float("inf"), float("-inf")):
+        r = evaluate_m18_case({"case_id": "bad-delta", "direction": 1, "delta": bad_delta}, prereg)
+        assert r["criterion_result"] == "UNKNOWN" and r["sub_status"] == "INVALID_INPUT_TYPE_OR_DOMAIN"
+        json.dumps(r, allow_nan=False)
+    for d in (1, -1, 1.0, -1.0):
+        r_ok = evaluate_m18_case({"case_id": "ok-dir", "direction": d, "delta": d * 20.0}, prereg)
+        assert r_ok["criterion_result"] == "PASS" and r_ok["m18_status"] == "FAIL_EXPECTED_NEGATIVE_CONTROL"
+
+
+def test_minor4_lag_vs_expected_bar_close_formula_and_doc() -> None:
+    with (ROOT / "reports/research/20270101_stale_kline_audit.csv").open(encoding="utf-8", newline="") as fh:
+        rows = list(csv.DictReader(fh))
+    assert len(rows) == 8
+    for r in rows:
+        ts = int(r["decision_timestamp"])
+        exp_open = int(r["expected_latest_closed_open_ts"])
+        expected_lag = round((ts - (exp_open + 900)) / 60.0, 2)
+        assert float(r["lag_minutes_vs_expected_bar_close"]) == pytest.approx(expected_lag, abs=1e-9)
+        assert float(r["lag_minutes_vs_expected_bar_close"]) == 0.17
+        assert float(r["lag_minutes_vs_wallclock"]) > 2400
+    doc = (ROOT / "docs/research/20270101_data_health_audit.md").read_text(encoding="utf-8")
+    assert "2415.17" not in doc
+    assert "(decision_ts - (expected_latest_closed_open + 900)) / 60" in doc
+
+
+@pytest.mark.parametrize("bad_wm", [float("nan"), float("inf"), float("-inf"), "bad", True, False])
+def test_minor5_intake_non_finite_or_bool_watermark_rejected(bad_wm) -> None:
+    ref = 1_800_000_000_000
+    it = _valid_intake_item(ref)
+    it["watermark_ms"] = bad_wm
+    r = validate_intake_item(it, reference_watermark_ms=ref)
+    assert r["watermark_status"] != "CURRENT"
+    assert r["watermark_status"] in ("UNKNOWN", "STALE")
+    assert r["accepted_into_trusted_pool"] is False
+    assert "INVALID_WATERMARK" in r["all_problems"]
+    assert r["watermark_ms"] is None
+    json.dumps(r, allow_nan=False)
+
+
+def test_minor5_intake_none_watermark_and_positive_finite_denominator() -> None:
+    ref = 1_800_000_000_000
+    it_none = _valid_intake_item(ref)
+    it_none["watermark_ms"] = None
+    r_none = validate_intake_item(it_none, reference_watermark_ms=ref)
+    assert r_none["watermark_status"] == "UNKNOWN" and r_none["accepted_into_trusted_pool"] is False
+    assert "MISSING_WATERMARK" in r_none["all_problems"]
+
+    for bad_den in (0, -5, -0.5, float("nan"), float("inf"), "30", True, None, ""):
+        it = _valid_intake_item(ref)
+        it["分母"] = bad_den
+        r = validate_intake_item(it, reference_watermark_ms=ref)
+        assert r["accepted_into_trusted_pool"] is False
+        assert r["denominator_present"] is False and r["denominator_value"] is None
+        assert r["reason_code"] == "REJECTED_MISSING_DENOMINATOR"
+        json.dumps(r, allow_nan=False)
+    for good_den in (0.5, 1, 30):
+        it = _valid_intake_item(ref)
+        it["分母"] = good_den
+        r = validate_intake_item(it, reference_watermark_ms=ref)
+        assert r["accepted_into_trusted_pool"] is True and r["denominator_present"] is True
+
+
+def test_minor5_intake_batch_duplicate_item_id_conservation() -> None:
+    ref = 1_800_000_000_000
+    a1 = _valid_intake_item(ref)
+    a1_dup = dict(a1, content_text="a different later body with same item_id")
+    a2 = _valid_intake_item(ref)
+    a2["item_id"] = "it-2"
+    no_id_1 = _valid_intake_item(ref)
+    no_id_1["item_id"] = None
+    items = [a1, a1_dup, a2, no_id_1]
+    batch = validate_intake_batch(items, reference_watermark_ms=ref)
+    assert len(items) == batch["accepted_n"] + batch["rejected_n"] == 4
+    assert len(batch["receipts"]) == len(items)
+    first_rec = validate_intake_item(a1, reference_watermark_ms=ref)
+    assert batch["receipts_by_item_id"]["it-1"]["content_sha256"] == first_rec["content_sha256"]
+    assert batch["receipts_by_item_id"]["it-1"]["accepted_into_trusted_pool"] is True
+    dup_recs = [r for r in batch["receipts"] if r.get("reason_code") == "DUPLICATE_ITEM_ID"]
+    assert len(dup_recs) == 1 and dup_recs[0]["accepted_into_trusted_pool"] is False
+    assert batch["accepted_n"] == 2 and batch["rejected_n"] == 2
+
+
+def test_minor6_seed_health_ledger_event_id_validation_and_in_call_dedupe(tmp_path: Path) -> None:
+    p = tmp_path / "ledger.jsonl"
+    base = {"event_type": "ISSUE_OPENED", "issue_key": "BTCUSDT|KLINE", "symbol": "BTCUSDT", "status": "STALE", "timestamp": 1000}
+    ev1 = dict(base, event_id="ev-dup-1")
+    ev2 = dict(base, event_id="ev-dup-1", timestamp=1010)
+    ev_other = dict(base, event_id="ev-other-2", timestamp=1020)
+    added = seed_health_event_ledger(p, [ev1, ev2, ev_other])
+    assert added == 2
+    lines = [l for l in p.read_text(encoding="utf-8").splitlines() if l.strip()]
+    assert len(lines) == 2
+    assert seed_health_event_ledger(p, [ev1, ev_other]) == 0
+
+    for bad_id in (None, "", "   ", 123):
+        bad_ev = dict(base, event_id=bad_id)
+        before = p.read_bytes()
+        with pytest.raises(ValueError):
+            seed_health_event_ledger(p, [ev1, bad_ev])
+        assert p.read_bytes() == before
+
+
+def test_minor7_size_matched_nan_obs_unfilled_zero_and_allow_nan_false() -> None:
+    x = [1.0, 2.0, 3.0, 4.0, 5.0, 6.0]
+    y_const = [2.0] * 6
+    bids = ["b1", "b1", "b1", "b2", "b2", "b2"]
+    res_nan = size_matched_cluster_permutation_spearman(x, y_const, bids, n_perm=50, seed=7)
+    assert math.isnan(res_nan["rho"]) and res_nan["resample_executed"] is False
+    assert res_nan["unfilled_slots"] == 0 and res_nan["unfilled_zero_sentinel_slots"] == 0
+    assert res_nan.get("resample_skipped_reason")
+    res_np0 = size_matched_cluster_permutation_spearman(x, [1, 2, 3, 4, 5, 6], bids, n_perm=0, seed=7)
+    assert res_np0["resample_executed"] is False and res_np0["unfilled_slots"] == 0
+    res_ok = size_matched_cluster_permutation_spearman(x, [2, 1, 4, 3, 6, 5], bids, n_perm=20, seed=7)
+    assert res_ok["resample_executed"] is True and res_ok["unfilled_slots"] == 0
+
+    with pytest.raises(ValueError):
+        canonical_sha256({"x": float("nan")})
+    with pytest.raises(ValueError):
+        stale_mod.canonical_sha256({"x": float("inf")})
+    with pytest.raises(ValueError):
+        hs_mod.canonical_sha256({"x": float("nan")})
+    with pytest.raises(ValueError):
+        ei_mod.canonical_content_sha256({"window": float("nan")})
+
+
+def test_minor8_overall_governance_gate_includes_positive_control_checks(monkeypatch: pytest.MonkeyPatch) -> None:
+    gov_ok = run_validator_governance()
+    assert gov_ok["assertion_target_audit"]["positive_control_checks_passed"] is True
+    assert gov_ok["overall_governance_checks_pass"] is True
+
+    real_run = ose_mod.run_all_negative_controls
+
+    def _broken_positive_controls(ctx):
+        out = real_run(ctx)
+        for c in out:
+            if c["id"] in ose_mod.RETIRED_LITERAL_STUB_IDS:
+                c["positive_control_not_red"] = False
+                break
+        return out
+
+    monkeypatch.setattr(ose_mod, "run_all_negative_controls", _broken_positive_controls)
+    gov_bad = run_validator_governance()
+    assert gov_bad["assertion_target_audit"]["positive_control_checks_passed"] is False
+    assert gov_bad["overall_governance_checks_pass"] is False
 
 
 def test_oos_deviation_log_append_only_contract_on_tmp_copy(tmp_path: Path) -> None:

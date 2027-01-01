@@ -38,6 +38,8 @@
       "unfilled_slots": 0,
       "unfilled_zero_sentinel_slots": 0,
       "all_slots_filled": true,
+      "resample_executed": true,
+      "resample_skipped_reason": null,
       "resampling_note": "簇大小分层有放回重抽样（stratified resampling with replacement），非严格不放回一一置换：每个大小为 s 的目的簇仅从大小同为 s 的源簇池有放回抽 1 源簇并打乱其 s 个 y 值赋序；有放回可能重复抽中同一源簇，零假设性质已披露；p=(1+hits)/(n_perm+1) 双侧 |rho_perm|>=|rho_obs|。"
     },
     "defect_demonstrated": true

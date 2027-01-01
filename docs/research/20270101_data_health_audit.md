@@ -36,13 +36,13 @@ expected_latest_closed_open = ((int(now - post_close_delay_s)) // 900) * 900 - 9
 
 | 状态 | 触发条件（高优先级先判，判中即返回） | 正交布尔 |
 | --- | --- | --- |
-| `UNKNOWN` | 缺 `kline` 且未显式确认缺失，或缺 bar 时间戳/处理墙钟 | `is_stale=False`（无法定量） |
+| `UNKNOWN` | 缺 `kline` 且未显式确认缺失，或缺 bar 时间戳/处理墙钟；或 `last_open > expected_closed`（未收盘 forming bar/超前或未来 bar，原因码 `UNEXPECTED_NEWER_OR_UNCLOSED_BAR_OPEN`） | `is_stale=False`（无法定量） |
 | `CONFLICT` | 同 open 多 OHLC 版本，或重抓公开 K 线与记录同 open OHLC 不一致；`evidence_sha256_versions` 保留全部版本 sha256 | 视 lag 而定 |
 | `FALLBACK` | 显式 `cache_fallback=True` 或复用启动静态预热快照（1798270200）且非应得 bar | `is_fallback=True`；lag 超限则 `is_stale=True` |
 | `MISSING` | 显式确认应有序列/bar 整体缺失且当前无数据行 | `is_stale=False` |
 | `GAP` | 相邻 bar open 间隔 >900s 内部空洞且最新 bar 新鲜 | `is_stale=False` |
 | `STALE` | 非 fallback、无内部空洞，最新 open < 期望最新已收盘 open | `is_stale=True, is_fallback=False` |
-| `LIVE` | 以上均不触发：最新已收盘 bar 就位、单版本一致、非 fallback | `is_stale=False, is_fallback=False` |
+| `LIVE` | 以上均不触发且 `last_open == expected_closed`（已收盘且已过 post_close_delay）：最新已收盘 bar 就位、单版本一致、非 fallback | `is_stale=False, is_fallback=False` |
 
 ## 2. 真实日志扫描与 8 条陈旧样本明细
 
@@ -51,16 +51,16 @@ expected_latest_closed_open = ((int(now - post_close_delay_s)) // 900) * 900 - 9
 - 状态分布【日志实跑】：`{"LIVE": 11013, "STALE": 0, "GAP": 0, "MISSING": 0, "CONFLICT": 0, "FALLBACK": 8, "UNKNOWN": 0}`；非 LIVE 行恰好 **8** 条，与 A-JSON `stale_kline_rows_detail` 8 条逐一对应（`missing_symbol_bar_slots_equal_8_expected_opens=True`）。
 - 主标签说明：8 条全部复用启动静态预热快照 open `1798270200`（2026-12-26 15:30 BJT），按优先级判主标签 `FALLBACK`，同时输出 `is_stale=True`、`is_fallback=True`；全部非 LIVE 判定 100% 明确。
 
-| # | 标的 | 处理墙钟 BJT (epoch) | 记录 kline open (epoch) | 期望已收盘 open (epoch) | lag min (vs 墙钟 / vs 收盘) | lag bars | 动作 / score | 主状态 / is_stale / is_fallback | 观测 cache_fallback | 观测异常类名 / UNKNOWN 原因码 | shadow_mdh | 重抓 OHLC 一致 / 期望 bar 已发布 / 开仓数 |
+| # | 标的 | 处理墙钟 BJT (epoch) | 记录 kline open (epoch) | 期望已收盘 open (epoch) | lag min (vs 墙钟 / vs 期望已收盘 bar 收盘) | lag bars | 动作 / score | 主状态 / is_stale / is_fallback | 观测 cache_fallback | 观测异常类名 / UNKNOWN 原因码 | shadow_mdh | 重抓 OHLC 一致 / 期望 bar 已发布 / 开仓数 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | BNBUSDT | 2026-12-28 08:00:10 (1798416010) | 1798270200 | 1798415100 | 2430.17 / 2415.17 | 161 | NO_TRADE / 48.0 | FALLBACK / True / True | True | TimeoutError / — | STALE | True / True / 0 |
-| 2 | LTCUSDT | 2026-12-28 08:00:10 (1798416010) | 1798270200 | 1798415100 | 2430.17 / 2415.17 | 161 | WATCH / 72.59 | FALLBACK / True / True | False | UNKNOWN / LEAN_CROPPED_NON_FIRST_ROW | STALE | True / True / 0 |
-| 3 | SOLUSDT | 2026-12-28 09:00:10 (1798419610) | 1798270200 | 1798418700 | 2490.17 / 2475.17 | 165 | NO_TRADE / 56.59 | FALLBACK / True / True | False | UNKNOWN / LEAN_CROPPED_NON_FIRST_ROW | STALE | True / True / 0 |
-| 4 | SOLUSDT | 2026-12-28 17:00:10 (1798448410) | 1798270200 | 1798447500 | 2970.17 / 2955.17 | 197 | NO_TRADE / 56.59 | FALLBACK / True / True | False | UNKNOWN / LEAN_CROPPED_NON_FIRST_ROW | STALE | True / True / 0 |
-| 5 | BNBUSDT | 2026-12-31 01:00:10 (1798650010) | 1798270200 | 1798649100 | 6330.17 / 6315.17 | 421 | NO_TRADE / 48.0 | FALLBACK / True / True | False | UNKNOWN / LEAN_CROPPED_NON_FIRST_ROW | STALE | True / True / 0 |
-| 6 | DOGEUSDT | 2026-12-31 09:00:10 (1798678810) | 1798270200 | 1798677900 | 6810.17 / 6795.17 | 453 | NO_TRADE / 35.0 | FALLBACK / True / True | False | UNKNOWN / LEAN_CROPPED_NON_FIRST_ROW | STALE | True / True / 0 |
-| 7 | XRPUSDT | 2027-01-01 00:00:10 (1798732810) | 1798270200 | 1798731900 | 7710.17 / 7695.17 | 513 | NO_TRADE / 41.0 | FALLBACK / True / True | False | UNKNOWN / LEAN_CROPPED_NON_FIRST_ROW | STALE | True / True / 0 |
-| 8 | SOLUSDT | 2027-01-01 00:00:10 (1798732810) | 1798270200 | 1798731900 | 7710.17 / 7695.17 | 513 | NO_TRADE / 56.59 | FALLBACK / True / True | False | UNKNOWN / LEAN_CROPPED_NON_FIRST_ROW | STALE | True / True / 0 |
+| 1 | BNBUSDT | 2026-12-28 08:00:10 (1798416010) | 1798270200 | 1798415100 | 2430.17 / 0.17 | 161 | NO_TRADE / 48.0 | FALLBACK / True / True | True | TimeoutError / — | STALE | True / True / 0 |
+| 2 | LTCUSDT | 2026-12-28 08:00:10 (1798416010) | 1798270200 | 1798415100 | 2430.17 / 0.17 | 161 | WATCH / 72.59 | FALLBACK / True / True | False | UNKNOWN / LEAN_CROPPED_NON_FIRST_ROW | STALE | True / True / 0 |
+| 3 | SOLUSDT | 2026-12-28 09:00:10 (1798419610) | 1798270200 | 1798418700 |  2490.17 / 0.17 | 165 | NO_TRADE / 56.59 | FALLBACK / True / True | False | UNKNOWN / LEAN_CROPPED_NON_FIRST_ROW | STALE | True / True / 0 |
+| 4 | SOLUSDT | 2026-12-28 17:00:10 (1798448410) | 1798270200 | 1798447500 |  2970.17 / 0.17 | 197 | NO_TRADE / 56.59 | FALLBACK / True / True | False | UNKNOWN / LEAN_CROPPED_NON_FIRST_ROW | STALE | True / True / 0 |
+| 5 | BNBUSDT | 2026-12-31 01:00:10 (1798650010) | 1798270200 | 1798649100 |  6330.17 / 0.17 | 421 | NO_TRADE / 48.0 | FALLBACK / True / True | False | UNKNOWN / LEAN_CROPPED_NON_FIRST_ROW | STALE | True / True / 0 |
+| 6 | DOGEUSDT | 2026-12-31 09:00:10 (1798678810) | 1798270200 | 1798677900 |  6810.17 / 0.17 | 453 | NO_TRADE / 35.0 | FALLBACK / True / True | False | UNKNOWN / LEAN_CROPPED_NON_FIRST_ROW | STALE | True / True / 0 |
+| 7 | XRPUSDT | 2027-01-01 00:00:10 (1798732810) | 1798270200 | 1798731900 |  7710.17 / 0.17 | 513 | NO_TRADE / 41.0 | FALLBACK / True / True | False | UNKNOWN / LEAN_CROPPED_NON_FIRST_ROW | STALE | True / True / 0 |
+| 8 | SOLUSDT | 2027-01-01 00:00:10 (1798732810) | 1798270200 | 1798731900 |  7710.17 / 0.17 | 513 | NO_TRADE / 56.59 | FALLBACK / True / True | False | UNKNOWN / LEAN_CROPPED_NON_FIRST_ROW | STALE | True / True / 0 |
 
 ### 2.1 异常类名 UNKNOWN 的诚实边界与 0 交易交叉核对
 
@@ -68,11 +68,11 @@ expected_latest_closed_open = ((int(now - post_close_delay_s)) // 900) * 900 - 9
 - 【代码事实】其余 7 行 `warmup=None` 是 lean writer 落盘裁剪（`src/observability/decision_audit.py:163` 非首行 `payload['warmup'] = None`），**不是**未发生回退的证据，但也**无法**从日志直接观测其具体异常类名：故这 7 行 `exception_type_observed='UNKNOWN'`、`unknown_exception_reason_code='LEAN_CROPPED_NON_FIRST_ROW'`，绝不编造 `TimeoutError`。
 - 【推论（高置信）】7 条非首行与 BNB 首行共享完全相同的 `kline.timestamp=1798270200` 启动静态快照、超高处理 latency 与同一回退机制特征，可高置信推断「同属启动静态预热快照回退」，但具体异常类型仍标 `UNKNOWN`（【未能确认】精确异常类名）。
 - 动作分布：7 `NO_TRADE` + 1 `WATCH`（LTC score=72.59），0 `PROBE/DIRECT`。交叉核对方法：`主账本 paper_trades.jsonl PAPER_OPEN/CLOSE/REDUCE 聚合 position 后，核对 (symbol, entry_time == kline.timestamp) 交集；并核对 8 行 action 无 PROBE/DIRECT` → 8 行 `trades_opened_on_stale_signal` 全为 **0**（合计 0 笔）。
-- lag 口径说明：`lag_minutes_vs_wallclock = (decision_ts - kline_open)/60`（范围 2430.17–7710.17 min）；`lag_minutes_vs_expected_bar_close` 列展示相对所记录旧 bar 收盘（open+900，即 15:45 BJT）的滞后，恰各减 15 分钟（2415.17–7695.17 min）。
+- lag 口径说明：`lag_minutes_vs_wallclock = (decision_ts - kline_open)/60`（范围 2430.17–7710.17 min）；`lag_minutes_vs_expected_bar_close` 公式为 `(decision_ts - (expected_latest_closed_open + 900)) / 60`，即决策时刻相对期望最新已收盘 bar 收盘时刻的分钟差（8 条决策均在期望 bar 收盘后 10s 做出，故该列均为 `0.17` min；此前误用所记录旧 bar 的 `kline_open+900` 属列名公式不一致缺陷，已修正公式并保留列名不变）。
 
 ## 3. 公开 K 线重抓验证（一次性冻结缓存，测试与后续计算绝不联网）
 
-- 数据源：Binance USD-M 公开只读 `GET https://fapi.binance.com/fapi/v1/klines`（无鉴权、无订单/写操作），抓取完成时间 `2027-01-01T11:12:13Z`，仅在 `--refresh-cache` 模式访问一次网络。
+- 数据源：Binance USD-M 公开只读 `GET https://fapi.binance.com/fapi/v1/klines`（无鉴权、无订单/写操作），抓取完成时间 `2027-01-01T11:12:13Z`，仅在 `--refresh-cache` 模式访问一次网络；非 `--refresh-cache` 只读本地冻结缓存（缓存缺失直接抛 `FileNotFoundError` 并提示显式 `--refresh-cache`，绝不静默联网），本次离线重跑 `network_used_in_this_run=False`。
 - 冻结缓存文件：`research/strategy_brainstorm_20270101/market_cache/klines_15m_stale8_20270101.json`；`cache_canonical_sha256 = b8079f06c9b6cf96fa41b0e7e8d98e88acd2c449f865bea9419bd7cc1323c602`（自校验通过 `True`），8 次请求 URL 参数与响应 sha256 全部落盘，抓取异常数 `fetch_errors_n=0`。
 - 验证① 陈旧 bar OHLC 一致性：`8/8` 重抓回的 `1798270200` bar OHLC 与 decision 日志记录 OHLC 完全一致（容差 1e-9）→ 证明不是脏 OHLC，而是把旧 bar **静态复用**。
 - 验证② 期望最新 bar 当时已发布可读：`8/8` 满足 `expected_bar_close_ts <= decision.timestamp - post_close_delay_s(10s)`（8 条期望 bar close_time_ms 均满足 `open_time_ms + 900000 - 1` 规则且远早于处理墙钟）→ `expected_bar_was_published_at_decision_wallclock=True`（8/8），证明当时接口数据「已发布且可读」，不是接口尚未出数。

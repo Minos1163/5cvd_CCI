@@ -42,7 +42,7 @@ CRITERION_RESULT_ENUM = ("PASS", "FAIL", "WEAK_NEGATIVE", "NOT_EVALUATED", "UNKN
 
 
 def canonical_sha256(obj: Any) -> str:
-    raw = json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+    raw = json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False).encode("utf-8")
     return hashlib.sha256(raw).hexdigest()
 
 
@@ -166,14 +166,39 @@ def lock_m18_denominator_manifest(path: str | Path, cases: Sequence[Mapping[str,
 # ---------------------------------------------------------------- M18 判定与五格汇总
 
 
+def _is_valid_m18_direction(value: Any) -> bool:
+    """预登记约定方向仅为数值 ±1（排除 bool、字符串、0、NaN/inf 及非 ±1 方向）。"""
+    return (
+        isinstance(value, (int, float))
+        and not isinstance(value, bool)
+        and math.isfinite(float(value))
+        and float(value) in (-1.0, 1.0)
+    )
+
+
 def evaluate_m18_case(case: Mapping[str, Any], locked_prereg: Mapping[str, Any], null_params: Mapping[str, Any] | None = None) -> dict:
-    """对单用例执行 M18 判定并同时输出四分类 m18_status 与 §9.2 五格 criterion_result。"""
+    """对单用例执行 M18 判定并同时输出四分类 m18_status 与 §9.2 五格 criterion_result。
+
+    输入域约束（非法输入不抛异常，统一 ``criterion_result="UNKNOWN"``、
+    ``sub_status="INVALID_INPUT_TYPE_OR_DOMAIN"``，``m18_status`` 映射至 UNKNOWN 对应的 ``NOT_EVALUATED`` 非通过格）：
+    - ``direction`` 必须是有限非 bool 数值且按预登记约定 ``direction ∈ {-1, +1}``；
+    - ``kappa`` / ``SE_null`` / ``q95_abs_delta_null`` / ``delta_floor`` 均须有限，计算出的 ``delta_min`` 须有限；
+    - ``delta`` 若非 ``None`` 则必须是有限非 bool 数值（NaN/inf 判 INVALID_INPUT_TYPE_OR_DOMAIN 而非 MISS/FAIL）。
+    """
     np_ = dict(null_params or {})
-    kappa = float(locked_prereg["kappa"])
-    se_null = float(np_.get("SE_null", locked_prereg["SE_null"]))
-    q95_null = float(np_.get("q95_abs_delta_null", locked_prereg["q95_abs_delta_null"]))
-    delta_floor = float(locked_prereg["delta_floor"])
-    delta_min = max(kappa * se_null, q95_null, delta_floor)
+    try:
+        kappa = float(locked_prereg["kappa"])
+        se_null = float(np_.get("SE_null", locked_prereg["SE_null"]))
+        q95_null = float(np_.get("q95_abs_delta_null", locked_prereg["q95_abs_delta_null"]))
+        delta_floor = float(locked_prereg["delta_floor"])
+    except (TypeError, ValueError, KeyError):
+        kappa = se_null = q95_null = delta_floor = float("nan")
+    delta_min_raw = max(kappa * se_null, q95_null, delta_floor)
+    delta_min_valid = (
+        all(math.isfinite(v) for v in (kappa, se_null, q95_null, delta_floor))
+        and math.isfinite(delta_min_raw)
+    )
+    delta_min = delta_min_raw if delta_min_valid else None
 
     payload = case.get("input_payload") if isinstance(case.get("input_payload"), Mapping) else {}
     direction = case.get("direction", payload.get("direction", locked_prereg.get("direction", 1)))
@@ -182,8 +207,9 @@ def evaluate_m18_case(case: Mapping[str, Any], locked_prereg: Mapping[str, Any],
     valid_flag = case.get("valid_input", payload.get("valid_input", True))
     not_eval_reason = case.get("not_evaluated_reason") or payload.get("not_evaluated_reason") or "OBSERVATION_NOT_EVALUATED_OR_DELTA_MISSING"
 
-    delta_is_num = isinstance(delta, (int, float)) and not isinstance(delta, bool) and not math.isnan(float(delta)) and not math.isinf(float(delta))
-    input_invalid = (valid_flag is False) or (delta is not None and not delta_is_num)
+    direction_valid = _is_valid_m18_direction(direction)
+    delta_is_num = isinstance(delta, (int, float)) and not isinstance(delta, bool) and math.isfinite(float(delta))
+    input_invalid = (valid_flag is False) or (not direction_valid) or (not delta_min_valid) or (delta is not None and not delta_is_num)
 
     m18_status = ""
     criterion_result = ""
@@ -222,13 +248,19 @@ def evaluate_m18_case(case: Mapping[str, Any], locked_prereg: Mapping[str, Any],
             neg_red_passed = False
             strategy_arm_status = "MISS"
 
+    direction_out = str(direction) if (isinstance(direction, float) and not math.isfinite(direction)) else direction
+    comp_k_se = kappa * se_null
     out = {
         "case_id": case.get("case_id"),
         "assertion_id": case.get("assertion_id"),
-        "direction": direction,
+        "direction": direction_out,
         "delta": delta if (delta is None or delta_is_num) else str(delta),
         "delta_min": delta_min,
-        "components": {"kappa_times_SE_null": kappa * se_null, "q95_abs_delta_null": q95_null, "delta_floor": delta_floor},
+        "components": {
+            "kappa_times_SE_null": comp_k_se if math.isfinite(comp_k_se) else None,
+            "q95_abs_delta_null": q95_null if math.isfinite(q95_null) else None,
+            "delta_floor": delta_floor if math.isfinite(delta_floor) else None,
+        },
         "m18_status": m18_status,
         "criterion_result": criterion_result,
         "criterion_scope": "NEGATIVE_CONTROL_GATE",

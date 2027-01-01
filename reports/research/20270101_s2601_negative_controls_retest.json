@@ -1,6 +1,6 @@
 {
   "artifact_id": "20270101_s2601_negative_controls_retest",
-  "retested_at_utc": "2027-01-01T11:15:25Z",
+  "retested_at_utc": "2027-01-01T11:40:22Z",
   "cases_n": 53,
   "business_assertion_red_n": 53,
   "business_assertion_red_n_from_run_validator_governance_strict_audit": 53,

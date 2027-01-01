@@ -592,6 +592,7 @@ def run_validator_governance() -> dict[str, Any]:
     rec_after_timeout = update_exercise_record(rec_after_import_err, "TIMEOUT", now_ts=4000)
     rec_after_real_red = update_exercise_record(rec_after_timeout, "BUSINESS_ASSERTION_RED", now_ts=5000)
 
+    positive_control_checks_passed = all(c.get("positive_control_not_red") is True for c in legacy_cases if c["id"] in RETIRED_LITERAL_STUB_IDS)
     # 原因 schema v2：稳定 token 与旧数值后缀兼容，代码无 _10.00 硬编码匹配残留
     rld_src = (ROOT / "scripts/run_live_dry_run.py").read_text(encoding="utf-8")
     hardcoded_10_in_rld = '"SIDE_THRESHOLD_OFFSET_LONG_10.00" in' in rld_src or '"SIDE_THRESHOLD_OFFSET_LONG_10.00" not in' in rld_src
@@ -642,7 +643,7 @@ def run_validator_governance() -> dict[str, Any]:
                 "total_cases_n": len(legacy_cases),
                 "assertion_matched_n": sum(1 for c in legacy_cases if c.get("assertion_matched") is True),
                 "non_business_failure_kind_ids": [c["id"] for c in legacy_cases if (c.get("failure_kind") or "BUSINESS_ASSERTION") != "BUSINESS_ASSERTION"],
-                "positive_control_checks_passed": all(c.get("positive_control_not_red") is True for c in legacy_cases if c["id"] in RETIRED_LITERAL_STUB_IDS),
+                "positive_control_checks_passed": positive_control_checks_passed,
                 "replaced_case_ids": sorted(RETIRED_LITERAL_STUB_IDS),
             },
             "strict_business_audit": strict_audit,
@@ -677,9 +678,9 @@ def run_validator_governance() -> dict[str, Any]:
         "assertion_target_audit": {
             "assertion_matched_n": sum(1 for c in legacy_cases if c.get("assertion_matched") is True),
             "non_business_failure_kind_ids": [c["id"] for c in legacy_cases if (c.get("failure_kind") or "BUSINESS_ASSERTION") != "BUSINESS_ASSERTION"],
-            "positive_control_checks_passed": all(c.get("positive_control_not_red") is True for c in legacy_cases if c["id"] in RETIRED_LITERAL_STUB_IDS),
+            "positive_control_checks_passed": positive_control_checks_passed,
         },
-        "overall_governance_checks_pass": bool(probes_ok and exercise_ok and reason_schema_ok and strict_audit["untriggered_negative_ids"] == []),
+        "overall_governance_checks_pass": bool(probes_ok and exercise_ok and reason_schema_ok and strict_audit["untriggered_negative_ids"] == [] and positive_control_checks_passed),
     }
 
 

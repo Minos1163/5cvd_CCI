@@ -1,7 +1,7 @@
 {
   "artifact_id": "20270101_stale_kline_controls",
   "generated_by": "scripts/analysis/opt20270101/stale_kline_audit.py",
-  "network_used_in_this_run": true,
+  "network_used_in_this_run": false,
   "caliber_primary": {
     "name": "physical_closed_bar_publication_rule",
     "formula": "expected_latest_closed_open = ((int(decision_ts - post_close_delay_s)) // 900) * 900 - 900",
@@ -378,7 +378,7 @@
   "health_event_ledger": {
     "path": "reports/research/20270101_health_event_ledger.jsonl",
     "events_total": 8,
-    "events_appended_this_run": 8,
+    "events_appended_this_run": 0,
     "issue_keys_folded_n": 8,
     "all_issues_ever_non_live": true,
     "fold_sample": {
