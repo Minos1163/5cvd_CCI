@@ -1,7 +1,7 @@
 # AI300 20270101 离线策略研究与强制闭环 —— 最终执行总结报告（Task 5 / Phase 6 收口）
 
-- 生成时间（UTC）：`2027-01-01T16:19:42.760Z`
-- 分支：`20270101`；生成时快照 HEAD（`head_is_snapshot_at_generation=true`）：`fe8601d00b3dd816b7b2484db8076e0c227a2708`（生成时快照；最终提交与推送后由主 agent 用 `--refresh-push-status` 与 `git rev-parse HEAD` 更新/核验）
+- 生成时间（UTC）：`2027-01-01T16:32:08.397Z`
+- 分支：`20270101`；生成时快照 HEAD（`head_is_snapshot_at_generation=true`）：`efcccd03d82526adbae9098ec9a1cc8fd3838ba2`（生成时快照；最终提交与推送后由主 agent 用 `--refresh-push-status` 与 `git rev-parse HEAD` 更新/核验）
 - 任务书：`docs/AI300_GitHub策略研究与强制闭环优化任务书_20270101.md`（实测 sha256 `8c5b531e59f74c63234e47f7e1a1e7fc22b8f57c4508448b7a6659a754ad133f` 与期望值一致）
 - 收口状态说明：dev-loop S2–S7、整体 final code reviewer 与远端 `git push` 均**待主 agent 在本 implementer 交接后继续执行**（本报告不对 final code reviewer 结果或远端推送状态提前下结论）。
 
@@ -148,7 +148,7 @@ SHA256SUMS.txt 覆盖：(1) 12 必交中除 #12 自身外的 11 个文件（含 
 - PyYAML 外部 YAML 解析：`NOT_RUN`（`PYYAML_NOT_INSTALLED_JSON_SUBSET_VERIFIED`；registry 是合法 YAML 1.2 JSON 子集，`json.loads` 已验证）。
 - ruff：`NOT_RUN`（`RUFF_BINARY_ON_SYSTEM_PATH_BUT_NO_REPO_CONFIG_OR_GATE`，二进制在系统 PATH=True，仓库配置数=0）；mypy：`NOT_RUN`（`MYPY_NOT_INSTALLED_AND_NOT_CONFIGURED`）。
 - GitHub CI：`NOT_RUN`（`NO_GITHUB_WORKFLOWS_AND_ZERO_RUNS`；只读未认证 GET Actions API 实测 `total_count=0`，仓库 `.github/workflows` 存在=False，原始响应存 `reports/research/20270101_logs/github_actions_runs_initial.json`，绝不写绿）。
-- git / 远端：当前分支 `20270101`、生成时快照 HEAD `fe8601d00b3dd816b7b2484db8076e0c227a2708`、生成时 tracked 干净 `False`（产物生成后 commit 前短暂为 False 属正常，最终干净树由全量 pytest 与测试断言核验）；push 状态 `PENDING_PUSH`（原因码 `AWAITING_FINAL_PUSH_BY_MAIN_AGENT`，观测远端 SHA `5aa9a8fb80bee2ce5f198556411ce7f5de6802db`），未 push 远端（由主 agent 后续执行；本次观测远端 SHA `5aa9a8fb80bee2ce5f198556411ce7f5de6802db`）。
+- git / 远端：当前分支 `20270101`、生成时快照 HEAD `efcccd03d82526adbae9098ec9a1cc8fd3838ba2`、生成时 tracked 干净 `True`（产物生成后 commit 前短暂为 False 属正常，最终干净树由全量 pytest 与测试断言核验）；push 状态 `PENDING_PUSH`（原因码 `AWAITING_FINAL_PUSH_BY_MAIN_AGENT`，观测远端 SHA `5aa9a8fb80bee2ce5f198556411ce7f5de6802db`），未 push 远端（由主 agent 后续执行；本次观测远端 SHA `5aa9a8fb80bee2ce5f198556411ce7f5de6802db`）。
 
 ## 7. 基线复现、9 测试漂移根因与 F10 双 sha
 

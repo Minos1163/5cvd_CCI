@@ -1,6 +1,6 @@
 {
   "schema_version": "task5-final-execution-receipt-v1",
-  "generated_at_utc": "2027-01-01T16:19:42.760Z",
+  "generated_at_utc": "2027-01-01T16:32:08.397Z",
   "task_book_sha256": "8c5b531e59f74c63234e47f7e1a1e7fc22b8f57c4508448b7a6659a754ad133f",
   "task_book_sha256_expected": "8c5b531e59f74c63234e47f7e1a1e7fc22b8f57c4508448b7a6659a754ad133f",
   "engineering_status": "PASS",
@@ -133,8 +133,8 @@
       "index": 11,
       "path": "reports/research/20270101_final_execution_report.md",
       "exists": true,
-      "size_bytes": 73629,
-      "sha256": "fc6cd14c87d5c415e4c6c02494ea16c6d0019620df8fce873f0effd7df2e4809",
+      "size_bytes": 73628,
+      "sha256": "d0bc6e77810b582304d00f63a7008bc2cd8361bea286fb7610556847c1c66edb",
       "self_reference_excluded": false,
       "sha256_source": "INLINE_VERIFIED_AGAINST_DISK"
     },
@@ -2313,12 +2313,12 @@
   },
   "git_and_push": {
     "branch": "20270101",
-    "head": "fe8601d00b3dd816b7b2484db8076e0c227a2708",
+    "head": "efcccd03d82526adbae9098ec9a1cc8fd3838ba2",
     "head_is_snapshot_at_generation": true,
     "head_semantics": "本字段为回执生成时刻的本地 HEAD 快照，不断言永久等于后续动态 HEAD；推送后由主 agent 用 --refresh-push-status 核验 verified_remote_sha 为当前 HEAD 祖先。",
     "baseline_commit": "9814ae6f98b7397ffa23220470cb045bdf32fda0",
     "checkpoint_commit": "5aa9a8fb80bee2ce5f198556411ce7f5de6802db",
-    "tracked_worktree_clean_at_build": false,
+    "tracked_worktree_clean_at_build": true,
     "tracked_worktree_clean_note": "如实反映回执生成瞬间 tracked 工作树状态；生成产物后、提交前短暂为 False 属正常，最终干净树由干净树全量 pytest 与测试核验。",
     "protected_base_commit": "9814ae6f98b7397ffa23220470cb045bdf32fda0",
     "protected_paths": [
@@ -2367,11 +2367,11 @@
       "push_verified": false,
       "remote_sha": "5aa9a8fb80bee2ce5f198556411ce7f5de6802db",
       "observed_remote_sha": "5aa9a8fb80bee2ce5f198556411ce7f5de6802db",
-      "local_head_at_check": "fe8601d00b3dd816b7b2484db8076e0c227a2708",
-      "expected_remote_sha": "fe8601d00b3dd816b7b2484db8076e0c227a2708",
+      "local_head_at_check": "efcccd03d82526adbae9098ec9a1cc8fd3838ba2",
+      "expected_remote_sha": "efcccd03d82526adbae9098ec9a1cc8fd3838ba2",
       "verified_remote_sha": null,
       "verified_against_local_head": null,
-      "checked_at_utc": "2027-01-01T16:19:41.174Z",
+      "checked_at_utc": "2027-01-01T16:32:06.787Z",
       "command": [
         "git",
         "ls-remote",
