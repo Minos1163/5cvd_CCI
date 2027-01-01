@@ -1,6 +1,6 @@
 {
   "module_version": "cost-funding-scenarios-v1",
-  "computed_at_utc": "2027-01-01T12:04:53.496Z",
+  "computed_at_utc": "2027-01-01T12:28:43.825Z",
   "status": "PASS",
   "status_semantics": "compute integrity / negative control verification status only — NOT strategy live readiness",
   "strategy_verdict": "NO_GO",
@@ -12,7 +12,7 @@
     "prereg_file_sha256": "20f484f65fca7ebe980185cee8cd8cff94a17f33b34c1b2e259da171fa2d05d6",
     "prereg_version": "task3-fill-cost-tree-prereg-v1",
     "prereg_locked_at_utc": "2027-01-01T11:58:15.470Z",
-    "computed_at_utc": "2027-01-01T12:04:53.496Z",
+    "computed_at_utc": "2027-01-01T12:28:43.825Z",
     "prereg_locked_before_compute": true
   },
   "prereg_sha256": "73a898f2a3ec9f1f23c63aede72b32927e459261503e0738847c09eadf145a31",
@@ -28,6 +28,8 @@
   "ledger_funding_evidence_note": "23 笔持仓全部本地 paper_trades.jsonl 行均无 funding 键（keys_found 为空、non_null_values=0），故记 UNKNOWN + pnl=None，绝不补 0；公共 funding 仅作旁列叠加。",
   "funding_overlay_source": "BINANCE_PUBLIC_HISTORICAL_FUNDING_SUPPLEMENT",
   "funding_overlay_summary": {
+    "funding_quantity_basis": "INITIAL_QUANTITY",
+    "funding_quantity_model_assumption_note": "按初始持仓数量 qty（prereg qty_basis=INITIAL_QUANTITY_HELD_ASSUMPTION）计算整个重叠期名义，未随分批 TP 后剩余数量递减；模型约定另注：部分成交下 TP 档一旦尝试即加入 tp_consumed，该档未成交剩余部分不在后续 bar 重试同一档 TP（剩余数量仍守恒并标 partial_fill）。",
     "funding_overlay_source": "BINANCE_PUBLIC_HISTORICAL_FUNDING_SUPPLEMENT",
     "funding_overlay_fetch_timestamp_utc": "2027-01-01T11:56:41Z",
     "source_endpoint": "https://fapi.binance.com/fapi/v1/fundingRate",
@@ -1617,6 +1619,8 @@
     }
   },
   "experiment_fingerprint_sha256": "fc88becf4e94404511a542c6444f92c5d8ee167a8a4d63d01f52d2a2e0b8212b",
+  "funding_quantity_basis": "INITIAL_QUANTITY",
+  "partial_fill_tp_consumed_model_assumption": "部分成交情景下，某档 TP 触发并执行 close_part 后即把该档索引加入 tp_consumed；order_fill_ratio<1 造成的该档未成交剩余部分不在后续 bar 重试该档 TP（剩余数量继续由后续 SL/超时/最大持有管理，数量守恒 sum(fill_quantity)+remaining_quantity=initial_quantity）。公共 funding 名义按初始 quantity（INITIAL_QUANTITY）。",
   "csv_artifact": {
     "path": "reports/research/20270101_cost_scenario_ledger.csv",
     "row_count": 92,
@@ -1672,10 +1676,20 @@
       "fee_assumption_label",
       "borrow_financing_status",
       "reason_code",
-      "experiment_fingerprint_sha256"
+      "experiment_fingerprint_sha256",
+      "stop_gap_price_loss_usdt"
     ],
     "null_encoding": "CSV 中空字符串 '' 代表 None/null（ledger_funding_pnl, borrow_financing, partial_fill_unfilled_cost, unfilled_opportunity）；ledger_funding_zero_fill_contribution 为整数计数贡献 0",
-    "primary_net_column": "scenario_net_ex_funding (mean_net 同值别名) 对应 JSON scenarios[s].net_mean；funding_net 为公开叠加净现金流列（正收负付）"
+    "primary_net_column": "scenario_net_ex_funding (mean_net 同值别名) 对应 JSON scenarios[s].net_mean；funding_net 为公开叠加净现金流列（正收负付）",
+    "column_algebra_identities": {
+      "entry_cost_non_additive_subtotal": "entry_cost = entry_fee + entry_slippage（非加总小计：计算 trading_cost_total 时绝不能再把 entry_fee/entry_slippage 单独加一遍）",
+      "trading_cost_total": "trading_cost_total = entry_cost + exit_fee + exit_slippage + spread_cost + impact_cost",
+      "scenario_gross_pnl_and_stop_gap": "scenario_gross_pnl 为场景价格 p_scen（已含止损腿 gap_bps 价格不利调整）下的毛盈亏；stop_gap_price_loss_usdt = gross_pnl(无跳空价 p0) - gross_pnl(场景价 p_scen)（>=0 为价格不利损失，在 severe_stress 下为正）",
+      "scenario_net_ex_funding": "scenario_net_ex_funding = scenario_gross_pnl - trading_cost_total（同时 mean_net == scenario_net_ex_funding）",
+      "scenario_net_with_public_funding_overlay": "scenario_net_with_public_funding_overlay = scenario_net_ex_funding + funding_net",
+      "ledger_anchor_cost_bridge_net": "ledger_anchor_cost_bridge_net = ledger_net_pnl_full - stop_gap_price_loss_usdt - (trading_cost_total - ledger_cost_ref)"
+    },
+    "csv_file_sha256": "fd1f00b1ff14fd641b82cd8c1c89818a111cf231961e647ee068c53ae2b68932"
   },
   "csv_readback_verification": {
     "csv_readback_consistent": true,

@@ -375,6 +375,7 @@ COST_CSV_FIELDS = [
     "slippage_bps_per_side", "slippage_status", "spread_status", "impact_status", "actual_orderbook_observed",
     "actual_fee_tier_status", "fee_tier", "fee_assumption_label", "borrow_financing_status",
     "reason_code", "experiment_fingerprint_sha256",
+    "stop_gap_price_loss_usdt",  # 追加列（保留全部既有列顺序与值不变）
 ]
 
 COST_ITEM_KEYS = (
@@ -722,6 +723,12 @@ def run_cost_funding_scenarios(
     # 账本 funding 与 overlay 汇总（各场景共享同一自然路径 exit_time，overlay 相同）
     base_sc = scenarios_summary["base"]
     funding_overlay_summary = {
+        "funding_quantity_basis": "INITIAL_QUANTITY",
+        "funding_quantity_model_assumption_note": (
+            "按初始持仓数量 qty（prereg qty_basis=INITIAL_QUANTITY_HELD_ASSUMPTION）计算整个重叠期名义，"
+            "未随分批 TP 后剩余数量递减；模型约定另注：部分成交下 TP 档一旦尝试即加入 tp_consumed，"
+            "该档未成交剩余部分不在后续 bar 重试同一档 TP（剩余数量仍守恒并标 partial_fill）。"
+        ),
         "funding_overlay_source": FUNDING_OVERLAY_SOURCE,
         "funding_overlay_fetch_timestamp_utc": fc["fetched_at_utc"],
         "source_endpoint": fc["source_endpoint"],
@@ -840,6 +847,12 @@ def run_cost_funding_scenarios(
         "cost_gate_negative_controls_pass": nc_out["cost_gate_negative_controls_pass"],
         "experiment_fingerprint": overall_fp,
         "experiment_fingerprint_sha256": overall_fp_sha,
+        "funding_quantity_basis": "INITIAL_QUANTITY",
+        "partial_fill_tp_consumed_model_assumption": (
+            "部分成交情景下，某档 TP 触发并执行 close_part 后即把该档索引加入 tp_consumed；"
+            "order_fill_ratio<1 造成的该档未成交剩余部分不在后续 bar 重试该档 TP（剩余数量继续由后续 SL/超时/最大持有管理，"
+            "数量守恒 sum(fill_quantity)+remaining_quantity=initial_quantity）。公共 funding 名义按初始 quantity（INITIAL_QUANTITY）。"
+        ),
         "csv_artifact": {
             "path": COST_CSV_REL,
             "row_count": len(csv_rows),
@@ -847,6 +860,14 @@ def run_cost_funding_scenarios(
             "columns": COST_CSV_FIELDS,
             "null_encoding": "CSV 中空字符串 '' 代表 None/null（ledger_funding_pnl, borrow_financing, partial_fill_unfilled_cost, unfilled_opportunity）；ledger_funding_zero_fill_contribution 为整数计数贡献 0",
             "primary_net_column": "scenario_net_ex_funding (mean_net 同值别名) 对应 JSON scenarios[s].net_mean；funding_net 为公开叠加净现金流列（正收负付）",
+            "column_algebra_identities": {
+                "entry_cost_non_additive_subtotal": "entry_cost = entry_fee + entry_slippage（非加总小计：计算 trading_cost_total 时绝不能再把 entry_fee/entry_slippage 单独加一遍）",
+                "trading_cost_total": "trading_cost_total = entry_cost + exit_fee + exit_slippage + spread_cost + impact_cost",
+                "scenario_gross_pnl_and_stop_gap": "scenario_gross_pnl 为场景价格 p_scen（已含止损腿 gap_bps 价格不利调整）下的毛盈亏；stop_gap_price_loss_usdt = gross_pnl(无跳空价 p0) - gross_pnl(场景价 p_scen)（>=0 为价格不利损失，在 severe_stress 下为正）",
+                "scenario_net_ex_funding": "scenario_net_ex_funding = scenario_gross_pnl - trading_cost_total（同时 mean_net == scenario_net_ex_funding）",
+                "scenario_net_with_public_funding_overlay": "scenario_net_with_public_funding_overlay = scenario_net_ex_funding + funding_net",
+                "ledger_anchor_cost_bridge_net": "ledger_anchor_cost_bridge_net = ledger_net_pnl_full - stop_gap_price_loss_usdt - (trading_cost_total - ledger_cost_ref)",
+            },
         },
     }
 
@@ -862,6 +883,7 @@ def run_cost_funding_scenarios(
         rb = verify_cost_csv_readback(cp, scenarios_summary)
         report["csv_readback_verification"] = rb
         report["csv_readback_consistent"] = rb["csv_readback_consistent"]
+        report["csv_artifact"]["csv_file_sha256"] = sha256_file(cp)
         if not rb["csv_readback_consistent"]:
             report["status"] = "FAIL"
         write_json_lf(jp, report)

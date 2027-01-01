@@ -5,6 +5,7 @@ Pure offline: an autouse fixture blocks ``socket.socket`` so any network access 
 from __future__ import annotations
 
 import csv
+import hashlib
 import json
 import math
 import socket
@@ -120,9 +121,12 @@ def test_prereg_lock_once_and_tamper_detection(tmp_path):
     assert p.read_bytes() == before
 
     changed = dict(loaded, fill_stress={"toy": False})
-    with pytest.raises(Exception):
+    with pytest.raises(FileExistsError):
         pc.write_prereg_once(p, changed)
     assert p.read_bytes() == before
+    # 新建文件字节格式与 canonical 约定一致（UTF-8 + indent=2 + LF 尾换行）
+    expected_bytes = (json.dumps(loaded, ensure_ascii=False, indent=2, allow_nan=False) + "\n").encode("utf-8")
+    assert before == expected_bytes
 
     # Verify hash passes on clean file, fails on tamper
     clean, info = pc.load_and_verify_prereg(p, computed_at_utc="2027-01-01T12:00:00Z")
@@ -173,8 +177,15 @@ def test_state_machine_one_transition_per_bar_and_event_fields(order_mode):
             if k != "partial_fill":
                 assert ev[k] is not None
         assert isinstance(ev["partial_fill"], bool)
-        # mark price (bar close), decision/trigger price, fill price remain distinct fields
-        assert ev["mark_price"] != ev["fill_price"] or True  # distinct fields present even if numerically equal
+        # 实质校验各数值字段有限且符号合理；mark_price 与 fill_price 数值可相等，不强断不等
+        for pk in ("trigger_price", "order_submit_price", "submit_price", "decision_price",
+                   "mark_price", "fill_price", "fill_vwap", "fill_quantity", "requested_quantity"):
+            assert isinstance(ev[pk], (int, float)) and not isinstance(ev[pk], bool) and math.isfinite(ev[pk]) and ev[pk] > 0, pk
+        assert isinstance(ev["remaining_quantity"], (int, float)) and math.isfinite(ev["remaining_quantity"]) and ev["remaining_quantity"] >= 0
+        assert ev["fill_quantity"] <= ev["requested_quantity"] + 1e-12
+        assert ev["decision_price"] == pytest.approx(ev["trigger_price"])
+        assert ev["order_submit_price"] == pytest.approx(ev["trigger_price"])
+        assert ev["trigger_time"] == ev["order_submit_time"] <= ev["fill_time"]
 
 
 def test_partial_fill_quantity_conservation_and_flags():
@@ -437,10 +448,11 @@ def test_decision_tree_all_labels_priority_boundaries_and_midterm_independence()
     assert b["next_stage_permission"] == "PAPER_SHADOW_INDEPENDENT_APPROVAL_REQUIRED"
 
     # Priority: bad data beats negative expectancy & governance bad; governance beats falsified; falsified beats power
-    assert rdt.evaluate_readout_decision_tree(dict(base, data_credibility_ok=False, prereg_complete=False, net_mean=-50.0, ci_high=-10.0))["decision_label"] == "NO_GO_DATA"
-    assert rdt.evaluate_readout_decision_tree(dict(base, prereg_complete=False, net_mean=-50.0, ci_high=-10.0))["decision_label"] == "NO_GO_GOVERNANCE"
-    assert rdt.evaluate_readout_decision_tree(dict(base, net_mean=-5.0, ci_high=0.0, n_blocks=1))["decision_label"] == "FALSIFIED_OR_NEGATIVE_EXPECTANCY"
-    assert rdt.evaluate_readout_decision_tree(dict(base, n_blocks=2, gross_mean=10.0, net_mean=-1.0))["decision_label"] == "UNDERPOWERED"
+    # （所有合成输入 CI 自洽：ci_low <= ci_high 且 ci_low <= net_mean <= ci_high）
+    assert rdt.evaluate_readout_decision_tree(dict(base, data_credibility_ok=False, prereg_complete=False, net_mean=-50.0, ci_low=-60.0, ci_high=-10.0))["decision_label"] == "NO_GO_DATA"
+    assert rdt.evaluate_readout_decision_tree(dict(base, prereg_complete=False, net_mean=-50.0, ci_low=-60.0, ci_high=-10.0))["decision_label"] == "NO_GO_GOVERNANCE"
+    assert rdt.evaluate_readout_decision_tree(dict(base, net_mean=-5.0, ci_low=-10.0, ci_high=0.0, n_blocks=1))["decision_label"] == "FALSIFIED_OR_NEGATIVE_EXPECTANCY"
+    assert rdt.evaluate_readout_decision_tree(dict(base, n_blocks=2, gross_mean=10.0, net_mean=-1.0, ci_low=-3.0, ci_high=1.0))["decision_label"] == "UNDERPOWERED"
     assert rdt.evaluate_readout_decision_tree(dict(base, gross_mean=5.0, net_mean=0.0, ci_low=0.0, ci_high=4.0))["decision_label"] == "NO_EDGE_OR_COST_BOUND"
     assert rdt.evaluate_readout_decision_tree(dict(base, ci_low=0.0))["decision_label"] == "NOT_ESTABLISHED"
     risk_case = dict(base, left_tail_ok=False, funding_gate_ok=False)
@@ -497,6 +509,27 @@ def test_batch_compute_refuses_tampered_prereg(tmp_path):
         fms.run_fill_model_stress(ROOT, prereg_path=tpath, offline=True, write_outputs=False)
     with pytest.raises(pc.CostPreregMismatchError):
         rdt.run_readout_decision_tree(ROOT, prereg_path=tpath, offline=True, write_outputs=False)
+
+    # write_outputs=True 且指定 tmp_path 输出路径时：先写合法/哨兵字节，篡改预注册抛错且目标文件字节完全未变
+    sentinel_j = b'{"preexisting_valid_artifact": true}\n'
+    sentinel_c = b"position_id,net\nPREEXISTING,1.0\n"
+    fj_target, fc_target = tmp_path / "fill_out.json", tmp_path / "fill_out.csv"
+    cj_target, cc_target = tmp_path / "cost_out.json", tmp_path / "cost_out.csv"
+    tj_target = tmp_path / "tree_out.json"
+    for pth in (fj_target, fc_target, cj_target, cc_target, tj_target):
+        pth.write_bytes(sentinel_j if pth.suffix == ".json" else sentinel_c)
+    before_map = {pth: pth.read_bytes() for pth in (fj_target, fc_target, cj_target, cc_target, tj_target)}
+
+    with pytest.raises(pc.CostPreregMismatchError):
+        fms.run_fill_model_stress(ROOT, prereg_path=tpath, offline=True, write_outputs=True,
+                                  out_json_path=fj_target, out_csv_path=fc_target)
+    with pytest.raises(pc.CostPreregMismatchError):
+        cfs.run_cost_funding_scenarios(ROOT, prereg_path=tpath, offline=True, write_outputs=True,
+                                       out_json_path=cj_target, out_csv_path=cc_target)
+    with pytest.raises(pc.CostPreregMismatchError):
+        rdt.run_readout_decision_tree(ROOT, prereg_path=tpath, offline=True, write_outputs=True, out_path=tj_target)
+    for pth, expected_b in before_map.items():
+        assert pth.read_bytes() == expected_b
 
 
 # ---------------------------------------------------------------------------
@@ -696,3 +729,343 @@ def test_oos_deviation_log_append_only_prefix_and_single_event(tmp_path):
     tlog.write_bytes(cur_bytes)
     assert append_oos_event(tlog, ev) is False
     assert tlog.read_bytes() == cur_bytes
+
+
+# ---------------------------------------------------------------------------
+# Quality-review fixes (Important 1–4, Minor 5–10)
+# ---------------------------------------------------------------------------
+
+class _FakeResp:
+    def __init__(self, status_code, data=None, *, raw=None, json_exc=False):
+        self.status_code = status_code
+        self._data = data
+        self._json_exc = json_exc
+        self.content = raw if raw is not None else json.dumps(data).encode("utf-8")
+        self.text = self.content.decode("utf-8", errors="replace")
+
+    def json(self):
+        if self._json_exc:
+            raise ValueError("simulated JSONDecodeError (ValueError subclass)")
+        return self._data
+
+
+class _FakeSession:
+    def __init__(self, responses):
+        self._queue = list(responses)
+        self.calls = []
+
+    def get(self, url, params=None, timeout=None, proxies=None):
+        self.calls.append((url, params, timeout, proxies))
+        if not self._queue:
+            raise AssertionError("unexpected extra HTTP GET beyond queued Fake responses")
+        item = self._queue.pop(0)
+        if isinstance(item, Exception):
+            raise item
+        return item
+
+
+class _StubHttpPages:
+    def __init__(self, pages):
+        self._pages = list(pages)
+        self.params_seen = []
+
+    def get_json(self, endpoint, params):
+        self.params_seen.append(dict(params))
+        if not self._pages:
+            raise AssertionError("no more fake pages")
+        return self._pages.pop(0)
+
+
+def test_fallback_15m_tp_be_sl_divergence_flags_ambiguity_and_bracket():
+    t0 = 1800000000
+    b15 = {"timestamp": t0, "open": 100.0, "high": 108.0, "low": 100.05, "close": 101.0}
+    # 缺 13 根 1m，仅保留首尾 2 根不含 TP/SL 的 1m bar
+    two_1m = [
+        {"t": t0, "T": t0 + 59, "o": 100.0, "h": 100.5, "l": 99.8, "c": 100.2, "v": 10.0},
+        {"t": t0 + 14 * 60, "T": t0 + 14 * 60 + 59, "o": 101.0, "h": 101.2, "l": 100.8, "c": 101.0, "v": 10.0},
+    ]
+    pair = fms.replay_1m_path_pair(
+        side="LONG", entry_price=100.0, quantity=10.0, stop_pct=0.05,
+        bars_15m=[b15], bars_1m=two_1m, admin_followup_bars=32,
+    )
+    assert pair["intrabar_path_source"] == "15M_ONLY_1M_GAP"
+    assert pair["missing_1m_bar_count"] == 13
+    assert pair["fabricated_1m_bar_count"] == 0
+    for sub in (pair["sub_stop_first"], pair["sub_tp_first"]):
+        assert sub["intrabar_path_source"] == "15M_ONLY_1M_GAP"
+        assert sub["missing_1m_bar_count"] == 13
+        assert sub["ambiguity"] is True
+        assert "FALLBACK_15M_SUBPATH_FILL_DIVERGENCE" in sub["ambiguity_reason_codes"]
+    r_sf = [l["reason"] for l in pair["sub_stop_first"]["legs"]]
+    r_tf = [l["reason"] for l in pair["sub_tp_first"]["legs"]]
+    assert r_sf != r_tf
+    assert r_tf[:2] == ["TP1_HIT", "BREAKEVEN_STOP_HIT"] or set(r_tf) > set(r_sf)
+    na, nb = pair["net_stop_first_1m"], pair["net_tp_first_1m"]
+    assert na != nb and pair["net_bracket_width_usdt"] > 0
+    assert pair["net_bracket_min"] == pytest.approx(min(na, nb))
+    assert pair["net_bracket_max"] == pytest.approx(max(na, nb))
+    assert pair["net_bracket_min"] <= na <= pair["net_bracket_max"]
+    assert pair["net_bracket_min"] <= nb <= pair["net_bracket_max"]
+
+
+@pytest.mark.parametrize(
+    "b15",
+    [
+        {"timestamp": 1800000000, "open": 100.0, "high": 104.0, "low": 99.0, "close": 102.0},
+        {"timestamp": 1800000000, "open": 100.0, "high": 102.0, "low": 94.0, "close": 95.0},
+    ],
+)
+def test_fallback_15m_identical_subpaths_no_false_ambiguity(b15):
+    t0 = b15["timestamp"]
+    two_1m = [
+        {"t": t0, "T": t0 + 59, "o": 100.0, "h": 100.5, "l": 99.8, "c": 100.2, "v": 10.0},
+        {"t": t0 + 14 * 60, "T": t0 + 14 * 60 + 59, "o": 100.0, "h": 100.4, "l": 99.9, "c": 100.1, "v": 10.0},
+    ]
+    # 第二根 15m bar 的参数（对 SL-only 用例无影响，因为首根已平仓；对无触价用例保持价格区间一致不触 95/106）
+    b15_2 = dict(b15, timestamp=t0 + 900, open=b15["close"], close=b15["close"])
+    pair = fms.replay_1m_path_pair(
+        side="LONG", entry_price=100.0, quantity=10.0, stop_pct=0.05,
+        bars_15m=[b15, b15_2], bars_1m=two_1m, admin_followup_bars=32,
+    )
+    assert pair["intrabar_path_source"] == "15M_ONLY_1M_GAP"
+    for sub in (pair["sub_stop_first"], pair["sub_tp_first"]):
+        assert sub["ambiguity"] is False
+        assert "FALLBACK_15M_SUBPATH_FILL_DIVERGENCE" not in sub["ambiguity_reason_codes"]
+    assert pair["ambiguity"] is False
+    assert pair["net_stop_first_1m"] == pytest.approx(pair["net_tp_first_1m"])
+
+
+def test_decision_tree_rejects_contradictory_ci_negative_mde_and_fixture_ci_consistent():
+    base = rdt.default_terminal_case()
+    bad_overrides = [
+        {"ci_low": 10.0, "ci_high": 5.0},
+        {"ci_low": 3.0, "ci_high": 10.0, "net_mean": 12.0},  # net_mean > ci_high
+        {"ci_low": 5.0, "ci_high": 13.0, "net_mean": 2.0},    # net_mean < ci_low
+        {"mde": -0.01},
+        {"mde_max": -0.01},
+        {"gross_mean": float("nan")},
+        {"gross_mean": float("inf")},
+    ]
+    for ov in bad_overrides:
+        with pytest.raises(ValueError):
+            rdt.evaluate_readout_decision_tree(dict(base, **ov))
+
+    rep = rdt.simulate_readout_decision_tree_replay()
+    assert rep["all_expected_matched"] is True
+    for c in rep["replay_cases"]:
+        i = c["input"]
+        assert i["ci_low"] <= i["ci_high"], c["case_id"]
+        assert i["ci_low"] <= i["net_mean"] <= i["ci_high"], c["case_id"]
+        assert i["mde"] >= 0 and i["mde_max"] >= 0, c["case_id"]
+
+
+def test_public_fetcher_binance_error_envelope_json_decode_and_retry_semantics():
+    # A. HTTP 200 Binance 错误信封 (-1121 Invalid symbol) -> 立即受控抛出，不重试，不计成功，不返回 dict
+    env = {"code": -1121, "msg": "Invalid symbol."}
+    f1 = fetch_mod.PublicHttpFetcher(session=_FakeSession([_FakeResp(200, env)]), sleep_fn=lambda s: None)
+    with pytest.raises(RuntimeError) as ei1:
+        f1.get_json(fetch_mod.KLINES_ENDPOINT, {"symbol": "BADUSDT"})
+    assert "Invalid symbol" in str(ei1.value) or "-1121" in str(ei1.value)
+    assert f1.http_get_attempts_total == 1 and f1.http_get_success_total == 0
+    assert len(f1.per_request) == 1
+    rec1 = f1.per_request[0]
+    assert rec1["ok"] is False and rec1["non_retryable_client_error"] is True
+    assert rec1["error_code"] == -1121 and "Invalid symbol" in rec1["error_msg"]
+    assert len(rec1["attempts"]) == 1 and rec1["attempts"][0]["ok"] is False
+    assert rec1["attempts"][0].get("error_code") == -1121
+
+    # A2. 普通非重试 HTTP 400 同样立即抛出，仅 1 次尝试
+    f1b = fetch_mod.PublicHttpFetcher(session=_FakeSession([_FakeResp(400, {"code": -1102, "msg": "Mandatory parameter"})]), sleep_fn=lambda s: None)
+    with pytest.raises(RuntimeError):
+        f1b.get_json(fetch_mod.KLINES_ENDPOINT, {"symbol": "SOLUSDT"})
+    assert f1b.http_get_attempts_total == 1 and f1b.http_get_success_total == 0
+    assert f1b.per_request[0]["ok"] is False and len(f1b.per_request[0]["attempts"]) == 1
+
+    # B. HTTP 200 但 JSON 解析 ValueError -> 纳入有界重试，第二次成功，per_request 仅一条逻辑请求
+    valid_list = [["row1"], ["row2"]]
+    f2 = fetch_mod.PublicHttpFetcher(
+        session=_FakeSession([_FakeResp(200, raw=b"<html>bad gateway</html>", json_exc=True), _FakeResp(200, valid_list)]),
+        sleep_fn=lambda s: None,
+    )
+    got2 = f2.get_json(fetch_mod.KLINES_ENDPOINT, {"symbol": "SOLUSDT"})
+    assert got2 == valid_list and isinstance(got2, list)
+    assert f2.http_get_attempts_total == 2 and f2.http_get_success_total == 1
+    assert len(f2.per_request) == 1
+    rec2 = f2.per_request[0]
+    assert rec2["ok"] is True and rec2["response_rows_n"] == 2 and rec2["error_code"] is None
+    assert len(rec2["attempts"]) == 2 and rec2["attempts"][0]["ok"] is False and rec2["attempts"][1]["ok"] is True
+
+    # B2. HTTP 200 但返回非 list 非错误信封（如 JSON 字符串）也走有界失败而非解包崩溃
+    f2b = fetch_mod.PublicHttpFetcher(
+        session=_FakeSession([_FakeResp(200, "not-a-list"), _FakeResp(200, valid_list)]),
+        sleep_fn=lambda s: None,
+    )
+    assert f2b.get_json(fetch_mod.KLINES_ENDPOINT, {"symbol": "SOLUSDT"}) == valid_list
+    assert f2b.http_get_attempts_total == 2 and f2b.per_request[0]["attempts"][0]["ok"] is False
+
+    # C. 持续 HTTP 503 耗尽 MAX_RETRIES=3 次额外重试：每路由最多 4 次尝试，直连 4 + 代理 4 = 8 次总尝试
+    f3 = fetch_mod.PublicHttpFetcher(
+        session=_FakeSession([_FakeResp(503, raw=b"server down") for _ in range(8)]),
+        sleep_fn=lambda s: None,
+    )
+    with pytest.raises(RuntimeError):
+        f3.get_json(fetch_mod.KLINES_ENDPOINT, {"symbol": "SOLUSDT"})
+    assert f3.http_get_attempts_total == 8 and f3.http_get_success_total == 0
+    assert len(f3.per_request) == 1 and f3.per_request[0]["ok"] is False
+    rec3 = f3.per_request[0]
+    assert rec3["max_retries"] == 3 and rec3["max_attempts_per_route"] == 4
+    assert len(rec3["attempts"]) == 8
+    labels = [a["mode"] for a in rec3["attempts"]]
+    assert labels == ["direct_1", "direct_2", "direct_3", "direct_4", "proxy_1", "proxy_2", "proxy_3", "proxy_4"]
+    calls = f3.session.calls
+    assert all(c[3] is None for c in calls[:4])
+    assert all(c[3] == {"http": fetch_mod.FALLBACK_PROXY, "https": fetch_mod.FALLBACK_PROXY} for c in calls[4:])
+    # docstring 与模块常量语义一致
+    assert fetch_mod.MAX_RETRIES == 3
+    assert "额外重试" in (fetch_mod.PublicHttpFetcher.get_json.__doc__ or "")
+
+
+def _mk_krow(t_s, h="102"):
+    return [int(t_s) * 1000, "100", str(h), "99", "101", "10", int(t_s) * 1000 + 59999, "0", "0"]
+
+
+def test_klines_pagination_conflict_dedup_and_cursor_max():
+    t0 = (1799000000 // 60) * 60
+    now_ms = (t0 + 60 * 10000) * 1000  # 全部测试 bar 均已收盘（close_ms < now_ms）
+    # 1. 同页冲突重复 t -> ValueError（含 symbol 与 open_time）
+    h_conflict = _StubHttpPages([[_mk_krow(t0, h="102"), _mk_krow(t0, h="105")]])
+    with pytest.raises(ValueError) as e1:
+        fetch_mod._fetch_klines_span(h_conflict, "SOLUSDT", t0 - 60, t0 + 3600, now_ms)
+    assert "SOLUSDT" in str(e1.value) and str(t0) in str(e1.value)
+
+    # 2. 跨页完全相同重复 t -> 幂等去重不重复计数
+    p1 = [_mk_krow(t0 + 60 * i) for i in range(1500)]
+    dup_t = t0 + 60 * 1499
+    p2 = [_mk_krow(dup_t)] + [_mk_krow(dup_t + 60 * j) for j in range(1, 5)]
+    h_dedup = _StubHttpPages([p1, p2])
+    bars_d = fetch_mod._fetch_klines_span(h_dedup, "SOLUSDT", t0, t0 + 60 * 2000, now_ms)
+    assert len(bars_d) == 1504
+    assert list(bars_d.keys()) == sorted(bars_d.keys())
+    assert h_dedup.params_seen[1]["startTime"] == dup_t * 1000 + 60000
+
+    # 3. 跨页冲突重复 t -> ValueError
+    h_xconf = _StubHttpPages([p1, [_mk_krow(dup_t, h="199")]])
+    with pytest.raises(ValueError):
+        fetch_mod._fetch_klines_span(h_xconf, "SOLUSDT", t0, t0 + 60 * 2000, now_ms)
+
+    # 4. 乱序页游标按 max_open_time 推进而非最后一行 open_time
+    shuffled = p1[1:] + [p1[0]]  # 列表末行是 t0，最大 open_time 是 t0+1499*60
+    p3 = [_mk_krow(t0 + 60 * 1500)]
+    h_shuf = _StubHttpPages([shuffled, p3])
+    bars_s = fetch_mod._fetch_klines_span(h_shuf, "SOLUSDT", t0, t0 + 60 * 2000, now_ms)
+    expected_next = (t0 + 60 * 1499) * 1000 + 60000
+    assert h_shuf.params_seen[1]["startTime"] == expected_next
+    assert len(bars_s) == 1501
+
+    # 5. 病态页游标倒退/不前进 -> 立即抛错防死循环
+    backwards = [_mk_krow(t0 - 60 * (i + 1)) for i in range(1500)]
+    h_back = _StubHttpPages([backwards])
+    with pytest.raises((ValueError, RuntimeError)):
+        fetch_mod._fetch_klines_span(h_back, "SOLUSDT", t0, t0 + 3600, now_ms)
+
+
+@pytest.mark.parametrize("field,bad_val", [
+    ("entry_price", 0.0), ("entry_price", -5.0), ("entry_price", float("nan")), ("entry_price", float("inf")), ("entry_price", True),
+    ("quantity", 0.0), ("quantity", -1.0), ("quantity", float("nan")), ("quantity", float("inf")), ("quantity", False),
+    ("stop_pct", 0.0), ("stop_pct", -0.05), ("stop_pct", float("nan")),
+    ("side", "INVALID"), ("side", ""), ("side", None),
+    ("order_fill_ratio", float("nan")), ("order_fill_ratio", 0.0), ("order_fill_ratio", 1.5),
+])
+def test_replay_position_rejects_invalid_scalars(field, bad_val):
+    kw = dict(side="LONG", entry_price=100.0, quantity=10.0, stop_pct=0.05,
+              bars=_synthetic_bars_long(), profile="legacy", order_mode="stop_first", admin_followup_bars=32)
+    kw[field] = bad_val
+    with pytest.raises(ValueError):
+        fms.replay_position(**kw)
+
+
+def test_replay_1m_path_position_validates_inputs_and_ohlc_bars():
+    t0 = 1800000000
+    b15 = [{"timestamp": t0, "open": 100.0, "high": 101.0, "low": 99.0, "close": 100.5}]
+    b1 = [{"t": t0 + 60 * k, "T": t0 + 60 * k + 59, "o": 100.0, "h": 101.0, "l": 99.0, "c": 100.2, "v": 1.0} for k in range(15)]
+    for kw in ({"entry_price": 0.0}, {"entry_price": float("nan")}, {"quantity": -1.0}, {"quantity": float("inf")},
+               {"stop_pct": float("nan")}, {"side": "BUY"}, {"side": None}):
+        base = dict(side="LONG", entry_price=100.0, quantity=10.0, stop_pct=0.05, bars_15m=b15, bars_1m=b1)
+        base.update(kw)
+        with pytest.raises(ValueError):
+            fms.replay_1m_path_position(**base)
+
+    bad_15m = [{"timestamp": t0, "open": 100.0, "high": 101.0, "low": 105.0, "close": 100.5}]
+    with pytest.raises(ValueError):
+        fms.replay_1m_path_position(side="LONG", entry_price=100.0, quantity=10.0, stop_pct=0.05, bars_15m=bad_15m, bars_1m=b1)
+    bad_1m = list(b1)
+    bad_1m[3] = dict(b1[3], l=105.0)  # l > min(o,c)
+    with pytest.raises(ValueError):
+        fms.replay_1m_path_position(side="LONG", entry_price=100.0, quantity=10.0, stop_pct=0.05, bars_15m=b15, bars_1m=bad_1m)
+    bad_1m_nan = list(b1)
+    bad_1m_nan[0] = dict(b1[0], o=float("nan"))
+    with pytest.raises(ValueError):
+        fms.replay_1m_path_position(side="LONG", entry_price=100.0, quantity=10.0, stop_pct=0.05, bars_15m=b15, bars_1m=bad_1m_nan)
+    with pytest.raises(ValueError):
+        fms.replay_position(side="LONG", entry_price=100.0, quantity=10.0, stop_pct=0.05,
+                            bars=[{"timestamp": t0, "open": 100.0, "high": 101.0, "low": 0.0, "close": 100.5}])
+
+
+def test_cost_csv_stop_gap_column_itemized_identities_and_json_sha():
+    cj = json.loads(COST_JSON.read_text(encoding="utf-8"))
+    assert cj.get("funding_quantity_basis") == "INITIAL_QUANTITY"
+    assert cj["funding_overlay_summary"].get("funding_quantity_basis") == "INITIAL_QUANTITY"
+    assert cj["csv_artifact"].get("csv_file_sha256") == hashlib.sha256(COST_CSV.read_bytes()).hexdigest()
+    with COST_CSV.open(encoding="utf-8", newline="") as fh:
+        reader = csv.DictReader(fh)
+        cols = reader.fieldnames or []
+        rows = list(reader)
+    assert "stop_gap_price_loss_usdt" in cols and len(rows) == 92
+    # 原有列保持不变且保留
+    for orig_col in ("entry_cost", "entry_fee", "entry_slippage", "scenario_gross_pnl", "trading_cost_total",
+                     "scenario_net_ex_funding", "ledger_anchor_cost_bridge_net", "ledger_cost_ref"):
+        assert orig_col in cols
+    for r in rows:
+        g = lambda k: float(r[k])
+        # entry_cost 是非加总小计 = entry_fee + entry_slippage，不可再把 entry_fee/entry_slippage 重复相加
+        assert abs(g("entry_cost") - (g("entry_fee") + g("entry_slippage"))) < 1e-9
+        assert abs(g("trading_cost_total") - (g("entry_cost") + g("exit_fee") + g("exit_slippage") + g("spread_cost") + g("impact_cost"))) < 1e-9
+        # scenario_gross_pnl 已含止损跳空价格损益（p_scen 口径），stop_gap_price_loss_usdt 为相对无跳空毛损益的扣减额
+        assert abs(g("scenario_net_ex_funding") - (g("scenario_gross_pnl") - g("trading_cost_total"))) < 1e-9
+        assert abs(g("scenario_net_with_public_funding_overlay") - (g("scenario_net_ex_funding") + g("funding_net"))) < 1e-9
+        assert abs(g("ledger_anchor_cost_bridge_net") - (g("ledger_net_pnl_full") - g("stop_gap_price_loss_usdt") - (g("trading_cost_total") - g("ledger_cost_ref")))) < 1e-9
+        assert abs(g("mean_net") - g("scenario_net_ex_funding")) < 1e-12
+    sev = [r for r in rows if r["scenario"] == "severe_stress"]
+    assert sum(float(r["stop_gap_price_loss_usdt"]) for r in sev) > 0.0
+
+
+def test_fill_csv_series_key_parity_count_split_and_width_alias_fields():
+    fj = json.loads(FILL_JSON.read_text(encoding="utf-8"))
+    bp = fj["baseline_parity"]
+    assert bp["baseline_parity_check_count"] == 23 and bp["baseline_parity_mismatch_count"] == 0
+    assert bp["tp_first_parity_check_count"] == 23 and bp["tp_first_parity_mismatch_count"] == 0
+    assert bp["parity_check_count"] == bp["baseline_parity_check_count"] + bp["tp_first_parity_check_count"]
+    assert bp["parity_mismatch_count"] == bp["baseline_parity_mismatch_count"] + bp["tp_first_parity_mismatch_count"]
+
+    for cell in fj["stop_width_stress"].values():
+        sg = cell["second_fill_gap_stress_summary"]
+        assert sg["stop_width_sign_flips_between_exact_and_gap_fill_stress"] == sg["tight_stop_sign_flips_between_exact_and_gap_fill_stress"]
+    w125 = fj["stop_width_stress"]["stop_wide_1_25x__fixed_quantity"]["second_fill_gap_stress_summary"]
+    assert w125["stop_width_sign_flips_between_exact_and_gap_fill_stress"] is True
+    assert w125["conclusion_robustness"] == "NOT_ESTABLISHED"
+
+    with FILL_CSV.open(encoding="utf-8", newline="") as fh:
+        reader = csv.DictReader(fh)
+        cols = reader.fieldnames or []
+        rows = list(reader)
+    assert "series_key" in cols and len(rows) == 1127
+    groups = {}
+    for r in rows:
+        if r["row_group"] == "main_variant":
+            expected_key = f"main|{r['variant']}"
+        else:
+            assert r["row_group"] == "stop_width_stress"
+            expected_key = f"stop_width|{r['arm']}|{float(r['stop_mult'])}|{r['variant']}"
+        assert r["series_key"] == expected_key
+        groups.setdefault(r["series_key"], set()).add(r["arm"])
+    assert all(len(arms) == 1 for arms in groups.values()), "series_key groupby must never mix control and candidate arms"

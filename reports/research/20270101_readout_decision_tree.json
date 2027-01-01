@@ -32,6 +32,61 @@
     "8_ELIGIBLE_FOR_PAPER_SHADOW_APPROVAL_ONLY"
   ],
   "rule_precedence_tie_break": "§11.3 numeric order 1->8 primary; within 4/5/6: power UNDERPOWERED first (rule 4 before 5), then rule 5 gross_mean>0 & net_mean<=0 NO_EDGE_OR_COST_BOUND before generic CI-crossing NOT_ESTABLISHED, then ci_low<=0 -> NOT_ESTABLISHED. Pre-registered in cost_scenarios_prereg.json.",
+  "ci_fixture_consistency_adjustments": [
+    {
+      "case_id": "case_06_governance_beats_falsified",
+      "old_ci": [
+        3.0,
+        -1.0
+      ],
+      "new_ci": [
+        -14.0,
+        -1.0
+      ],
+      "net_mean": -10.0,
+      "expected_label_unchanged": "NO_GO_GOVERNANCE"
+    },
+    {
+      "case_id": "case_07_bad_data_beats_gov_and_falsified",
+      "old_ci": [
+        3.0,
+        -1.0
+      ],
+      "new_ci": [
+        -14.0,
+        -1.0
+      ],
+      "net_mean": -10.0,
+      "expected_label_unchanged": "NO_GO_DATA"
+    },
+    {
+      "case_id": "case_17_ci_crosses_zero_powered",
+      "old_ci": [
+        -2.0,
+        4.0
+      ],
+      "new_ci": [
+        -2.0,
+        12.0
+      ],
+      "net_mean": 8.0,
+      "expected_label_unchanged": "NOT_ESTABLISHED"
+    },
+    {
+      "case_id": "case_22_falsified_beats_underpowered",
+      "old_ci": [
+        3.0,
+        -1.0
+      ],
+      "new_ci": [
+        -7.0,
+        -1.0
+      ],
+      "net_mean": -4.0,
+      "expected_label_unchanged": "FALSIFIED_OR_NEGATIVE_EXPECTANCY"
+    }
+  ],
+  "input_domain_validation_rules": "All NUMERIC_FIELDS (incl. gross_mean) must be non-bool finite; mde>=0 and mde_max>=0; ci_low<=ci_high; ci_low<=net_mean<=ci_high; violations raise ValueError (never fail-open to branch 8).",
   "classifier_formulas": {
     "significantly_negative": "net_mean < 0 and ci_high <= 0.0",
     "underpowered": "n_blocks < min_n_blocks_required or n_clusters < min_clusters_required or mde > mde_max",
@@ -380,7 +435,7 @@
         "market_beta_constraint_ok": true,
         "gross_mean": 12.0,
         "net_mean": -10.0,
-        "ci_low": 3.0,
+        "ci_low": -14.0,
         "ci_high": -1.0,
         "mde": 0.9,
         "n_blocks": 14,
@@ -438,7 +493,7 @@
         "market_beta_constraint_ok": true,
         "gross_mean": 12.0,
         "net_mean": -10.0,
-        "ci_low": 3.0,
+        "ci_low": -14.0,
         "ci_high": -1.0,
         "mde": 0.9,
         "n_blocks": 14,
@@ -1019,7 +1074,7 @@
         "gross_mean": 12.0,
         "net_mean": 8.0,
         "ci_low": -2.0,
-        "ci_high": 4.0,
+        "ci_high": 12.0,
         "mde": 0.9,
         "n_blocks": 14,
         "n_clusters": 14,
@@ -1317,7 +1372,7 @@
         "market_beta_constraint_ok": true,
         "gross_mean": 12.0,
         "net_mean": -4.0,
-        "ci_low": 3.0,
+        "ci_low": -7.0,
         "ci_high": -1.0,
         "mde": 0.9,
         "n_blocks": 2,
@@ -1372,12 +1427,12 @@
     "prereg_file_sha256": "20f484f65fca7ebe980185cee8cd8cff94a17f33b34c1b2e259da171fa2d05d6",
     "prereg_version": "task3-fill-cost-tree-prereg-v1",
     "prereg_locked_at_utc": "2027-01-01T11:58:15.470Z",
-    "computed_at_utc": "2027-01-01T12:04:54.081Z",
+    "computed_at_utc": "2027-01-01T12:28:44.087Z",
     "prereg_locked_before_compute": true
   },
   "prereg_sha256": "73a898f2a3ec9f1f23c63aede72b32927e459261503e0738847c09eadf145a31",
   "prereg_locked_at_utc": "2027-01-01T11:58:15.470Z",
-  "computed_at_utc": "2027-01-01T12:04:54.081Z",
+  "computed_at_utc": "2027-01-01T12:28:44.087Z",
   "prereg_locked_before_compute": true,
   "computed_status": "PASS",
   "status": "PASS"

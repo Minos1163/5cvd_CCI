@@ -2,8 +2,9 @@
 
 铁律边界：
 - 仅公开 GET ``/fapi/v1/klines`` 与 ``/fapi/v1/fundingRate``；绝不访问账户/签名/下单端点；
-- 直连 ``timeout=(5, 20)``，瞬时网络错误/5xx/429 有界退避最多 3 次重试；直连失败回退代理
-  ``http://127.0.0.1:12334``；绝不 pip install；
+- 直连 ``timeout=(5, 20)``，``MAX_RETRIES=3`` 表示初始尝试失败后的**额外重试次数**（每路由最多
+  ``1 + MAX_RETRIES = 4`` 次尝试；直连 4 次仍失败回退代理 ``http://127.0.0.1:12334`` 亦最多 4 次，单请求总尝试上限 8）；
+  非重试客户端错误（HTTP 4xx 除 429 外、HTTP 200 Binance 错误信封含 code/msg）立即抛出；绝不 pip install；
 - 默认拒绝覆盖已冻结缓存文件（除非显式 ``--force``）；测试与离线计算只读本地冻结文件。
 """
 from __future__ import annotations
@@ -15,6 +16,7 @@ import json
 import math
 import sys
 import time
+import requests
 from pathlib import Path
 from typing import Any, Callable, Mapping, Sequence
 
@@ -234,68 +236,184 @@ def collect_w_all_positions_and_provenance(root: Path) -> tuple[list[dict[str, A
     return positions, prov
 
 
+class PublicFetchError(RuntimeError):
+    """受控公开 GET 失败异常（继承 RuntimeError，携带结构化状态与 Binance 错误码）。"""
+
+    def __init__(self, message: str, *, http_status: int | None = None, error_code: Any = None,
+                 error_msg: str | None = None, non_retryable_client_error: bool = False):
+        super().__init__(message)
+        self.http_status = http_status
+        self.error_code = error_code
+        self.error_msg = error_msg
+        self.non_retryable_client_error = non_retryable_client_error
+
+
 class PublicHttpFetcher:
-    """只发公共 GET 的抓取器，记录每次请求 URL、参数、响应 sha256 与尝试历史。"""
+    """只发公共 GET 的抓取器，记录每次请求 URL、参数、响应 sha256 与尝试历史。
 
-    def __init__(self) -> None:
-        import requests  # 仅抓取脚本导入 requests，计算与测试不导入
+    重试语义（明确区分 ``MAX_RETRIES`` 与总尝试次数）：``max_retries`` 是**初始尝试失败后的额外重试次数**
+    （默认取 ``MAX_RETRIES=3``），故直连（direct）最多 ``1 + max_retries``（默认 4）次尝试；直连耗尽后
+    回退代理（proxy）同样最多 ``1 + max_retries`` 次尝试，单请求总尝试上限 ``2 * (1 + max_retries)``（默认 8）。
+    ``attempts`` 每次实际 ``session.get`` 调用恰好追加 1 条记录（成功或失败），不会重复记账。
 
+    非重试语义（立即抛出 ``PublicFetchError``，绝不进重试/代理回退，绝不计 ``http_get_success_total``）：
+    - HTTP 非 200 且 ``status < 500 and status != 429``（客户端参数/权限等 4xx 错误）；
+    - HTTP 200 但 JSON 解析结果为 ``dict`` 且含 ``"code"`` 或 ``"msg"``（Binance 错误信封，如
+      ``{"code": -1121, "msg": "Invalid symbol."}``）——此类确定性协议/参数错误立即抛出，记 ``ok=False``、
+      ``error_code``/``error_msg`` 与 ``non_retryable_client_error=True``，绝不把错误 dict 当 list 返回。
+
+    可重试失败（走有界退避 + 代理回退）：网络 ``RequestException``、HTTP 5xx / 429、HTTP 200 但
+    JSON 解析 ``ValueError``（含 ``requests.exceptions.JSONDecodeError``）或返回非 list 且非错误信封的异常载荷。
+    """
+
+    def __init__(self, session: Any | None = None, sleep_fn: Callable[[float], Any] | None = None,
+                 max_retries: int | None = None) -> None:
         self.requests = requests
-        self.session = requests.Session()
+        self.session = session if session is not None else requests.Session()
+        self._sleep = sleep_fn if sleep_fn is not None else time.sleep
+        mr = int(MAX_RETRIES if max_retries is None else max_retries)
+        if mr < 0:
+            raise ValueError(f"max_retries must be >= 0, got {mr}")
+        self.max_retries = mr
+        self.max_attempts_per_route = mr + 1
         self.per_request: list[dict[str, Any]] = []
         self.http_get_attempts_total = 0
         self.http_get_success_total = 0
 
     def get_json(self, endpoint: str, params: dict[str, Any]) -> list[Any]:
-        import requests as _req
+        """公开 GET 并返回 JSON list；``max_retries`` 为初始失败后的额外重试次数（直连最多 1+max_retries 次，代理同）。
+
+        错误信封（HTTP 200 dict 含 code/msg）与非重试 4xx 立即抛 ``PublicFetchError``；其余瞬态错误按有界退避重试/回退代理。
+        """
+        _req = requests
 
         req_obj = _req.Request("GET", endpoint, params=params)
         exact_url = req_obj.prepare().url
+        max_att_route = self.max_attempts_per_route
+        modes = (
+            [("direct", None)] * max_att_route
+            + [("proxy", {"http": FALLBACK_PROXY, "https": FALLBACK_PROXY})] * max_att_route
+        )
         rec: dict[str, Any] = {
             "url": exact_url,
             "endpoint": endpoint,
             "params": dict(params),
+            "ok": False,
             "http_status": None,
             "response_sha256": None,
             "response_rows_n": None,
+            "error_code": None,
+            "error_msg": None,
+            "non_retryable_client_error": False,
+            "max_retries": self.max_retries,
+            "max_attempts_per_route": max_att_route,
+            "retry_semantics": "MAX_RETRIES/max_retries = extra retries after initial attempt per route; max attempts per route = 1 + max_retries",
             "attempts": [],
         }
-        modes = [("direct", None)] * MAX_RETRIES + [("proxy", {"http": FALLBACK_PROXY, "https": FALLBACK_PROXY})] * MAX_RETRIES
-        last_exc: Exception | None = None
+        last_err_desc = "UNKNOWN_FETCH_FAILURE"
         for idx, (mode_name, proxies) in enumerate(modes):
+            route_pos = idx if mode_name == "direct" else idx - max_att_route
+            label = f"{mode_name}_{route_pos + 1}"
             self.http_get_attempts_total += 1
-            label = f"{mode_name}_{idx + 1 if mode_name == 'direct' else idx - MAX_RETRIES + 1}"
             try:
                 resp = self.session.get(endpoint, params=params, timeout=TIMEOUT, proxies=proxies)
+            except _req.exceptions.RequestException as exc:
+                last_err_desc = f"{type(exc).__name__}: {str(exc)[:200]}"
+                rec["attempts"].append({
+                    "mode": label, "http_status": None, "ok": False,
+                    "error_class": type(exc).__name__, "error": str(exc)[:200],
+                })
+            else:
                 status = int(resp.status_code)
-                att = {"mode": label, "http_status": status}
                 if status == 200:
                     raw = resp.content
-                    data = resp.json()
                     rec["http_status"] = status
                     rec["response_sha256"] = hashlib.sha256(raw).hexdigest()
-                    rec["response_rows_n"] = len(data)
-                    rec["attempts"].append({**att, "ok": True})
-                    self.per_request.append(rec)
-                    self.http_get_success_total += 1
-                    return data
-                rec["attempts"].append({**att, "ok": False})
-                # 5xx / 429 可重试；其他 4xx 也记录并直接抛出（非瞬时客户端错误）
-                if status < 500 and status != 429:
-                    rec["error"] = f"HTTP_{status}_NON_RETRYABLE"
-                    self.per_request.append(rec)
-                    raise RuntimeError(f"HTTP {status} for {exact_url}: {resp.text[:200]}")
-            except _req.exceptions.RequestException as exc:
-                last_exc = exc
-                rec["attempts"].append({
-                    "mode": label, "ok": False, "error_class": type(exc).__name__,
-                    "error": str(exc)[:200],
-                })
+                    try:
+                        data = resp.json()
+                    except ValueError as exc:
+                        # 含 requests.exceptions.JSONDecodeError（ValueError 子类）
+                        last_err_desc = f"JSON_DECODE_VALUE_ERROR: {str(exc)[:160]}"
+                        rec["attempts"].append({
+                            "mode": label, "http_status": status, "ok": False,
+                            "error_class": type(exc).__name__, "error": str(exc)[:200],
+                        })
+                    else:
+                        if isinstance(data, list):
+                            rec["ok"] = True
+                            rec["response_rows_n"] = len(data)
+                            rec["attempts"].append({"mode": label, "http_status": status, "ok": True})
+                            self.per_request.append(rec)
+                            self.http_get_success_total += 1
+                            return data
+                        if isinstance(data, dict) and ("code" in data or "msg" in data):
+                            # Binance 错误信封：确定性参数/协议错误 -> 非重试，立即受控抛出
+                            ecode = data.get("code")
+                            emsg = str(data.get("msg", ""))[:300]
+                            rec["ok"] = False
+                            rec["error_code"] = ecode
+                            rec["error_msg"] = emsg
+                            rec["non_retryable_client_error"] = True
+                            rec["error"] = f"BINANCE_ERROR_ENVELOPE_NON_RETRYABLE: code={ecode} msg={emsg}"
+                            rec["attempts"].append({
+                                "mode": label, "http_status": status, "ok": False,
+                                "error_class": "BinanceErrorEnvelope", "error": rec["error"][:240],
+                                "error_code": ecode,
+                            })
+                            self.per_request.append(rec)
+                            raise PublicFetchError(
+                                f"Binance public GET error envelope ({ecode}): {emsg} [{exact_url}]",
+                                http_status=status, error_code=ecode, error_msg=emsg,
+                                non_retryable_client_error=True,
+                            )
+                        last_err_desc = f"NON_LIST_JSON_PAYLOAD_TYPE_{type(data).__name__}"
+                        rec["attempts"].append({
+                            "mode": label, "http_status": status, "ok": False,
+                            "error_class": "NonListJsonPayload", "error": last_err_desc,
+                        })
+                else:
+                    # 非 200 HTTP：记录恰好 1 条失败 attempt
+                    body_snip = (getattr(resp, "text", "") or "")[:200]
+                    rec["http_status"] = status
+                    rec["attempts"].append({
+                        "mode": label, "http_status": status, "ok": False,
+                        "error": f"HTTP_{status}: {body_snip}"[:220],
+                    })
+                    if status < 500 and status != 429:
+                        ecode = None
+                        emsg = body_snip
+                        try:
+                            jd = resp.json()
+                            if isinstance(jd, dict):
+                                ecode = jd.get("code")
+                                emsg = str(jd.get("msg", body_snip))[:300]
+                        except ValueError:
+                            pass
+                        rec["ok"] = False
+                        rec["error_code"] = ecode
+                        rec["error_msg"] = emsg
+                        rec["non_retryable_client_error"] = True
+                        rec["error"] = f"HTTP_{status}_NON_RETRYABLE"
+                        self.per_request.append(rec)
+                        raise PublicFetchError(
+                            f"HTTP {status} non-retryable for {exact_url}: {body_snip}",
+                            http_status=status, error_code=ecode, error_msg=emsg,
+                            non_retryable_client_error=True,
+                        )
+                    last_err_desc = f"HTTP_{status}"
+
             if idx < len(modes) - 1:
-                time.sleep(min(4.0, 0.8 * (idx + 1)))
-        rec["error"] = f"FETCH_EXHAUSTED_RETRIES: {type(last_exc).__name__ if last_exc else 'HTTP_5XX'}"
+                self._sleep(min(4.0, 0.8 * (idx + 1)))
+
+        rec["ok"] = False
+        rec["error"] = f"FETCH_EXHAUSTED_RETRIES: {last_err_desc}"
+        rec["error_msg"] = last_err_desc[:300]
         self.per_request.append(rec)
-        raise RuntimeError(f"failed public GET {exact_url} after retries: {rec['error']}")
+        raise PublicFetchError(
+            f"failed public GET {exact_url} after bounded retries ({self.http_get_attempts_total} cumulative attempts): {rec['error']}",
+            http_status=rec["http_status"], error_code=rec["error_code"], error_msg=rec["error_msg"],
+            non_retryable_client_error=False,
+        )
 
 
 def _fetch_klines_span(
@@ -319,15 +437,27 @@ def _fetch_klines_span(
         data = http.get_json(KLINES_ENDPOINT, params)
         if not data:
             break
-        last_open_ms = None
-        for row in data:
+        # 每页先按 open_time 升序排序，游标按页内 max_open_time 推进（避免乱序页游标倒退）
+        sorted_rows = sorted(data, key=lambda r: int(r[0]))
+        max_open_time_ms = int(sorted_rows[-1][0])
+        for row in sorted_rows:
             b = normalize_kline_row(row)
-            last_open_ms = int(row[0])
             if start_s <= b["t"] and b["t"] * 1000 <= end_ms and int(row[6]) < now_ms:
-                by_t[b["t"]] = b
-        if last_open_ms is None or len(data) < 1500:
+                prev = by_t.get(b["t"])
+                if prev is not None and any(prev[k] != b[k] for k in ("T", "o", "h", "l", "c", "v")):
+                    raise ValueError(
+                        f"conflicting 1m kline OHLCV for {symbol} open_time={b['t']} "
+                        f"(existing={prev}, new={b})"
+                    )
+                by_t[b["t"]] = b  # 完全相同才允许幂等去重覆盖
+        if len(data) < 1500:
             break
-        cur_ms = last_open_ms + 60000
+        next_cur_ms = max_open_time_ms + 60000
+        if next_cur_ms <= cur_ms:
+            raise ValueError(
+                f"pagination cursor did not advance for {symbol}: cur_ms={cur_ms}, next_cur_ms={next_cur_ms}"
+            )
+        cur_ms = next_cur_ms
     return dict(sorted(by_t.items()))
 
 
@@ -351,15 +481,18 @@ def _fetch_funding_span(
         data = http.get_json(FUNDING_ENDPOINT, params)
         if not data:
             break
-        last_ft = None
-        for row in data:
+        sorted_fdata = sorted(data, key=lambda r: int(r["fundingTime"]))
+        max_ft = int(sorted_fdata[-1]["fundingTime"])
+        for row in sorted_fdata:
             fr = normalize_funding_row(row, expected_symbol=symbol)
-            last_ft = fr["funding_time_ms"]
             if fr["funding_time_ms"] <= end_ms:
                 by_ms[fr["funding_time_ms"]] = fr
-        if last_ft is None or len(data) < 1000:
+        if len(data) < 1000:
             break
-        cur_ms = last_ft + 1
+        next_cur_ms = max_ft + 1
+        if next_cur_ms <= cur_ms:
+            raise ValueError(f"funding pagination cursor did not advance for {symbol}")
+        cur_ms = next_cur_ms
     return dict(sorted(by_ms.items()))
 
 

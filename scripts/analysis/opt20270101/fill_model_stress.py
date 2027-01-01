@@ -173,6 +173,49 @@ def load_funding_cache_summary(root: Path | str = ROOT) -> dict[str, Any]:
     }
 
 
+def _require_finite_pos(name: str, value: Any) -> float:
+    """非 bool、有限且严格 >0 的浮点数校验（NaN/inf/0/负值/bool 一律 ValueError）。"""
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(float(value)):
+        raise ValueError(f"{name} must be a finite non-bool number > 0, got {value!r}")
+    v = float(value)
+    if v <= 0.0:
+        raise ValueError(f"{name} must be > 0, got {value!r}")
+    return v
+
+
+def _require_finite_number(name: str, value: Any, *, allow_zero: bool = True) -> float:
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(float(value)):
+        raise ValueError(f"{name} must be finite non-bool number, got {value!r}")
+    v = float(value)
+    if not allow_zero and v == 0.0:
+        raise ValueError(f"{name} must be nonzero, got {value!r}")
+    return v
+
+
+def _validate_side(side: Any) -> str:
+    if not isinstance(side, str) or side.upper() not in ("LONG", "SHORT"):
+        raise ValueError(f"side must be LONG or SHORT, got {side!r}")
+    return side.upper()
+
+
+def _validate_ohlc_15m(bar: Mapping[str, Any]) -> None:
+    vals = []
+    for k in ("open", "high", "low", "close"):
+        vals.append(_require_finite_pos(f"bar.{k}", bar.get(k)))
+    o, h, l, c = vals
+    if l > h:
+        raise ValueError(f"invalid 15m OHLC range l>h (o={o}, h={h}, l={l}, c={c})")
+
+
+def _validate_ohlc_1m(bar: Mapping[str, Any]) -> None:
+    vals = []
+    for k in ("o", "h", "l", "c"):
+        vals.append(_require_finite_pos(f"1m_bar.{k}", bar.get(k)))
+    o, h, l, c = vals
+    if l > h:
+        raise ValueError(f"invalid 1m OHLC range l>h (o={o}, h={h}, l={l}, c={c})")
+
+
 def replay_position(
     *,
     side: str,
@@ -195,19 +238,25 @@ def replay_position(
     与 ``exit_sim.simulate_exit`` 逐行同构的出场/BE/成本超时/最大持有/费用分摊逻辑，
     增加显式事件字段、层位状态转移不变量与可配止损跳空成交假设、部分成交比例。
     """
-    side = str(side).upper()
-    if side not in ("LONG", "SHORT"):
-        raise ValueError(f"invalid side {side!r}")
+    side = _validate_side(side)
     if order_mode not in ("legacy_stop_first", "stop_first", "tp_first"):
         raise ValueError(f"invalid order_mode {order_mode!r}")
-    if order_fill_ratio <= 0 or order_fill_ratio > 1.0 + 1e-12:
+    _require_finite_number("order_fill_ratio", order_fill_ratio)
+    if float(order_fill_ratio) <= 0 or float(order_fill_ratio) > 1.0 + 1e-12:
         raise ValueError(f"order_fill_ratio must be in (0,1], got {order_fill_ratio}")
+    _require_finite_number("extra_slippage_bps", extra_slippage_bps)
+    _require_finite_number("fee_bps", fee_bps)
+    _require_finite_number("slippage_cost_bps", slippage_cost_bps)
     if stop_gap_hypothesis is None:
         stop_gap_hypothesis = "exact_stop" if order_mode == "legacy_stop_first" else "open_if_gapped_else_stop"
 
     cfg = dict(EXIT_PROFILES[profile] if isinstance(profile, str) else profile)
-    if stop_pct <= 0 or entry_price <= 0 or quantity <= 0:
-        raise ValueError("entry_price/quantity/stop_pct must be positive")
+    entry_price = _require_finite_pos("entry_price", entry_price)
+    quantity = _require_finite_pos("quantity", quantity)
+    stop_pct = _require_finite_pos("stop_pct", stop_pct)
+    bars = list(bars)
+    for _b in bars:
+        _validate_ohlc_15m(_b)
 
     risk_dist = entry_price * float(stop_pct)
     stop_price = entry_price - risk_dist if side == "LONG" else entry_price + risk_dist
@@ -531,15 +580,28 @@ def replay_1m_path_position(
 
     规则（prereg ``one_m_path_rule``）：
     - 每个 15m bar 期望 15 根连续 1m bar；任一缺失则不捏造，回退该 15m OHLC 双序规则并标
-      ``intrabar_path_source="15M_ONLY_1M_GAP"``（若 15m 双触价则 ``ambiguity=True``）；
+      ``intrabar_path_source="15M_ONLY_1M_GAP"``（若 15m 初始止损双触或 stop_first/tp_first 子路径成交腿/净额分歧则
+      ``ambiguity=True``，原因码分别为 ``15M_ONLY_1M_GAP_DUAL_TOUCH`` 与 ``FALLBACK_15M_SUBPATH_FILL_DIVERGENCE``）；
     - 完整 1m 时逐 1m 推进：跨分钟 TP 后回踩 BE/止损能被发现；同一 1m 内按 ``intrabar_order``
       决定先后；同一 1m 同时触及 SL 与 eligible TP → ``ambiguity=True``；
     - 每个 15m bar 最多触发 1 档 TP（``tp_used_this_15m``），与 legacy 每 bar 1 档一致；
     - 成本超时与最大持有在 15m bar 边界检查（若仓位仍未闭合）。
     """
-    side = str(side).upper()
+    side = _validate_side(side)
     if intrabar_order not in ("stop_first", "tp_first"):
         raise ValueError(f"invalid intrabar_order {intrabar_order!r}")
+    entry_price = _require_finite_pos("entry_price", entry_price)
+    quantity = _require_finite_pos("quantity", quantity)
+    stop_pct = _require_finite_pos("stop_pct", stop_pct)
+    _require_finite_number("extra_slippage_bps", extra_slippage_bps)
+    _require_finite_number("fee_bps", fee_bps)
+    _require_finite_number("slippage_cost_bps", slippage_cost_bps)
+    bars_15m = list(bars_15m)
+    bars_1m = list(bars_1m)
+    for _b in bars_15m:
+        _validate_ohlc_15m(_b)
+    for _m in bars_1m:
+        _validate_ohlc_1m(_m)
     cfg = dict(EXIT_PROFILES[profile] if isinstance(profile, str) else profile)
     risk_dist = entry_price * float(stop_pct)
     stop_price = entry_price - risk_dist if side == "LONG" else entry_price + risk_dist
@@ -633,6 +695,37 @@ def replay_1m_path_position(
         if new_s != stop_price:
             stop_price = new_s
             stop_prov = "POST_TP_TRAIL" if abs(new_s - be) > 1e-12 else "POST_TP_BE"
+
+    def _snapshot_state() -> dict[str, Any]:
+        return {
+            "stop_price": stop_price, "stop_prov": stop_prov, "rem_frac": rem_frac,
+            "closed": closed, "exit_ts": exit_ts, "exit_reason": exit_reason,
+            "qty_closed_sum": qty_closed_sum, "unfilled_intent_count": unfilled_intent_count,
+            "best_price": best_price, "worst_price": worst_price, "mfe_r": mfe_r,
+            "stop_trigger_count": stop_trigger_count, "same_bar_tp_sl_bars": same_bar_tp_sl_bars,
+            "tp_consumed": set(tp_consumed), "legs": list(legs),
+        }
+
+    def _restore_state(s: Mapping[str, Any]) -> None:
+        nonlocal stop_price, stop_prov, rem_frac, closed, exit_ts, exit_reason
+        nonlocal qty_closed_sum, unfilled_intent_count, best_price, worst_price, mfe_r
+        nonlocal stop_trigger_count, same_bar_tp_sl_bars
+        stop_price = s["stop_price"]
+        stop_prov = s["stop_prov"]
+        rem_frac = s["rem_frac"]
+        closed = s["closed"]
+        exit_ts = s["exit_ts"]
+        exit_reason = s["exit_reason"]
+        qty_closed_sum = s["qty_closed_sum"]
+        unfilled_intent_count = s["unfilled_intent_count"]
+        best_price = s["best_price"]
+        worst_price = s["worst_price"]
+        mfe_r = s["mfe_r"]
+        stop_trigger_count = s["stop_trigger_count"]
+        same_bar_tp_sl_bars = s["same_bar_tp_sl_bars"]
+        tp_consumed.clear()
+        tp_consumed.update(s["tp_consumed"])
+        legs[:] = list(s["legs"])
 
     def _fallback_body(b15: Mapping[str, Any], o: float, h: float, l: float, c: float, ts: int, path_src: str) -> None:
         nonlocal stop_trigger_count, same_bar_tp_sl_bars
@@ -769,12 +862,35 @@ def replay_1m_path_position(
             # 缺失 1m：回退 15m OHLC，绝不捏造 1m
             used_fallback = True
             bar_path_src = "15M_ONLY_1M_GAP"
-            if intrabar_order == "stop_first":
-                pass
             best_price = max(best_price, float(b15["high"])) if side == "LONG" else min(best_price, float(b15["low"]))
             worst_price = min(worst_price, float(b15["low"])) if side == "LONG" else max(worst_price, float(b15["high"]))
             mfe_r = max(mfe_r, abs(best_price - entry_price) / risk_dist)
-            _fallback_body(b15, float(b15["open"]), float(b15["high"]), float(b15["low"]), float(b15["close"]), b15_ts, bar_path_src)
+            o15, h15, l15, c15_fb = float(b15["open"]), float(b15["high"]), float(b15["low"]), float(b15["close"])
+            # 先跑本 intrabar_order 实际子路径，再从同一 pre-bar 快照试算相反顺序子路径比对分歧
+            pre_fb_snap = _snapshot_state()
+            _fallback_body(b15, o15, h15, l15, c15_fb, b15_ts, bar_path_src)
+            actual_legs_bar = [dict(lg) for lg in legs[tp_legs_before:]]
+            actual_sig = [(lg["reason"], round(float(lg["price"]), 12), round(float(lg["fraction"]), 12)) for lg in actual_legs_bar]
+            actual_net_bar = sum(float(lg["net_pnl_full"]) for lg in actual_legs_bar)
+            post_fb_snap = _snapshot_state()
+
+            _restore_state(pre_fb_snap)
+            other_order = "tp_first" if intrabar_order == "stop_first" else "stop_first"
+            orig_order = intrabar_order
+            intrabar_order = other_order
+            try:
+                _fallback_body(b15, o15, h15, l15, c15_fb, b15_ts, bar_path_src)
+            finally:
+                intrabar_order = orig_order
+            opp_legs_bar = [dict(lg) for lg in legs[tp_legs_before:]]
+            opp_sig = [(lg["reason"], round(float(lg["price"]), 12), round(float(lg["fraction"]), 12)) for lg in opp_legs_bar]
+            opp_net_bar = sum(float(lg["net_pnl_full"]) for lg in opp_legs_bar)
+            _restore_state(post_fb_snap)
+
+            if actual_sig != opp_sig or abs(actual_net_bar - opp_net_bar) > 1e-12:
+                ambiguity = True
+                if "FALLBACK_15M_SUBPATH_FILL_DIVERGENCE" not in ambiguity_codes:
+                    ambiguity_codes.append("FALLBACK_15M_SUBPATH_FILL_DIVERGENCE")
             if sl15_touch and tp15_touch:
                 ambiguity = True
                 if "15M_ONLY_1M_GAP_DUAL_TOUCH" not in ambiguity_codes:
@@ -1144,12 +1260,20 @@ CSV_FIELDS = [
     "last_trigger_price", "last_order_submit_price", "last_decision_price", "last_mark_price",
     "last_fill_price", "last_fill_vwap", "last_fill_quantity", "last_requested_quantity",
     "last_remaining_quantity", "last_partial_fill", "reason_code", "events_json",
+    "series_key",
 ]
 
 
 def _event_row(**kw: Any) -> dict[str, Any]:
     row = {k: "" for k in CSV_FIELDS}
     row.update(kw)
+    rg = row.get("row_group")
+    if rg == "main_variant":
+        row["series_key"] = f"main|{row['variant']}"
+    elif rg == "stop_width_stress":
+        row["series_key"] = f"stop_width|{row['arm']}|{float(row['stop_mult'])}|{row['variant']}"
+    else:
+        row["series_key"] = f"{rg}|{row.get('variant')}"
     return row
 
 
@@ -1367,12 +1491,6 @@ def run_fill_model_stress(
                                      bars=fut15, profile="early_be_1r", fill_assumption=sim_fa, admin_followup_bars=32)
                 assert abs(rc_h4["admin_net_full"] - sref["admin_net_full"]) < 1e-9
 
-    # 合理顺序三变体映射到 sensitivity 键名
-    base_sens_map = {
-        "paper_stop_exact_legacy_order": main_results["paper_stop_exact_legacy_order"],
-        "stop_first": main_results["stop_first"],
-        "tp_first": main_results["tp_first"],
-    }
 
     # 止损宽度 0.75x / 1.25x 压力（两种 sizing、5 种 fill stress mode，严格 position_id 配对）
     min_stop = float(fpr["stop_width_stress"]["min_stop_pct"])
@@ -1386,7 +1504,6 @@ def run_fill_model_stress(
 
     stop_width_stress: dict[str, Any] = {}
     csv_rows: list[dict[str, Any]] = []
-    csv_pair_diff_lookup: dict[tuple[str, str, str], dict[str, float]] = {}
 
     # 主 variant CSV 行
     for vname in MAIN_VARIANT_NAMES:
@@ -1536,6 +1653,7 @@ def run_fill_model_stress(
                     "prereg_exact_and_gap_modes_paired_mean_diff": exact_vs_gap_means,
                     "pure_order_controlled_gap_sign_flip": sign_flip_gap,
                     "sign_flips_including_exact_legacy_order_mode": sign_flip_exact_vs_gap,
+                    "stop_width_sign_flips_between_exact_and_gap_fill_stress": sign_flip_exact_vs_gap,
                     "tight_stop_sign_flips_between_exact_and_gap_fill_stress": sign_flip_exact_vs_gap,
                     "conclusion_robustness": "NOT_ESTABLISHED" if sign_flip_exact_vs_gap else "NO_SIGN_FLIP",
                     "note": "exact_stop uses legacy stop-first-before-TP order (C-JSON baseline order); pure_stop_first_order_controlled holds stop_first order fixed to isolate fill price gap effect only. Both reported transparently.",
@@ -1684,8 +1802,12 @@ def run_fill_model_stress(
             "reference": "scripts/analysis/opt20261226/exit_sim.py simulate_exit (read-only import, file sha unchanged)",
             "tolerance": 1e-9,
             "baseline_parity_n": len(base_parity_rows),
+            "baseline_parity_check_count": len(base_parity_rows),
+            "baseline_parity_mismatch_count": base_mismatches,
+            "tp_first_parity_check_count": len(tp_parity_rows),
             "parity_check_count": len(base_parity_rows) + len(tp_parity_rows),
-            "parity_mismatch_count": base_mismatches,
+            "parity_mismatch_count": base_mismatches + tp_mismatches,
+            "parity_mismatch_count_semantics": "total mismatches across BOTH parity checks = baseline_parity_mismatch_count + tp_first_parity_mismatch_count (real data both 0)",
             "max_abs_diff_baseline": base_parity_max,
             "tp_first_parity_n": len(tp_parity_rows),
             "tp_first_parity_mismatch_count": tp_mismatches,
@@ -1743,6 +1865,7 @@ def run_fill_model_stress(
             "columns": CSV_FIELDS,
             "schema_notes": {
                 "row_group": "main_variant (9 variants x 23 = 207 rows, mult=1.0 fixed_quantity) | stop_width_stress (mult in 0.75/1.25 x 2 sizing x 5 fill modes x 2 arms x 23)",
+                "series_key": "safe groupby key appended at end of schema: main|{variant} or stop_width|{arm}|{stop_mult_float}|{variant} (never mixes control and candidate arms)",
                 "net": "primary sim net after constant fee/slippage model = admin_net_full (32-bar admin endpoint; all 23 close naturally so equals net_full_all_legs on main 15m paths); dual_order_mean row net = arithmetic midpoint net of stop_first & tp_first",
                 "paired_net_diff_vs_control": "on candidate stop_width rows = candidate net - control net on identical position_id/sizing/fill_mode (control rows carry 0.0 structural zero as self-minus-self); on main_variant rows = variant net - baseline net",
                 "null_encoding": "empty CSV cell represents Python None/null; reason_code explains nulls (e.g. dual_order_mean synthetic path has no single execution event list)",
@@ -1754,13 +1877,14 @@ def run_fill_model_stress(
     if write_outputs:
         jp = Path(out_json_path) if out_json_path is not None else root / FILL_JSON_REL
         cp = Path(out_csv_path) if out_csv_path is not None else root / FILL_CSV_REL
-        write_json_lf(jp, report)
         cp.parent.mkdir(parents=True, exist_ok=True)
         with open(cp, "w", encoding="utf-8", newline="") as fh:
             writer = csv.DictWriter(fh, fieldnames=CSV_FIELDS, lineterminator="\n", extrasaction="ignore")
             writer.writeheader()
             for r in csv_rows:
                 writer.writerow({k: ("" if r.get(k) is None else r.get(k)) for k in CSV_FIELDS})
+        report["csv_artifact"]["csv_file_sha256"] = sha256_file(cp)
+        write_json_lf(jp, report)
     return report
 
 

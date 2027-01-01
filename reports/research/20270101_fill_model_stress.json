@@ -1,6 +1,6 @@
 {
   "module_version": "fill-model-stress-v1",
-  "computed_at_utc": "2027-01-01T12:04:51.582Z",
+  "computed_at_utc": "2027-01-01T12:28:41.782Z",
   "status": "PASS",
   "status_semantics": "engineering/compute integrity status only (parity, invariants, pairing closure, prereg binding) — NOT strategy profitability or live approval",
   "execution_scope": "OFFLINE_DESCRIPTIVE_FILL_STRESS_ON_ALREADY_OBSERVED_W_ALL_PLUS_METHOD_BEIFA_H4_NOT_RUN",
@@ -14,7 +14,7 @@
     "prereg_file_sha256": "20f484f65fca7ebe980185cee8cd8cff94a17f33b34c1b2e259da171fa2d05d6",
     "prereg_version": "task3-fill-cost-tree-prereg-v1",
     "prereg_locked_at_utc": "2027-01-01T11:58:15.470Z",
-    "computed_at_utc": "2027-01-01T12:04:51.582Z",
+    "computed_at_utc": "2027-01-01T12:28:41.782Z",
     "prereg_locked_before_compute": true
   },
   "prereg_sha256": "73a898f2a3ec9f1f23c63aede72b32927e459261503e0738847c09eadf145a31",
@@ -187,8 +187,12 @@
     "reference": "scripts/analysis/opt20261226/exit_sim.py simulate_exit (read-only import, file sha unchanged)",
     "tolerance": 1e-09,
     "baseline_parity_n": 23,
+    "baseline_parity_check_count": 23,
+    "baseline_parity_mismatch_count": 0,
+    "tp_first_parity_check_count": 23,
     "parity_check_count": 46,
     "parity_mismatch_count": 0,
+    "parity_mismatch_count_semantics": "total mismatches across BOTH parity checks = baseline_parity_mismatch_count + tp_first_parity_mismatch_count (real data both 0)",
     "max_abs_diff_baseline": 0.0,
     "tp_first_parity_n": 23,
     "tp_first_parity_mismatch_count": 0,
@@ -1325,6 +1329,7 @@
         },
         "pure_order_controlled_gap_sign_flip": false,
         "sign_flips_including_exact_legacy_order_mode": false,
+        "stop_width_sign_flips_between_exact_and_gap_fill_stress": false,
         "tight_stop_sign_flips_between_exact_and_gap_fill_stress": false,
         "conclusion_robustness": "NO_SIGN_FLIP",
         "note": "exact_stop uses legacy stop-first-before-TP order (C-JSON baseline order); pure_stop_first_order_controlled holds stop_first order fixed to isolate fill price gap effect only. Both reported transparently."
@@ -1519,6 +1524,7 @@
         },
         "pure_order_controlled_gap_sign_flip": false,
         "sign_flips_including_exact_legacy_order_mode": false,
+        "stop_width_sign_flips_between_exact_and_gap_fill_stress": false,
         "tight_stop_sign_flips_between_exact_and_gap_fill_stress": false,
         "conclusion_robustness": "NO_SIGN_FLIP",
         "note": "exact_stop uses legacy stop-first-before-TP order (C-JSON baseline order); pure_stop_first_order_controlled holds stop_first order fixed to isolate fill price gap effect only. Both reported transparently."
@@ -1713,6 +1719,7 @@
         },
         "pure_order_controlled_gap_sign_flip": true,
         "sign_flips_including_exact_legacy_order_mode": true,
+        "stop_width_sign_flips_between_exact_and_gap_fill_stress": true,
         "tight_stop_sign_flips_between_exact_and_gap_fill_stress": true,
         "conclusion_robustness": "NOT_ESTABLISHED",
         "note": "exact_stop uses legacy stop-first-before-TP order (C-JSON baseline order); pure_stop_first_order_controlled holds stop_first order fixed to isolate fill price gap effect only. Both reported transparently."
@@ -1907,6 +1914,7 @@
         },
         "pure_order_controlled_gap_sign_flip": false,
         "sign_flips_including_exact_legacy_order_mode": false,
+        "stop_width_sign_flips_between_exact_and_gap_fill_stress": false,
         "tight_stop_sign_flips_between_exact_and_gap_fill_stress": false,
         "conclusion_robustness": "NO_SIGN_FLIP",
         "note": "exact_stop uses legacy stop-first-before-TP order (C-JSON baseline order); pure_stop_first_order_controlled holds stop_first order fixed to isolate fill price gap effect only. Both reported transparently."
@@ -1929,6 +1937,7 @@
       },
       "pure_order_controlled_gap_sign_flip": false,
       "sign_flips_including_exact_legacy_order_mode": false,
+      "stop_width_sign_flips_between_exact_and_gap_fill_stress": false,
       "tight_stop_sign_flips_between_exact_and_gap_fill_stress": false,
       "conclusion_robustness": "NO_SIGN_FLIP",
       "note": "exact_stop uses legacy stop-first-before-TP order (C-JSON baseline order); pure_stop_first_order_controlled holds stop_first order fixed to isolate fill price gap effect only. Both reported transparently."
@@ -1948,6 +1957,7 @@
       },
       "pure_order_controlled_gap_sign_flip": false,
       "sign_flips_including_exact_legacy_order_mode": false,
+      "stop_width_sign_flips_between_exact_and_gap_fill_stress": false,
       "tight_stop_sign_flips_between_exact_and_gap_fill_stress": false,
       "conclusion_robustness": "NO_SIGN_FLIP",
       "note": "exact_stop uses legacy stop-first-before-TP order (C-JSON baseline order); pure_stop_first_order_controlled holds stop_first order fixed to isolate fill price gap effect only. Both reported transparently."
@@ -2015,14 +2025,17 @@
       "last_remaining_quantity",
       "last_partial_fill",
       "reason_code",
-      "events_json"
+      "events_json",
+      "series_key"
     ],
     "schema_notes": {
       "row_group": "main_variant (9 variants x 23 = 207 rows, mult=1.0 fixed_quantity) | stop_width_stress (mult in 0.75/1.25 x 2 sizing x 5 fill modes x 2 arms x 23)",
+      "series_key": "safe groupby key appended at end of schema: main|{variant} or stop_width|{arm}|{stop_mult_float}|{variant} (never mixes control and candidate arms)",
       "net": "primary sim net after constant fee/slippage model = admin_net_full (32-bar admin endpoint; all 23 close naturally so equals net_full_all_legs on main 15m paths); dual_order_mean row net = arithmetic midpoint net of stop_first & tp_first",
       "paired_net_diff_vs_control": "on candidate stop_width rows = candidate net - control net on identical position_id/sizing/fill_mode (control rows carry 0.0 structural zero as self-minus-self); on main_variant rows = variant net - baseline net",
       "null_encoding": "empty CSV cell represents Python None/null; reason_code explains nulls (e.g. dual_order_mean synthetic path has no single execution event list)",
       "events_json": "compact JSON array of full per-leg execution event dicts with trigger/order_submit/fill/decision/mark prices and quantities"
-    }
+    },
+    "csv_file_sha256": "c7f4019c1dba6615bac4c2f3f2e2f7616bdd1412cbb0dd608ca2a38718829ecc"
   }
 }

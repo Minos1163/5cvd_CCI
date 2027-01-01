@@ -102,9 +102,16 @@ def verify_prereg_dict(prereg: Mapping[str, Any]) -> None:
 
 
 def write_prereg_once(path, prereg: dict[str, Any]) -> bool:
-    """一次性写入预注册锁文件：已存在且内容逐字节/语义一致则幂等返回 False，否则拒绝覆盖。"""
+    """一次性原子写入预注册锁文件（排他模式 ``"x"``，消除先查后写 TOCTOU 竞态）。
+
+    若文件已由其他写者创建：内容与 canonical 语义完全一致则幂等返回 False（不覆盖、不改字节），
+    否则抛 ``FileExistsError``。首次写入字节格式与 ``write_json_lf`` 完全一致（UTF-8、indent=2、LF 换行）。
+    """
     p = Path(path)
-    if p.exists():
+    p.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        fh = open(p, "x", encoding="utf-8", newline="\n")
+    except FileExistsError:
         existing_raw = p.read_bytes()
         existing = json.loads(existing_raw.decode("utf-8"))
         if (
@@ -113,9 +120,19 @@ def write_prereg_once(path, prereg: dict[str, Any]) -> bool:
             and canonical_json_bytes(existing) == canonical_json_bytes(prereg)
         ):
             return False
-        raise FileExistsError(f"PREREG_IMMUTABLE_LOCK_REFUSE_OVERWRITE: {p}")
-    verify_prereg_dict(prereg)
-    write_json_lf(p, prereg)
+        raise FileExistsError(f"PREREG_IMMUTABLE_LOCK_REFUSE_OVERWRITE: {p}") from None
+    # 排他创建成功后：先验证再写；任何失败关闭并清理本次新建文件，不残留半成品
+    try:
+        verify_prereg_dict(prereg)
+        text = json.dumps(prereg, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
+        fh.write(text)
+        fh.close()
+    except BaseException:
+        try:
+            fh.close()
+        finally:
+            p.unlink(missing_ok=True)
+        raise
     return True
 
 

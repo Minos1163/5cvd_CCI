@@ -183,12 +183,20 @@ def _validate_case(case: Mapping[str, Any]) -> dict[str, Any]:
     for k in BOOL_FIELDS:
         if not isinstance(d[k], bool):
             raise ValueError(f"TERMINAL_BOOL_FIELD_REQUIRED: {k}={d[k]!r}")
-    for k in NUMERIC_FIELDS:
+    for k in NUMERIC_FIELDS:  # 含 gross_mean 在内全部数值键的有限性校验
         v = d[k]
         if isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(float(v)):
             raise ValueError(f"NON_FINITE_OR_MISSING_TERMINAL_NUMERIC: {k}={v!r}")
         if k in ("n_blocks", "n_clusters", "min_n_blocks_required", "min_clusters_required") and float(v) < 0:
             raise ValueError(f"NEGATIVE_COUNT_INPUT: {k}={v!r}")
+    if float(d["mde"]) < 0.0 or float(d["mde_max"]) < 0.0:
+        raise ValueError(f"NEGATIVE_MDE_INPUT_FORBIDDEN: mde={d['mde']}, mde_max={d['mde_max']}")
+    if d["ci_low"] > d["ci_high"]:
+        raise ValueError(f"CI_BOUNDS_INVERTED: ci_low={d['ci_low']} > ci_high={d['ci_high']}")
+    if d["ci_low"] > d["net_mean"] or d["ci_high"] < d["net_mean"]:
+        raise ValueError(
+            f"NET_MEAN_OUTSIDE_CI: net_mean={d['net_mean']} not in [{d['ci_low']}, {d['ci_high']}]"
+        )
     return d
 
 
@@ -309,8 +317,8 @@ def simulate_readout_decision_tree_replay() -> dict[str, Any]:
         ("case_03_execution_model_fail", "执行模型可信度不达标", "NO_GO_DATA", {"execution_model_ok": False}),
         ("case_04_prereg_incomplete", "预注册不完整", "NO_GO_GOVERNANCE", {"prereg_complete": False}),
         ("case_05_data_hash_mismatch", "数据 hash 不匹配", "NO_GO_GOVERNANCE", {"data_hash_matches": False}),
-        ("case_06_governance_beats_falsified", "策略 hash 不匹配优先于负期望证伪", "NO_GO_GOVERNANCE", {"strategy_hash_matches": False, "net_mean": -10.0, "ci_high": -1.0}),
-        ("case_07_bad_data_beats_gov_and_falsified", "数据坏+治理坏+负期望 → 规则1优先", "NO_GO_DATA", {"data_credibility_ok": False, "prereg_complete": False, "net_mean": -10.0, "ci_high": -1.0}),
+        ("case_06_governance_beats_falsified", "策略 hash 不匹配优先于负期望证伪", "NO_GO_GOVERNANCE", {"strategy_hash_matches": False, "net_mean": -10.0, "ci_low": -14.0, "ci_high": -1.0}),
+        ("case_07_bad_data_beats_gov_and_falsified", "数据坏+治理坏+负期望 → 规则1优先", "NO_GO_DATA", {"data_credibility_ok": False, "prereg_complete": False, "net_mean": -10.0, "ci_low": -14.0, "ci_high": -1.0}),
         ("case_08_falsified_ci_high_eq_zero", "ci_high==0 且 net_mean<0 显著为负边界", "FALSIFIED_OR_NEGATIVE_EXPECTANCY", {"net_mean": -0.5, "ci_high": 0.0, "ci_low": -2.0}),
         ("case_09_underpowered_n_blocks", "n_blocks 低于门槛", "UNDERPOWERED", {"n_blocks": 9}),
         ("case_10_underpowered_n_clusters", "n_clusters 低于门槛", "UNDERPOWERED", {"n_clusters": 9}),
@@ -320,12 +328,12 @@ def simulate_readout_decision_tree_replay() -> dict[str, Any]:
         ("case_14_cost_bound_gross_pos_net_zero", "gross>0 且 net==0 边界 → NO_EDGE_OR_COST_BOUND", "NO_EDGE_OR_COST_BOUND", {"gross_mean": 5.0, "net_mean": 0.0, "ci_low": 0.0, "ci_high": 2.0}),
         ("case_15_cost_bound_tiebreak_over_ci_cross", "gross>0 net<0 且 CI 跨零 → 预注册 tie-break NO_EDGE_OR_COST_BOUND", "NO_EDGE_OR_COST_BOUND", {"gross_mean": 3.0, "net_mean": -0.5, "ci_low": -2.0, "ci_high": 1.0}),
         ("case_16_boundary_ci_low_eq_zero", "ci_low==0 边界 → NOT_ESTABLISHED", "NOT_ESTABLISHED", {"ci_low": 0.0}),
-        ("case_17_ci_crosses_zero_powered", "功效达标但 CI 跨零 → NOT_ESTABLISHED", "NOT_ESTABLISHED", {"ci_low": -2.0, "ci_high": 4.0}),
+        ("case_17_ci_crosses_zero_powered", "功效达标但 CI 跨零 → NOT_ESTABLISHED", "NOT_ESTABLISHED", {"ci_low": -2.0, "ci_high": 12.0}),
         ("case_18_ci_low_tiny_positive", "ci_low 极小正数严格>0 → 不误判 NOT_ESTABLISHED", "ELIGIBLE_FOR_PAPER_SHADOW_APPROVAL_ONLY", {"ci_low": 1e-9}),
         ("case_19_risk_left_tail_top5", "左尾与 Top5 集中度约束失败", "NO_GO_RISK", {"left_tail_ok": False, "top5_concentration_ok": False}),
         ("case_20_risk_cost_stress_beta", "成本压力与 market beta 约束失败", "NO_GO_RISK", {"cost_stress_ok": False, "market_beta_constraint_ok": False}),
         ("case_21_risk_funding_right_tail", "funding 门与右尾保留约束失败", "NO_GO_RISK", {"funding_gate_ok": False, "right_tail_retention_ok": False}),
-        ("case_22_falsified_beats_underpowered", "显著负期望优先于功效不足（规则3在4前）", "FALSIFIED_OR_NEGATIVE_EXPECTANCY", {"net_mean": -4.0, "ci_high": -1.0, "n_blocks": 2}),
+        ("case_22_falsified_beats_underpowered", "显著负期望优先于功效不足（规则3在4前）", "FALSIFIED_OR_NEGATIVE_EXPECTANCY", {"net_mean": -4.0, "ci_low": -7.0, "ci_high": -1.0, "n_blocks": 2}),
     ]
     cases_out = []
     all_expected_matched = True
@@ -392,6 +400,16 @@ def simulate_readout_decision_tree_replay() -> dict[str, Any]:
             "§11.3 numeric order 1->8 primary; within 4/5/6: power UNDERPOWERED first (rule 4 before 5), "
             "then rule 5 gross_mean>0 & net_mean<=0 NO_EDGE_OR_COST_BOUND before generic CI-crossing NOT_ESTABLISHED, "
             "then ci_low<=0 -> NOT_ESTABLISHED. Pre-registered in cost_scenarios_prereg.json."
+        ),
+        "ci_fixture_consistency_adjustments": [
+            {"case_id": "case_06_governance_beats_falsified", "old_ci": [3.0, -1.0], "new_ci": [-14.0, -1.0], "net_mean": -10.0, "expected_label_unchanged": "NO_GO_GOVERNANCE"},
+            {"case_id": "case_07_bad_data_beats_gov_and_falsified", "old_ci": [3.0, -1.0], "new_ci": [-14.0, -1.0], "net_mean": -10.0, "expected_label_unchanged": "NO_GO_DATA"},
+            {"case_id": "case_17_ci_crosses_zero_powered", "old_ci": [-2.0, 4.0], "new_ci": [-2.0, 12.0], "net_mean": 8.0, "expected_label_unchanged": "NOT_ESTABLISHED"},
+            {"case_id": "case_22_falsified_beats_underpowered", "old_ci": [3.0, -1.0], "new_ci": [-7.0, -1.0], "net_mean": -4.0, "expected_label_unchanged": "FALSIFIED_OR_NEGATIVE_EXPECTANCY"},
+        ],
+        "input_domain_validation_rules": (
+            "All NUMERIC_FIELDS (incl. gross_mean) must be non-bool finite; mde>=0 and mde_max>=0; "
+            "ci_low<=ci_high; ci_low<=net_mean<=ci_high; violations raise ValueError (never fail-open to branch 8)."
         ),
         "classifier_formulas": {
             "significantly_negative": "net_mean < 0 and ci_high <= 0.0",
