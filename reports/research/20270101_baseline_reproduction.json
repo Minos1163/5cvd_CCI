@@ -13,6 +13,8 @@
   "protected_paths_clean_including_uncommitted": true,
   "protected_paths_check": {
     "clean": true,
+    "error": null,
+    "git_timeout_s": 30.0,
     "protected_paths": [
       "src/",
       "configs/",
@@ -202,6 +204,8 @@
     "executed": true,
     "status": "PASS",
     "passed": true,
+    "error": null,
+    "timeout_s": 300.0,
     "a": {
       "script": "scripts/analysis/weekly_attribution_20270101.py",
       "command": [
@@ -210,17 +214,20 @@
         "--root",
         "D:\\AIDCA\\AI300-fwdlib",
         "--out-json",
-        "C:\\Users\\Huang\\AppData\\Local\\Temp\\opt20270101_rerun_krq63avm\\a.json",
+        "C:\\Users\\Huang\\AppData\\Local\\Temp\\opt20270101_rerun_nv6rj7y9\\a.json",
         "--out-md",
-        "C:\\Users\\Huang\\AppData\\Local\\Temp\\opt20270101_rerun_krq63avm\\a_member.md"
+        "C:\\Users\\Huang\\AppData\\Local\\Temp\\opt20270101_rerun_nv6rj7y9\\a_member.md"
       ],
       "exit_code": 0,
-      "duration_seconds": 20.738,
+      "error": null,
+      "timeout_s": 300.0,
+      "timed_out": false,
+      "duration_seconds": 20.668,
+      "stderr_tail": "",
       "out_json_in_tempdir": true,
       "out_md_in_tempdir": true,
-      "out_json_sha256": "2a61a2e5238290f9e5af6f40ec0f77a0b50c422de137d98904bed3e7a676a596",
-      "out_md_sha256": "dd8a880ebb0f70e74e5de11395992fbd91f5589111b9b0a6cdceb8f65ca6ed41",
-      "stderr_tail": ""
+      "out_json_sha256": "e5f751b99e0122aa159963fb8e4f4fa7cf0161ad8420e8dc8e64eb8626560540",
+      "out_md_sha256": "ca9b2f3180e5d51ab81a77267d02f21ebc92c8a4b09629e55526452a20b6e121"
     },
     "c": {
       "script": "scripts/analysis/weekly_counterfactual_20270101.py",
@@ -230,15 +237,18 @@
         "--root",
         "D:\\AIDCA\\AI300-fwdlib",
         "--out",
-        "C:\\Users\\Huang\\AppData\\Local\\Temp\\opt20270101_rerun_krq63avm\\c.json"
+        "C:\\Users\\Huang\\AppData\\Local\\Temp\\opt20270101_rerun_nv6rj7y9\\c.json"
       ],
       "exit_code": 0,
-      "duration_seconds": 3.791,
+      "error": null,
+      "timeout_s": 300.0,
+      "timed_out": false,
+      "duration_seconds": 3.858,
+      "stderr_tail": "",
       "out_in_tempdir": true,
       "out_sha256": "2d27d9f57e8a4068482e05d6ce78c304b85ec9eac7998b81a10639820091e2d7",
       "expected_f02_sha256": "2d27d9f57e8a4068482e05d6ce78c304b85ec9eac7998b81a10639820091e2d7",
-      "byte_identical": true,
-      "stderr_tail": ""
+      "byte_identical": true
     },
     "a_diff": {
       "computed": true,
@@ -250,7 +260,25 @@
         {
           "path": "section1_run_and_rules_stability.git_and_working_tree.local_HEAD",
           "before": "9814ae6f98b7397ffa23220470cb045bdf32fda0",
-          "after": "90e82b9b3da7cdfbb14e115a0e209be70e959935",
+          "after": "c03d1a4ca30c1e44ee53781cf2d0828239df3e6b",
+          "reason": "EXPECTED_GIT_HEAD_MOVED_SINCE_F01_SEAL_VERIFIED_NO_SRC_CHANGE",
+          "is_ancestor_chain": true,
+          "src_diff_between_heads_empty": true,
+          "whitelisted": true
+        },
+        {
+          "path": "section1_run_and_rules_stability.git_and_working_tree.local_untracked_files_count",
+          "before": 28,
+          "after": 26,
+          "reason": "EXPECTED_UNTRACKED_FILE_COUNT_ENV_DIFF",
+          "whitelisted": true
+        }
+      ],
+      "diff_details": [
+        {
+          "path": "section1_run_and_rules_stability.git_and_working_tree.local_HEAD",
+          "before": "9814ae6f98b7397ffa23220470cb045bdf32fda0",
+          "after": "c03d1a4ca30c1e44ee53781cf2d0828239df3e6b",
           "reason": "EXPECTED_GIT_HEAD_MOVED_SINCE_F01_SEAL_VERIFIED_NO_SRC_CHANGE",
           "is_ancestor_chain": true,
           "src_diff_between_heads_empty": true,
