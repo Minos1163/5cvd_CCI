@@ -1,0 +1,360 @@
+{
+  "candidate_id": "A7",
+  "schema_version": "task4-candidate-result-v1",
+  "evaluation_scope": "V2_LOCKED_READOUT_PENDING",
+  "strategy_verdict": "NO_GO",
+  "live_permission": "NO_GO",
+  "prereg_sha256": "70f2fb84d2d52a7d6d95ceb699a08c1e20aef74e27a3a59a7d0b5367a491c76f",
+  "prereg_hash": "70f2fb84d2d52a7d6d95ceb699a08c1e20aef74e27a3a59a7d0b5367a491c76f",
+  "prereg_locked_at_utc": "2027-01-01T13:09:27.045Z",
+  "prereg_file_sha256": "b5939a065a80e0d3aaefe603afb0fc27fd178b4a45f01b8add764cde7b7ed172",
+  "created_at_utc": "2027-01-01T14:58:03.823Z",
+  "status": "NOT_EVALUATED",
+  "confirmatory_status": "NOT_EVALUATED",
+  "execution_status": "NOT_EVALUATED",
+  "execution_integrity_status": "NOT_EVALUATED",
+  "status_semantics": "execution_integrity_status/execution_status = ENGINEERING_AND_CONTROL_COMPLETENESS_ONLY_NOT_STRATEGY_EDGE_PASS; status/strategy_edge_status = exploratory economic edge label",
+  "fee_tier": "UNKNOWN",
+  "metrics": null,
+  "n_positions": 0,
+  "n_skipped": 0,
+  "intention_denominator_n": 0,
+  "experiment_max_bar_open_ts": 1798271100,
+  "v2_oos_bar_violation_count": 0,
+  "parameter_tuning_performed": false,
+  "parameter_search_count": 0,
+  "fit_required": false,
+  "parameter_provenance": "EX_ANTE_LOCKED_BEFORE_MATRIX_RUN_NOT_FITTED_ON_DATA",
+  "strategy_edge_status": "NOT_EVALUATED",
+  "reason_code": "V2_PREREG_LOCKED_FORMAL_READOUT_AFTER_2027_01_11_16_00_BJT",
+  "folds": null,
+  "fragility_sensitivity_diagnostic_only": null,
+  "p_raw": null,
+  "holm_family": "v2_confirmatory_family",
+  "v2_family_not_executed": true,
+  "formal_holm_status": "NOT_RUN",
+  "denominator_reconciliation": {
+    "unique_position_id_n": 0,
+    "trades_csv_row_n": 0,
+    "executed_position_n_for_intention": 0,
+    "skipped_csv_row_n": 0,
+    "skipped_reason_code_histogram": {},
+    "empty_reason_code_rows_n": 0,
+    "intention_denominator_n": 0,
+    "formula": "NOT_EVALUATED formal v2 candidate: trades.csv 0 rows and skipped_opportunities.csv 0 rows; n_positions==0 is empty row count, all performance metrics are None (never 0)"
+  },
+  "cost_scenarios": null,
+  "parameter_drift_count": 0,
+  "deferred_items_status": "NOT_RUN",
+  "positive_controls": {
+    "status": "NOT_RUN",
+    "reason_code": "FORMAL_V2_READOUT_DEFERRED"
+  },
+  "negative_controls": {
+    "status": "NOT_RUN",
+    "reason_code": "NO_FRESH_CONFIRMATORIAL_PAIRED_TEST_RUN"
+  },
+  "primary_cost_scenario": "base",
+  "experiment_tier": "EXIT_EXPERIMENT",
+  "name": "A7 H4 early_be_1r — NOT_EVALUATED static audit & published descriptive reference only",
+  "primary_variable": "H4 exit profile early_be_1r (early_breakeven_enabled=True, trigger_r=1.0) vs legacy control (v2 confirmatory family H4)",
+  "v2_member": "H4",
+  "static_audit": {
+    "v2_prereg_path": "docs/plans/ai300_oos_prereg_v2.json",
+    "v2_prereg_file_sha256": "caf7f71bb9736341ef96c394137fdd6f209ef26f817cf026f67d1f5c569d7560",
+    "v2_prereg_hash_recorded": "82e6d96503391426df2c15ca571d16c101e58f77b734fd2663888ca502644730",
+    "v2_prereg_hash_recomputed": "82e6d96503391426df2c15ca571d16c101e58f77b734fd2663888ca502644730",
+    "v2_prereg_hash_algorithm": "sha256(json.dumps({k:v for k,v in v2.items() if k!='prereg_hash'}, sort_keys=True, separators=(',',':'), ensure_ascii=False).encode('utf-8'))",
+    "prereg_hash_matches_expected": true,
+    "locked_at_unix": 1798267750,
+    "start_ts": 1798272000,
+    "start_ts_provenance": "manifest_binding_sidecar.EXPECTED_START_TS (v2 restart run_manifest bound start epoch; start_rule formula in v2 prereg window.start_rule)",
+    "locked_before_start": true,
+    "git_diff_vs_base_v2_prereg_and_config_empty": true,
+    "git_diff_vs_local_base_commit_empty": true,
+    "formal_holm_status": "NOT_RUN",
+    "no_confirmatory_holm_run": true,
+    "parameter_drift_count": 0,
+    "audit_type": "STATIC_PARAMETER_AUDIT_AND_PUBLISHED_DESCRIPTIVE_REFERENCE_ONLY",
+    "h4_source": {
+      "candidate_profile_verbatim": "early_be_1r（唯一确认性保本变体：early_breakeven_enabled=True, trigger_r=1.0，其余与 legacy 完全一致）",
+      "control_profile_verbatim": "legacy",
+      "endpoint_primary_verbatim": "固定行政随访 32 根 15m（8h）的 MTM 净价值（含建仓份额成本与假设平仓成本 10bps）",
+      "endpoint_sensitivity_verbatim": "自然生命周期闭合全腿 net_pnl_full（并列报告右删失数）",
+      "fill_assumptions_both_reported_verbatim": [
+        "paper_stop_exact_legacy_order",
+        "tp_first_and_open_gap_stress"
+      ],
+      "pass_extra_conditions_verbatim": "paired mean_diff ci_low>0 且 Holm p_adj<0.05 且 left_tail_5pct_diff >= -5 USDT 且 top5_right_tail_retention >= 0.5 且 mfe_mirage=False（随机时点同持有期安慰剂均值 < 0.5*真实改善）且 n_blocks>=10"
+    },
+    "checks": {
+      "candidate_profile_is_early_be_1r": true,
+      "trigger_r_equals_1_0": true,
+      "trigger_r_parsed": 1.0,
+      "early_breakeven_enabled_true": true,
+      "early_breakeven_enabled_parsed": true,
+      "control_profile_is_legacy": true,
+      "endpoint_admin_32_bars_15m_mtm_text_present": true,
+      "exit_sim_profile_cross_check_early_be_1r": true,
+      "exit_sim_py_diff_vs_base_empty": true,
+      "prereg_h4_trigger_r_matches_prereg_json_A7": true
+    },
+    "exit_sim_profile_facts_readonly": {
+      "profile": "early_be_1r",
+      "early_breakeven_enabled": true,
+      "early_breakeven_trigger_r": 1.0,
+      "max_hold_bars": 32
+    },
+    "published_descriptive_references": {
+      "h4_mean_diff": {
+        "source_file": "reports/analysis/weekly_20270101/attribution_20261226_20270101.json",
+        "json_key_path": "section6_counterfactual_and_mechanism_audit.counterfactual_scenarios_W_all_from_C.H4_early_be_1r__paper_stop_exact_legacy_order.mean_diff",
+        "value": -0.4741,
+        "status": "PUBLISHED_DESCRIPTIVE_VALUE",
+        "label": "A_JSON_PUBLISHED_DESCRIPTIVE_REFERENCE_ONLY_NOT_NEW_CONFIRMATION"
+      },
+      "h4_ci95_diff": {
+        "source_file": "reports/analysis/weekly_20270101/attribution_20261226_20270101.json",
+        "json_key_path": "section6_counterfactual_and_mechanism_audit.counterfactual_scenarios_W_all_from_C.H4_early_be_1r__paper_stop_exact_legacy_order.ci95_diff",
+        "value": [
+          -1.3392,
+          0.3245
+        ],
+        "status": "PUBLISHED_DESCRIPTIVE_VALUE",
+        "label": "A_JSON_PUBLISHED_DESCRIPTIVE_REFERENCE_ONLY_NOT_NEW_CONFIRMATION"
+      },
+      "h4_left_tail_5pct_diff": {
+        "source_file": "reports/analysis/weekly_20270101/attribution_20261226_20270101.json",
+        "json_key_path": "section6_counterfactual_and_mechanism_audit.counterfactual_scenarios_W_all_from_C.H4_early_be_1r__paper_stop_exact_legacy_order.left_tail_5pct_diff",
+        "value": -5.7078,
+        "status": "PUBLISHED_DESCRIPTIVE_VALUE",
+        "label": "A_JSON_PUBLISHED_DESCRIPTIVE_REFERENCE_ONLY_NOT_NEW_CONFIRMATION"
+      },
+      "h4_top5_right_tail_retention": {
+        "source_file": "reports/analysis/weekly_20270101/attribution_20261226_20270101.json",
+        "json_key_path": "section6_counterfactual_and_mechanism_audit.counterfactual_scenarios_W_all_from_C.H4_early_be_1r__paper_stop_exact_legacy_order.top5_right_tail_retention",
+        "value": 0.9094,
+        "status": "PUBLISHED_DESCRIPTIVE_VALUE",
+        "label": "A_JSON_PUBLISHED_DESCRIPTIVE_REFERENCE_ONLY_NOT_NEW_CONFIRMATION"
+      },
+      "h4_baseline_sum": {
+        "source_file": "reports/analysis/weekly_20270101/attribution_20261226_20270101.json",
+        "json_key_path": "section6_counterfactual_and_mechanism_audit.counterfactual_scenarios_W_all_from_C.H4_early_be_1r__paper_stop_exact_legacy_order.baseline_sum",
+        "value": -61.397,
+        "status": "PUBLISHED_DESCRIPTIVE_VALUE",
+        "label": "A_JSON_PUBLISHED_DESCRIPTIVE_REFERENCE_ONLY_NOT_NEW_CONFIRMATION"
+      },
+      "h4_candidate_sum": {
+        "source_file": "reports/analysis/weekly_20270101/attribution_20261226_20270101.json",
+        "json_key_path": "section6_counterfactual_and_mechanism_audit.counterfactual_scenarios_W_all_from_C.H4_early_be_1r__paper_stop_exact_legacy_order.candidate_sum",
+        "value": -72.3022,
+        "status": "PUBLISHED_DESCRIPTIVE_VALUE",
+        "label": "A_JSON_PUBLISHED_DESCRIPTIVE_REFERENCE_ONLY_NOT_NEW_CONFIRMATION"
+      },
+      "h4_n_pairs": {
+        "source_file": "reports/analysis/weekly_20270101/attribution_20261226_20270101.json",
+        "json_key_path": "section6_counterfactual_and_mechanism_audit.counterfactual_scenarios_W_all_from_C.H4_early_be_1r__paper_stop_exact_legacy_order.n_pairs",
+        "value": 23,
+        "status": "PUBLISHED_DESCRIPTIVE_VALUE",
+        "label": "A_JSON_PUBLISHED_DESCRIPTIVE_REFERENCE_ONLY_NOT_NEW_CONFIRMATION"
+      },
+      "h4_mde": {
+        "source_file": "reports/analysis/weekly_20270101/attribution_20261226_20270101.json",
+        "json_key_path": "section6_counterfactual_and_mechanism_audit.counterfactual_scenarios_W_all_from_C.H4_early_be_1r__paper_stop_exact_legacy_order.mde",
+        "value": 1.4845,
+        "status": "PUBLISHED_DESCRIPTIVE_VALUE",
+        "label": "A_JSON_PUBLISHED_DESCRIPTIVE_REFERENCE_ONLY_NOT_NEW_CONFIRMATION"
+      },
+      "h4_natural_lifecycle_mean_diff": {
+        "source_file": "reports/analysis/weekly_20270101/attribution_20261226_20270101.json",
+        "json_key_path": "section6_counterfactual_and_mechanism_audit.counterfactual_scenarios_W_all_from_C.H4_early_be_1r__paper_stop_exact_legacy_order.natural_lifecycle_sensitivity.mean_natural_diff",
+        "value": -0.47414173278982585,
+        "status": "PUBLISHED_DESCRIPTIVE_VALUE",
+        "label": "A_JSON_PUBLISHED_DESCRIPTIVE_REFERENCE_ONLY_NOT_NEW_CONFIRMATION"
+      },
+      "h4_tp_first_mean_diff": {
+        "source_file": "reports/analysis/weekly_20270101/attribution_20261226_20270101.json",
+        "json_key_path": "section6_counterfactual_and_mechanism_audit.counterfactual_scenarios_W_all_from_C.H4_early_be_1r__tp_first_and_open_gap_stress.mean_diff",
+        "value": 0.1482,
+        "status": "PUBLISHED_DESCRIPTIVE_VALUE",
+        "label": "A_JSON_PUBLISHED_DESCRIPTIVE_REFERENCE_ONLY_NOT_NEW_CONFIRMATION"
+      },
+      "placebo_mean_diff_paper_stop": {
+        "source_file": "reports/analysis/weekly_20270101/attribution_20261226_20270101.json",
+        "json_key_path": "section6_counterfactual_and_mechanism_audit.early_be_placebo_from_C.paper_stop_exact_legacy_order.placebo_mean_diff",
+        "value": -0.2514,
+        "status": "PUBLISHED_DESCRIPTIVE_VALUE",
+        "label": "A_JSON_PUBLISHED_DESCRIPTIVE_REFERENCE_ONLY_NOT_NEW_CONFIRMATION"
+      },
+      "mfe_mirage_descriptive_flag": {
+        "source_file": "reports/analysis/weekly_20270101/attribution_20261226_20270101.json",
+        "json_key_path": "section6_counterfactual_and_mechanism_audit.early_be_placebo_from_C.paper_stop_exact_legacy_order.mfe_mirage_descriptive_flag",
+        "value": false,
+        "status": "PUBLISHED_DESCRIPTIVE_VALUE",
+        "label": "A_JSON_PUBLISHED_DESCRIPTIVE_REFERENCE_ONLY_NOT_NEW_CONFIRMATION"
+      },
+      "fill_sensitivity_verdict": {
+        "source_file": "reports/research/20270101_fill_model_stress.json",
+        "json_key_path": "fill_sensitivity_verdict",
+        "value": "NOT_ESTABLISHED",
+        "status": "PUBLISHED_DESCRIPTIVE_VALUE",
+        "label": "A_JSON_PUBLISHED_DESCRIPTIVE_REFERENCE_ONLY_NOT_NEW_CONFIRMATION"
+      },
+      "fill_stress_conclusion_robustness": {
+        "source_file": "reports/research/20270101_fill_model_stress.json",
+        "json_key_path": "conclusion_robustness",
+        "value": "NOT_ESTABLISHED",
+        "status": "PUBLISHED_DESCRIPTIVE_VALUE",
+        "label": "A_JSON_PUBLISHED_DESCRIPTIVE_REFERENCE_ONLY_NOT_NEW_CONFIRMATION"
+      }
+    },
+    "task3_method_note": "Task 3 fill stress fill_sensitivity_verdict and conclusion_robustness are NOT_ESTABLISHED; published H4 mean_diff is -0.4741 with CI95 [-1.3392, 0.3245] crossing zero and mfe_mirage descriptive flag False (placebo -0.2514 also negative). None of these constitute new confirmatory evidence.",
+    "required_h4_readout_items_mapping": {
+      "admin_32_bars": {
+        "status": "PUBLISHED_DESCRIPTIVE_REFERENCE_ONLY_NOT_NEW_CONFIRMATION",
+        "formal_v2_readout_status": "NOT_RUN"
+      },
+      "natural_lifecycle": {
+        "status": "PUBLISHED_DESCRIPTIVE_REFERENCE_ONLY_NOT_NEW_CONFIRMATION",
+        "formal_v2_readout_status": "NOT_RUN"
+      },
+      "fill_stress": {
+        "status": "PUBLISHED_NOT_ESTABLISHED",
+        "formal_v2_readout_status": "NOT_RUN",
+        "reason_code": "FILL_SENSITIVITY_NOT_ESTABLISHED_IN_TASK3"
+      },
+      "mfe_mirage": {
+        "status": "PUBLISHED_DESCRIPTIVE_REFERENCE_ONLY_NOT_NEW_CONFIRMATION",
+        "formal_v2_readout_status": "NOT_RUN"
+      },
+      "top5_right_tail_retention": {
+        "status": "PUBLISHED_DESCRIPTIVE_REFERENCE_ONLY_NOT_NEW_CONFIRMATION",
+        "formal_v2_readout_status": "NOT_RUN"
+      },
+      "paired_holm_on_v2_oos": {
+        "status": "NOT_RUN",
+        "formal_v2_readout_after_bjt": "2027-01-11 16:00 BJT",
+        "reason_code": "V2_PREREG_LOCKED_FORMAL_READOUT_AFTER_2027_01_11_16_00_BJT"
+      }
+    },
+    "deferred_items_status": "NOT_RUN"
+  },
+  "run_id": "20270101_prereg_70f2fb84d2d5_q2_A7",
+  "trades_csv_row_n": 0,
+  "pool_row_counts": {
+    "pool_at_entry_true_n": 0,
+    "pool_at_entry_false_n": 0,
+    "pre_manifest_admitted_n": 0,
+    "known_segment_pool_at_entry_false_n": 0,
+    "basis": "trades.csv row count"
+  },
+  "right_censored_cost_rule": {
+    "admin_mtm_price_haircut": "10bps (price * (1 - 0.001) LONG / (1 + 0.001) SHORT)",
+    "right_censored_row_n": 0,
+    "row_basis": "trades.csv rows",
+    "disclosure_zh": "行政 MTM 价格已含 10bps 折让（1∓0.001），成本场景重定价另加退出 fee+slippage，属保守叠加假设（压低净额、方向保守）；为保持锁定后不改数值公式，仅披露不调整。",
+    "disclosure_en": "Admin MTM price already includes a 10bps haircut; cost-scenario repricing adds exit fee+slippage on top (conservative stacking that biases net downward). Formula unchanged post-lock."
+  },
+  "param_wiring_audit": {
+    "candidate_id": "A7",
+    "prereg_sha256": "70f2fb84d2d52a7d6d95ceb699a08c1e20aef74e27a3a59a7d0b5367a491c76f",
+    "rule_parameters": [
+      {
+        "prereg_key_path": "candidate_definitions.A7.status",
+        "value_from_prereg": "NOT_EVALUATED",
+        "status": "NON_RULE_METADATA",
+        "code_reader": "",
+        "reason_note": "状态元数据键未从 a7p 读取；A7 result status 由静态审计固定 'NOT_EVALUATED' 写入"
+      },
+      {
+        "prereg_key_path": "candidate_definitions.A7.confirmatory_status",
+        "value_from_prereg": "NOT_EVALUATED",
+        "status": "NON_RULE_METADATA",
+        "code_reader": "",
+        "reason_note": "状态元数据键未从 a7p 读取；由结果固定 NOT_EVALUATED 字段给出"
+      },
+      {
+        "prereg_key_path": "candidate_definitions.A7.v2_member",
+        "value_from_prereg": "H4",
+        "status": "NON_RULE_METADATA",
+        "code_reader": "",
+        "reason_note": "标签字段未按键读取；代码硬编码字面量 res['v2_member'] = 'H4'（experiment_matrix.py:2924）"
+      },
+      {
+        "prereg_key_path": "candidate_definitions.A7.candidate_profile_label",
+        "value_from_prereg": "early_be_1r",
+        "status": "NON_RULE_METADATA",
+        "code_reader": "",
+        "reason_note": "标签字段未按键读取（0 处）；实际 profile 名以字面量 'early_be_1r' 用于 EXIT_PROFILES.get('early_be_1r') 与 'early_be_1r' in prof_str 核对"
+      },
+      {
+        "prereg_key_path": "candidate_definitions.A7.trigger_r",
+        "value_from_prereg": 1.0,
+        "status": "WIRED",
+        "code_reader": "_build_a6_or_a7_static_only (A7 checks) prereg_h4_trigger_r_matches_prereg_json_A7 比对 (experiment_matrix.py:2976)",
+        "reason_note": "直接从 prereg a7p['trigger_r'] 读取并与 v2 h4 candidate_profile 正则解析值比对（A7 为静态审计）"
+      },
+      {
+        "prereg_key_path": "candidate_definitions.A7.early_breakeven_enabled",
+        "value_from_prereg": true,
+        "status": "V2_PREREG_SOURCED_CROSS_CHECKED",
+        "code_reader": "scripts/analysis/opt20261226/exit_sim.py EXIT_PROFILES['early_be_1r'].early_breakeven_enabled (ex_prof.get，experiment_matrix.py:2974) 与 docs/plans/ai300_oos_prereg_v2.json confirmatory_family.H4.candidate_profile 正则解析 be_enabled_val (experiment_matrix.py:2928)",
+        "reason_note": "prereg A7 的 early_breakeven_enabled 键本身未被 a7p 直接读取；真实来源为 EXIT_PROFILES['early_be_1r'] 与 v2 H4 candidate_profile 文本解析，并在 checks 交叉核对"
+      },
+      {
+        "prereg_key_path": "candidate_definitions.A7.control_profile",
+        "value_from_prereg": "legacy",
+        "status": "V2_PREREG_SOURCED_CROSS_CHECKED",
+        "code_reader": "docs/plans/ai300_oos_prereg_v2.json confirmatory_family.H4.control_profile (h4.get('control_profile')，experiment_matrix.py:2972)",
+        "reason_note": "prereg A7 control_profile 键未从 a7p 直接读取；核对值读自 v2 prereg h4.get('control_profile') 与 'legacy' 比较"
+      },
+      {
+        "prereg_key_path": "candidate_definitions.A7.admin_bars",
+        "value_from_prereg": 32,
+        "status": "V2_PREREG_SOURCED_CROSS_CHECKED",
+        "code_reader": "docs/plans/ai300_oos_prereg_v2.json confirmatory_family.H4.endpoint_primary 文本含 '32' 检查 (experiment_matrix.py:2973) 与 exit_sim EXIT_PROFILES['early_be_1r'].max_hold_bars == 32 交叉核对 (experiment_matrix.py:2974)",
+        "reason_note": "prereg A7 admin_bars 键本身未按键读取；数值 32 由 v2 endpoint_primary 文本与 EXIT_PROFILES max_hold_bars==32 字面量交叉核对确认"
+      }
+    ],
+    "status_counts": {
+      "WIRED": 1,
+      "V2_PREREG_SOURCED_CROSS_CHECKED": 3,
+      "NON_RULE_METADATA": 4,
+      "REFERENCE_ALIAS": 0
+    },
+    "rule_formula_text_keys_not_numeric_params": [],
+    "non_rule_metadata_keys": [
+      "candidate_definitions.A7.status",
+      "candidate_definitions.A7.confirmatory_status",
+      "candidate_definitions.A7.v2_member",
+      "candidate_definitions.A7.candidate_profile_label"
+    ],
+    "non_rule_metadata_key_notes": {
+      "candidate_definitions.A7.status": "状态元数据键未从 a7p 读取；A7 result status 由静态审计固定 'NOT_EVALUATED' 写入",
+      "candidate_definitions.A7.confirmatory_status": "状态元数据键未从 a7p 读取；由结果固定 NOT_EVALUATED 字段给出",
+      "candidate_definitions.A7.v2_member": "标签字段未按键读取；代码硬编码字面量 res['v2_member'] = 'H4'（experiment_matrix.py:2924）",
+      "candidate_definitions.A7.candidate_profile_label": "标签字段未按键读取（0 处）；实际 profile 名以字面量 'early_be_1r' 用于 EXIT_PROFILES.get('early_be_1r') 与 'early_be_1r' in prof_str 核对"
+    },
+    "status_label_metadata_keys": [
+      "candidate_definitions.A7.status",
+      "candidate_definitions.A7.confirmatory_status",
+      "candidate_definitions.A7.v2_member",
+      "candidate_definitions.A7.candidate_profile_label"
+    ],
+    "reference_alias_keys": {},
+    "locked_prereg_note_aliases": {
+      "pool_gate_status_label": "locked prereg universe.pool_gate_rule_detail 文本写作 PRE_MANIFEST_UNOBSERVED_ADMITTED；代码 _pool_info 与 trades CSV 统一标签为 PRE_MANIFEST_UNOBSERVED_ADMITTED_NO_BACKFILL（同一放行不回填语义，别名对应，prereg 原文不动）。",
+      "A9_risk_budget_rule_text": "locked prereg A9 risk_budget_rule 字符串中的 /entry_price 量纲位置为文本笔误，代码实际 qty = min(max_notional_usdt/entry_price, (equity_ref*risk_pct)/stop_dist) 两个币单位项取小；locked 字符串保持原字节不改。"
+    },
+    "code_line_reference_basis": "code_reader 中 file.py:行号 由 _src_loc 在生成时按精确代码片段 needle 在当前磁盘源码 scripts/analysis/opt20270101/ 下实测定位（行号不手填、随代码修订自动同步）；每个 WIRED 条目至少一个引用行含对应叶键名，并由测试逐条回读源码行验证。"
+  },
+  "non_rule_metadata_keys": [
+    "candidate_definitions.A7.status",
+    "candidate_definitions.A7.confirmatory_status",
+    "candidate_definitions.A7.v2_member",
+    "candidate_definitions.A7.candidate_profile_label"
+  ],
+  "run_dir": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A7",
+  "trades_csv_sha256": "e1ff45c7c804eec78507cad85d7195f596ae5020cd77472e060542953dda3a26",
+  "skipped_csv_sha256": "85e0a8cd5dee583e97abe086cf185044ac1be8f1b6db79c31b00cfb65ffd4568"
+}

@@ -1,0 +1,424 @@
+{
+  "candidate_id": "A6",
+  "schema_version": "task4-candidate-result-v1",
+  "evaluation_scope": "V2_LOCKED_READOUT_PENDING",
+  "strategy_verdict": "NO_GO",
+  "live_permission": "NO_GO",
+  "prereg_sha256": "70f2fb84d2d52a7d6d95ceb699a08c1e20aef74e27a3a59a7d0b5367a491c76f",
+  "prereg_hash": "70f2fb84d2d52a7d6d95ceb699a08c1e20aef74e27a3a59a7d0b5367a491c76f",
+  "prereg_locked_at_utc": "2027-01-01T13:09:27.045Z",
+  "prereg_file_sha256": "b5939a065a80e0d3aaefe603afb0fc27fd178b4a45f01b8add764cde7b7ed172",
+  "created_at_utc": "2027-01-01T14:58:03.606Z",
+  "status": "NOT_EVALUATED",
+  "confirmatory_status": "NOT_EVALUATED",
+  "execution_status": "NOT_EVALUATED",
+  "execution_integrity_status": "NOT_EVALUATED",
+  "status_semantics": "execution_integrity_status/execution_status = ENGINEERING_AND_CONTROL_COMPLETENESS_ONLY_NOT_STRATEGY_EDGE_PASS; status/strategy_edge_status = exploratory economic edge label",
+  "fee_tier": "UNKNOWN",
+  "metrics": null,
+  "n_positions": 0,
+  "n_skipped": 0,
+  "intention_denominator_n": 0,
+  "experiment_max_bar_open_ts": 1798271100,
+  "v2_oos_bar_violation_count": 0,
+  "parameter_tuning_performed": false,
+  "parameter_search_count": 0,
+  "fit_required": false,
+  "parameter_provenance": "EX_ANTE_LOCKED_BEFORE_MATRIX_RUN_NOT_FITTED_ON_DATA",
+  "strategy_edge_status": "NOT_EVALUATED",
+  "reason_code": "V2_PREREG_LOCKED_FORMAL_READOUT_AFTER_2027_01_11_16_00_BJT",
+  "folds": null,
+  "fragility_sensitivity_diagnostic_only": null,
+  "p_raw": null,
+  "holm_family": "v2_confirmatory_family",
+  "v2_family_not_executed": true,
+  "formal_holm_status": "NOT_RUN",
+  "denominator_reconciliation": {
+    "unique_position_id_n": 0,
+    "trades_csv_row_n": 0,
+    "executed_position_n_for_intention": 0,
+    "skipped_csv_row_n": 0,
+    "skipped_reason_code_histogram": {},
+    "empty_reason_code_rows_n": 0,
+    "intention_denominator_n": 0,
+    "formula": "NOT_EVALUATED formal v2 candidate: trades.csv 0 rows and skipped_opportunities.csv 0 rows; n_positions==0 is empty row count, all performance metrics are None (never 0)"
+  },
+  "cost_scenarios": null,
+  "parameter_drift_count": 0,
+  "deferred_items_status": "NOT_RUN",
+  "positive_controls": {
+    "status": "NOT_RUN",
+    "reason_code": "FORMAL_V2_READOUT_DEFERRED"
+  },
+  "negative_controls": {
+    "status": "NOT_RUN",
+    "reason_code": "NO_FRESH_CONFIRMATORIAL_PAIRED_TEST_RUN"
+  },
+  "primary_cost_scenario": "base",
+  "experiment_tier": "SIZING_EXPERIMENT",
+  "name": "A6 H5 sizing (risk_pct=0.006, cap=4.0) — NOT_EVALUATED static audit only",
+  "primary_variable": "H5 position sizing risk_pct=0.006 with leverage_max_margin_cap=4.0 (v2 confirmatory family H5)",
+  "v2_member": "H5",
+  "static_audit": {
+    "v2_prereg_path": "docs/plans/ai300_oos_prereg_v2.json",
+    "v2_prereg_file_sha256": "caf7f71bb9736341ef96c394137fdd6f209ef26f817cf026f67d1f5c569d7560",
+    "v2_prereg_hash_recorded": "82e6d96503391426df2c15ca571d16c101e58f77b734fd2663888ca502644730",
+    "v2_prereg_hash_recomputed": "82e6d96503391426df2c15ca571d16c101e58f77b734fd2663888ca502644730",
+    "v2_prereg_hash_algorithm": "sha256(json.dumps({k:v for k,v in v2.items() if k!='prereg_hash'}, sort_keys=True, separators=(',',':'), ensure_ascii=False).encode('utf-8'))",
+    "prereg_hash_matches_expected": true,
+    "locked_at_unix": 1798267750,
+    "start_ts": 1798272000,
+    "start_ts_provenance": "manifest_binding_sidecar.EXPECTED_START_TS (v2 restart run_manifest bound start epoch; start_rule formula in v2 prereg window.start_rule)",
+    "locked_before_start": true,
+    "git_diff_vs_base_v2_prereg_and_config_empty": true,
+    "git_diff_vs_local_base_commit_empty": true,
+    "formal_holm_status": "NOT_RUN",
+    "no_confirmatory_holm_run": true,
+    "parameter_drift_count": 0,
+    "audit_type": "STATIC_FORMULA_AND_PRECISION_AUDIT_ONLY",
+    "v2_oos_returns_simulated": false,
+    "h5_source": {
+      "v2_prereg_member": "confirmatory_family.H5",
+      "r_pct": 0.006,
+      "leverage_max_margin_cap": 4.0,
+      "candidate_sizing_text": "risk_amt = equity * 0.006，qty = risk_amt / |entry_price - initial_stop_price|，stop_dist<=0 记 INVALID_STOP_DISTANCE 拒建并保留分母披露",
+      "over_leverage_policy": "scale_down（事前冻结：名义超 equity*4 时等比缩量；绝不中途切换策略）",
+      "endpoint_primary_text": "固定行政随访 32 根 15m（8h）MTM 净价值（同一路径同一入场时点）"
+    },
+    "checks": {
+      "r_pct_equals_0_006": true,
+      "leverage_max_margin_cap_equals_4_0": true,
+      "candidate_sizing_formula_text_present": true,
+      "config_direct_risk_pct_equals_0_006": true,
+      "r_pct_matches_config_direct_risk_pct": true
+    },
+    "config_source_citation": {
+      "file": "configs/entry_chain.dry_run_regime_shadow.json",
+      "key_path": "direct_risk_pct",
+      "value": 0.006
+    },
+    "synthetic_audit": {
+      "requested_symbols_from_prereg": [
+        "BTCUSDT",
+        "BCHUSDT",
+        "ETHUSDT"
+      ],
+      "actual_symbols_used": [
+        "BTCUSDT",
+        "BCHUSDT",
+        "AAVEUSDT"
+      ],
+      "symbol_substitution_note": "ETHUSDT is not in frozen cache.json exchange_filters (21 symbols); remaining requested symbols kept in prereg order and padded deterministically from sorted available exchange_filters symbols.",
+      "symbol_substitution_reasons": {
+        "AAVEUSDT": "substitute for unavailable ['ETHUSDT'] not present in frozen exchange_filters"
+      },
+      "exchange_filters_source": "reports/strategy_optimization/20261226_study_cache/cache.json exchange_filters (read-only)",
+      "cases": [
+        {
+          "symbol": "BTCUSDT",
+          "case": "normal_stop_1pct",
+          "entry_price_ref": 49198.3,
+          "risk_amt_usdt": 60.0,
+          "step_size": 0.001,
+          "min_qty": 0.001,
+          "min_notional": 50.0,
+          "status": "QUANTITY_COMPUTED",
+          "reason_code": "PASS_STATIC_PRECISION_CHECK",
+          "raw_qty": 0.12195543341944742,
+          "step_rounded_qty": 0.121,
+          "qty": 0.121,
+          "notional_usdt": 5952.9943,
+          "notional_le_cap_notional": true,
+          "cap_notional_usdt": 40000.0,
+          "leverage_cap_scale_down_triggered": false,
+          "margin_used_at_cap_leverage": 1488.248575,
+          "leverage_cap_ref": 4.0,
+          "intention_denominator_kept": true,
+          "filled": true
+        },
+        {
+          "symbol": "BTCUSDT",
+          "case": "tiny_stop_triggers_leverage_cap_scale_down",
+          "entry_price_ref": 49198.3,
+          "risk_amt_usdt": 60.0,
+          "step_size": 0.001,
+          "min_qty": 0.001,
+          "min_notional": 50.0,
+          "status": "QUANTITY_COMPUTED",
+          "reason_code": "PASS_STATIC_PRECISION_CHECK",
+          "raw_qty": 1219.5543341944742,
+          "step_rounded_qty": 0.813,
+          "qty": 0.813,
+          "notional_usdt": 39998.2179,
+          "notional_le_cap_notional": true,
+          "cap_notional_usdt": 40000.0,
+          "leverage_cap_scale_down_triggered": true,
+          "margin_used_at_cap_leverage": 9999.554475,
+          "leverage_cap_ref": 4.0,
+          "intention_denominator_kept": true,
+          "filled": true
+        },
+        {
+          "symbol": "BTCUSDT",
+          "case": "zero_stop_distance_refusal",
+          "entry_price_ref": 49198.3,
+          "risk_amt_usdt": 60.0,
+          "step_size": 0.001,
+          "min_qty": 0.001,
+          "min_notional": 50.0,
+          "status": "REFUSED",
+          "reason_code": "INVALID_STOP_DISTANCE",
+          "qty": null,
+          "notional_usdt": null,
+          "intention_denominator_kept": true,
+          "filled": false
+        },
+        {
+          "symbol": "BCHUSDT",
+          "case": "normal_stop_1pct",
+          "entry_price_ref": 184.29,
+          "risk_amt_usdt": 60.0,
+          "step_size": 0.001,
+          "min_qty": 0.001,
+          "min_notional": 20.0,
+          "status": "QUANTITY_COMPUTED",
+          "reason_code": "PASS_STATIC_PRECISION_CHECK",
+          "raw_qty": 32.557382386456126,
+          "step_rounded_qty": 32.557,
+          "qty": 32.557,
+          "notional_usdt": 5999.92953,
+          "notional_le_cap_notional": true,
+          "cap_notional_usdt": 40000.0,
+          "leverage_cap_scale_down_triggered": false,
+          "margin_used_at_cap_leverage": 1499.9823825,
+          "leverage_cap_ref": 4.0,
+          "intention_denominator_kept": true,
+          "filled": true
+        },
+        {
+          "symbol": "BCHUSDT",
+          "case": "tiny_stop_triggers_leverage_cap_scale_down",
+          "entry_price_ref": 184.29,
+          "risk_amt_usdt": 60.0,
+          "step_size": 0.001,
+          "min_qty": 0.001,
+          "min_notional": 20.0,
+          "status": "QUANTITY_COMPUTED",
+          "reason_code": "PASS_STATIC_PRECISION_CHECK",
+          "raw_qty": 325573.8238645613,
+          "step_rounded_qty": 217.049,
+          "qty": 217.049,
+          "notional_usdt": 39999.96021,
+          "notional_le_cap_notional": true,
+          "cap_notional_usdt": 40000.0,
+          "leverage_cap_scale_down_triggered": true,
+          "margin_used_at_cap_leverage": 9999.9900525,
+          "leverage_cap_ref": 4.0,
+          "intention_denominator_kept": true,
+          "filled": true
+        },
+        {
+          "symbol": "BCHUSDT",
+          "case": "zero_stop_distance_refusal",
+          "entry_price_ref": 184.29,
+          "risk_amt_usdt": 60.0,
+          "step_size": 0.001,
+          "min_qty": 0.001,
+          "min_notional": 20.0,
+          "status": "REFUSED",
+          "reason_code": "INVALID_STOP_DISTANCE",
+          "qty": null,
+          "notional_usdt": null,
+          "intention_denominator_kept": true,
+          "filled": false
+        },
+        {
+          "symbol": "AAVEUSDT",
+          "case": "normal_stop_1pct",
+          "entry_price_ref": 93.48,
+          "risk_amt_usdt": 60.0,
+          "step_size": 0.1,
+          "min_qty": 0.1,
+          "min_notional": 5.0,
+          "status": "QUANTITY_COMPUTED",
+          "reason_code": "PASS_STATIC_PRECISION_CHECK",
+          "raw_qty": 64.18485237483954,
+          "step_rounded_qty": 64.1,
+          "qty": 64.1,
+          "notional_usdt": 5992.068,
+          "notional_le_cap_notional": true,
+          "cap_notional_usdt": 40000.0,
+          "leverage_cap_scale_down_triggered": false,
+          "margin_used_at_cap_leverage": 1498.017,
+          "leverage_cap_ref": 4.0,
+          "intention_denominator_kept": true,
+          "filled": true
+        },
+        {
+          "symbol": "AAVEUSDT",
+          "case": "tiny_stop_triggers_leverage_cap_scale_down",
+          "entry_price_ref": 93.48,
+          "risk_amt_usdt": 60.0,
+          "step_size": 0.1,
+          "min_qty": 0.1,
+          "min_notional": 5.0,
+          "status": "QUANTITY_COMPUTED",
+          "reason_code": "PASS_STATIC_PRECISION_CHECK",
+          "raw_qty": 641848.5237483954,
+          "step_rounded_qty": 427.8,
+          "qty": 427.8,
+          "notional_usdt": 39990.744,
+          "notional_le_cap_notional": true,
+          "cap_notional_usdt": 40000.0,
+          "leverage_cap_scale_down_triggered": true,
+          "margin_used_at_cap_leverage": 9997.686,
+          "leverage_cap_ref": 4.0,
+          "intention_denominator_kept": true,
+          "filled": true
+        },
+        {
+          "symbol": "AAVEUSDT",
+          "case": "zero_stop_distance_refusal",
+          "entry_price_ref": 93.48,
+          "risk_amt_usdt": 60.0,
+          "step_size": 0.1,
+          "min_qty": 0.1,
+          "min_notional": 5.0,
+          "status": "REFUSED",
+          "reason_code": "INVALID_STOP_DISTANCE",
+          "qty": null,
+          "notional_usdt": null,
+          "intention_denominator_kept": true,
+          "filled": false
+        }
+      ],
+      "all_cap_scale_down_respected": true,
+      "zero_stop_refusal_cases_n": 3,
+      "leverage_cap_scale_down_cases_n": 3
+    },
+    "liquidation_buffer_static_note": "STATIC_NOTE_ONLY: margin cap <=4x bounds isolated leverage notional per equity; actual maintenance margin & liquidation price under v2 lifecycle are deferred to formal readout."
+  },
+  "run_id": "20270101_prereg_70f2fb84d2d5_q2_A6",
+  "trades_csv_row_n": 0,
+  "pool_row_counts": {
+    "pool_at_entry_true_n": 0,
+    "pool_at_entry_false_n": 0,
+    "pre_manifest_admitted_n": 0,
+    "known_segment_pool_at_entry_false_n": 0,
+    "basis": "trades.csv row count"
+  },
+  "right_censored_cost_rule": {
+    "admin_mtm_price_haircut": "10bps (price * (1 - 0.001) LONG / (1 + 0.001) SHORT)",
+    "right_censored_row_n": 0,
+    "row_basis": "trades.csv rows",
+    "disclosure_zh": "行政 MTM 价格已含 10bps 折让（1∓0.001），成本场景重定价另加退出 fee+slippage，属保守叠加假设（压低净额、方向保守）；为保持锁定后不改数值公式，仅披露不调整。",
+    "disclosure_en": "Admin MTM price already includes a 10bps haircut; cost-scenario repricing adds exit fee+slippage on top (conservative stacking that biases net downward). Formula unchanged post-lock."
+  },
+  "param_wiring_audit": {
+    "candidate_id": "A6",
+    "prereg_sha256": "70f2fb84d2d52a7d6d95ceb699a08c1e20aef74e27a3a59a7d0b5367a491c76f",
+    "rule_parameters": [
+      {
+        "prereg_key_path": "candidate_definitions.A6.status",
+        "value_from_prereg": "NOT_EVALUATED",
+        "status": "NON_RULE_METADATA",
+        "code_reader": "",
+        "reason_note": "状态元数据键未从 a6p 读取；A6 result status 由静态审计固定 'NOT_EVALUATED' 字面量写入"
+      },
+      {
+        "prereg_key_path": "candidate_definitions.A6.confirmatory_status",
+        "value_from_prereg": "NOT_EVALUATED",
+        "status": "NON_RULE_METADATA",
+        "code_reader": "",
+        "reason_note": "状态元数据键未从 a6p 读取；结果中的 confirmatory_status 由 _base_result 固定 NOT_EVALUATED 状态给出"
+      },
+      {
+        "prereg_key_path": "candidate_definitions.A6.v2_member",
+        "value_from_prereg": "H5",
+        "status": "NON_RULE_METADATA",
+        "code_reader": "",
+        "reason_note": "标签字段未按键读取；代码硬编码字面量 res['v2_member'] = 'H5'（experiment_matrix.py:2832）"
+      },
+      {
+        "prereg_key_path": "candidate_definitions.A6.r_pct",
+        "value_from_prereg": 0.006,
+        "status": "V2_PREREG_SOURCED_CROSS_CHECKED",
+        "code_reader": "docs/plans/ai300_oos_prereg_v2.json confirmatory_family.H5.r_pct (experiment_matrix.py:2848 r_pct = float(h5['r_pct']))",
+        "reason_note": "prereg A6 同名键未被 a6p 直接读取；实际静态审计值读自 v2 prereg h5['r_pct'] 并用于风险金额计算及 checks 核对"
+      },
+      {
+        "prereg_key_path": "candidate_definitions.A6.leverage_max_margin_cap",
+        "value_from_prereg": 4.0,
+        "status": "V2_PREREG_SOURCED_CROSS_CHECKED",
+        "code_reader": "docs/plans/ai300_oos_prereg_v2.json confirmatory_family.H5.leverage_max_margin_cap (experiment_matrix.py:2849 cap = float(h5['leverage_max_margin_cap']))",
+        "reason_note": "prereg A6 同名键未被 a6p 直接读取；杠杆上限值读自 v2 prereg h5['leverage_max_margin_cap'] 用于名义上限计算与静态核对"
+      },
+      {
+        "prereg_key_path": "candidate_definitions.A6.synthetic_audit_symbols",
+        "value_from_prereg": [
+          "BTCUSDT",
+          "BCHUSDT",
+          "ETHUSDT"
+        ],
+        "status": "WIRED",
+        "code_reader": "_build_a6_or_a7_static_only: req_syms = list(a6p['synthetic_audit_symbols']) (experiment_matrix.py:2837) -> actual_syms 过滤 (experiment_matrix.py:2838)",
+        "reason_note": "读取决定 A6 静态精度审计请求的 symbol 列表（A6 为静态审计，未运行交易模拟）"
+      },
+      {
+        "prereg_key_path": "candidate_definitions.A6.synthetic_equity_ref",
+        "value_from_prereg": 10000.0,
+        "status": "WIRED",
+        "code_reader": "_build_a6_or_a7_static_only: equity = float(a6p['synthetic_equity_ref']) (experiment_matrix.py:2847) -> risk_amt 计算 (experiment_matrix.py:2861)",
+        "reason_note": "读取作为静态精度审计参考权益计算 risk_amt 与 cap_notional"
+      },
+      {
+        "prereg_key_path": "candidate_definitions.A6.synthetic_prices_source",
+        "value_from_prereg": "frozen last pre-v2 1h close (static precision audit only, no return simulation)",
+        "status": "NON_RULE_METADATA",
+        "code_reader": "",
+        "reason_note": "说明文本标签未按键读取；实际价格取自 ctx.bars1h.get(sym)[-1]['c'] 与 rows1h[-1]['t']"
+      }
+    ],
+    "status_counts": {
+      "WIRED": 2,
+      "V2_PREREG_SOURCED_CROSS_CHECKED": 2,
+      "NON_RULE_METADATA": 4,
+      "REFERENCE_ALIAS": 0
+    },
+    "rule_formula_text_keys_not_numeric_params": [
+      "candidate_definitions.A6.synthetic_prices_source"
+    ],
+    "non_rule_metadata_keys": [
+      "candidate_definitions.A6.status",
+      "candidate_definitions.A6.confirmatory_status",
+      "candidate_definitions.A6.v2_member",
+      "candidate_definitions.A6.synthetic_prices_source"
+    ],
+    "non_rule_metadata_key_notes": {
+      "candidate_definitions.A6.status": "状态元数据键未从 a6p 读取；A6 result status 由静态审计固定 'NOT_EVALUATED' 字面量写入",
+      "candidate_definitions.A6.confirmatory_status": "状态元数据键未从 a6p 读取；结果中的 confirmatory_status 由 _base_result 固定 NOT_EVALUATED 状态给出",
+      "candidate_definitions.A6.v2_member": "标签字段未按键读取；代码硬编码字面量 res['v2_member'] = 'H5'（experiment_matrix.py:2832）",
+      "candidate_definitions.A6.synthetic_prices_source": "说明文本标签未按键读取；实际价格取自 ctx.bars1h.get(sym)[-1]['c'] 与 rows1h[-1]['t']"
+    },
+    "status_label_metadata_keys": [
+      "candidate_definitions.A6.status",
+      "candidate_definitions.A6.confirmatory_status",
+      "candidate_definitions.A6.v2_member"
+    ],
+    "reference_alias_keys": {},
+    "locked_prereg_note_aliases": {
+      "pool_gate_status_label": "locked prereg universe.pool_gate_rule_detail 文本写作 PRE_MANIFEST_UNOBSERVED_ADMITTED；代码 _pool_info 与 trades CSV 统一标签为 PRE_MANIFEST_UNOBSERVED_ADMITTED_NO_BACKFILL（同一放行不回填语义，别名对应，prereg 原文不动）。",
+      "A9_risk_budget_rule_text": "locked prereg A9 risk_budget_rule 字符串中的 /entry_price 量纲位置为文本笔误，代码实际 qty = min(max_notional_usdt/entry_price, (equity_ref*risk_pct)/stop_dist) 两个币单位项取小；locked 字符串保持原字节不改。"
+    },
+    "code_line_reference_basis": "code_reader 中 file.py:行号 由 _src_loc 在生成时按精确代码片段 needle 在当前磁盘源码 scripts/analysis/opt20270101/ 下实测定位（行号不手填、随代码修订自动同步）；每个 WIRED 条目至少一个引用行含对应叶键名，并由测试逐条回读源码行验证。"
+  },
+  "non_rule_metadata_keys": [
+    "candidate_definitions.A6.status",
+    "candidate_definitions.A6.confirmatory_status",
+    "candidate_definitions.A6.v2_member",
+    "candidate_definitions.A6.synthetic_prices_source"
+  ],
+  "run_dir": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A6",
+  "trades_csv_sha256": "e1ff45c7c804eec78507cad85d7195f596ae5020cd77472e060542953dda3a26",
+  "skipped_csv_sha256": "85e0a8cd5dee583e97abe086cf185044ac1be8f1b6db79c31b00cfb65ffd4568"
+}

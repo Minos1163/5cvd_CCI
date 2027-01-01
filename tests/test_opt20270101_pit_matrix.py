@@ -1638,14 +1638,35 @@ def test_quality_i2_prereg_param_wiring_and_sensitivity(monkeypatch):
     # 4) param_wiring_audit + non-rule metadata keys + reference alias keys in result.json and matrix summary
     summary = _jload(_SUMMARY_REL)
     assert set(summary["param_wiring_audit"].keys()) == {f"A{i}" for i in range(10)}
+    allowed_wa_status = {"WIRED", "V2_PREREG_SOURCED_CROSS_CHECKED", "NON_RULE_METADATA", "REFERENCE_ALIAS"}
     for i in range(10):
-        r = _result(f"A{i}")
+        cid = f"A{i}"
+        r = _result(cid)
         pwa = r["param_wiring_audit"]
         assert pwa and pwa == summary["param_wiring_audit"][f"A{i}"]
+        mem_pwa = em.build_param_wiring_audit(cid)
+        assert pwa == mem_pwa
         for rp in pwa["rule_parameters"]:
-            assert rp["status"] == "WIRED" and rp["prereg_key_path"] and rp["code_reader"]
+            assert rp["status"] in allowed_wa_status and rp["prereg_key_path"]
+            if rp["status"] == "WIRED":
+                assert rp["code_reader"] and "rule helper reads" not in rp["code_reader"]
+                assert "/ candidate signal builder reads" not in rp["code_reader"]
+            else:
+                assert rp.get("reason_note")
     a3_wiring_keys = {rp["prereg_key_path"] for r3p in [_result("A3")] for rp in r3p["param_wiring_audit"]["rule_parameters"]}
     assert all(".A9." not in k for k in a3_wiring_keys)
+    # Fix-2: known non-WIRED taxonomy checks on real audit output
+    for pwa_check in (summary["param_wiring_audit"], {f"A{i}": em.build_param_wiring_audit(f"A{i}") for i in range(10)}):
+        st_by_key = {rp["prereg_key_path"]: rp["status"] for rp in pwa_check["A3"]["rule_parameters"]}
+        for top_k in ("entry_lookback", "exit_lookback", "stop_atr_mult", "atr_period"):
+            assert st_by_key[f"candidate_definitions.A3.{top_k}"] == "REFERENCE_ALIAS"
+        for top_k in ("entry_lookback", "exit_lookback", "stop_atr_mult", "atr_period"):
+            assert pwa_check["A3"]["reference_alias_keys"][f"candidate_definitions.A3.{top_k}"]["effective_prereg_key"] == f"candidate_definitions.A3.base_params.{top_k}"
+        a6_st = {rp["prereg_key_path"]: rp["status"] for rp in pwa_check["A6"]["rule_parameters"]}
+        assert a6_st["candidate_definitions.A6.r_pct"] == "V2_PREREG_SOURCED_CROSS_CHECKED"
+        for rp in pwa_check["A6"]["rule_parameters"]:
+            if rp["status"] == "V2_PREREG_SOURCED_CROSS_CHECKED":
+                assert "docs/plans/ai300_oos_prereg_v2.json" in rp["code_reader"] and "experiment_matrix.py:" in rp["code_reader"]
     a9_res = _result("A9")
     assert "candidate_definitions.A9.atr_pct_quantile" in a9_res["non_rule_metadata_keys"]
     assert a9_res["param_wiring_audit"]["reference_alias_keys"]["candidate_definitions.A9.notional_usdt_cap_ref"]["effective_prereg_key"] == "candidate_definitions.A9.max_notional_usdt"
@@ -1661,15 +1682,20 @@ def test_quality_obs1_2_4_5_8_csv_columns_status_and_run_integrity():
         assert c in summary["csv_columns"] and all(c in mrows[cid] for cid in mrows)
     assert summary["csv_column_notes"]["cost_gap_net_mean"]
 
-    # superseded_runs records the old 10 preserved runs; new runs have distinct run_ids
+    # superseded_runs records all 20 old preserved runs (q0 10 + q1 10); new q2 runs have distinct run_ids
     sup = summary["superseded_runs"]
-    assert len(sup) == 10 and {s["candidate_id"] for s in sup} == {f"A{i}" for i in range(10)}
+    assert len(sup) == 20 and {s["candidate_id"] for s in sup} == {f"A{i}" for i in range(10)}
+    q0_ids = {f"20270101_prereg_70f2fb84d2d5_A{i}" for i in range(10)}
+    q1_ids = {f"20270101_prereg_70f2fb84d2d5_q1_A{i}" for i in range(10)}
+    assert {s["run_id"] for s in sup} == (q0_ids | q1_ids)
     for s in sup:
-        assert s["reason"] == "QUALITY_REVIEW_SUPERSEDED_PRESERVED_NOT_OVERWRITTEN"
         assert (ROOT / s["run_dir"]).is_dir()
-        old_id = f"20270101_prereg_70f2fb84d2d5_{s['candidate_id']}"
-        assert s["run_id"] == old_id
+        if s["run_id"] in q0_ids:
+            assert s["reason"] == "QUALITY_REVIEW_SUPERSEDED_PRESERVED_NOT_OVERWRITTEN"
+        else:
+            assert s["reason"] == "PARAM_WIRING_AUDIT_METADATA_ACCURACY_FIX_SUPERSEDED_PRESERVED_NOT_OVERWRITTEN"
     cur_ids = {r["run_id"] for r in summary["runs"]}
+    assert "_q2_" in next(iter(cur_ids)) and all("_q2_" in x for x in cur_ids)
     assert cur_ids.isdisjoint({s["run_id"] for s in sup}) and len(cur_ids) == 10
     assert summary["failed_run_overwrite_n"] == 0 and summary["overwrites_performed_n"] == 0
 
@@ -1815,3 +1841,127 @@ def summary_has_old_superseded_and_new_report_ids(rep_md: str) -> bool:
     return all(r["run_id"] in rep_md for r in s["runs"] if r["candidate_id"] in ("A0", "A9"))
 
 
+
+
+# ---------------------------------------------------------------------------
+# Fix-2 (param_wiring_audit metadata truthfulness + build_a8_rebalance_grid default)
+# ---------------------------------------------------------------------------
+
+_FIX2_NON_WIRED_PARAM_CASES: list[tuple[str, str]] = [
+    ("candidate_definitions.A0.profile", "NON_RULE_METADATA"),
+    ("candidate_definitions.A0.fill_assumption", "NON_RULE_METADATA"),
+    ("candidate_definitions.A0.admin_benchmark_fill_assumption", "NON_RULE_METADATA"),
+    ("candidate_definitions.A0.primary_mode", "NON_RULE_METADATA"),
+    ("candidate_definitions.A0.admin_followup_bars_benchmark", "NON_RULE_METADATA"),
+    ("candidate_definitions.A0.fee_bps_per_side", "NON_RULE_METADATA"),
+    ("candidate_definitions.A0.slippage_bps_per_side", "NON_RULE_METADATA"),
+    ("candidate_definitions.A0.stop_pct_source_priority", "NON_RULE_METADATA"),
+    ("candidate_definitions.A0.stop_pct_fallback_reason_code", "NON_RULE_METADATA"),
+    ("candidate_definitions.A0.exclude_mirror_flags", "NON_RULE_METADATA"),
+    ("candidate_definitions.A0.dedupe_key", "NON_RULE_METADATA"),
+    ("candidate_definitions.A0.dedupe_rule", "NON_RULE_METADATA"),
+    ("candidate_definitions.A0.signal_bar_rule", "NON_RULE_METADATA"),
+    ("candidate_definitions.A0.pool_gate_rule", "NON_RULE_METADATA"),
+    ("candidate_definitions.A0.w_all_bridge_label", "NON_RULE_METADATA"),
+    ("candidate_definitions.A1.interval_s", "NON_RULE_METADATA"),
+    ("candidate_definitions.A1.m18.shift_bars_also_reported", "NON_RULE_METADATA"),
+    ("candidate_definitions.A2.stop_pct_fixed_rule", "NON_RULE_METADATA"),
+    ("candidate_definitions.A2.position_open_filter_rule", "NON_RULE_METADATA"),
+    ("candidate_definitions.A3.stop_fill_rule_primary", "NON_RULE_METADATA"),
+    ("candidate_definitions.A3.regime_breakdown_btc_1h", "NON_RULE_METADATA"),
+    ("candidate_definitions.A3.sanity_check_selection_allowed", "NON_RULE_METADATA"),
+    ("candidate_definitions.A4.ledger_id", "NON_RULE_METADATA"),
+    ("candidate_definitions.A4.initial_equity", "NON_RULE_METADATA"),
+    ("candidate_definitions.A4.rebalance_grid_rule", "NON_RULE_METADATA"),
+    ("candidate_definitions.A4.residual_formula", "NON_RULE_METADATA"),
+    ("candidate_definitions.A4.tc_rule", "NON_RULE_METADATA"),
+    ("candidate_definitions.A4.mr_rule", "NON_RULE_METADATA"),
+    ("candidate_definitions.A4.dollar_neutral_rule", "NON_RULE_METADATA"),
+    ("candidate_definitions.A5.fee_tier", "NON_RULE_METADATA"),
+    ("candidate_definitions.A5.notional_usdt", "NON_RULE_METADATA"),
+    ("candidate_definitions.A5.leverage_ref", "NON_RULE_METADATA"),
+    ("candidate_definitions.A5.tradeability_rule.bar_interval_s", "NON_RULE_METADATA"),
+    ("candidate_definitions.A5.tradeability_rule.use_prior_closed_15m_bar", "NON_RULE_METADATA"),
+    ("candidate_definitions.A5.tradeability_rule.reason_code_prefix", "NON_RULE_METADATA"),
+    ("candidate_definitions.A5.cost_headroom_negative_control_rule", "NON_RULE_METADATA"),
+    ("candidate_definitions.A6.status", "NON_RULE_METADATA"),
+    ("candidate_definitions.A6.confirmatory_status", "NON_RULE_METADATA"),
+    ("candidate_definitions.A6.v2_member", "NON_RULE_METADATA"),
+    ("candidate_definitions.A6.synthetic_prices_source", "NON_RULE_METADATA"),
+    ("candidate_definitions.A7.status", "NON_RULE_METADATA"),
+    ("candidate_definitions.A7.confirmatory_status", "NON_RULE_METADATA"),
+    ("candidate_definitions.A7.v2_member", "NON_RULE_METADATA"),
+    ("candidate_definitions.A7.candidate_profile_label", "NON_RULE_METADATA"),
+    ("candidate_definitions.A8.ledger_id", "NON_RULE_METADATA"),
+    ("candidate_definitions.A8.signal_grid_rule", "NON_RULE_METADATA"),
+    ("candidate_definitions.A8.fill_rule", "NON_RULE_METADATA"),
+    ("candidate_definitions.A8.funding_cf_rule", "NON_RULE_METADATA"),
+    ("candidate_definitions.A9.risk_budget_rule", "NON_RULE_METADATA"),
+    ("candidate_definitions.A9.atr_pct_quantile", "NON_RULE_METADATA"),
+    ("candidate_definitions.A6.r_pct", "V2_PREREG_SOURCED_CROSS_CHECKED"),
+    ("candidate_definitions.A6.leverage_max_margin_cap", "V2_PREREG_SOURCED_CROSS_CHECKED"),
+    ("candidate_definitions.A7.early_breakeven_enabled", "V2_PREREG_SOURCED_CROSS_CHECKED"),
+    ("candidate_definitions.A7.control_profile", "V2_PREREG_SOURCED_CROSS_CHECKED"),
+    ("candidate_definitions.A7.admin_bars", "V2_PREREG_SOURCED_CROSS_CHECKED"),
+]
+
+
+@pytest.mark.parametrize(("kpath", "expected_status"), _FIX2_NON_WIRED_PARAM_CASES)
+def test_fix2_param_wiring_known_unread_or_label_keys_not_wired(kpath: str, expected_status: str):
+    from scripts.analysis.opt20270101 import experiment_matrix as em
+
+    cid = kpath.split(".")[1]
+    pwa = em.build_param_wiring_audit(cid)
+    matches = [rp for rp in pwa["rule_parameters"] if rp["prereg_key_path"] == kpath]
+    assert len(matches) == 1
+    entry = matches[0]
+    assert entry["status"] != "WIRED"
+    assert entry["status"] == expected_status
+    assert entry.get("reason_note")
+    if expected_status == "NON_RULE_METADATA":
+        assert kpath in pwa["non_rule_metadata_keys"]
+
+
+def test_fix2_param_wiring_real_source_anchors_and_a8_grid_default():
+    import re
+    from scripts.analysis.opt20270101 import experiment_matrix as em
+
+    expected_total = {"WIRED": 0, "V2_PREREG_SOURCED_CROSS_CHECKED": 0, "NON_RULE_METADATA": 0, "REFERENCE_ALIAS": 0}
+    for i in range(10):
+        cid = f"A{i}"
+        pwa = em.build_param_wiring_audit(cid)
+        wired = [rp for rp in pwa["rule_parameters"] if rp["status"] == "WIRED"]
+        assert len(wired) > 0
+        for rp in pwa["rule_parameters"]:
+            expected_total[rp["status"]] += 1
+            if rp["status"] == "WIRED":
+                leaf = rp["prereg_key_path"].split(".")[-1]
+                assert "rule helper reads" not in rp["code_reader"]
+                locs = re.findall(r"(experiment_matrix\.py|candidate_signals\.py):(\d+)", rp["code_reader"])
+                assert locs, rp["code_reader"]
+                src_lines = None
+                checked = 0
+                for fname, ln_s in locs:
+                    src = (ROOT / "scripts/analysis/opt20270101" / fname).read_text(encoding="utf-8").splitlines()
+                    ln = int(ln_s)
+                    assert 1 <= ln <= len(src)
+                    if leaf in src[ln - 1]:
+                        checked += 1
+                assert checked >= 1, (rp["prereg_key_path"], rp["code_reader"])
+            elif rp["status"] == "REFERENCE_ALIAS":
+                assert rp.get("effective_prereg_key") and rp["effective_prereg_key"] != rp["prereg_key_path"]
+            elif rp["status"] == "V2_PREREG_SOURCED_CROSS_CHECKED":
+                assert "experiment_matrix.py:" in rp["code_reader"]
+    assert expected_total["WIRED"] >= 80 and expected_total["REFERENCE_ALIAS"] == 6
+    assert expected_total["V2_PREREG_SOURCED_CROSS_CHECKED"] == 5
+
+    # build_a8_rebalance_grid: omitting end_ts uses valid default (no TypeError), explicit None raises ValueError
+    g_default = em.build_a8_rebalance_grid(8, start_ts=1788220800)
+    assert len(g_default) > 0 and all(g_default[j + 1] - g_default[j] == 8 * 3600 for j in range(len(g_default) - 1))
+    assert all(t % (8 * 3600) == 0 and t < 1798272000 for t in g_default)
+    try:
+        em.build_a8_rebalance_grid(8, start_ts=1788220800, end_ts=None)
+        raised_none = False
+    except ValueError:
+        raised_none = True
+    assert raised_none is True

@@ -227,7 +227,7 @@ def resolve_a9_atr_period(a9p: Mapping[str, Any], prereg: Mapping[str, Any]) -> 
 def build_a8_rebalance_grid(
     rebalance_every_hours: float | int,
     start_ts: int = EXP_START_TS,
-    end_ts: int | None = None,
+    end_ts: int = V2_START_TS,
 ) -> list[int]:
     """按 ``rebalance_every_hours`` 生成对齐 UTC 的调仓时间网格 ``t_grid % (hours*3600) == 0``。"""
     step_s = int(round(float(rebalance_every_hours) * 3600.0))
@@ -240,13 +240,11 @@ def build_a8_rebalance_grid(
 _PREREG_AUDIT_CACHE: dict[str, Any] = {}
 _TEXT_FORMULA_PREREG_KEYS = {
     "risk_budget_rule", "rebalance_grid_rule", "residual_formula", "tc_rule", "mr_rule", "dollar_neutral_rule",
-    "signal_grid_rule", "fill_rule", "funding_cf_rule", "stop_fill_rule_primary", "qty_formula_exact_dimension_units",
+    "signal_grid_rule", "fill_rule", "funding_cf_rule", "stop_fill_rule_primary", "signal_bar_rule", "dedupe_rule",
+    "pool_gate_rule", "stop_pct_fixed_rule", "position_open_filter_rule", "cost_headroom_negative_control_rule",
 }
-_NON_RULE_META_KEYS_BY_CID = {"A9": ["candidate_definitions.A9.atr_pct_quantile"]}
-_REFERENCE_ALIAS_SPECS = {
-    "A4": {"candidate_definitions.A4.notional_target_usdt": ("candidate_definitions.A4.notional_per_leg_usdt", "A4 实际生效键为 notional_per_leg_usdt（build_a4: notional_target = float(a4p['notional_per_leg_usdt'])）")},
-    "A9": {"candidate_definitions.A9.notional_usdt_cap_ref": ("candidate_definitions.A9.max_notional_usdt", "A9 实际生效名义上限键为 max_notional_usdt（_simulate_a9_reversal_position: max_notional = float(a9p['max_notional_usdt'])）")},
-}
+_AUDIT_SOURCE_CACHE: dict[str, list[str]] = {}
+_AUDIT_STATUSES = ("WIRED", "V2_PREREG_SOURCED_CROSS_CHECKED", "NON_RULE_METADATA", "REFERENCE_ALIAS")
 
 
 def _prereg_value_at_path(prereg: Mapping[str, Any], key_path: str) -> Any:
@@ -256,88 +254,291 @@ def _prereg_value_at_path(prereg: Mapping[str, Any], key_path: str) -> Any:
     return cur
 
 
+def _src_line_no(filename: str, needle: str, occurrence: int = 1) -> int:
+    """在 scripts/analysis/opt20270101/<filename> 实测定位含 needle 的第 occurrence 行（找不到即抛错）。"""
+    if filename not in _AUDIT_SOURCE_CACHE:
+        _AUDIT_SOURCE_CACHE[filename] = (Path(__file__).resolve().parent / filename).read_text(encoding="utf-8").splitlines()
+    lines = _AUDIT_SOURCE_CACHE[filename]
+    block_lo, block_hi = 0, 0
+    if filename == "experiment_matrix.py":
+        block_lo = next(i for i, l in enumerate(lines, 1) if l.startswith("_PREREG_AUDIT_CACHE: dict[str, Any]"))
+        block_hi = next(i for i, l in enumerate(lines, 1) if l.startswith("def safe_execute_candidate("))
+    hits = [i for i, l in enumerate(lines, 1) if needle in l and not (block_lo <= i < block_hi)]
+    if occurrence > len(hits):
+        raise RuntimeError(f"CODE_READER_ANCHOR_NOT_FOUND: {filename} {needle!r} occ={occurrence}")
+    return hits[occurrence - 1]
+
+
+def _src_loc(filename: str, needle: str, occurrence: int = 1) -> str:
+    return f"{filename}:{_src_line_no(filename, needle, occurrence)}"
+
+
+def _flatten_prereg_leaf_keys(d: Mapping[str, Any], prefix: str = "") -> list[str]:
+    out: list[str] = []
+    for k, v in d.items():
+        rel = f"{prefix}.{k}" if prefix else str(k)
+        if isinstance(v, Mapping):
+            out.extend(_flatten_prereg_leaf_keys(v, rel))
+        else:
+            out.append(rel)
+    return out
+
+
+def _em_line(needle: str, occurrence: int = 1) -> str:
+    return _src_loc("experiment_matrix.py", needle, occurrence)
+
+
+def _cs_line(needle: str, occurrence: int = 1) -> str:
+    return _src_loc("candidate_signals.py", needle, occurrence)
+
+
+def _build_param_wiring_spec(cid: str) -> dict[str, tuple[str, str, str, str | None]]:
+    """返回 rel_key -> (status, code_reader, reason_note, effective_rel_or_None)。绝不默认 WIRED。"""
+    W, V2, NRM, RA = _AUDIT_STATUSES
+    spec: dict[str, tuple[str, str, str, str | None]] = {}
+
+    def wire(rel: str, reader: str, note: str) -> None:
+        spec[rel] = (W, reader, note, None)
+
+    def nonrule(rel: str, note: str) -> None:
+        spec[rel] = (NRM, "", note, None)
+
+    def alias(rel: str, eff_rel: str, note: str) -> None:
+        spec[rel] = (RA, "", note + "（生效键为同候选 " + eff_rel + "；本别名键不被该规则代码路径读取）", eff_rel)
+
+    def v2src(rel: str, reader: str, note: str) -> None:
+        spec[rel] = (V2, reader, note, None)
+
+    if cid == "A0":
+        wire("notional_usdt", "build_a0: qty = float(a0p['notional_usdt']) / fill_price (" + _em_line('qty = float(a0p["notional_usdt"]) / fill_price') + ") -> 决定入场数量 qty", "读取决定每笔入场数量 qty")
+        wire("leverage_ref", "build_a0: extra_cols 传 a0p['leverage_ref'] (" + _em_line('extra_cols={"leverage_ref": a0p["leverage_ref"]}') + ") -> _position_trade_row_from_legs margin = notional / lev_ref (" + _em_line("margin = notional / lev_ref") + ")", "读取经 extra 进入保证金 margin_usdt 计算；a0p_lev 亦在 A2/A3 引用同键")
+        wire("stop_pct_fallback", "build_a0: sp_val = float(a0p['stop_pct_fallback']) (" + _em_line('sp_val = float(a0p["stop_pct_fallback"])') + ")", "日志缺少有效 entry_context.stop_pct 时读取回退止损比例参与 exit_sim 止损模拟")
+        wire("exclude_entry_channels", "collect_logged_baseline_intentions: exclude_channels = set(a0p['exclude_entry_channels']) (" + _em_line('exclude_channels = set(a0p["exclude_entry_channels"])') + ") -> is_mirror 过滤 (" + _em_line("is_mirror = (ch in exclude_channels)") + ")", "读取决定排除哪些 entry_channel（信号队列过滤）")
+        nonrule("profile", "未按键读取（0 处 a0p['profile']）；'legacy' 出场由 _legacy_exit_and_row 固定 profile='legacy' 字面量执行")
+        nonrule("fill_assumption", "非规则标签回显：仅在 build_a0 写入 res['fill_model']['fill_assumption'] 说明字段（experiment_matrix.py:" + str(_src_line_no("experiment_matrix.py", 'res["fill_model"] = {"profile": "legacy"')) + "）；实际模拟用字面量 fill_assumption='paper_stop_exact_legacy_order'")
+        nonrule("admin_benchmark_fill_assumption", "未按键读取（0 处）；admin 32bar 基准在 build_a0 用字面量 fill_assumption='paper_stop_exact_legacy_order' 与 admin_followup_bars=32")
+        nonrule("primary_mode", "非规则标签回显：仅在 build_a0 写 res['primary_mode']（experiment_matrix.py:" + str(_src_line_no("experiment_matrix.py", 'res["primary_mode"] = a0p["primary_mode"]')) + "），出场模式由固定 legacy 调用决定")
+        nonrule("admin_followup_bars_benchmark", "未按键读取（0 处）；admin 32bar 基准参数写死字面量 admin_followup_bars=32（simulate_exit 调用行）")
+        nonrule("fee_bps_per_side", "未从 A0 prereg 读取；实际费率来自 Task 3 cost_scenarios_prereg.json 场景 spec（ctx.scen_specs），由 reprice_legs_cost_scenarios 的 spec.get('fee_bps_per_side', 5.0) 读取")
+        nonrule("slippage_bps_per_side", "未从 A0 prereg 读取；实际滑点来自 Task 3 cost_scenarios_prereg.json 场景 spec（fixed 模式 spec.get('slippage_bps_per_side', 5.0)，分位模式按 quantile/multiplier）")
+        nonrule("stop_pct_source_priority", "未按键读取；代码直接在 build_a0 检查 rec.get('stop_pct_logged') 是否有效数值并在缺失时回退")
+        nonrule("stop_pct_fallback_reason_code", "非规则审计标签：build_a0 读取后仅作回退来源标签写入 sp_src/stop_pct_source（不改 stop_pct 数值与价格计算）")
+        nonrule("exclude_mirror_flags", "未按键读取；镜像过滤由 exclude_entry_channels 集合与记录自带布尔字段 bool(r.get('is_mirror')) 实现")
+        nonrule("dedupe_key", "未按键读取；去重键在 collect_logged_baseline_intentions 中写死元组 (symbol, side, signal_bar_open_ts, action)")
+        nonrule("dedupe_rule", "文本规则说明串未读取；去重排序保留最早 decision_wall_ts 的逻辑在 collect_logged_baseline_intentions 代码实现")
+        nonrule("signal_bar_rule", "长公式文本说明串未读取；下一根 15m open 成交逻辑由 fill_bar_idx_15m 与 bars15 代码实现")
+        nonrule("pool_gate_rule", "池规则标签串未按键读取；实际 PIT 池门控逻辑由 ctx.pool_entry_flags / _pool_info 实现")
+        nonrule("w_all_bridge_label", "未按键读取（0 处）；W_all 桥接标签在桥接构造函数中以字面量写入")
+    elif cid == "A1":
+        wire("ema_fast", "compute_btc_regime_series: ef = ema_series(closes, int(params['ema_fast'])) (" + _cs_line('ef = ema_series(closes, int(params["ema_fast"]))') + ")；params 由 _Context.regime_rows_1h 传入 A1 prereg (" + _em_line("self._regime_rows = cs.compute_btc_regime_series(self.btc1h, self.prereg") + ")", "读取决定 regime EMA 快线周期")
+        wire("ema_slow", "compute_btc_regime_series: es = ema_series(closes, int(params['ema_slow'])) (" + _cs_line('es = ema_series(closes, int(params["ema_slow"]))') + ")", "读取决定 regime EMA 慢线周期")
+        wire("atr_period", "compute_btc_regime_series: atr = atr_series(bars_1h, period=int(params['atr_period'])) (" + _cs_line('atr = atr_series(bars_1h, period=int(params["atr_period"]))') + ")", "读取决定 regime ATR 周期")
+        wire("regime_atr_band", "compute_btc_regime_series: band = float(params['regime_atr_band']) (" + _cs_line('band = float(params["regime_atr_band"])') + ")；build_a1 亦记录 a1p['regime_atr_band'] (" + _em_line('a1p["regime_atr_band"]') + ")", "读取决定 TREND_UP/TREND_DOWN/CHOP 阈值")
+        for sub, expr in (("shift_bars", "int(m18p['shift_bars'])"), ("n_null", "int(m18p['n_null'])"), ("seed", "int(m18p['seed'])"), ("kappa", "float(m18p['kappa'])"), ("delta_floor", "float(m18p['delta_floor'])"), ("null_block_size", "int(m18p['null_block_size'])")):
+            wire("m18." + sub, "build_a1: m18p = a1p['m18'] (" + _em_line('m18p = a1p["m18"]') + ")；real_nc = cs.evaluate_a1_m18_series 传参 " + expr + " (" + _em_line("real_nc = cs.evaluate_a1_m18_series") + ")", "读取作为真实 BTC M18 负控 evaluate_a1_m18_series 的 " + sub + " 参数")
+        for sub, ln_needle in (("shift_bars", 'int(sm18p["shift_bars"])'), ("n_null", 'int(sm18p["n_null"])'), ("seed", 'int(sm18p["seed"])'), ("kappa", 'float(sm18p["kappa"])'), ("delta_floor", 'float(sm18p["delta_floor"])')):
+            wire("synthetic_m18." + sub, "build_a1: sm18p = a1p['synthetic_m18'] (" + _em_line('sm18p = a1p["synthetic_m18"]') + ")；cs.run_a1_m18_synthetic_control 参数 (" + _em_line(ln_needle) + ")", "读取作为合成植入 M18 负控 run_a1_m18_synthetic_control 的 " + sub + " 参数")
+        wire("min_bucket_cluster_n_for_power", "build_a1: bucket_power_status 比较 (" + _em_line('m["cluster_n"] < int(a1p["min_bucket_cluster_n_for_power"])') + ")", "读取决定 regime 分桶 power 状态 PASS/UNDERPOWERED 的 cluster_n 阈值")
+        wire("positive_control_expected_match_rate", "build_a1: eng_ok 比较 pc['positive_control_label_match_rate'] == float(a1p['positive_control_expected_match_rate']) (" + _em_line('float(a1p["positive_control_expected_match_rate"])') + ")", "读取作为正控期望匹配率阈值影响 execution_integrity 判定")
+        nonrule("interval_s", "未按键读取（0 处）；1h interval 在 build_a1 regime_label_at_decision/validate_feature_pit 中以字面量 3600 传入，K 线来自 ctx.bars1h")
+        nonrule("m18.shift_bars_also_reported", "未按键读取（0 处）；shift+1 sidecar 负控在 build_a1 直接以字面量 1 调用 evaluate_a1_m18_series")
+    elif cid == "A2":
+        for k, needle in (("ema_trend_fast_1h", 'e1_fast = ema_series(h1_closes, int(params["ema_trend_fast_1h"]))'), ("ema_trend_slow_1h", 'e1_slow = ema_series(h1_closes, int(params["ema_trend_slow_1h"]))'), ("pullback_ema_15m", 'e15 = ema_series([_c(b) for b in bars_15m], int(params["pullback_ema_15m"]))'), ("atr_period_15m", 'atr15 = atr_series(bars_15m, period=int(params["atr_period_15m"]))'), ("pullback_touch_tol_atr_mult", 'tol_atr = float(params["pullback_touch_tol_atr_mult"])'), ("pullback_lookback_bars", 'lb = int(params["pullback_lookback_bars"])')):
+            wire(k, "generate_a2_signals: " + needle + " (" + _cs_line(needle) + ")；build_a2 调 cs.generate_a2_signals(..., a2p) (" + _em_line("sigs_all = cs.generate_a2_signals(rows15, rows1h, sym, a2p)") + ")", "读取决定 A2 信号规则参数 " + k)
+        wire("stop_pct_fixed", "_legacy_exit_and_row 调用: stop_pct=float(a2p['stop_pct_fixed']) (" + _em_line('stop_pct=float(a2p["stop_pct_fixed"])', 1) + ")", "读取决定固定止损比例并传入 exit_sim 止损模拟")
+        wire("non_overlap_per_symbol", "_run_a2: if a2p.get('non_overlap_per_symbol', True) and fill_ts < busy_until: skip POSITION_ALREADY_OPEN (" + _em_line('if a2p.get("non_overlap_per_symbol", True) and fill_ts < busy_until:') + ")", "读取（.get 默认 True）控制同 symbol 持仓重叠拒绝")
+        wire("notional_usdt", "qty = float(a2p['notional_usdt']) / float(rows15[fi]['o']) (" + _em_line('qty = float(a2p["notional_usdt"]) / float(rows15[fi]["o"])') + ")", "读取决定入场数量 qty")
+        nonrule("stop_pct_fixed_rule", "文本规则说明串未读取；止损数值取自 stop_pct_fixed 键")
+        nonrule("position_open_filter_rule", "文本规则说明串未读取；持仓重叠过滤由 non_overlap_per_symbol 与 busy_until 代码实现")
+    elif cid == "A3":
+        for k in ("entry_lookback", "exit_lookback", "stop_atr_mult", "atr_period"):
+            extra_note = "；补充事实：该顶层 atr_period 另被 A9 resolve_a9_atr_period 作为 A9 回退周期读取（非 A3 自身规则读取）" if k == "atr_period" else ""
+            alias(k, "base_params." + k, "A3 主/邻组规则模拟均传 a3p['base_params']（build_a3 base_params = dict(a3p['base_params'])），顶层同名键在 A3 自身规则中未直接读取" + extra_note)
+        wire("base_params.entry_lookback", "build_a3 传 base_params 入 _run_a3_param_set (" + _em_line("base_rows, base_skips, _ = _run_a3_param_set(ctx, base_params,") + ")；lb = int(params['entry_lookback']) (" + _em_line('lb = int(params["entry_lookback"])') + ") 与描述列 atr_rank_lookback (" + _em_line('atr_rank_lookback = int(params["entry_lookback"])') + ")", "读取决定 Donchian 入场通道长度、ATR 分位描述列窗口与信号重算验证")
+        wire("base_params.exit_lookback", "_run_a3_param_set: elb = int(params['exit_lookback']) (" + _em_line('elb = int(params["exit_lookback"])') + ")；反向通道验证 (" + _em_line('u_r, l_r = ph.donchian_prior_channel(bars, j_rev, int(base_params["exit_lookback"]))') + ")", "读取决定 Donchian 出场反向通道长度")
+        wire("base_params.stop_atr_mult", "_run_a3_param_set: mult = float(params['stop_atr_mult']) (" + _em_line('mult = float(params["stop_atr_mult"])') + ")", "读取决定初始止损 ATR 倍数")
+        wire("base_params.atr_period", "_run_a3_param_set: aper = int(params['atr_period']) (" + _em_line('aper = int(params["atr_period"])') + ")；generate_a3_signals period (" + _cs_line('period = int(params["atr_period"])') + ")", "读取决定 ATR 周期")
+        wire("neighbor_param_sets", "build_a3: neighbors = [dict(x) for x in a3p['neighbor_param_sets']] (" + _em_line('neighbors = [dict(x) for x in a3p["neighbor_param_sets"]]') + ") 并迭代 (" + _em_line("for idx, pset in enumerate([base_params] + neighbors):") + ")", "读取作为两组邻参数 SANITY_CHECK_NOT_FOR_SELECTION 的参数集列表")
+        wire("notional_usdt", "build_a3 传 _run_a3_param_set 名义参数 (" + _em_line('base_rows, base_skips, _ = _run_a3_param_set(ctx, base_params, float(a3p["notional_usdt"])') + ")", "读取作为 A3 仓位名义本金传入 _run_a3_param_set")
+        wire("leverage_ref", "_run_a3_param_set: lev_ref_cfg = float(a3_cfg['leverage_ref']) (" + _em_line('lev_ref_cfg = float(a3_cfg["leverage_ref"])') + ") -> extra leverage_ref (" + _em_line('"leverage_ref": lev_ref_cfg,') + ")", "读取经 extra 进入 margin_usdt = notional / lev_ref")
+        wire("non_overlap_per_symbol", "_run_a3_param_set: non_overlap_cfg = bool(a3_cfg['non_overlap_per_symbol']) (" + _em_line('non_overlap_cfg = bool(a3_cfg["non_overlap_per_symbol"])') + ")", "读取控制 busy_until 持仓重叠拒绝")
+        wire("whipsaw_max_bars", "build_a3: whipsaw_max = int(a3p['whipsaw_max_bars']) (" + _em_line('whipsaw_max = int(a3p["whipsaw_max_bars"])') + ") -> _whipsaw_flag 计算 (" + _em_line('row["_whipsaw_flag"] = 1 if (int(sim["holding_bars"]) <= whipsaw_max_bars') + ")", "读取决定 whipsaw 诊断标志的最大持仓 bar 数")
+        nonrule("stop_fill_rule_primary", "文本规则说明串未按键读取；止损成交价由 _legacy_exit_and_row 中 exit_sim.simulate_exit 实现")
+        nonrule("regime_breakdown_btc_1h", "布尔键未按键读取（0 处）；regime breakdown 在 build_a3 无条件计算（regime_bd 循环）")
+        nonrule("sanity_check_selection_allowed", "布尔键未按键读取（0 处）；build_a3 硬编码字面量 res['selection_from_sanity_checks_performed'] = False")
+    elif cid == "A4":
+        wire("beta_window", "compute_pit_betas: w = int(params['beta_window']) (" + _cs_line('w = int(params["beta_window"])') + ")；build_a4 W = int(a4p['beta_window']) (" + _em_line('W = int(a4p["beta_window"])') + ")", "读取决定滚动 OLS beta 窗口长度 W")
+        wire("ret_clip", "compute_pit_betas: clip = float(params['ret_clip']) (" + _cs_line('clip = float(params["ret_clip"])') + ")；build_a4 传 a4p (" + _em_line("beta_maps[sym] = cs.compute_pit_betas(ctx.btc1h, ctx.bars1h[sym], a4p)") + ")", "读取决定收益 Winsorize 截断阈值")
+        wire("resid_lookback_L", "build_a4: L = int(a4p['resid_lookback_L']) (" + _em_line('L = int(a4p["resid_lookback_L"])') + ")", "读取决定残差回看窗口 L（MR z 分数与 TC 残差和）")
+        wire("mean_reversion_z_entry", "build_a4: z_entry = float(a4p['mean_reversion_z_entry']) (" + _em_line('z_entry = float(a4p["mean_reversion_z_entry"])') + ")", "读取决定 MR 臂 z 分数入场阈值")
+        wire("top_bottom_K", "build_a4: K = int(a4p['top_bottom_K']) (" + _em_line('K = int(a4p["top_bottom_K"])') + ")", "读取决定截面 top/bottom 选币数 K")
+        wire("rebalance_every_bars", "build_a4: step_h = int(a4p['rebalance_every_bars']) (" + _em_line('step_h = int(a4p["rebalance_every_bars"])') + ")", "读取决定调仓网格间隔小时数")
+        wire("holding_H_bars", "build_a4: H_bars = int(a4p['holding_H_bars']) (" + _em_line('H_bars = int(a4p["holding_H_bars"])') + ")", "读取决定持仓期 H_bars")
+        wire("notional_per_leg_usdt", "build_a4: notional_target = float(a4p['notional_per_leg_usdt']) (" + _em_line('notional_target = float(a4p["notional_per_leg_usdt"])') + ")", "读取作为单腿目标名义本金（容量截断前）")
+        wire("participation_cap", "build_a4: part_cap = float(a4p['participation_cap']) (" + _em_line('part_cap = float(a4p["participation_cap"])') + ")", "读取作为单腿容量上限占 24h quote_volume 比例")
+        wire("min_leg_notional_usdt", "build_a4: min_leg_notional = float(a4p['min_leg_notional_usdt']) (" + _em_line('min_leg_notional = float(a4p["min_leg_notional_usdt"])') + ")", "读取作为最小可交易腿名义阈值（低于则跳过）")
+        wire("leverage_ref", "build_a4: lev_ref = float(a4p['leverage_ref']) (" + _em_line('lev_ref = float(a4p["leverage_ref"])') + ") -> 腿行 extra (" + _em_line('"leverage_ref": lev_ref,', 1) + ")", "读取决定腿保证金 margin_usdt")
+        wire("primary_arm", "build_a4: primary_arm = str(a4p['primary_arm']) (" + _em_line('primary_arm = str(a4p["primary_arm"])') + ")", "读取决定主臂选择（主 metrics 口径与 seed 映射 metrics_row_filter）")
+        wire("arms", "build_a4: arms = list(a4p['arms']) (" + _em_line('arms = list(a4p["arms"])') + ")", "读取决定模拟的双臂列表与独立子账本迭代")
+        alias("notional_target_usdt", "notional_per_leg_usdt", "A4 参考别名：实际生效读 notional_per_leg_usdt（build_a4 notional_target = float(a4p['notional_per_leg_usdt'])）")
+        nonrule("ledger_id", "非规则标签回显：build_a4 读取后仅写 res['ledger_id'] 标识字段（experiment_matrix.py:" + str(_src_line_no("experiment_matrix.py", 'res["ledger_id"] = a4p["ledger_id"]')) + "），不进入信号/仓位/计价")
+        nonrule("initial_equity", "非规则标签元数据回显：仅写 res['ledger_isolation']['initial_equity']（experiment_matrix.py:" + str(_src_line_no("experiment_matrix.py", 'res["ledger_isolation"] = {"initial_equity": float(a4p["initial_equity"])')) + "）；A4 腿名义固定由 notional_per_leg_usdt 决定，initial_equity 不参与仓位规模或绩效计算")
+        for k in ("rebalance_grid_rule", "residual_formula", "tc_rule", "mr_rule", "dollar_neutral_rule"):
+            nonrule(k, "长公式文本说明串未读取（0 处）；规则由 A4 builder 与 candidate_signals 代码实现")
+    elif cid == "A5":
+        wire("primary_cost_scenario", "build_a5: primary_scen = str(a5p['primary_cost_scenario']) (" + _em_line('primary_scen = str(a5p["primary_cost_scenario"])') + ") -> build_a0 调用 (" + _em_line("root, ctx, prereg, prereg_file_sha, run_id, cid=cid, primary_cost_scenario=primary_scen, with_regime=False") + ")", "读取决定 A5 主成本场景（锁定 P90），作为 override_primary_scenario 计算主 net_pnl_full")
+        wire("task3_cost_prereg_path", "build_a5 task3_cost_prereg_binding: sha256_file(root / a5p['task3_cost_prereg_path']) 比对 (" + _em_line('sha256_file(root / a5p["task3_cost_prereg_path"]) == a5p["task3_cost_prereg_file_sha256"]') + ")", "读取决定被核验的 Task 3 成本 prereg 路径（影响 bound_ok 绑定核验结果）")
+        wire("task3_cost_prereg_sha256", "build_a5 task3_cost_prereg_binding: canonical sha 比对 (" + _em_line('ctx.cost_prereg["prereg_sha256"] == a5p["task3_cost_prereg_sha256"]') + ")", "读取作为 canonical sha 期望值参与 bound_ok 核验")
+        wire("task3_cost_prereg_file_sha256", "build_a5 task3_cost_prereg_binding: 文件 sha 期望值比对 (" + _em_line('== a5p["task3_cost_prereg_file_sha256"]') + ")", "读取作为文件字节 sha 期望值参与 bound_ok 核验")
+        wire("tradeability_rule.min_entry_15m_quote_volume_usdt", "build_a5 sidecar: min_q = float(tr['min_entry_15m_quote_volume_usdt']) (" + _em_line('min_q = float(tr["min_entry_15m_quote_volume_usdt"])') + ") -> if qv < min_q (" + _em_line("if qv < min_q:") + ")", "读取决定 sidecar 最低 quote_volume 可交易阈值")
+        wire("tradeability_rule.max_entry_15m_range_bps_for_tradable", "build_a5 sidecar: max_r = float(tr['max_entry_15m_range_bps_for_tradable']) (" + _em_line('max_r = float(tr["max_entry_15m_range_bps_for_tradable"])') + ") -> if rng_bps > max_r (" + _em_line("if rng_bps > max_r:") + ")", "读取决定 sidecar 最大振幅 bps 可交易阈值")
+        wire("tradeability_rule.reason_codes.quote_volume", "build_a5 sidecar: reasons.append(str(tr['reason_codes']['quote_volume'])) (" + _em_line('reasons.append(str(tr["reason_codes"]["quote_volume"]))') + ")", "读取决定 quote_volume 不足时写入 sidecar CSV 的 reason_code 值")
+        wire("tradeability_rule.reason_codes.range", "build_a5 sidecar: reasons.append(str(tr['reason_codes']['range'])) (" + _em_line('reasons.append(str(tr["reason_codes"]["range"]))') + ")", "读取决定 range 超限时写入 sidecar CSV 的 reason_code 值")
+        nonrule("fee_tier", "非规则标签回显：仅写 res['fee_tier']（experiment_matrix.py:" + str(_src_line_no("experiment_matrix.py", 'res["fee_tier"] = str(a5p.get("fee_tier"')) + "）；成本场景数值由 Task 3 cost_scenarios_prereg.json 固定 spec 决定，fee_tier 不修改费率计算")
+        nonrule("notional_usdt", "未从 a5p 读取（0 处 a5p['notional_usdt']）；A5 调用 build_a0 固定复用 A0 信号仓位，有效名义键为 candidate_definitions.A0.notional_usdt（build_a0 内读取）")
+        nonrule("leverage_ref", "未从 a5p 读取（0 处 a5p['leverage_ref']）；A5 仓位保证金沿用 build_a0 内 a0p['leverage_ref']，有效来源 candidate_definitions.A0.leverage_ref")
+        nonrule("tradeability_rule.bar_interval_s", "未按键读取（0 处）；sidecar 直接以信号 bar 15m 时间戳 kts = int(r['signal_bar_open_ts']) 与 t15 索引定位该 15m bar，时间偏移写死 900")
+        nonrule("tradeability_rule.use_prior_closed_15m_bar", "未按键读取（0 处）；取信号 bar（上一根已收盘 15m）由 bisect_left(ts_l, kts) 及 bar['t']==kts 判断无条件执行")
+        nonrule("tradeability_rule.reason_code_prefix", "未按键读取（0 处）；缺 bar 原因码写死字面量 'UNTRADEABLE_PRIOR_15M_BAR_MISSING'")
+        nonrule("cost_headroom_negative_control_rule", "长文本说明串未按键读取；负控输入直接读 ctx.cost_prereg['cost_scenarios']['cost_gate_negative_controls']（Task 3 锁定 JSON）并调用 classify_cost_headroom")
+    elif cid == "A6":
+        v2src("r_pct", "docs/plans/ai300_oos_prereg_v2.json confirmatory_family.H5.r_pct (" + _em_line('r_pct = float(h5["r_pct"])') + " r_pct = float(h5['r_pct']))", "prereg A6 同名键未被 a6p 直接读取；实际静态审计值读自 v2 prereg h5['r_pct'] 并用于风险金额计算及 checks 核对")
+        v2src("leverage_max_margin_cap", "docs/plans/ai300_oos_prereg_v2.json confirmatory_family.H5.leverage_max_margin_cap (" + _em_line('cap = float(h5["leverage_max_margin_cap"])') + " cap = float(h5['leverage_max_margin_cap']))", "prereg A6 同名键未被 a6p 直接读取；杠杆上限值读自 v2 prereg h5['leverage_max_margin_cap'] 用于名义上限计算与静态核对")
+        wire("synthetic_audit_symbols", "_build_a6_or_a7_static_only: req_syms = list(a6p['synthetic_audit_symbols']) (" + _em_line('req_syms = list(a6p["synthetic_audit_symbols"])') + ") -> actual_syms 过滤 (" + _em_line("actual_syms = [s for s in req_syms if s in filters]") + ")", "读取决定 A6 静态精度审计请求的 symbol 列表（A6 为静态审计，未运行交易模拟）")
+        wire("synthetic_equity_ref", "_build_a6_or_a7_static_only: equity = float(a6p['synthetic_equity_ref']) (" + _em_line('equity = float(a6p["synthetic_equity_ref"])') + ") -> risk_amt 计算 (" + _em_line("risk_amt = Decimal(str(equity)) * Decimal(str(r_pct))") + ")", "读取作为静态精度审计参考权益计算 risk_amt 与 cap_notional")
+        nonrule("status", "状态元数据键未从 a6p 读取；A6 result status 由静态审计固定 'NOT_EVALUATED' 字面量写入")
+        nonrule("confirmatory_status", "状态元数据键未从 a6p 读取；结果中的 confirmatory_status 由 _base_result 固定 NOT_EVALUATED 状态给出")
+        nonrule("v2_member", "标签字段未按键读取；代码硬编码字面量 res['v2_member'] = 'H5'（experiment_matrix.py:" + str(_src_line_no("experiment_matrix.py", 'res["v2_member"] = "H5"')) + "）")
+        nonrule("synthetic_prices_source", "说明文本标签未按键读取；实际价格取自 ctx.bars1h.get(sym)[-1]['c'] 与 rows1h[-1]['t']")
+    elif cid == "A7":
+        wire("trigger_r", "_build_a6_or_a7_static_only (A7 checks) prereg_h4_trigger_r_matches_prereg_json_A7 比对 (" + _em_line('trig_r_val == a7p["trigger_r"]') + ")", "直接从 prereg a7p['trigger_r'] 读取并与 v2 h4 candidate_profile 正则解析值比对（A7 为静态审计）")
+        v2src("early_breakeven_enabled", "scripts/analysis/opt20261226/exit_sim.py EXIT_PROFILES['early_be_1r'].early_breakeven_enabled (ex_prof.get，" + _em_line('"exit_sim_profile_cross_check_early_be_1r": bool(ex_prof.get("early_breakeven_enabled")') + ") 与 docs/plans/ai300_oos_prereg_v2.json confirmatory_family.H4.candidate_profile 正则解析 be_enabled_val (" + _em_line("m_be = re.search") + ")", "prereg A7 的 early_breakeven_enabled 键本身未被 a7p 直接读取；真实来源为 EXIT_PROFILES['early_be_1r'] 与 v2 H4 candidate_profile 文本解析，并在 checks 交叉核对")
+        v2src("control_profile", "docs/plans/ai300_oos_prereg_v2.json confirmatory_family.H4.control_profile (h4.get('control_profile')，" + _em_line('"control_profile_is_legacy": h4.get("control_profile") == "legacy"') + ")", "prereg A7 control_profile 键未从 a7p 直接读取；核对值读自 v2 prereg h4.get('control_profile') 与 'legacy' 比较")
+        v2src("admin_bars", "docs/plans/ai300_oos_prereg_v2.json confirmatory_family.H4.endpoint_primary 文本含 '32' 检查 (" + _em_line('"endpoint_admin_32_bars_15m_mtm_text_present"') + ") 与 exit_sim EXIT_PROFILES['early_be_1r'].max_hold_bars == 32 交叉核对 (" + _em_line('ex_prof.get("max_hold_bars") == 32') + ")", "prereg A7 admin_bars 键本身未按键读取；数值 32 由 v2 endpoint_primary 文本与 EXIT_PROFILES max_hold_bars==32 字面量交叉核对确认")
+        nonrule("status", "状态元数据键未从 a7p 读取；A7 result status 由静态审计固定 'NOT_EVALUATED' 写入")
+        nonrule("confirmatory_status", "状态元数据键未从 a7p 读取；由结果固定 NOT_EVALUATED 字段给出")
+        nonrule("v2_member", "标签字段未按键读取；代码硬编码字面量 res['v2_member'] = 'H4'（experiment_matrix.py:" + str(_src_line_no("experiment_matrix.py", 'res["v2_member"] = "H4"')) + "）")
+        nonrule("candidate_profile_label", "标签字段未按键读取（0 处）；实际 profile 名以字面量 'early_be_1r' 用于 EXIT_PROFILES.get('early_be_1r') 与 'early_be_1r' in prof_str 核对")
+    elif cid == "A8":
+        wire("initial_equity", "build_a8: eq0 = float(a8p['initial_equity']) (" + _em_line('eq0 = float(a8p["initial_equity"])') + ") -> ledger_final_eq = eq0 + net_sum (" + _em_line("ledger_final_eq = eq0 + net_sum") + ")", "读取作为独立账本初始权益计算 ledger_final_eq 与 bridge_ok 恒等式")
+        wire("min_symbol_coverage_ratio", "build_a8 coverage_audit 阈值: a8p['min_symbol_coverage_ratio'] (" + _em_line('a8p["min_symbol_coverage_ratio"]') + ")", "读取作为 symbol 覆盖率门槛参与 coverage_thresholds_passed 判定")
+        wire("min_settlement_coverage_ratio", "build_a8 coverage_audit 阈值: a8p['min_settlement_coverage_ratio'] (" + _em_line('a8p["min_settlement_coverage_ratio"]') + ")", "读取作为结算覆盖率 min 门槛参与覆盖审计判定")
+        wire("min_per_symbol_settlement_coverage_ratio", "build_a8 coverage_audit 阈值: a8p['min_per_symbol_settlement_coverage_ratio'] (" + _em_line('a8p["min_per_symbol_settlement_coverage_ratio"]') + ")", "读取作为逐 symbol 结算覆盖率门槛参与覆盖审计判定")
+        wire("rebalance_every_hours", "build_a8: rebalance_every_hours = float(a8p['rebalance_every_hours']) (" + _em_line('rebalance_every_hours = float(a8p["rebalance_every_hours"])') + ") -> build_a8_rebalance_grid (" + _em_line("grid_all = build_a8_rebalance_grid(rebalance_every_hours, EXP_START_TS, ctx.lockbox_entry_end)") + ")", "读取（小时×3600 转秒步长）生成调仓时间网格")
+        wire("K", "build_a8: K = int(a8p['K']) (" + _em_line('K = int(a8p["K"])') + ")", "读取决定 funding 截面最低/最高 K 腿数")
+        wire("max_staleness_s", "build_a8: max_stale = float(a8p['max_staleness_s']) (" + _em_line('max_stale = float(a8p["max_staleness_s"])') + ")", "读取决定 funding 数据最大陈旧秒数过滤")
+        wire("holding_H_hours", "build_a8: H_h = int(a8p['holding_H_hours']) (" + _em_line('H_h = int(a8p["holding_H_hours"])') + ")", "读取决定持仓小时数 H（24h 退出时间）")
+        wire("notional_per_leg_usdt", "build_a8: notional_per_leg = float(a8p['notional_per_leg_usdt']) (" + _em_line('notional_per_leg = float(a8p["notional_per_leg_usdt"])') + ")", "读取决定每条 funding 腿名义本金")
+        wire("leverage_ref", "build_a8: lev_ref = float(a8p['leverage_ref']) (" + _em_line('lev_ref = float(a8p["leverage_ref"])') + ") -> 腿 extra (" + _em_line('"leverage_ref": lev_ref,', 2) + ")", "读取决定腿保证金 margin_usdt")
+        wire("primary_cost_scenario", "build_a8: primary_scen = str(a8p['primary_cost_scenario']) (" + _em_line('primary_scen = str(a8p["primary_cost_scenario"])') + ") -> override_primary_scenario (" + _em_line("override_primary_scenario=primary_scen") + ")", "读取决定 A8 主成本场景（锁定 'base'）用于主净盈亏与场景汇总")
+        nonrule("ledger_id", "非规则标签回显：build_a8 读取后仅写 res['ledger_id']（experiment_matrix.py:" + str(_src_line_no("experiment_matrix.py", 'res["ledger_id"] = a8p["ledger_id"]')) + "），不进入信号/仓位/计价")
+        for k in ("signal_grid_rule", "fill_rule", "funding_cf_rule"):
+            nonrule(k, "长公式文本说明串未读取（0 处）；规则由 build_a8 代码实现")
+    elif cid == "A9":
+        for k, needle in (("N", 'n = int(params["N"])'), ("K", 'k = int(params["K"])'), ("vol_lookback", 'vlb = int(params["vol_lookback"])'), ("vol_ratio_min", 'vmin = float(params["vol_ratio_min"])'), ("cooldown_bars", 'cd = int(params["cooldown_bars"])')):
+            wire(k, "generate_a9_signals: " + needle + " (" + _cs_line(needle) + ")；build_a9 传 a9p (" + _em_line("events, sigs = cs.generate_a9_signals(rows15, sym, a9p)") + ")", "读取决定 A9 假突破信号规则参数 " + k)
+        wire("H_exit_bars", "_simulate_a9_reversal_position: a9p['H_exit_bars'] (" + _em_line('a9p["H_exit_bars"]') + ")", "读取决定时间出场 bar 数 H_exit_bars")
+        wire("stop_buffer_bps", "_simulate_a9_reversal_position: a9p['stop_buffer_bps'] (" + _em_line('a9p["stop_buffer_bps"]') + ")", "读取决定突破极值外止损缓冲 bps")
+        wire("min_stop_dist_bps", "_simulate_a9_reversal_position: a9p['min_stop_dist_bps'] (" + _em_line('a9p["min_stop_dist_bps"]') + ")", "读取决定最小止损距离比例下限 bps")
+        wire("equity_ref", "_simulate_a9_reversal_position: a9p['equity_ref'] (" + _em_line('a9p["equity_ref"]', 1) + ")", "读取作为风险预算参考权益 equity_ref")
+        wire("risk_pct", "_simulate_a9_reversal_position: a9p['risk_pct'] (" + _em_line('a9p["risk_pct"]', 1) + ")", "读取决定单笔风险百分比 risk_amt = equity_ref * risk_pct")
+        wire("max_notional_usdt", "_simulate_a9_reversal_position: a9p['max_notional_usdt'] (" + _em_line('a9p["max_notional_usdt"]', 1) + ")", "读取决定单笔名义本金上限（币单位量纲）")
+        wire("leverage_ref", "_simulate_a9_reversal_position extra leverage_ref (" + _em_line('"leverage_ref": float(a9p["leverage_ref"])' ) + ")", "读取经 extra 决定保证金 margin_usdt")
+        wire("atr_pct_lookback_bars", "_simulate_a9_reversal_position: a9p['atr_pct_lookback_bars'] (" + _em_line('a9p["atr_pct_lookback_bars"]') + ")", "读取决定描述列 atr_pct_rank 回看窗口（不进信号过滤）")
+        alias("notional_usdt_cap_ref", "max_notional_usdt", "A9 参考别名：实际生效名义上限键为 max_notional_usdt（_simulate_a9_reversal_position 读 a9p['max_notional_usdt']）")
+        nonrule("risk_budget_rule", "长公式文本说明串未按键参与计算；qty 公式由 equity_ref/risk_pct/max_notional_usdt 与 stop_dist 代码实现（文本 /entry_price 笔误仅在 locked_prereg_note_aliases 说明，原文不改）")
+        nonrule("atr_pct_quantile", "预注册非规则说明键（锁定值 0.5）：未按键读取（0 处），不参与信号过滤、分位过滤、仓位计算或任何输出过滤")
+
+    return spec
+
+
 def build_param_wiring_audit(cid: str, prereg: Mapping[str, Any] | None = None) -> dict[str, Any]:
-    """生成指定候选的参数接线审计：列明每个规则键实际读取代码位置、非规则说明键与参考别名键。"""
+    """生成指定候选的参数接线审计（元数据真实性版）：
+    - rule_parameters 列出该候选 prereg candidate_definitions 下全部叶级键（含嵌套子键），每条 status 精确标为
+      WIRED / V2_PREREG_SOURCED_CROSS_CHECKED / NON_RULE_METADATA / REFERENCE_ALIAS，绝无默认 WIRED 分支；
+    - WIRED 仅当代码确实从该 prereg 键路径读取并影响规则/计价/核验时使用，code_reader 给出真实表达式与实测 file.py:行号；
+    - 非规则/标签/未读键标 NON_RULE_METADATA 且 code_reader 为空、reason_note 给出未读原因或真实来源/回显位置；
+    - 别名键标 REFERENCE_ALIAS 并写入 reference_alias_keys 指向真实生效键。
+    """
     if prereg is None:
         if "prereg" not in _PREREG_AUDIT_CACHE:
             _PREREG_AUDIT_CACHE["prereg"] = _load_json(PREREG_DEFAULT)
         prereg = _PREREG_AUDIT_CACHE["prereg"]
     cid_def = prereg["candidate_definitions"][cid]
     prefix = f"candidate_definitions.{cid}"
-    non_rule_keys = list(_NON_RULE_META_KEYS_BY_CID.get(cid, []))
-    alias_spec = _REFERENCE_ALIAS_SPECS.get(cid, {})
-    special_readers = {
-        f"{prefix}.rebalance_every_hours": "build_a8: a8p['rebalance_every_hours'] -> build_a8_rebalance_grid(rebalance_every_hours, ...) grid_all",
-        f"{prefix}.primary_cost_scenario": "build_a8 / build_a5: primary_scen = str(aXp['primary_cost_scenario']); override_primary_scenario=primary_scen and _cost_scenarios_summary_from_rows(trade_rows, primary_scen, ...)",
-        f"{prefix}.non_overlap_per_symbol": "_run_a3_param_set: non_overlap_cfg = bool(a3_cfg['non_overlap_per_symbol']); if non_overlap_cfg and fill_ts < busy_until: skip POSITION_ALREADY_OPEN",
-        f"{prefix}.leverage_ref": "_run_a3_param_set / _position_trade_row_from_legs: lev_ref = float(aXp['leverage_ref']); margin_usdt = notional / lev_ref",
-        f"{prefix}.notional_per_leg_usdt": "build_a4 / build_a8: notional_target / notional_per_leg = float(aXp['notional_per_leg_usdt'])",
-        f"{prefix}.max_notional_usdt": "_simulate_a9_reversal_position: max_notional = float(a9p['max_notional_usdt']); qty_notional_cap = max_notional / ep",
-        f"{prefix}.base_params.entry_lookback": "_run_a3_param_set: lb = int(params['entry_lookback']) for Donchian entry AND atr_pct_rank window length atr_rank_lookback = int(params['entry_lookback']) (descriptive ATR percentile column only, never borrows A9 keys)",
-    }
+    spec = _build_param_wiring_spec(cid)
+    leaves = _flatten_prereg_leaf_keys(cid_def)
+    if set(spec.keys()) != set(leaves) or len(spec) != len(leaves):
+        raise RuntimeError(f"PARAM_WIRING_SPEC_COVERAGE_MISMATCH for {cid}: missing={sorted(set(leaves) - set(spec))} extra={sorted(set(spec) - set(leaves))}")
+
     rule_parameters: list[dict[str, Any]] = []
+    for rel in leaves:
+        kpath = f"{prefix}.{rel}"
+        st, reader, note, eff_rel = spec[rel]
+        entry: dict[str, Any] = {
+            "prereg_key_path": kpath,
+            "value_from_prereg": _prereg_value_at_path(prereg, kpath),
+            "status": st,
+            "code_reader": reader if st in ("WIRED", "V2_PREREG_SOURCED_CROSS_CHECKED") else "",
+            "reason_note": note,
+        }
+        if st == "REFERENCE_ALIAS" and eff_rel is not None:
+            entry["effective_prereg_key"] = f"{prefix}.{eff_rel}"
+        rule_parameters.append(entry)
+
+    reference_alias_keys: dict[str, Any] = {}
+    non_rule_keys: list[str] = []
+    non_rule_notes: dict[str, str] = {}
+    status_label_keys: list[str] = []
     formula_text_keys: list[str] = []
-    for k, v in cid_def.items():
-        kpath = f"{prefix}.{k}"
-        if k in _TEXT_FORMULA_PREREG_KEYS or (isinstance(v, str) and len(v) > 45):
-            formula_text_keys.append(kpath)
-            continue
-        if kpath in non_rule_keys or kpath in alias_spec:
-            continue
-        if isinstance(v, Mapping):
-            for sk, sv in v.items():
-                spath = f"{kpath}.{sk}"
-                if isinstance(sv, (dict, list)):
-                    continue
-                rule_parameters.append({
-                    "prereg_key_path": spath, "value_from_prereg": sv,
-                    "code_reader": special_readers.get(spath, f"build_{cid.lower()} / rule helper reads {spath}"),
-                    "status": "WIRED",
-                })
-        elif isinstance(v, list) and k != "arms":
-            rule_parameters.append({
-                "prereg_key_path": kpath, "value_from_prereg": v,
-                "code_reader": special_readers.get(kpath, f"build_{cid.lower()} neighbor/arm parameter iteration over {k}"),
-                "status": "WIRED",
-            })
-        else:
-            rule_parameters.append({
-                "prereg_key_path": kpath, "value_from_prereg": v,
-                "code_reader": special_readers.get(kpath, f"build_{cid.lower()} / candidate signal builder reads a{cid[1:].lower()}p['{k}']"),
-                "status": "WIRED",
-            })
+    status_counts = {s: 0 for s in _AUDIT_STATUSES}
+    for e in rule_parameters:
+        st = e["status"]
+        status_counts[st] += 1
+        kp = e["prereg_key_path"]
+        if st == "REFERENCE_ALIAS":
+            eff = e["effective_prereg_key"]
+            av, ev = e["value_from_prereg"], _prereg_value_at_path(prereg, eff)
+            reference_alias_keys[kp] = {
+                "effective_prereg_key": eff, "effective_value": ev, "alias_value": av,
+                "status": "REFERENCE_ALIAS_SAME_VALUE_UNUSED_BY_CODE" if av == ev else "REFERENCE_ALIAS_VALUE_DIFFERS_EFFECTIVE_KEY_GOVERNS",
+                "note": e["reason_note"],
+            }
+        elif st == "NON_RULE_METADATA":
+            non_rule_keys.append(kp)
+            non_rule_notes[kp] = e["reason_note"]
+            if isinstance(e["value_from_prereg"], str) and (len(e["value_from_prereg"]) > 45 or kp.split(".")[-1] in _TEXT_FORMULA_PREREG_KEYS):
+                formula_text_keys.append(kp)
+            if kp.split(".")[-1] in ("status", "confirmatory_status", "v2_member", "profile", "primary_mode", "ledger_id", "fee_tier", "candidate_profile_label"):
+                status_label_keys.append(kp)
+
+    extra: dict[str, Any] = {}
     if cid == "A9":
         per_val, per_src = resolve_a9_atr_period(a9p=cid_def, prereg=prereg)
-        rule_parameters.append({
-            "prereg_key_path": per_src, "value_from_prereg": per_val,
-            "code_reader": "_simulate_a9_reversal_position: atr_period_resolved, atr_period_source_key = resolve_a9_atr_period(a9p, ctx.prereg); atr_arr = ctx.atr15_cached(sym, atr_period_resolved)",
-            "status": "WIRED",
-            "param_source_key_note": "Locked A9 prereg has NO own numeric atr_period key (only atr_pct_lookback_bars=96 and non-rule atr_pct_quantile); canonical resolves shared locked 15m ATR period key candidate_definitions.A3.atr_period (=14), and explicit candidate_definitions.A9.atr_period override takes precedence in tests.",
-        })
-    reference_alias_keys: dict[str, Any] = {}
-    for apath, (eff_path, note) in alias_spec.items():
-        av = _prereg_value_at_path(prereg, apath)
-        ev = _prereg_value_at_path(prereg, eff_path)
-        reference_alias_keys[apath] = {
-            "effective_prereg_key": eff_path, "effective_value": ev, "alias_value": av,
-            "status": ("REFERENCE_ALIAS_SAME_VALUE_UNUSED_BY_CODE" if av == ev else "REFERENCE_ALIAS_VALUE_DIFFERS_EFFECTIVE_KEY_GOVERNS"),
-            "note": note,
-        }
+        extra["cross_candidate_param_sources"] = [{
+            "param_role": "A9 ATR 周期（ctx.atr15_cached 周期参数，非 candidate_definitions.A9 自有叶键）",
+            "prereg_key_path_of_consumer": None,
+            "resolved_param_source_key": per_src, "resolved_value": per_val,
+            "code_reader": "resolve_a9_atr_period (" + _em_line('prereg["candidate_definitions"]["A3"]["atr_period"]') + ")；_simulate_a9_reversal_position (" + _em_line("atr_period_resolved, _atr_period_src = resolve_a9_atr_period(a9p, ctx.prereg)") + ") -> ctx.atr15_cached(sym, atr_period_resolved)",
+            "note": "锁定 A9 prereg 无自有数值 atr_period 键（不虚构该键为 WIRED）；正式运行回退共享锁定键 candidate_definitions.A3.atr_period=14，显式 A9.atr_period 覆盖在测试中验证。",
+        }]
+
     return {
         "candidate_id": cid,
         "prereg_sha256": prereg.get("prereg_sha256"),
         "rule_parameters": rule_parameters,
+        "status_counts": status_counts,
         "rule_formula_text_keys_not_numeric_params": formula_text_keys,
         "non_rule_metadata_keys": non_rule_keys,
-        "non_rule_metadata_key_notes": {
-            "candidate_definitions.A9.atr_pct_quantile": "预注册非规则说明键（锁定值 0.5）：不参与信号过滤、分位过滤、仓位计算或任何输出过滤；代码与 MD 均声明为非规则元数据，locked prereg 键不删改。",
-        }.copy() if non_rule_keys else {},
+        "non_rule_metadata_key_notes": non_rule_notes,
+        "status_label_metadata_keys": status_label_keys,
         "reference_alias_keys": reference_alias_keys,
+        **extra,
         "locked_prereg_note_aliases": {
             "pool_gate_status_label": f"locked prereg universe.pool_gate_rule_detail 文本写作 PRE_MANIFEST_UNOBSERVED_ADMITTED；代码 _pool_info 与 trades CSV 统一标签为 {PRE_MANIFEST_POOL_GATE_LABEL}（同一放行不回填语义，别名对应，prereg 原文不动）。",
             "A9_risk_budget_rule_text": "locked prereg A9 risk_budget_rule 字符串中的 /entry_price 量纲位置为文本笔误，代码实际 qty = min(max_notional_usdt/entry_price, (equity_ref*risk_pct)/stop_dist) 两个币单位项取小；locked 字符串保持原字节不改。",
         },
-        "code_line_reference_basis": "按模块函数名与精确读取表达式定位（行号随修订移动，函数名与表达式为稳定锚点）。",
+        "code_line_reference_basis": "code_reader 中 file.py:行号 由 _src_loc 在生成时按精确代码片段 needle 在当前磁盘源码 scripts/analysis/opt20270101/ 下实测定位（行号不手填、随代码修订自动同步）；每个 WIRED 条目至少一个引用行含对应叶键名，并由测试逐条回读源码行验证。",
     }
 
 

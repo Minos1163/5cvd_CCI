@@ -1,0 +1,5854 @@
+{
+  "candidate_id": "A4",
+  "schema_version": "task4-candidate-result-v1",
+  "evaluation_scope": "EXPLORATORY_PRE_V2_NOT_CONFIRMATORY",
+  "strategy_verdict": "NO_GO",
+  "live_permission": "NO_GO",
+  "prereg_sha256": "70f2fb84d2d52a7d6d95ceb699a08c1e20aef74e27a3a59a7d0b5367a491c76f",
+  "prereg_hash": "70f2fb84d2d52a7d6d95ceb699a08c1e20aef74e27a3a59a7d0b5367a491c76f",
+  "prereg_locked_at_utc": "2027-01-01T13:09:27.045Z",
+  "prereg_file_sha256": "b5939a065a80e0d3aaefe603afb0fc27fd178b4a45f01b8add764cde7b7ed172",
+  "created_at_utc": "2027-01-01T14:57:46.741Z",
+  "status": "NOT_ESTABLISHED",
+  "confirmatory_status": "NOT_RUN",
+  "execution_status": "PASS",
+  "execution_integrity_status": "PASS",
+  "status_semantics": "execution_integrity_status/execution_status = ENGINEERING_AND_CONTROL_COMPLETENESS_ONLY_NOT_STRATEGY_EDGE_PASS; status/strategy_edge_status = exploratory economic edge label",
+  "fee_tier": "UNKNOWN",
+  "metrics": {
+    "n_positions": 681,
+    "expectancy": -0.2539016662510501,
+    "net_mean": -0.2539016662510501,
+    "net_sum": -172.90703471696511,
+    "net_pnl_full_sum": -172.90703471696511,
+    "median_trade": -0.061116892126260314,
+    "win_rate": 0.48751835535976507,
+    "payoff": 0.8692729390066947,
+    "profit_factor": 0.8269301310894631,
+    "gross_pnl_sum": -36.50910579813809,
+    "fees_sum": 68.19896445941352,
+    "slippage_cost_sum": 68.19896445941352,
+    "funding_overlay_sum": 8.900841533735043,
+    "close_only_net_pnl_sum": -104.7080702575516,
+    "r_mean": null,
+    "r_median": null,
+    "r_multiple_mean": null,
+    "r_multiple_median": null,
+    "max_drawdown": 200.45867496519895,
+    "max_drawdown_pct": 0.019991084392727274,
+    "max_drawdown_curve_definition": "CLOSED_POSITION_CUMULATIVE_NET_ORDERED_BY_EXIT_TIME",
+    "left_tail_5pct": -5.848597811217517,
+    "cvar_5pct": -12.584849220568218,
+    "turnover_usdt": 136397.92891882703,
+    "turnover_x_initial_equity": 13.639792891882703,
+    "top1_profit_share": 0.0467771422881518,
+    "top3_profit_share": 0.10554717170035141,
+    "top5_profit_share": 0.14437208061817455,
+    "top1_share_of_net_sum": null,
+    "top3_share_of_net_sum": null,
+    "top5_share_of_net_sum": null,
+    "largest_loss_share": 0.04981782088536066,
+    "gini_of_positive_profits": 0.5602690789687782,
+    "gini_net_pnl": 0.5602690789687782,
+    "largest_winning_cluster_share": 0.07788749636026243,
+    "by_symbol_net": {
+      "AAVEUSDT": {
+        "n_positions": 11,
+        "net_sum": -18.905365367149514
+      },
+      "ADAUSDT": {
+        "n_positions": 16,
+        "net_sum": -20.4986359906016
+      },
+      "AVAXUSDT": {
+        "n_positions": 19,
+        "net_sum": -4.493075796386691
+      },
+      "BCHUSDT": {
+        "n_positions": 29,
+        "net_sum": 2.6966386016223405
+      },
+      "BNBUSDT": {
+        "n_positions": 32,
+        "net_sum": -8.538242234833792
+      },
+      "BTWUSDT": {
+        "n_positions": 27,
+        "net_sum": 30.69848723006615
+      },
+      "CCUSDT": {
+        "n_positions": 25,
+        "net_sum": -24.198436325171727
+      },
+      "DOGEUSDT": {
+        "n_positions": 19,
+        "net_sum": -0.5025256141233303
+      },
+      "ENAUSDT": {
+        "n_positions": 18,
+        "net_sum": -3.932316148614608
+      },
+      "ETHUSDT": {
+        "n_positions": 20,
+        "net_sum": 3.608647093795506
+      },
+      "HBARUSDT": {
+        "n_positions": 16,
+        "net_sum": -1.0610913508344844
+      },
+      "HYPEUSDT": {
+        "n_positions": 23,
+        "net_sum": 8.295064005801535
+      },
+      "LINKUSDT": {
+        "n_positions": 23,
+        "net_sum": -7.331952057626854
+      },
+      "LTCUSDT": {
+        "n_positions": 19,
+        "net_sum": 9.35828231720968
+      },
+      "MUSDT": {
+        "n_positions": 28,
+        "net_sum": -31.111197264744646
+      },
+      "NEARUSDT": {
+        "n_positions": 23,
+        "net_sum": -28.451591499624328
+      },
+      "PAXGUSDT": {
+        "n_positions": 36,
+        "net_sum": -1.5763382865732547
+      },
+      "QNTUSDT": {
+        "n_positions": 19,
+        "net_sum": -61.58346685534294
+      },
+      "SOLUSDT": {
+        "n_positions": 25,
+        "net_sum": -8.49125360853635
+      },
+      "SUIUSDT": {
+        "n_positions": 18,
+        "net_sum": -12.629852797693717
+      },
+      "TAOUSDT": {
+        "n_positions": 18,
+        "net_sum": -1.2875532825305627
+      },
+      "TRXUSDT": {
+        "n_positions": 28,
+        "net_sum": -6.860917616528983
+      },
+      "UNIUSDT": {
+        "n_positions": 21,
+        "net_sum": -27.922473767640305
+      },
+      "VVVUSDT": {
+        "n_positions": 29,
+        "net_sum": 47.83357728122893
+      },
+      "XAUTUSDT": {
+        "n_positions": 35,
+        "net_sum": -0.536949337159845
+      },
+      "XLMUSDT": {
+        "n_positions": 23,
+        "net_sum": 20.12244214187759
+      },
+      "XMRUSDT": {
+        "n_positions": 28,
+        "net_sum": 10.239138508462698
+      },
+      "XRPUSDT": {
+        "n_positions": 26,
+        "net_sum": 2.0678264535237183
+      },
+      "ZECUSDT": {
+        "n_positions": 27,
+        "net_sum": -37.91390314883569
+      }
+    },
+    "by_utc_day_net": {
+      "2026-09-01": {
+        "n_positions": 9,
+        "net_sum": -5.486982661144875
+      },
+      "2026-09-02": {
+        "n_positions": 7,
+        "net_sum": 2.8903847035330124
+      },
+      "2026-09-03": {
+        "n_positions": 21,
+        "net_sum": -0.9826097327496865
+      },
+      "2026-09-04": {
+        "n_positions": 4,
+        "net_sum": 3.408629186395157
+      },
+      "2026-09-05": {
+        "n_positions": 12,
+        "net_sum": -5.427051348414377
+      },
+      "2026-09-06": {
+        "n_positions": 8,
+        "net_sum": -11.225714671122914
+      },
+      "2026-09-07": {
+        "n_positions": 13,
+        "net_sum": -1.4145269738060189
+      },
+      "2026-09-08": {
+        "n_positions": 16,
+        "net_sum": 34.11211552863059
+      },
+      "2026-09-09": {
+        "n_positions": 5,
+        "net_sum": -11.772662380212441
+      },
+      "2026-09-10": {
+        "n_positions": 4,
+        "net_sum": 12.786943154567291
+      },
+      "2026-09-11": {
+        "n_positions": 3,
+        "net_sum": -1.9129350613378622
+      },
+      "2026-09-12": {
+        "n_positions": 4,
+        "net_sum": -12.17735210759741
+      },
+      "2026-09-13": {
+        "n_positions": 8,
+        "net_sum": 6.0743537186801255
+      },
+      "2026-09-14": {
+        "n_positions": 2,
+        "net_sum": -1.3479458433612732
+      },
+      "2026-09-15": {
+        "n_positions": 7,
+        "net_sum": -2.273598600222953
+      },
+      "2026-09-16": {
+        "n_positions": 8,
+        "net_sum": -1.3190179196866865
+      },
+      "2026-09-17": {
+        "n_positions": 2,
+        "net_sum": 4.435111834575027
+      },
+      "2026-09-18": {
+        "n_positions": 7,
+        "net_sum": -7.432580241543926
+      },
+      "2026-09-19": {
+        "n_positions": 8,
+        "net_sum": -10.712222241439163
+      },
+      "2026-09-20": {
+        "n_positions": 2,
+        "net_sum": -2.7407813275952373
+      },
+      "2026-09-21": {
+        "n_positions": 14,
+        "net_sum": 2.000582781587707
+      },
+      "2026-09-22": {
+        "n_positions": 7,
+        "net_sum": -4.240743545739845
+      },
+      "2026-09-23": {
+        "n_positions": 5,
+        "net_sum": 1.547638831589677
+      },
+      "2026-09-24": {
+        "n_positions": 11,
+        "net_sum": -1.5006745508683828
+      },
+      "2026-09-25": {
+        "n_positions": 3,
+        "net_sum": 4.821240500707036
+      },
+      "2026-09-26": {
+        "n_positions": 5,
+        "net_sum": -45.56283456235852
+      },
+      "2026-09-27": {
+        "n_positions": 11,
+        "net_sum": -1.032752776981991
+      },
+      "2026-09-28": {
+        "n_positions": 20,
+        "net_sum": 15.567972661418997
+      },
+      "2026-09-29": {
+        "n_positions": 4,
+        "net_sum": -35.34711659509646
+      },
+      "2026-09-30": {
+        "n_positions": 6,
+        "net_sum": 1.5830863124691803
+      },
+      "2026-10-01": {
+        "n_positions": 6,
+        "net_sum": -3.0408702550056654
+      },
+      "2026-10-02": {
+        "n_positions": 14,
+        "net_sum": -1.1305206527189364
+      },
+      "2026-10-04": {
+        "n_positions": 13,
+        "net_sum": -6.493726627304632
+      },
+      "2026-10-05": {
+        "n_positions": 12,
+        "net_sum": 4.6421995054234815
+      },
+      "2026-10-06": {
+        "n_positions": 4,
+        "net_sum": -6.469072021128442
+      },
+      "2026-10-07": {
+        "n_positions": 2,
+        "net_sum": 1.0172333654195516
+      },
+      "2026-10-08": {
+        "n_positions": 3,
+        "net_sum": -22.632753554259786
+      },
+      "2026-10-09": {
+        "n_positions": 3,
+        "net_sum": 2.146806204405237
+      },
+      "2026-10-10": {
+        "n_positions": 9,
+        "net_sum": -9.266776603027479
+      },
+      "2026-10-11": {
+        "n_positions": 6,
+        "net_sum": -9.023854872551208
+      },
+      "2026-10-12": {
+        "n_positions": 7,
+        "net_sum": -27.09377144449145
+      },
+      "2026-10-13": {
+        "n_positions": 6,
+        "net_sum": 11.852930280239363
+      },
+      "2026-10-14": {
+        "n_positions": 8,
+        "net_sum": 1.347428285166941
+      },
+      "2026-10-15": {
+        "n_positions": 9,
+        "net_sum": -2.877127350771557
+      },
+      "2026-10-16": {
+        "n_positions": 8,
+        "net_sum": -11.550286191248365
+      },
+      "2026-10-17": {
+        "n_positions": 6,
+        "net_sum": 2.375847653260324
+      },
+      "2026-10-18": {
+        "n_positions": 6,
+        "net_sum": 21.325982402178816
+      },
+      "2026-10-19": {
+        "n_positions": 8,
+        "net_sum": 0.658598726421161
+      },
+      "2026-10-20": {
+        "n_positions": 5,
+        "net_sum": -3.2029943307994437
+      },
+      "2026-10-21": {
+        "n_positions": 6,
+        "net_sum": -3.2367619158490113
+      },
+      "2026-10-22": {
+        "n_positions": 8,
+        "net_sum": -19.398184384293767
+      },
+      "2026-10-24": {
+        "n_positions": 5,
+        "net_sum": -4.118338743225355
+      },
+      "2026-10-25": {
+        "n_positions": 8,
+        "net_sum": -4.941996611741642
+      },
+      "2026-10-27": {
+        "n_positions": 10,
+        "net_sum": 2.8427043769179594
+      },
+      "2026-10-28": {
+        "n_positions": 8,
+        "net_sum": 0.6635908504606522
+      },
+      "2026-10-29": {
+        "n_positions": 6,
+        "net_sum": 9.30015998117359
+      },
+      "2026-10-30": {
+        "n_positions": 8,
+        "net_sum": -4.632226173578911
+      },
+      "2026-10-31": {
+        "n_positions": 6,
+        "net_sum": -1.5548306457224639
+      },
+      "2026-11-01": {
+        "n_positions": 2,
+        "net_sum": -1.9670853527599383
+      },
+      "2026-11-02": {
+        "n_positions": 17,
+        "net_sum": -1.556399929686405
+      },
+      "2026-11-03": {
+        "n_positions": 3,
+        "net_sum": -5.985959055850825
+      },
+      "2026-11-04": {
+        "n_positions": 9,
+        "net_sum": 10.03156373650533
+      },
+      "2026-11-05": {
+        "n_positions": 7,
+        "net_sum": -1.598297173883803
+      },
+      "2026-11-06": {
+        "n_positions": 2,
+        "net_sum": 2.5307297074989226
+      },
+      "2026-11-08": {
+        "n_positions": 13,
+        "net_sum": 18.108165435048182
+      },
+      "2026-11-13": {
+        "n_positions": 4,
+        "net_sum": 3.7487858408088846
+      },
+      "2026-11-14": {
+        "n_positions": 4,
+        "net_sum": 0.302103618926836
+      },
+      "2026-11-15": {
+        "n_positions": 4,
+        "net_sum": 1.628220777289133
+      },
+      "2026-11-16": {
+        "n_positions": 6,
+        "net_sum": -1.849345035163057
+      },
+      "2026-11-17": {
+        "n_positions": 2,
+        "net_sum": 1.537196826169907
+      },
+      "2026-11-18": {
+        "n_positions": 5,
+        "net_sum": -0.08543168598008988
+      },
+      "2026-11-20": {
+        "n_positions": 6,
+        "net_sum": 13.566009603746433
+      },
+      "2026-11-21": {
+        "n_positions": 4,
+        "net_sum": 12.407665651899833
+      },
+      "2026-11-24": {
+        "n_positions": 2,
+        "net_sum": -0.8057196448467527
+      },
+      "2026-11-25": {
+        "n_positions": 6,
+        "net_sum": 0.24983411396673816
+      },
+      "2026-11-27": {
+        "n_positions": 10,
+        "net_sum": 1.8804702358819763
+      },
+      "2026-11-28": {
+        "n_positions": 10,
+        "net_sum": 9.67385988522685
+      },
+      "2026-11-29": {
+        "n_positions": 10,
+        "net_sum": 13.402795670913285
+      },
+      "2026-11-30": {
+        "n_positions": 4,
+        "net_sum": -4.6803200323127525
+      },
+      "2026-12-01": {
+        "n_positions": 9,
+        "net_sum": -0.6420761302072949
+      },
+      "2026-12-02": {
+        "n_positions": 4,
+        "net_sum": -1.57803433616475
+      },
+      "2026-12-03": {
+        "n_positions": 8,
+        "net_sum": 4.793885448892743
+      },
+      "2026-12-06": {
+        "n_positions": 6,
+        "net_sum": 5.480069125536897
+      },
+      "2026-12-07": {
+        "n_positions": 3,
+        "net_sum": -0.15380012477514593
+      },
+      "2026-12-08": {
+        "n_positions": 3,
+        "net_sum": -0.21134093024469502
+      },
+      "2026-12-09": {
+        "n_positions": 7,
+        "net_sum": -2.5789063753528163
+      },
+      "2026-12-10": {
+        "n_positions": 2,
+        "net_sum": -2.5661092551654034
+      },
+      "2026-12-11": {
+        "n_positions": 8,
+        "net_sum": -28.845862107534234
+      },
+      "2026-12-12": {
+        "n_positions": 2,
+        "net_sum": 4.146159765203309
+      },
+      "2026-12-14": {
+        "n_positions": 11,
+        "net_sum": -8.636210676870634
+      },
+      "2026-12-15": {
+        "n_positions": 3,
+        "net_sum": -0.15905211680478343
+      },
+      "2026-12-16": {
+        "n_positions": 10,
+        "net_sum": 9.126648966743172
+      },
+      "2026-12-17": {
+        "n_positions": 6,
+        "net_sum": -6.981307704544668
+      },
+      "2026-12-18": {
+        "n_positions": 3,
+        "net_sum": 0.769656857788128
+      },
+      "2026-12-19": {
+        "n_positions": 3,
+        "net_sum": -3.9992281738759705
+      },
+      "2026-12-20": {
+        "n_positions": 5,
+        "net_sum": -47.65349570580765
+      },
+      "2026-12-21": {
+        "n_positions": 3,
+        "net_sum": -0.4269783041650639
+      },
+      "2026-12-22": {
+        "n_positions": 5,
+        "net_sum": -1.9980813848849335
+      },
+      "2026-12-23": {
+        "n_positions": 3,
+        "net_sum": -0.9675565465687455
+      },
+      "2026-12-24": {
+        "n_positions": 4,
+        "net_sum": 0.8272084959853496
+      },
+      "2026-12-25": {
+        "n_positions": 3,
+        "net_sum": -1.2496327676303338
+      },
+      "2026-12-26": {
+        "n_positions": 4,
+        "net_sum": -2.7691792561390063
+      }
+    },
+    "by_month_net": {
+      "2026-09": {
+        "n_positions": 236,
+        "net_sum": -74.6820439271262
+      },
+      "2026-10": {
+        "n_positions": 200,
+        "net_sum": -82.49061074665107
+      },
+      "2026-11": {
+        "n_positions": 130,
+        "net_sum": 70.53884319339866
+      },
+      "2026-12": {
+        "n_positions": 115,
+        "net_sum": -86.27322323658653
+      }
+    },
+    "mfe_mean": 2.722967147365773,
+    "mfe_median": 1.6556291390728417,
+    "mae_mean": 2.938004860750855,
+    "mae_median": 1.5957259540909827,
+    "ever_in_profit_share": 1.0,
+    "mfe_ge_1r_share": null,
+    "touched_tp_share": 0.0,
+    "cost_to_turnover_ratio": 0.001,
+    "cost_to_initial_risk_ratio": null,
+    "cluster_n": 620,
+    "market_day_cluster_n": 102,
+    "cluster_size_min": 1,
+    "cluster_size_mean": 1.0983870967741935,
+    "cluster_size_max": 3,
+    "cluster_kish_n_eff": 576.1006211180124,
+    "kish_n_eff": 576.1006211180124,
+    "cluster_bootstrap_ci_low": -0.6155870899728322,
+    "cluster_bootstrap_ci_high": 0.09372609046618204,
+    "ci_low": -0.6155870899728322,
+    "ci_high": 0.09372609046618204,
+    "market_day_bootstrap_ci_low": -0.602781184445101,
+    "market_day_bootstrap_ci_high": 0.06455096549359253,
+    "cluster_se": 0.1940969652252803,
+    "mde": 0.5437791886557322,
+    "mde_formula": "(1.959963984540054 + 0.8416212335729143) * statistics.stdev(cluster_bootstrap_replicate_means)",
+    "n_blocks": 620,
+    "power_reference_status": "PASS",
+    "power_reference_detail_label": "POWER_REFERENCES_MET_EXPLORATORY_ONLY",
+    "underpowered_by_cluster_n": false,
+    "underpowered_by_mde": false,
+    "p_raw": 0.16966067864271456,
+    "p_two_sided_cluster_bootstrap": 0.16966067864271456,
+    "funding_status_counts": {
+      "MEASURED_OK": 677,
+      "UNKNOWN": 4
+    },
+    "funding_measured_positions_n": 677,
+    "funding_none_positions_n": 4,
+    "gini_definition": "Gini over positive net profits only: sum_{i,j}|x_i-x_j|/(2*n_pos*sum(x)); largest_winning_cluster_share by symbol|utc_day cluster net",
+    "capital_usage_mean_margin_ratio": 0.005838536060279871,
+    "capital_usage_peak_margin_ratio": 0.032,
+    "peak_concurrent_positions": 16
+  },
+  "n_positions": 681,
+  "n_skipped": 0,
+  "intention_denominator_n": 4815,
+  "experiment_max_bar_open_ts": 1798271100,
+  "v2_oos_bar_violation_count": 0,
+  "parameter_tuning_performed": false,
+  "parameter_search_count": 0,
+  "fit_required": false,
+  "parameter_provenance": "EX_ANTE_LOCKED_BEFORE_MATRIX_RUN_NOT_FITTED_ON_DATA",
+  "experiment_tier": "PORTFOLIO_EXPERIMENT",
+  "name": "A4 residual long-short cross-sectional sleeve (TC & MR independent arms)",
+  "primary_variable": "residual cross-sectional signal direction (MR vs TC arms); locked primary arm = residual_mean_reversion",
+  "ledger_id": "A4_RESIDUAL_LS_LEDGER",
+  "ledger_isolation": {
+    "initial_equity": 10000.0,
+    "independent_sub_ledger": true,
+    "never_added_to_main_ledger": true
+  },
+  "primary_arm": "residual_mean_reversion",
+  "arms_list": [
+    "residual_trend_continuation",
+    "residual_mean_reversion"
+  ],
+  "metrics_by_arm": {
+    "residual_trend_continuation": {
+      "n_positions": 4134,
+      "expectancy": -0.16702111967422315,
+      "net_mean": -0.16702111967422315,
+      "net_sum": -690.4653087332384,
+      "net_pnl_full_sum": -690.4653087332384,
+      "median_trade": -0.3564392936243884,
+      "win_rate": 0.44726656990807934,
+      "payoff": 1.1228050926077717,
+      "profit_factor": 0.9085630705609498,
+      "gross_pnl_sum": 136.6828689887882,
+      "fees_sum": 413.5740888610133,
+      "slippage_cost_sum": 413.5740888610133,
+      "funding_overlay_sum": -25.854364918635632,
+      "close_only_net_pnl_sum": -276.8912198722251,
+      "r_mean": null,
+      "r_median": null,
+      "r_multiple_mean": null,
+      "r_multiple_median": null,
+      "max_drawdown": 1053.442807956324,
+      "max_drawdown_pct": 0.1042055929969269,
+      "max_drawdown_curve_definition": "CLOSED_POSITION_CUMULATIVE_NET_ORDERED_BY_EXIT_TIME",
+      "left_tail_5pct": -7.410125922429351,
+      "cvar_5pct": -13.057456784965986,
+      "turnover_usdt": 827148.1777220266,
+      "turnover_x_initial_equity": 82.71481777220266,
+      "top1_profit_share": 0.010876226645158464,
+      "top3_profit_share": 0.02542206090826618,
+      "top5_profit_share": 0.0396179197973527,
+      "top1_share_of_net_sum": null,
+      "top3_share_of_net_sum": null,
+      "top5_share_of_net_sum": null,
+      "largest_loss_share": 0.004967178033050692,
+      "gini_of_positive_profits": 0.5633056104162704,
+      "gini_net_pnl": 0.5633056104162704,
+      "largest_winning_cluster_share": 0.037459645771125316,
+      "by_symbol_net": {
+        "AAVEUSDT": {
+          "n_positions": 120,
+          "net_sum": -41.36893927815744
+        },
+        "ADAUSDT": {
+          "n_positions": 56,
+          "net_sum": -32.903999399002984
+        },
+        "AVAXUSDT": {
+          "n_positions": 72,
+          "net_sum": 18.006824545458876
+        },
+        "BCHUSDT": {
+          "n_positions": 139,
+          "net_sum": -102.29956804797925
+        },
+        "BNBUSDT": {
+          "n_positions": 42,
+          "net_sum": 3.9203373961695944
+        },
+        "BTWUSDT": {
+          "n_positions": 428,
+          "net_sum": 170.70564413055627
+        },
+        "CCUSDT": {
+          "n_positions": 166,
+          "net_sum": -103.27626760843245
+        },
+        "DOGEUSDT": {
+          "n_positions": 35,
+          "net_sum": 1.0899675338166634
+        },
+        "ENAUSDT": {
+          "n_positions": 186,
+          "net_sum": -6.964307381439722
+        },
+        "ETHUSDT": {
+          "n_positions": 11,
+          "net_sum": -6.441406910217086
+        },
+        "HBARUSDT": {
+          "n_positions": 101,
+          "net_sum": -31.894189531947767
+        },
+        "HYPEUSDT": {
+          "n_positions": 152,
+          "net_sum": -97.17649337753974
+        },
+        "LINKUSDT": {
+          "n_positions": 72,
+          "net_sum": -11.69269752883646
+        },
+        "LTCUSDT": {
+          "n_positions": 110,
+          "net_sum": -21.308669763563245
+        },
+        "MUSDT": {
+          "n_positions": 277,
+          "net_sum": -88.08423098459659
+        },
+        "NEARUSDT": {
+          "n_positions": 324,
+          "net_sum": -115.97936523039373
+        },
+        "PAXGUSDT": {
+          "n_positions": 55,
+          "net_sum": 0.057189602100007675
+        },
+        "QNTUSDT": {
+          "n_positions": 208,
+          "net_sum": 215.82325516931903
+        },
+        "SOLUSDT": {
+          "n_positions": 24,
+          "net_sum": 15.148774050554161
+        },
+        "SUIUSDT": {
+          "n_positions": 70,
+          "net_sum": -29.49612538141512
+        },
+        "TAOUSDT": {
+          "n_positions": 124,
+          "net_sum": -83.85577065757748
+        },
+        "TRXUSDT": {
+          "n_positions": 81,
+          "net_sum": 3.7742266468930974
+        },
+        "UNIUSDT": {
+          "n_positions": 196,
+          "net_sum": 26.032109088822118
+        },
+        "VVVUSDT": {
+          "n_positions": 222,
+          "net_sum": 1.4655108424470575
+        },
+        "XAUTUSDT": {
+          "n_positions": 55,
+          "net_sum": -4.659045763697928
+        },
+        "XLMUSDT": {
+          "n_positions": 107,
+          "net_sum": -58.310869900803716
+        },
+        "XMRUSDT": {
+          "n_positions": 273,
+          "net_sum": -41.412881343584615
+        },
+        "XRPUSDT": {
+          "n_positions": 67,
+          "net_sum": -17.36655921834948
+        },
+        "ZECUSDT": {
+          "n_positions": 361,
+          "net_sum": -251.99776043184025
+        }
+      },
+      "by_utc_day_net": {
+        "2026-09-01": {
+          "n_positions": 36,
+          "net_sum": -35.27467042060307
+        },
+        "2026-09-02": {
+          "n_positions": 36,
+          "net_sum": -32.71684087398754
+        },
+        "2026-09-03": {
+          "n_positions": 36,
+          "net_sum": -58.99659467013737
+        },
+        "2026-09-04": {
+          "n_positions": 36,
+          "net_sum": -9.586753779221322
+        },
+        "2026-09-05": {
+          "n_positions": 36,
+          "net_sum": -67.47410430429846
+        },
+        "2026-09-06": {
+          "n_positions": 36,
+          "net_sum": -17.00463778001511
+        },
+        "2026-09-07": {
+          "n_positions": 36,
+          "net_sum": -33.24419126203725
+        },
+        "2026-09-08": {
+          "n_positions": 36,
+          "net_sum": 113.01872131160344
+        },
+        "2026-09-09": {
+          "n_positions": 36,
+          "net_sum": -13.900927238397758
+        },
+        "2026-09-10": {
+          "n_positions": 36,
+          "net_sum": -9.666708344129203
+        },
+        "2026-09-11": {
+          "n_positions": 36,
+          "net_sum": -40.951900343757
+        },
+        "2026-09-12": {
+          "n_positions": 36,
+          "net_sum": -4.369140675982618
+        },
+        "2026-09-13": {
+          "n_positions": 36,
+          "net_sum": 66.95759204670345
+        },
+        "2026-09-14": {
+          "n_positions": 36,
+          "net_sum": -65.33439436067152
+        },
+        "2026-09-15": {
+          "n_positions": 36,
+          "net_sum": -49.1812481851458
+        },
+        "2026-09-16": {
+          "n_positions": 36,
+          "net_sum": 39.67188505165186
+        },
+        "2026-09-17": {
+          "n_positions": 35,
+          "net_sum": 115.17648709621693
+        },
+        "2026-09-18": {
+          "n_positions": 36,
+          "net_sum": 47.643145383122054
+        },
+        "2026-09-19": {
+          "n_positions": 36,
+          "net_sum": -24.767330733032043
+        },
+        "2026-09-20": {
+          "n_positions": 36,
+          "net_sum": -60.960873998181604
+        },
+        "2026-09-21": {
+          "n_positions": 36,
+          "net_sum": 12.6887743237977
+        },
+        "2026-09-22": {
+          "n_positions": 36,
+          "net_sum": 10.98998861066955
+        },
+        "2026-09-23": {
+          "n_positions": 36,
+          "net_sum": 31.038258285883177
+        },
+        "2026-09-24": {
+          "n_positions": 36,
+          "net_sum": 31.09094127528141
+        },
+        "2026-09-25": {
+          "n_positions": 36,
+          "net_sum": -61.03946322567421
+        },
+        "2026-09-26": {
+          "n_positions": 36,
+          "net_sum": 7.301516104791117
+        },
+        "2026-09-27": {
+          "n_positions": 36,
+          "net_sum": 214.10902761049553
+        },
+        "2026-09-28": {
+          "n_positions": 36,
+          "net_sum": -145.9337322731654
+        },
+        "2026-09-29": {
+          "n_positions": 36,
+          "net_sum": -31.126854242809475
+        },
+        "2026-09-30": {
+          "n_positions": 36,
+          "net_sum": -68.09817385404834
+        },
+        "2026-10-01": {
+          "n_positions": 36,
+          "net_sum": -17.469837031835713
+        },
+        "2026-10-02": {
+          "n_positions": 36,
+          "net_sum": -18.977099602332014
+        },
+        "2026-10-03": {
+          "n_positions": 36,
+          "net_sum": -107.12652734066769
+        },
+        "2026-10-04": {
+          "n_positions": 36,
+          "net_sum": -71.11190473392881
+        },
+        "2026-10-05": {
+          "n_positions": 36,
+          "net_sum": -76.56942888392236
+        },
+        "2026-10-06": {
+          "n_positions": 36,
+          "net_sum": -15.948904679658503
+        },
+        "2026-10-07": {
+          "n_positions": 36,
+          "net_sum": 23.270845483312378
+        },
+        "2026-10-08": {
+          "n_positions": 36,
+          "net_sum": -28.507832503936097
+        },
+        "2026-10-09": {
+          "n_positions": 36,
+          "net_sum": 18.074992774207253
+        },
+        "2026-10-10": {
+          "n_positions": 36,
+          "net_sum": -3.9612742818169107
+        },
+        "2026-10-11": {
+          "n_positions": 36,
+          "net_sum": 25.932530153561864
+        },
+        "2026-10-12": {
+          "n_positions": 36,
+          "net_sum": -49.92426635745588
+        },
+        "2026-10-13": {
+          "n_positions": 34,
+          "net_sum": 89.36233417081631
+        },
+        "2026-10-14": {
+          "n_positions": 36,
+          "net_sum": -11.03075270454133
+        },
+        "2026-10-15": {
+          "n_positions": 36,
+          "net_sum": 23.779554915316943
+        },
+        "2026-10-16": {
+          "n_positions": 36,
+          "net_sum": -39.43867491108073
+        },
+        "2026-10-17": {
+          "n_positions": 36,
+          "net_sum": 61.216529488683285
+        },
+        "2026-10-18": {
+          "n_positions": 34,
+          "net_sum": -20.603768250997994
+        },
+        "2026-10-19": {
+          "n_positions": 36,
+          "net_sum": 13.535653026667202
+        },
+        "2026-10-20": {
+          "n_positions": 36,
+          "net_sum": -64.66703416668769
+        },
+        "2026-10-21": {
+          "n_positions": 36,
+          "net_sum": -110.23317563900434
+        },
+        "2026-10-22": {
+          "n_positions": 36,
+          "net_sum": -44.19630584737932
+        },
+        "2026-10-23": {
+          "n_positions": 36,
+          "net_sum": -11.119756633638032
+        },
+        "2026-10-24": {
+          "n_positions": 36,
+          "net_sum": -34.788655182907654
+        },
+        "2026-10-25": {
+          "n_positions": 36,
+          "net_sum": -2.782301485431666
+        },
+        "2026-10-26": {
+          "n_positions": 36,
+          "net_sum": 32.16765369092442
+        },
+        "2026-10-27": {
+          "n_positions": 36,
+          "net_sum": 5.370107162149142
+        },
+        "2026-10-28": {
+          "n_positions": 36,
+          "net_sum": -21.8222627343902
+        },
+        "2026-10-29": {
+          "n_positions": 36,
+          "net_sum": -84.57185897899024
+        },
+        "2026-10-30": {
+          "n_positions": 36,
+          "net_sum": 49.63889418257781
+        },
+        "2026-10-31": {
+          "n_positions": 36,
+          "net_sum": 46.697718050199896
+        },
+        "2026-11-01": {
+          "n_positions": 36,
+          "net_sum": -4.797734816754471
+        },
+        "2026-11-02": {
+          "n_positions": 36,
+          "net_sum": -17.147605695590716
+        },
+        "2026-11-03": {
+          "n_positions": 36,
+          "net_sum": -44.194133594559645
+        },
+        "2026-11-04": {
+          "n_positions": 36,
+          "net_sum": -23.52629832169507
+        },
+        "2026-11-05": {
+          "n_positions": 36,
+          "net_sum": 23.72891907914034
+        },
+        "2026-11-06": {
+          "n_positions": 36,
+          "net_sum": 24.165124529173582
+        },
+        "2026-11-07": {
+          "n_positions": 36,
+          "net_sum": -27.748381569845748
+        },
+        "2026-11-08": {
+          "n_positions": 36,
+          "net_sum": -18.031459476104324
+        },
+        "2026-11-09": {
+          "n_positions": 36,
+          "net_sum": 22.759934255841202
+        },
+        "2026-11-10": {
+          "n_positions": 36,
+          "net_sum": 24.10342308261458
+        },
+        "2026-11-11": {
+          "n_positions": 36,
+          "net_sum": 9.631343760465242
+        },
+        "2026-11-12": {
+          "n_positions": 35,
+          "net_sum": 6.433864175678722
+        },
+        "2026-11-13": {
+          "n_positions": 32,
+          "net_sum": -27.92569680526421
+        },
+        "2026-11-14": {
+          "n_positions": 34,
+          "net_sum": -8.32242708681801
+        },
+        "2026-11-15": {
+          "n_positions": 34,
+          "net_sum": -4.323182346293259
+        },
+        "2026-11-16": {
+          "n_positions": 34,
+          "net_sum": -25.603547513798496
+        },
+        "2026-11-17": {
+          "n_positions": 36,
+          "net_sum": 3.0657524483992806
+        },
+        "2026-11-18": {
+          "n_positions": 35,
+          "net_sum": -12.220245029173286
+        },
+        "2026-11-19": {
+          "n_positions": 36,
+          "net_sum": -41.594537459317195
+        },
+        "2026-11-20": {
+          "n_positions": 34,
+          "net_sum": -16.310765361545954
+        },
+        "2026-11-21": {
+          "n_positions": 36,
+          "net_sum": -61.938107858493424
+        },
+        "2026-11-22": {
+          "n_positions": 36,
+          "net_sum": -11.435572529726127
+        },
+        "2026-11-23": {
+          "n_positions": 35,
+          "net_sum": -26.655106051553382
+        },
+        "2026-11-24": {
+          "n_positions": 33,
+          "net_sum": -31.44502238777729
+        },
+        "2026-11-25": {
+          "n_positions": 35,
+          "net_sum": 5.471916971842772
+        },
+        "2026-11-26": {
+          "n_positions": 36,
+          "net_sum": -14.59304418781646
+        },
+        "2026-11-27": {
+          "n_positions": 36,
+          "net_sum": -3.4665557186717484
+        },
+        "2026-11-28": {
+          "n_positions": 36,
+          "net_sum": -15.285880186549816
+        },
+        "2026-11-29": {
+          "n_positions": 36,
+          "net_sum": 0.2908199041553232
+        },
+        "2026-11-30": {
+          "n_positions": 36,
+          "net_sum": 83.30740096065708
+        },
+        "2026-12-01": {
+          "n_positions": 36,
+          "net_sum": 9.065951426842403
+        },
+        "2026-12-02": {
+          "n_positions": 36,
+          "net_sum": 8.836641409197323
+        },
+        "2026-12-03": {
+          "n_positions": 35,
+          "net_sum": 30.763557918029253
+        },
+        "2026-12-04": {
+          "n_positions": 36,
+          "net_sum": 60.27973521302668
+        },
+        "2026-12-05": {
+          "n_positions": 36,
+          "net_sum": -13.62467912713169
+        },
+        "2026-12-06": {
+          "n_positions": 35,
+          "net_sum": -38.81476394863276
+        },
+        "2026-12-07": {
+          "n_positions": 36,
+          "net_sum": -12.546209277438713
+        },
+        "2026-12-08": {
+          "n_positions": 36,
+          "net_sum": 4.589607254987863
+        },
+        "2026-12-09": {
+          "n_positions": 36,
+          "net_sum": 9.106786545539485
+        },
+        "2026-12-10": {
+          "n_positions": 36,
+          "net_sum": 90.63666793606829
+        },
+        "2026-12-11": {
+          "n_positions": 35,
+          "net_sum": 62.4636734063885
+        },
+        "2026-12-12": {
+          "n_positions": 36,
+          "net_sum": -11.699649036103528
+        },
+        "2026-12-13": {
+          "n_positions": 36,
+          "net_sum": 3.6204275495802696
+        },
+        "2026-12-14": {
+          "n_positions": 35,
+          "net_sum": -17.095392673089627
+        },
+        "2026-12-15": {
+          "n_positions": 36,
+          "net_sum": 43.26097608561063
+        },
+        "2026-12-16": {
+          "n_positions": 36,
+          "net_sum": -35.020743851537894
+        },
+        "2026-12-17": {
+          "n_positions": 34,
+          "net_sum": -13.439712939707723
+        },
+        "2026-12-18": {
+          "n_positions": 36,
+          "net_sum": -9.18469714896767
+        },
+        "2026-12-19": {
+          "n_positions": 36,
+          "net_sum": -10.970409051156164
+        },
+        "2026-12-20": {
+          "n_positions": 36,
+          "net_sum": 109.36196319508433
+        },
+        "2026-12-21": {
+          "n_positions": 35,
+          "net_sum": -19.439191595084637
+        },
+        "2026-12-22": {
+          "n_positions": 27,
+          "net_sum": -55.79939704258749
+        },
+        "2026-12-23": {
+          "n_positions": 30,
+          "net_sum": -30.867145528335385
+        },
+        "2026-12-24": {
+          "n_positions": 28,
+          "net_sum": -23.43269533773793
+        },
+        "2026-12-25": {
+          "n_positions": 36,
+          "net_sum": -3.1396266385889815
+        },
+        "2026-12-26": {
+          "n_positions": 12,
+          "net_sum": -8.023166330847248
+        }
+      },
+      "by_month_net": {
+        "2026-09": {
+          "n_positions": 1079,
+          "net_sum": -139.94220346507885
+        },
+        "2026-10": {
+          "n_positions": 1112,
+          "net_sum": -445.80480885218753
+        },
+        "2026-11": {
+          "n_positions": 1061,
+          "net_sum": -233.60680482938108
+        },
+        "2026-12": {
+          "n_positions": 882,
+          "net_sum": 128.88850841340792
+        }
+      },
+      "mfe_mean": 3.890115162124134,
+      "mfe_median": 2.271889164814392,
+      "mae_mean": 3.6909949781236855,
+      "mae_median": 2.4350587785187727,
+      "ever_in_profit_share": 0.9985486211901307,
+      "mfe_ge_1r_share": null,
+      "touched_tp_share": 0.0,
+      "cost_to_turnover_ratio": 0.001,
+      "cost_to_initial_risk_ratio": null,
+      "cluster_n": 1513,
+      "market_day_cluster_n": 117,
+      "cluster_size_min": 1,
+      "cluster_size_mean": 2.7323198942498346,
+      "cluster_size_max": 6,
+      "cluster_kish_n_eff": 1113.2071391349662,
+      "kish_n_eff": 1113.2071391349662,
+      "cluster_bootstrap_ci_low": -0.4270109652610071,
+      "cluster_bootstrap_ci_high": 0.10428283736410753,
+      "ci_low": -0.4270109652610071,
+      "ci_high": 0.10428283736410753,
+      "market_day_bootstrap_ci_low": -0.42197981250237315,
+      "market_day_bootstrap_ci_high": 0.060962431538965474,
+      "cluster_se": 0.13381931152851956,
+      "mde": 0.37490620507635475,
+      "mde_formula": "(1.959963984540054 + 0.8416212335729143) * statistics.stdev(cluster_bootstrap_replicate_means)",
+      "n_blocks": 1513,
+      "power_reference_status": "PASS",
+      "power_reference_detail_label": "POWER_REFERENCES_MET_EXPLORATORY_ONLY",
+      "underpowered_by_cluster_n": false,
+      "underpowered_by_mde": false,
+      "p_raw": 0.19760479041916168,
+      "p_two_sided_cluster_bootstrap": 0.19760479041916168,
+      "funding_status_counts": {
+        "MEASURED_OK": 4106,
+        "UNKNOWN": 28
+      },
+      "funding_measured_positions_n": 4106,
+      "funding_none_positions_n": 28,
+      "gini_definition": "Gini over positive net profits only: sum_{i,j}|x_i-x_j|/(2*n_pos*sum(x)); largest_winning_cluster_share by symbol|utc_day cluster net",
+      "capital_usage_mean_margin_ratio": 0.03548405589394482,
+      "capital_usage_peak_margin_ratio": 0.036,
+      "peak_concurrent_positions": 18
+    },
+    "residual_mean_reversion": {
+      "n_positions": 681,
+      "expectancy": -0.2539016662510501,
+      "net_mean": -0.2539016662510501,
+      "net_sum": -172.90703471696511,
+      "net_pnl_full_sum": -172.90703471696511,
+      "median_trade": -0.061116892126260314,
+      "win_rate": 0.48751835535976507,
+      "payoff": 0.8692729390066947,
+      "profit_factor": 0.8269301310894631,
+      "gross_pnl_sum": -36.50910579813809,
+      "fees_sum": 68.19896445941352,
+      "slippage_cost_sum": 68.19896445941352,
+      "funding_overlay_sum": 8.900841533735043,
+      "close_only_net_pnl_sum": -104.7080702575516,
+      "r_mean": null,
+      "r_median": null,
+      "r_multiple_mean": null,
+      "r_multiple_median": null,
+      "max_drawdown": 200.45867496519895,
+      "max_drawdown_pct": 0.019991084392727274,
+      "max_drawdown_curve_definition": "CLOSED_POSITION_CUMULATIVE_NET_ORDERED_BY_EXIT_TIME",
+      "left_tail_5pct": -5.848597811217517,
+      "cvar_5pct": -12.584849220568218,
+      "turnover_usdt": 136397.92891882703,
+      "turnover_x_initial_equity": 13.639792891882703,
+      "top1_profit_share": 0.0467771422881518,
+      "top3_profit_share": 0.10554717170035141,
+      "top5_profit_share": 0.14437208061817455,
+      "top1_share_of_net_sum": null,
+      "top3_share_of_net_sum": null,
+      "top5_share_of_net_sum": null,
+      "largest_loss_share": 0.04981782088536066,
+      "gini_of_positive_profits": 0.5602690789687782,
+      "gini_net_pnl": 0.5602690789687782,
+      "largest_winning_cluster_share": 0.07788749636026243,
+      "by_symbol_net": {
+        "AAVEUSDT": {
+          "n_positions": 11,
+          "net_sum": -18.905365367149514
+        },
+        "ADAUSDT": {
+          "n_positions": 16,
+          "net_sum": -20.4986359906016
+        },
+        "AVAXUSDT": {
+          "n_positions": 19,
+          "net_sum": -4.493075796386691
+        },
+        "BCHUSDT": {
+          "n_positions": 29,
+          "net_sum": 2.6966386016223405
+        },
+        "BNBUSDT": {
+          "n_positions": 32,
+          "net_sum": -8.538242234833792
+        },
+        "BTWUSDT": {
+          "n_positions": 27,
+          "net_sum": 30.69848723006615
+        },
+        "CCUSDT": {
+          "n_positions": 25,
+          "net_sum": -24.198436325171727
+        },
+        "DOGEUSDT": {
+          "n_positions": 19,
+          "net_sum": -0.5025256141233303
+        },
+        "ENAUSDT": {
+          "n_positions": 18,
+          "net_sum": -3.932316148614608
+        },
+        "ETHUSDT": {
+          "n_positions": 20,
+          "net_sum": 3.608647093795506
+        },
+        "HBARUSDT": {
+          "n_positions": 16,
+          "net_sum": -1.0610913508344844
+        },
+        "HYPEUSDT": {
+          "n_positions": 23,
+          "net_sum": 8.295064005801535
+        },
+        "LINKUSDT": {
+          "n_positions": 23,
+          "net_sum": -7.331952057626854
+        },
+        "LTCUSDT": {
+          "n_positions": 19,
+          "net_sum": 9.35828231720968
+        },
+        "MUSDT": {
+          "n_positions": 28,
+          "net_sum": -31.111197264744646
+        },
+        "NEARUSDT": {
+          "n_positions": 23,
+          "net_sum": -28.451591499624328
+        },
+        "PAXGUSDT": {
+          "n_positions": 36,
+          "net_sum": -1.5763382865732547
+        },
+        "QNTUSDT": {
+          "n_positions": 19,
+          "net_sum": -61.58346685534294
+        },
+        "SOLUSDT": {
+          "n_positions": 25,
+          "net_sum": -8.49125360853635
+        },
+        "SUIUSDT": {
+          "n_positions": 18,
+          "net_sum": -12.629852797693717
+        },
+        "TAOUSDT": {
+          "n_positions": 18,
+          "net_sum": -1.2875532825305627
+        },
+        "TRXUSDT": {
+          "n_positions": 28,
+          "net_sum": -6.860917616528983
+        },
+        "UNIUSDT": {
+          "n_positions": 21,
+          "net_sum": -27.922473767640305
+        },
+        "VVVUSDT": {
+          "n_positions": 29,
+          "net_sum": 47.83357728122893
+        },
+        "XAUTUSDT": {
+          "n_positions": 35,
+          "net_sum": -0.536949337159845
+        },
+        "XLMUSDT": {
+          "n_positions": 23,
+          "net_sum": 20.12244214187759
+        },
+        "XMRUSDT": {
+          "n_positions": 28,
+          "net_sum": 10.239138508462698
+        },
+        "XRPUSDT": {
+          "n_positions": 26,
+          "net_sum": 2.0678264535237183
+        },
+        "ZECUSDT": {
+          "n_positions": 27,
+          "net_sum": -37.91390314883569
+        }
+      },
+      "by_utc_day_net": {
+        "2026-09-01": {
+          "n_positions": 9,
+          "net_sum": -5.486982661144875
+        },
+        "2026-09-02": {
+          "n_positions": 7,
+          "net_sum": 2.8903847035330124
+        },
+        "2026-09-03": {
+          "n_positions": 21,
+          "net_sum": -0.9826097327496865
+        },
+        "2026-09-04": {
+          "n_positions": 4,
+          "net_sum": 3.408629186395157
+        },
+        "2026-09-05": {
+          "n_positions": 12,
+          "net_sum": -5.427051348414377
+        },
+        "2026-09-06": {
+          "n_positions": 8,
+          "net_sum": -11.225714671122914
+        },
+        "2026-09-07": {
+          "n_positions": 13,
+          "net_sum": -1.4145269738060189
+        },
+        "2026-09-08": {
+          "n_positions": 16,
+          "net_sum": 34.11211552863059
+        },
+        "2026-09-09": {
+          "n_positions": 5,
+          "net_sum": -11.772662380212441
+        },
+        "2026-09-10": {
+          "n_positions": 4,
+          "net_sum": 12.786943154567291
+        },
+        "2026-09-11": {
+          "n_positions": 3,
+          "net_sum": -1.9129350613378622
+        },
+        "2026-09-12": {
+          "n_positions": 4,
+          "net_sum": -12.17735210759741
+        },
+        "2026-09-13": {
+          "n_positions": 8,
+          "net_sum": 6.0743537186801255
+        },
+        "2026-09-14": {
+          "n_positions": 2,
+          "net_sum": -1.3479458433612732
+        },
+        "2026-09-15": {
+          "n_positions": 7,
+          "net_sum": -2.273598600222953
+        },
+        "2026-09-16": {
+          "n_positions": 8,
+          "net_sum": -1.3190179196866865
+        },
+        "2026-09-17": {
+          "n_positions": 2,
+          "net_sum": 4.435111834575027
+        },
+        "2026-09-18": {
+          "n_positions": 7,
+          "net_sum": -7.432580241543926
+        },
+        "2026-09-19": {
+          "n_positions": 8,
+          "net_sum": -10.712222241439163
+        },
+        "2026-09-20": {
+          "n_positions": 2,
+          "net_sum": -2.7407813275952373
+        },
+        "2026-09-21": {
+          "n_positions": 14,
+          "net_sum": 2.000582781587707
+        },
+        "2026-09-22": {
+          "n_positions": 7,
+          "net_sum": -4.240743545739845
+        },
+        "2026-09-23": {
+          "n_positions": 5,
+          "net_sum": 1.547638831589677
+        },
+        "2026-09-24": {
+          "n_positions": 11,
+          "net_sum": -1.5006745508683828
+        },
+        "2026-09-25": {
+          "n_positions": 3,
+          "net_sum": 4.821240500707036
+        },
+        "2026-09-26": {
+          "n_positions": 5,
+          "net_sum": -45.56283456235852
+        },
+        "2026-09-27": {
+          "n_positions": 11,
+          "net_sum": -1.032752776981991
+        },
+        "2026-09-28": {
+          "n_positions": 20,
+          "net_sum": 15.567972661418997
+        },
+        "2026-09-29": {
+          "n_positions": 4,
+          "net_sum": -35.34711659509646
+        },
+        "2026-09-30": {
+          "n_positions": 6,
+          "net_sum": 1.5830863124691803
+        },
+        "2026-10-01": {
+          "n_positions": 6,
+          "net_sum": -3.0408702550056654
+        },
+        "2026-10-02": {
+          "n_positions": 14,
+          "net_sum": -1.1305206527189364
+        },
+        "2026-10-04": {
+          "n_positions": 13,
+          "net_sum": -6.493726627304632
+        },
+        "2026-10-05": {
+          "n_positions": 12,
+          "net_sum": 4.6421995054234815
+        },
+        "2026-10-06": {
+          "n_positions": 4,
+          "net_sum": -6.469072021128442
+        },
+        "2026-10-07": {
+          "n_positions": 2,
+          "net_sum": 1.0172333654195516
+        },
+        "2026-10-08": {
+          "n_positions": 3,
+          "net_sum": -22.632753554259786
+        },
+        "2026-10-09": {
+          "n_positions": 3,
+          "net_sum": 2.146806204405237
+        },
+        "2026-10-10": {
+          "n_positions": 9,
+          "net_sum": -9.266776603027479
+        },
+        "2026-10-11": {
+          "n_positions": 6,
+          "net_sum": -9.023854872551208
+        },
+        "2026-10-12": {
+          "n_positions": 7,
+          "net_sum": -27.09377144449145
+        },
+        "2026-10-13": {
+          "n_positions": 6,
+          "net_sum": 11.852930280239363
+        },
+        "2026-10-14": {
+          "n_positions": 8,
+          "net_sum": 1.347428285166941
+        },
+        "2026-10-15": {
+          "n_positions": 9,
+          "net_sum": -2.877127350771557
+        },
+        "2026-10-16": {
+          "n_positions": 8,
+          "net_sum": -11.550286191248365
+        },
+        "2026-10-17": {
+          "n_positions": 6,
+          "net_sum": 2.375847653260324
+        },
+        "2026-10-18": {
+          "n_positions": 6,
+          "net_sum": 21.325982402178816
+        },
+        "2026-10-19": {
+          "n_positions": 8,
+          "net_sum": 0.658598726421161
+        },
+        "2026-10-20": {
+          "n_positions": 5,
+          "net_sum": -3.2029943307994437
+        },
+        "2026-10-21": {
+          "n_positions": 6,
+          "net_sum": -3.2367619158490113
+        },
+        "2026-10-22": {
+          "n_positions": 8,
+          "net_sum": -19.398184384293767
+        },
+        "2026-10-24": {
+          "n_positions": 5,
+          "net_sum": -4.118338743225355
+        },
+        "2026-10-25": {
+          "n_positions": 8,
+          "net_sum": -4.941996611741642
+        },
+        "2026-10-27": {
+          "n_positions": 10,
+          "net_sum": 2.8427043769179594
+        },
+        "2026-10-28": {
+          "n_positions": 8,
+          "net_sum": 0.6635908504606522
+        },
+        "2026-10-29": {
+          "n_positions": 6,
+          "net_sum": 9.30015998117359
+        },
+        "2026-10-30": {
+          "n_positions": 8,
+          "net_sum": -4.632226173578911
+        },
+        "2026-10-31": {
+          "n_positions": 6,
+          "net_sum": -1.5548306457224639
+        },
+        "2026-11-01": {
+          "n_positions": 2,
+          "net_sum": -1.9670853527599383
+        },
+        "2026-11-02": {
+          "n_positions": 17,
+          "net_sum": -1.556399929686405
+        },
+        "2026-11-03": {
+          "n_positions": 3,
+          "net_sum": -5.985959055850825
+        },
+        "2026-11-04": {
+          "n_positions": 9,
+          "net_sum": 10.03156373650533
+        },
+        "2026-11-05": {
+          "n_positions": 7,
+          "net_sum": -1.598297173883803
+        },
+        "2026-11-06": {
+          "n_positions": 2,
+          "net_sum": 2.5307297074989226
+        },
+        "2026-11-08": {
+          "n_positions": 13,
+          "net_sum": 18.108165435048182
+        },
+        "2026-11-13": {
+          "n_positions": 4,
+          "net_sum": 3.7487858408088846
+        },
+        "2026-11-14": {
+          "n_positions": 4,
+          "net_sum": 0.302103618926836
+        },
+        "2026-11-15": {
+          "n_positions": 4,
+          "net_sum": 1.628220777289133
+        },
+        "2026-11-16": {
+          "n_positions": 6,
+          "net_sum": -1.849345035163057
+        },
+        "2026-11-17": {
+          "n_positions": 2,
+          "net_sum": 1.537196826169907
+        },
+        "2026-11-18": {
+          "n_positions": 5,
+          "net_sum": -0.08543168598008988
+        },
+        "2026-11-20": {
+          "n_positions": 6,
+          "net_sum": 13.566009603746433
+        },
+        "2026-11-21": {
+          "n_positions": 4,
+          "net_sum": 12.407665651899833
+        },
+        "2026-11-24": {
+          "n_positions": 2,
+          "net_sum": -0.8057196448467527
+        },
+        "2026-11-25": {
+          "n_positions": 6,
+          "net_sum": 0.24983411396673816
+        },
+        "2026-11-27": {
+          "n_positions": 10,
+          "net_sum": 1.8804702358819763
+        },
+        "2026-11-28": {
+          "n_positions": 10,
+          "net_sum": 9.67385988522685
+        },
+        "2026-11-29": {
+          "n_positions": 10,
+          "net_sum": 13.402795670913285
+        },
+        "2026-11-30": {
+          "n_positions": 4,
+          "net_sum": -4.6803200323127525
+        },
+        "2026-12-01": {
+          "n_positions": 9,
+          "net_sum": -0.6420761302072949
+        },
+        "2026-12-02": {
+          "n_positions": 4,
+          "net_sum": -1.57803433616475
+        },
+        "2026-12-03": {
+          "n_positions": 8,
+          "net_sum": 4.793885448892743
+        },
+        "2026-12-06": {
+          "n_positions": 6,
+          "net_sum": 5.480069125536897
+        },
+        "2026-12-07": {
+          "n_positions": 3,
+          "net_sum": -0.15380012477514593
+        },
+        "2026-12-08": {
+          "n_positions": 3,
+          "net_sum": -0.21134093024469502
+        },
+        "2026-12-09": {
+          "n_positions": 7,
+          "net_sum": -2.5789063753528163
+        },
+        "2026-12-10": {
+          "n_positions": 2,
+          "net_sum": -2.5661092551654034
+        },
+        "2026-12-11": {
+          "n_positions": 8,
+          "net_sum": -28.845862107534234
+        },
+        "2026-12-12": {
+          "n_positions": 2,
+          "net_sum": 4.146159765203309
+        },
+        "2026-12-14": {
+          "n_positions": 11,
+          "net_sum": -8.636210676870634
+        },
+        "2026-12-15": {
+          "n_positions": 3,
+          "net_sum": -0.15905211680478343
+        },
+        "2026-12-16": {
+          "n_positions": 10,
+          "net_sum": 9.126648966743172
+        },
+        "2026-12-17": {
+          "n_positions": 6,
+          "net_sum": -6.981307704544668
+        },
+        "2026-12-18": {
+          "n_positions": 3,
+          "net_sum": 0.769656857788128
+        },
+        "2026-12-19": {
+          "n_positions": 3,
+          "net_sum": -3.9992281738759705
+        },
+        "2026-12-20": {
+          "n_positions": 5,
+          "net_sum": -47.65349570580765
+        },
+        "2026-12-21": {
+          "n_positions": 3,
+          "net_sum": -0.4269783041650639
+        },
+        "2026-12-22": {
+          "n_positions": 5,
+          "net_sum": -1.9980813848849335
+        },
+        "2026-12-23": {
+          "n_positions": 3,
+          "net_sum": -0.9675565465687455
+        },
+        "2026-12-24": {
+          "n_positions": 4,
+          "net_sum": 0.8272084959853496
+        },
+        "2026-12-25": {
+          "n_positions": 3,
+          "net_sum": -1.2496327676303338
+        },
+        "2026-12-26": {
+          "n_positions": 4,
+          "net_sum": -2.7691792561390063
+        }
+      },
+      "by_month_net": {
+        "2026-09": {
+          "n_positions": 236,
+          "net_sum": -74.6820439271262
+        },
+        "2026-10": {
+          "n_positions": 200,
+          "net_sum": -82.49061074665107
+        },
+        "2026-11": {
+          "n_positions": 130,
+          "net_sum": 70.53884319339866
+        },
+        "2026-12": {
+          "n_positions": 115,
+          "net_sum": -86.27322323658653
+        }
+      },
+      "mfe_mean": 2.722967147365773,
+      "mfe_median": 1.6556291390728417,
+      "mae_mean": 2.938004860750855,
+      "mae_median": 1.5957259540909827,
+      "ever_in_profit_share": 1.0,
+      "mfe_ge_1r_share": null,
+      "touched_tp_share": 0.0,
+      "cost_to_turnover_ratio": 0.001,
+      "cost_to_initial_risk_ratio": null,
+      "cluster_n": 620,
+      "market_day_cluster_n": 102,
+      "cluster_size_min": 1,
+      "cluster_size_mean": 1.0983870967741935,
+      "cluster_size_max": 3,
+      "cluster_kish_n_eff": 576.1006211180124,
+      "kish_n_eff": 576.1006211180124,
+      "cluster_bootstrap_ci_low": -0.6155870899728322,
+      "cluster_bootstrap_ci_high": 0.09372609046618204,
+      "ci_low": -0.6155870899728322,
+      "ci_high": 0.09372609046618204,
+      "market_day_bootstrap_ci_low": -0.602781184445101,
+      "market_day_bootstrap_ci_high": 0.06455096549359253,
+      "cluster_se": 0.1940969652252803,
+      "mde": 0.5437791886557322,
+      "mde_formula": "(1.959963984540054 + 0.8416212335729143) * statistics.stdev(cluster_bootstrap_replicate_means)",
+      "n_blocks": 620,
+      "power_reference_status": "PASS",
+      "power_reference_detail_label": "POWER_REFERENCES_MET_EXPLORATORY_ONLY",
+      "underpowered_by_cluster_n": false,
+      "underpowered_by_mde": false,
+      "p_raw": 0.16966067864271456,
+      "p_two_sided_cluster_bootstrap": 0.16966067864271456,
+      "funding_status_counts": {
+        "MEASURED_OK": 677,
+        "UNKNOWN": 4
+      },
+      "funding_measured_positions_n": 677,
+      "funding_none_positions_n": 4,
+      "gini_definition": "Gini over positive net profits only: sum_{i,j}|x_i-x_j|/(2*n_pos*sum(x)); largest_winning_cluster_share by symbol|utc_day cluster net",
+      "capital_usage_mean_margin_ratio": 0.005838536060279871,
+      "capital_usage_peak_margin_ratio": 0.032,
+      "peak_concurrent_positions": 16
+    }
+  },
+  "arms": {
+    "residual_trend_continuation": {
+      "n_positions": 4134,
+      "expectancy": -0.16702111967422315,
+      "net_mean": -0.16702111967422315,
+      "net_sum": -690.4653087332384,
+      "net_pnl_full_sum": -690.4653087332384,
+      "median_trade": -0.3564392936243884,
+      "win_rate": 0.44726656990807934,
+      "payoff": 1.1228050926077717,
+      "profit_factor": 0.9085630705609498,
+      "gross_pnl_sum": 136.6828689887882,
+      "fees_sum": 413.5740888610133,
+      "slippage_cost_sum": 413.5740888610133,
+      "funding_overlay_sum": -25.854364918635632,
+      "close_only_net_pnl_sum": -276.8912198722251,
+      "r_mean": null,
+      "r_median": null,
+      "r_multiple_mean": null,
+      "r_multiple_median": null,
+      "max_drawdown": 1053.442807956324,
+      "max_drawdown_pct": 0.1042055929969269,
+      "max_drawdown_curve_definition": "CLOSED_POSITION_CUMULATIVE_NET_ORDERED_BY_EXIT_TIME",
+      "left_tail_5pct": -7.410125922429351,
+      "cvar_5pct": -13.057456784965986,
+      "turnover_usdt": 827148.1777220266,
+      "turnover_x_initial_equity": 82.71481777220266,
+      "top1_profit_share": 0.010876226645158464,
+      "top3_profit_share": 0.02542206090826618,
+      "top5_profit_share": 0.0396179197973527,
+      "top1_share_of_net_sum": null,
+      "top3_share_of_net_sum": null,
+      "top5_share_of_net_sum": null,
+      "largest_loss_share": 0.004967178033050692,
+      "gini_of_positive_profits": 0.5633056104162704,
+      "gini_net_pnl": 0.5633056104162704,
+      "largest_winning_cluster_share": 0.037459645771125316,
+      "by_symbol_net": {
+        "AAVEUSDT": {
+          "n_positions": 120,
+          "net_sum": -41.36893927815744
+        },
+        "ADAUSDT": {
+          "n_positions": 56,
+          "net_sum": -32.903999399002984
+        },
+        "AVAXUSDT": {
+          "n_positions": 72,
+          "net_sum": 18.006824545458876
+        },
+        "BCHUSDT": {
+          "n_positions": 139,
+          "net_sum": -102.29956804797925
+        },
+        "BNBUSDT": {
+          "n_positions": 42,
+          "net_sum": 3.9203373961695944
+        },
+        "BTWUSDT": {
+          "n_positions": 428,
+          "net_sum": 170.70564413055627
+        },
+        "CCUSDT": {
+          "n_positions": 166,
+          "net_sum": -103.27626760843245
+        },
+        "DOGEUSDT": {
+          "n_positions": 35,
+          "net_sum": 1.0899675338166634
+        },
+        "ENAUSDT": {
+          "n_positions": 186,
+          "net_sum": -6.964307381439722
+        },
+        "ETHUSDT": {
+          "n_positions": 11,
+          "net_sum": -6.441406910217086
+        },
+        "HBARUSDT": {
+          "n_positions": 101,
+          "net_sum": -31.894189531947767
+        },
+        "HYPEUSDT": {
+          "n_positions": 152,
+          "net_sum": -97.17649337753974
+        },
+        "LINKUSDT": {
+          "n_positions": 72,
+          "net_sum": -11.69269752883646
+        },
+        "LTCUSDT": {
+          "n_positions": 110,
+          "net_sum": -21.308669763563245
+        },
+        "MUSDT": {
+          "n_positions": 277,
+          "net_sum": -88.08423098459659
+        },
+        "NEARUSDT": {
+          "n_positions": 324,
+          "net_sum": -115.97936523039373
+        },
+        "PAXGUSDT": {
+          "n_positions": 55,
+          "net_sum": 0.057189602100007675
+        },
+        "QNTUSDT": {
+          "n_positions": 208,
+          "net_sum": 215.82325516931903
+        },
+        "SOLUSDT": {
+          "n_positions": 24,
+          "net_sum": 15.148774050554161
+        },
+        "SUIUSDT": {
+          "n_positions": 70,
+          "net_sum": -29.49612538141512
+        },
+        "TAOUSDT": {
+          "n_positions": 124,
+          "net_sum": -83.85577065757748
+        },
+        "TRXUSDT": {
+          "n_positions": 81,
+          "net_sum": 3.7742266468930974
+        },
+        "UNIUSDT": {
+          "n_positions": 196,
+          "net_sum": 26.032109088822118
+        },
+        "VVVUSDT": {
+          "n_positions": 222,
+          "net_sum": 1.4655108424470575
+        },
+        "XAUTUSDT": {
+          "n_positions": 55,
+          "net_sum": -4.659045763697928
+        },
+        "XLMUSDT": {
+          "n_positions": 107,
+          "net_sum": -58.310869900803716
+        },
+        "XMRUSDT": {
+          "n_positions": 273,
+          "net_sum": -41.412881343584615
+        },
+        "XRPUSDT": {
+          "n_positions": 67,
+          "net_sum": -17.36655921834948
+        },
+        "ZECUSDT": {
+          "n_positions": 361,
+          "net_sum": -251.99776043184025
+        }
+      },
+      "by_utc_day_net": {
+        "2026-09-01": {
+          "n_positions": 36,
+          "net_sum": -35.27467042060307
+        },
+        "2026-09-02": {
+          "n_positions": 36,
+          "net_sum": -32.71684087398754
+        },
+        "2026-09-03": {
+          "n_positions": 36,
+          "net_sum": -58.99659467013737
+        },
+        "2026-09-04": {
+          "n_positions": 36,
+          "net_sum": -9.586753779221322
+        },
+        "2026-09-05": {
+          "n_positions": 36,
+          "net_sum": -67.47410430429846
+        },
+        "2026-09-06": {
+          "n_positions": 36,
+          "net_sum": -17.00463778001511
+        },
+        "2026-09-07": {
+          "n_positions": 36,
+          "net_sum": -33.24419126203725
+        },
+        "2026-09-08": {
+          "n_positions": 36,
+          "net_sum": 113.01872131160344
+        },
+        "2026-09-09": {
+          "n_positions": 36,
+          "net_sum": -13.900927238397758
+        },
+        "2026-09-10": {
+          "n_positions": 36,
+          "net_sum": -9.666708344129203
+        },
+        "2026-09-11": {
+          "n_positions": 36,
+          "net_sum": -40.951900343757
+        },
+        "2026-09-12": {
+          "n_positions": 36,
+          "net_sum": -4.369140675982618
+        },
+        "2026-09-13": {
+          "n_positions": 36,
+          "net_sum": 66.95759204670345
+        },
+        "2026-09-14": {
+          "n_positions": 36,
+          "net_sum": -65.33439436067152
+        },
+        "2026-09-15": {
+          "n_positions": 36,
+          "net_sum": -49.1812481851458
+        },
+        "2026-09-16": {
+          "n_positions": 36,
+          "net_sum": 39.67188505165186
+        },
+        "2026-09-17": {
+          "n_positions": 35,
+          "net_sum": 115.17648709621693
+        },
+        "2026-09-18": {
+          "n_positions": 36,
+          "net_sum": 47.643145383122054
+        },
+        "2026-09-19": {
+          "n_positions": 36,
+          "net_sum": -24.767330733032043
+        },
+        "2026-09-20": {
+          "n_positions": 36,
+          "net_sum": -60.960873998181604
+        },
+        "2026-09-21": {
+          "n_positions": 36,
+          "net_sum": 12.6887743237977
+        },
+        "2026-09-22": {
+          "n_positions": 36,
+          "net_sum": 10.98998861066955
+        },
+        "2026-09-23": {
+          "n_positions": 36,
+          "net_sum": 31.038258285883177
+        },
+        "2026-09-24": {
+          "n_positions": 36,
+          "net_sum": 31.09094127528141
+        },
+        "2026-09-25": {
+          "n_positions": 36,
+          "net_sum": -61.03946322567421
+        },
+        "2026-09-26": {
+          "n_positions": 36,
+          "net_sum": 7.301516104791117
+        },
+        "2026-09-27": {
+          "n_positions": 36,
+          "net_sum": 214.10902761049553
+        },
+        "2026-09-28": {
+          "n_positions": 36,
+          "net_sum": -145.9337322731654
+        },
+        "2026-09-29": {
+          "n_positions": 36,
+          "net_sum": -31.126854242809475
+        },
+        "2026-09-30": {
+          "n_positions": 36,
+          "net_sum": -68.09817385404834
+        },
+        "2026-10-01": {
+          "n_positions": 36,
+          "net_sum": -17.469837031835713
+        },
+        "2026-10-02": {
+          "n_positions": 36,
+          "net_sum": -18.977099602332014
+        },
+        "2026-10-03": {
+          "n_positions": 36,
+          "net_sum": -107.12652734066769
+        },
+        "2026-10-04": {
+          "n_positions": 36,
+          "net_sum": -71.11190473392881
+        },
+        "2026-10-05": {
+          "n_positions": 36,
+          "net_sum": -76.56942888392236
+        },
+        "2026-10-06": {
+          "n_positions": 36,
+          "net_sum": -15.948904679658503
+        },
+        "2026-10-07": {
+          "n_positions": 36,
+          "net_sum": 23.270845483312378
+        },
+        "2026-10-08": {
+          "n_positions": 36,
+          "net_sum": -28.507832503936097
+        },
+        "2026-10-09": {
+          "n_positions": 36,
+          "net_sum": 18.074992774207253
+        },
+        "2026-10-10": {
+          "n_positions": 36,
+          "net_sum": -3.9612742818169107
+        },
+        "2026-10-11": {
+          "n_positions": 36,
+          "net_sum": 25.932530153561864
+        },
+        "2026-10-12": {
+          "n_positions": 36,
+          "net_sum": -49.92426635745588
+        },
+        "2026-10-13": {
+          "n_positions": 34,
+          "net_sum": 89.36233417081631
+        },
+        "2026-10-14": {
+          "n_positions": 36,
+          "net_sum": -11.03075270454133
+        },
+        "2026-10-15": {
+          "n_positions": 36,
+          "net_sum": 23.779554915316943
+        },
+        "2026-10-16": {
+          "n_positions": 36,
+          "net_sum": -39.43867491108073
+        },
+        "2026-10-17": {
+          "n_positions": 36,
+          "net_sum": 61.216529488683285
+        },
+        "2026-10-18": {
+          "n_positions": 34,
+          "net_sum": -20.603768250997994
+        },
+        "2026-10-19": {
+          "n_positions": 36,
+          "net_sum": 13.535653026667202
+        },
+        "2026-10-20": {
+          "n_positions": 36,
+          "net_sum": -64.66703416668769
+        },
+        "2026-10-21": {
+          "n_positions": 36,
+          "net_sum": -110.23317563900434
+        },
+        "2026-10-22": {
+          "n_positions": 36,
+          "net_sum": -44.19630584737932
+        },
+        "2026-10-23": {
+          "n_positions": 36,
+          "net_sum": -11.119756633638032
+        },
+        "2026-10-24": {
+          "n_positions": 36,
+          "net_sum": -34.788655182907654
+        },
+        "2026-10-25": {
+          "n_positions": 36,
+          "net_sum": -2.782301485431666
+        },
+        "2026-10-26": {
+          "n_positions": 36,
+          "net_sum": 32.16765369092442
+        },
+        "2026-10-27": {
+          "n_positions": 36,
+          "net_sum": 5.370107162149142
+        },
+        "2026-10-28": {
+          "n_positions": 36,
+          "net_sum": -21.8222627343902
+        },
+        "2026-10-29": {
+          "n_positions": 36,
+          "net_sum": -84.57185897899024
+        },
+        "2026-10-30": {
+          "n_positions": 36,
+          "net_sum": 49.63889418257781
+        },
+        "2026-10-31": {
+          "n_positions": 36,
+          "net_sum": 46.697718050199896
+        },
+        "2026-11-01": {
+          "n_positions": 36,
+          "net_sum": -4.797734816754471
+        },
+        "2026-11-02": {
+          "n_positions": 36,
+          "net_sum": -17.147605695590716
+        },
+        "2026-11-03": {
+          "n_positions": 36,
+          "net_sum": -44.194133594559645
+        },
+        "2026-11-04": {
+          "n_positions": 36,
+          "net_sum": -23.52629832169507
+        },
+        "2026-11-05": {
+          "n_positions": 36,
+          "net_sum": 23.72891907914034
+        },
+        "2026-11-06": {
+          "n_positions": 36,
+          "net_sum": 24.165124529173582
+        },
+        "2026-11-07": {
+          "n_positions": 36,
+          "net_sum": -27.748381569845748
+        },
+        "2026-11-08": {
+          "n_positions": 36,
+          "net_sum": -18.031459476104324
+        },
+        "2026-11-09": {
+          "n_positions": 36,
+          "net_sum": 22.759934255841202
+        },
+        "2026-11-10": {
+          "n_positions": 36,
+          "net_sum": 24.10342308261458
+        },
+        "2026-11-11": {
+          "n_positions": 36,
+          "net_sum": 9.631343760465242
+        },
+        "2026-11-12": {
+          "n_positions": 35,
+          "net_sum": 6.433864175678722
+        },
+        "2026-11-13": {
+          "n_positions": 32,
+          "net_sum": -27.92569680526421
+        },
+        "2026-11-14": {
+          "n_positions": 34,
+          "net_sum": -8.32242708681801
+        },
+        "2026-11-15": {
+          "n_positions": 34,
+          "net_sum": -4.323182346293259
+        },
+        "2026-11-16": {
+          "n_positions": 34,
+          "net_sum": -25.603547513798496
+        },
+        "2026-11-17": {
+          "n_positions": 36,
+          "net_sum": 3.0657524483992806
+        },
+        "2026-11-18": {
+          "n_positions": 35,
+          "net_sum": -12.220245029173286
+        },
+        "2026-11-19": {
+          "n_positions": 36,
+          "net_sum": -41.594537459317195
+        },
+        "2026-11-20": {
+          "n_positions": 34,
+          "net_sum": -16.310765361545954
+        },
+        "2026-11-21": {
+          "n_positions": 36,
+          "net_sum": -61.938107858493424
+        },
+        "2026-11-22": {
+          "n_positions": 36,
+          "net_sum": -11.435572529726127
+        },
+        "2026-11-23": {
+          "n_positions": 35,
+          "net_sum": -26.655106051553382
+        },
+        "2026-11-24": {
+          "n_positions": 33,
+          "net_sum": -31.44502238777729
+        },
+        "2026-11-25": {
+          "n_positions": 35,
+          "net_sum": 5.471916971842772
+        },
+        "2026-11-26": {
+          "n_positions": 36,
+          "net_sum": -14.59304418781646
+        },
+        "2026-11-27": {
+          "n_positions": 36,
+          "net_sum": -3.4665557186717484
+        },
+        "2026-11-28": {
+          "n_positions": 36,
+          "net_sum": -15.285880186549816
+        },
+        "2026-11-29": {
+          "n_positions": 36,
+          "net_sum": 0.2908199041553232
+        },
+        "2026-11-30": {
+          "n_positions": 36,
+          "net_sum": 83.30740096065708
+        },
+        "2026-12-01": {
+          "n_positions": 36,
+          "net_sum": 9.065951426842403
+        },
+        "2026-12-02": {
+          "n_positions": 36,
+          "net_sum": 8.836641409197323
+        },
+        "2026-12-03": {
+          "n_positions": 35,
+          "net_sum": 30.763557918029253
+        },
+        "2026-12-04": {
+          "n_positions": 36,
+          "net_sum": 60.27973521302668
+        },
+        "2026-12-05": {
+          "n_positions": 36,
+          "net_sum": -13.62467912713169
+        },
+        "2026-12-06": {
+          "n_positions": 35,
+          "net_sum": -38.81476394863276
+        },
+        "2026-12-07": {
+          "n_positions": 36,
+          "net_sum": -12.546209277438713
+        },
+        "2026-12-08": {
+          "n_positions": 36,
+          "net_sum": 4.589607254987863
+        },
+        "2026-12-09": {
+          "n_positions": 36,
+          "net_sum": 9.106786545539485
+        },
+        "2026-12-10": {
+          "n_positions": 36,
+          "net_sum": 90.63666793606829
+        },
+        "2026-12-11": {
+          "n_positions": 35,
+          "net_sum": 62.4636734063885
+        },
+        "2026-12-12": {
+          "n_positions": 36,
+          "net_sum": -11.699649036103528
+        },
+        "2026-12-13": {
+          "n_positions": 36,
+          "net_sum": 3.6204275495802696
+        },
+        "2026-12-14": {
+          "n_positions": 35,
+          "net_sum": -17.095392673089627
+        },
+        "2026-12-15": {
+          "n_positions": 36,
+          "net_sum": 43.26097608561063
+        },
+        "2026-12-16": {
+          "n_positions": 36,
+          "net_sum": -35.020743851537894
+        },
+        "2026-12-17": {
+          "n_positions": 34,
+          "net_sum": -13.439712939707723
+        },
+        "2026-12-18": {
+          "n_positions": 36,
+          "net_sum": -9.18469714896767
+        },
+        "2026-12-19": {
+          "n_positions": 36,
+          "net_sum": -10.970409051156164
+        },
+        "2026-12-20": {
+          "n_positions": 36,
+          "net_sum": 109.36196319508433
+        },
+        "2026-12-21": {
+          "n_positions": 35,
+          "net_sum": -19.439191595084637
+        },
+        "2026-12-22": {
+          "n_positions": 27,
+          "net_sum": -55.79939704258749
+        },
+        "2026-12-23": {
+          "n_positions": 30,
+          "net_sum": -30.867145528335385
+        },
+        "2026-12-24": {
+          "n_positions": 28,
+          "net_sum": -23.43269533773793
+        },
+        "2026-12-25": {
+          "n_positions": 36,
+          "net_sum": -3.1396266385889815
+        },
+        "2026-12-26": {
+          "n_positions": 12,
+          "net_sum": -8.023166330847248
+        }
+      },
+      "by_month_net": {
+        "2026-09": {
+          "n_positions": 1079,
+          "net_sum": -139.94220346507885
+        },
+        "2026-10": {
+          "n_positions": 1112,
+          "net_sum": -445.80480885218753
+        },
+        "2026-11": {
+          "n_positions": 1061,
+          "net_sum": -233.60680482938108
+        },
+        "2026-12": {
+          "n_positions": 882,
+          "net_sum": 128.88850841340792
+        }
+      },
+      "mfe_mean": 3.890115162124134,
+      "mfe_median": 2.271889164814392,
+      "mae_mean": 3.6909949781236855,
+      "mae_median": 2.4350587785187727,
+      "ever_in_profit_share": 0.9985486211901307,
+      "mfe_ge_1r_share": null,
+      "touched_tp_share": 0.0,
+      "cost_to_turnover_ratio": 0.001,
+      "cost_to_initial_risk_ratio": null,
+      "cluster_n": 1513,
+      "market_day_cluster_n": 117,
+      "cluster_size_min": 1,
+      "cluster_size_mean": 2.7323198942498346,
+      "cluster_size_max": 6,
+      "cluster_kish_n_eff": 1113.2071391349662,
+      "kish_n_eff": 1113.2071391349662,
+      "cluster_bootstrap_ci_low": -0.4270109652610071,
+      "cluster_bootstrap_ci_high": 0.10428283736410753,
+      "ci_low": -0.4270109652610071,
+      "ci_high": 0.10428283736410753,
+      "market_day_bootstrap_ci_low": -0.42197981250237315,
+      "market_day_bootstrap_ci_high": 0.060962431538965474,
+      "cluster_se": 0.13381931152851956,
+      "mde": 0.37490620507635475,
+      "mde_formula": "(1.959963984540054 + 0.8416212335729143) * statistics.stdev(cluster_bootstrap_replicate_means)",
+      "n_blocks": 1513,
+      "power_reference_status": "PASS",
+      "power_reference_detail_label": "POWER_REFERENCES_MET_EXPLORATORY_ONLY",
+      "underpowered_by_cluster_n": false,
+      "underpowered_by_mde": false,
+      "p_raw": 0.19760479041916168,
+      "p_two_sided_cluster_bootstrap": 0.19760479041916168,
+      "funding_status_counts": {
+        "MEASURED_OK": 4106,
+        "UNKNOWN": 28
+      },
+      "funding_measured_positions_n": 4106,
+      "funding_none_positions_n": 28,
+      "gini_definition": "Gini over positive net profits only: sum_{i,j}|x_i-x_j|/(2*n_pos*sum(x)); largest_winning_cluster_share by symbol|utc_day cluster net",
+      "capital_usage_mean_margin_ratio": 0.03548405589394482,
+      "capital_usage_peak_margin_ratio": 0.036,
+      "peak_concurrent_positions": 18
+    },
+    "residual_mean_reversion": {
+      "n_positions": 681,
+      "expectancy": -0.2539016662510501,
+      "net_mean": -0.2539016662510501,
+      "net_sum": -172.90703471696511,
+      "net_pnl_full_sum": -172.90703471696511,
+      "median_trade": -0.061116892126260314,
+      "win_rate": 0.48751835535976507,
+      "payoff": 0.8692729390066947,
+      "profit_factor": 0.8269301310894631,
+      "gross_pnl_sum": -36.50910579813809,
+      "fees_sum": 68.19896445941352,
+      "slippage_cost_sum": 68.19896445941352,
+      "funding_overlay_sum": 8.900841533735043,
+      "close_only_net_pnl_sum": -104.7080702575516,
+      "r_mean": null,
+      "r_median": null,
+      "r_multiple_mean": null,
+      "r_multiple_median": null,
+      "max_drawdown": 200.45867496519895,
+      "max_drawdown_pct": 0.019991084392727274,
+      "max_drawdown_curve_definition": "CLOSED_POSITION_CUMULATIVE_NET_ORDERED_BY_EXIT_TIME",
+      "left_tail_5pct": -5.848597811217517,
+      "cvar_5pct": -12.584849220568218,
+      "turnover_usdt": 136397.92891882703,
+      "turnover_x_initial_equity": 13.639792891882703,
+      "top1_profit_share": 0.0467771422881518,
+      "top3_profit_share": 0.10554717170035141,
+      "top5_profit_share": 0.14437208061817455,
+      "top1_share_of_net_sum": null,
+      "top3_share_of_net_sum": null,
+      "top5_share_of_net_sum": null,
+      "largest_loss_share": 0.04981782088536066,
+      "gini_of_positive_profits": 0.5602690789687782,
+      "gini_net_pnl": 0.5602690789687782,
+      "largest_winning_cluster_share": 0.07788749636026243,
+      "by_symbol_net": {
+        "AAVEUSDT": {
+          "n_positions": 11,
+          "net_sum": -18.905365367149514
+        },
+        "ADAUSDT": {
+          "n_positions": 16,
+          "net_sum": -20.4986359906016
+        },
+        "AVAXUSDT": {
+          "n_positions": 19,
+          "net_sum": -4.493075796386691
+        },
+        "BCHUSDT": {
+          "n_positions": 29,
+          "net_sum": 2.6966386016223405
+        },
+        "BNBUSDT": {
+          "n_positions": 32,
+          "net_sum": -8.538242234833792
+        },
+        "BTWUSDT": {
+          "n_positions": 27,
+          "net_sum": 30.69848723006615
+        },
+        "CCUSDT": {
+          "n_positions": 25,
+          "net_sum": -24.198436325171727
+        },
+        "DOGEUSDT": {
+          "n_positions": 19,
+          "net_sum": -0.5025256141233303
+        },
+        "ENAUSDT": {
+          "n_positions": 18,
+          "net_sum": -3.932316148614608
+        },
+        "ETHUSDT": {
+          "n_positions": 20,
+          "net_sum": 3.608647093795506
+        },
+        "HBARUSDT": {
+          "n_positions": 16,
+          "net_sum": -1.0610913508344844
+        },
+        "HYPEUSDT": {
+          "n_positions": 23,
+          "net_sum": 8.295064005801535
+        },
+        "LINKUSDT": {
+          "n_positions": 23,
+          "net_sum": -7.331952057626854
+        },
+        "LTCUSDT": {
+          "n_positions": 19,
+          "net_sum": 9.35828231720968
+        },
+        "MUSDT": {
+          "n_positions": 28,
+          "net_sum": -31.111197264744646
+        },
+        "NEARUSDT": {
+          "n_positions": 23,
+          "net_sum": -28.451591499624328
+        },
+        "PAXGUSDT": {
+          "n_positions": 36,
+          "net_sum": -1.5763382865732547
+        },
+        "QNTUSDT": {
+          "n_positions": 19,
+          "net_sum": -61.58346685534294
+        },
+        "SOLUSDT": {
+          "n_positions": 25,
+          "net_sum": -8.49125360853635
+        },
+        "SUIUSDT": {
+          "n_positions": 18,
+          "net_sum": -12.629852797693717
+        },
+        "TAOUSDT": {
+          "n_positions": 18,
+          "net_sum": -1.2875532825305627
+        },
+        "TRXUSDT": {
+          "n_positions": 28,
+          "net_sum": -6.860917616528983
+        },
+        "UNIUSDT": {
+          "n_positions": 21,
+          "net_sum": -27.922473767640305
+        },
+        "VVVUSDT": {
+          "n_positions": 29,
+          "net_sum": 47.83357728122893
+        },
+        "XAUTUSDT": {
+          "n_positions": 35,
+          "net_sum": -0.536949337159845
+        },
+        "XLMUSDT": {
+          "n_positions": 23,
+          "net_sum": 20.12244214187759
+        },
+        "XMRUSDT": {
+          "n_positions": 28,
+          "net_sum": 10.239138508462698
+        },
+        "XRPUSDT": {
+          "n_positions": 26,
+          "net_sum": 2.0678264535237183
+        },
+        "ZECUSDT": {
+          "n_positions": 27,
+          "net_sum": -37.91390314883569
+        }
+      },
+      "by_utc_day_net": {
+        "2026-09-01": {
+          "n_positions": 9,
+          "net_sum": -5.486982661144875
+        },
+        "2026-09-02": {
+          "n_positions": 7,
+          "net_sum": 2.8903847035330124
+        },
+        "2026-09-03": {
+          "n_positions": 21,
+          "net_sum": -0.9826097327496865
+        },
+        "2026-09-04": {
+          "n_positions": 4,
+          "net_sum": 3.408629186395157
+        },
+        "2026-09-05": {
+          "n_positions": 12,
+          "net_sum": -5.427051348414377
+        },
+        "2026-09-06": {
+          "n_positions": 8,
+          "net_sum": -11.225714671122914
+        },
+        "2026-09-07": {
+          "n_positions": 13,
+          "net_sum": -1.4145269738060189
+        },
+        "2026-09-08": {
+          "n_positions": 16,
+          "net_sum": 34.11211552863059
+        },
+        "2026-09-09": {
+          "n_positions": 5,
+          "net_sum": -11.772662380212441
+        },
+        "2026-09-10": {
+          "n_positions": 4,
+          "net_sum": 12.786943154567291
+        },
+        "2026-09-11": {
+          "n_positions": 3,
+          "net_sum": -1.9129350613378622
+        },
+        "2026-09-12": {
+          "n_positions": 4,
+          "net_sum": -12.17735210759741
+        },
+        "2026-09-13": {
+          "n_positions": 8,
+          "net_sum": 6.0743537186801255
+        },
+        "2026-09-14": {
+          "n_positions": 2,
+          "net_sum": -1.3479458433612732
+        },
+        "2026-09-15": {
+          "n_positions": 7,
+          "net_sum": -2.273598600222953
+        },
+        "2026-09-16": {
+          "n_positions": 8,
+          "net_sum": -1.3190179196866865
+        },
+        "2026-09-17": {
+          "n_positions": 2,
+          "net_sum": 4.435111834575027
+        },
+        "2026-09-18": {
+          "n_positions": 7,
+          "net_sum": -7.432580241543926
+        },
+        "2026-09-19": {
+          "n_positions": 8,
+          "net_sum": -10.712222241439163
+        },
+        "2026-09-20": {
+          "n_positions": 2,
+          "net_sum": -2.7407813275952373
+        },
+        "2026-09-21": {
+          "n_positions": 14,
+          "net_sum": 2.000582781587707
+        },
+        "2026-09-22": {
+          "n_positions": 7,
+          "net_sum": -4.240743545739845
+        },
+        "2026-09-23": {
+          "n_positions": 5,
+          "net_sum": 1.547638831589677
+        },
+        "2026-09-24": {
+          "n_positions": 11,
+          "net_sum": -1.5006745508683828
+        },
+        "2026-09-25": {
+          "n_positions": 3,
+          "net_sum": 4.821240500707036
+        },
+        "2026-09-26": {
+          "n_positions": 5,
+          "net_sum": -45.56283456235852
+        },
+        "2026-09-27": {
+          "n_positions": 11,
+          "net_sum": -1.032752776981991
+        },
+        "2026-09-28": {
+          "n_positions": 20,
+          "net_sum": 15.567972661418997
+        },
+        "2026-09-29": {
+          "n_positions": 4,
+          "net_sum": -35.34711659509646
+        },
+        "2026-09-30": {
+          "n_positions": 6,
+          "net_sum": 1.5830863124691803
+        },
+        "2026-10-01": {
+          "n_positions": 6,
+          "net_sum": -3.0408702550056654
+        },
+        "2026-10-02": {
+          "n_positions": 14,
+          "net_sum": -1.1305206527189364
+        },
+        "2026-10-04": {
+          "n_positions": 13,
+          "net_sum": -6.493726627304632
+        },
+        "2026-10-05": {
+          "n_positions": 12,
+          "net_sum": 4.6421995054234815
+        },
+        "2026-10-06": {
+          "n_positions": 4,
+          "net_sum": -6.469072021128442
+        },
+        "2026-10-07": {
+          "n_positions": 2,
+          "net_sum": 1.0172333654195516
+        },
+        "2026-10-08": {
+          "n_positions": 3,
+          "net_sum": -22.632753554259786
+        },
+        "2026-10-09": {
+          "n_positions": 3,
+          "net_sum": 2.146806204405237
+        },
+        "2026-10-10": {
+          "n_positions": 9,
+          "net_sum": -9.266776603027479
+        },
+        "2026-10-11": {
+          "n_positions": 6,
+          "net_sum": -9.023854872551208
+        },
+        "2026-10-12": {
+          "n_positions": 7,
+          "net_sum": -27.09377144449145
+        },
+        "2026-10-13": {
+          "n_positions": 6,
+          "net_sum": 11.852930280239363
+        },
+        "2026-10-14": {
+          "n_positions": 8,
+          "net_sum": 1.347428285166941
+        },
+        "2026-10-15": {
+          "n_positions": 9,
+          "net_sum": -2.877127350771557
+        },
+        "2026-10-16": {
+          "n_positions": 8,
+          "net_sum": -11.550286191248365
+        },
+        "2026-10-17": {
+          "n_positions": 6,
+          "net_sum": 2.375847653260324
+        },
+        "2026-10-18": {
+          "n_positions": 6,
+          "net_sum": 21.325982402178816
+        },
+        "2026-10-19": {
+          "n_positions": 8,
+          "net_sum": 0.658598726421161
+        },
+        "2026-10-20": {
+          "n_positions": 5,
+          "net_sum": -3.2029943307994437
+        },
+        "2026-10-21": {
+          "n_positions": 6,
+          "net_sum": -3.2367619158490113
+        },
+        "2026-10-22": {
+          "n_positions": 8,
+          "net_sum": -19.398184384293767
+        },
+        "2026-10-24": {
+          "n_positions": 5,
+          "net_sum": -4.118338743225355
+        },
+        "2026-10-25": {
+          "n_positions": 8,
+          "net_sum": -4.941996611741642
+        },
+        "2026-10-27": {
+          "n_positions": 10,
+          "net_sum": 2.8427043769179594
+        },
+        "2026-10-28": {
+          "n_positions": 8,
+          "net_sum": 0.6635908504606522
+        },
+        "2026-10-29": {
+          "n_positions": 6,
+          "net_sum": 9.30015998117359
+        },
+        "2026-10-30": {
+          "n_positions": 8,
+          "net_sum": -4.632226173578911
+        },
+        "2026-10-31": {
+          "n_positions": 6,
+          "net_sum": -1.5548306457224639
+        },
+        "2026-11-01": {
+          "n_positions": 2,
+          "net_sum": -1.9670853527599383
+        },
+        "2026-11-02": {
+          "n_positions": 17,
+          "net_sum": -1.556399929686405
+        },
+        "2026-11-03": {
+          "n_positions": 3,
+          "net_sum": -5.985959055850825
+        },
+        "2026-11-04": {
+          "n_positions": 9,
+          "net_sum": 10.03156373650533
+        },
+        "2026-11-05": {
+          "n_positions": 7,
+          "net_sum": -1.598297173883803
+        },
+        "2026-11-06": {
+          "n_positions": 2,
+          "net_sum": 2.5307297074989226
+        },
+        "2026-11-08": {
+          "n_positions": 13,
+          "net_sum": 18.108165435048182
+        },
+        "2026-11-13": {
+          "n_positions": 4,
+          "net_sum": 3.7487858408088846
+        },
+        "2026-11-14": {
+          "n_positions": 4,
+          "net_sum": 0.302103618926836
+        },
+        "2026-11-15": {
+          "n_positions": 4,
+          "net_sum": 1.628220777289133
+        },
+        "2026-11-16": {
+          "n_positions": 6,
+          "net_sum": -1.849345035163057
+        },
+        "2026-11-17": {
+          "n_positions": 2,
+          "net_sum": 1.537196826169907
+        },
+        "2026-11-18": {
+          "n_positions": 5,
+          "net_sum": -0.08543168598008988
+        },
+        "2026-11-20": {
+          "n_positions": 6,
+          "net_sum": 13.566009603746433
+        },
+        "2026-11-21": {
+          "n_positions": 4,
+          "net_sum": 12.407665651899833
+        },
+        "2026-11-24": {
+          "n_positions": 2,
+          "net_sum": -0.8057196448467527
+        },
+        "2026-11-25": {
+          "n_positions": 6,
+          "net_sum": 0.24983411396673816
+        },
+        "2026-11-27": {
+          "n_positions": 10,
+          "net_sum": 1.8804702358819763
+        },
+        "2026-11-28": {
+          "n_positions": 10,
+          "net_sum": 9.67385988522685
+        },
+        "2026-11-29": {
+          "n_positions": 10,
+          "net_sum": 13.402795670913285
+        },
+        "2026-11-30": {
+          "n_positions": 4,
+          "net_sum": -4.6803200323127525
+        },
+        "2026-12-01": {
+          "n_positions": 9,
+          "net_sum": -0.6420761302072949
+        },
+        "2026-12-02": {
+          "n_positions": 4,
+          "net_sum": -1.57803433616475
+        },
+        "2026-12-03": {
+          "n_positions": 8,
+          "net_sum": 4.793885448892743
+        },
+        "2026-12-06": {
+          "n_positions": 6,
+          "net_sum": 5.480069125536897
+        },
+        "2026-12-07": {
+          "n_positions": 3,
+          "net_sum": -0.15380012477514593
+        },
+        "2026-12-08": {
+          "n_positions": 3,
+          "net_sum": -0.21134093024469502
+        },
+        "2026-12-09": {
+          "n_positions": 7,
+          "net_sum": -2.5789063753528163
+        },
+        "2026-12-10": {
+          "n_positions": 2,
+          "net_sum": -2.5661092551654034
+        },
+        "2026-12-11": {
+          "n_positions": 8,
+          "net_sum": -28.845862107534234
+        },
+        "2026-12-12": {
+          "n_positions": 2,
+          "net_sum": 4.146159765203309
+        },
+        "2026-12-14": {
+          "n_positions": 11,
+          "net_sum": -8.636210676870634
+        },
+        "2026-12-15": {
+          "n_positions": 3,
+          "net_sum": -0.15905211680478343
+        },
+        "2026-12-16": {
+          "n_positions": 10,
+          "net_sum": 9.126648966743172
+        },
+        "2026-12-17": {
+          "n_positions": 6,
+          "net_sum": -6.981307704544668
+        },
+        "2026-12-18": {
+          "n_positions": 3,
+          "net_sum": 0.769656857788128
+        },
+        "2026-12-19": {
+          "n_positions": 3,
+          "net_sum": -3.9992281738759705
+        },
+        "2026-12-20": {
+          "n_positions": 5,
+          "net_sum": -47.65349570580765
+        },
+        "2026-12-21": {
+          "n_positions": 3,
+          "net_sum": -0.4269783041650639
+        },
+        "2026-12-22": {
+          "n_positions": 5,
+          "net_sum": -1.9980813848849335
+        },
+        "2026-12-23": {
+          "n_positions": 3,
+          "net_sum": -0.9675565465687455
+        },
+        "2026-12-24": {
+          "n_positions": 4,
+          "net_sum": 0.8272084959853496
+        },
+        "2026-12-25": {
+          "n_positions": 3,
+          "net_sum": -1.2496327676303338
+        },
+        "2026-12-26": {
+          "n_positions": 4,
+          "net_sum": -2.7691792561390063
+        }
+      },
+      "by_month_net": {
+        "2026-09": {
+          "n_positions": 236,
+          "net_sum": -74.6820439271262
+        },
+        "2026-10": {
+          "n_positions": 200,
+          "net_sum": -82.49061074665107
+        },
+        "2026-11": {
+          "n_positions": 130,
+          "net_sum": 70.53884319339866
+        },
+        "2026-12": {
+          "n_positions": 115,
+          "net_sum": -86.27322323658653
+        }
+      },
+      "mfe_mean": 2.722967147365773,
+      "mfe_median": 1.6556291390728417,
+      "mae_mean": 2.938004860750855,
+      "mae_median": 1.5957259540909827,
+      "ever_in_profit_share": 1.0,
+      "mfe_ge_1r_share": null,
+      "touched_tp_share": 0.0,
+      "cost_to_turnover_ratio": 0.001,
+      "cost_to_initial_risk_ratio": null,
+      "cluster_n": 620,
+      "market_day_cluster_n": 102,
+      "cluster_size_min": 1,
+      "cluster_size_mean": 1.0983870967741935,
+      "cluster_size_max": 3,
+      "cluster_kish_n_eff": 576.1006211180124,
+      "kish_n_eff": 576.1006211180124,
+      "cluster_bootstrap_ci_low": -0.6155870899728322,
+      "cluster_bootstrap_ci_high": 0.09372609046618204,
+      "ci_low": -0.6155870899728322,
+      "ci_high": 0.09372609046618204,
+      "market_day_bootstrap_ci_low": -0.602781184445101,
+      "market_day_bootstrap_ci_high": 0.06455096549359253,
+      "cluster_se": 0.1940969652252803,
+      "mde": 0.5437791886557322,
+      "mde_formula": "(1.959963984540054 + 0.8416212335729143) * statistics.stdev(cluster_bootstrap_replicate_means)",
+      "n_blocks": 620,
+      "power_reference_status": "PASS",
+      "power_reference_detail_label": "POWER_REFERENCES_MET_EXPLORATORY_ONLY",
+      "underpowered_by_cluster_n": false,
+      "underpowered_by_mde": false,
+      "p_raw": 0.16966067864271456,
+      "p_two_sided_cluster_bootstrap": 0.16966067864271456,
+      "funding_status_counts": {
+        "MEASURED_OK": 677,
+        "UNKNOWN": 4
+      },
+      "funding_measured_positions_n": 677,
+      "funding_none_positions_n": 4,
+      "gini_definition": "Gini over positive net profits only: sum_{i,j}|x_i-x_j|/(2*n_pos*sum(x)); largest_winning_cluster_share by symbol|utc_day cluster net",
+      "capital_usage_mean_margin_ratio": 0.005838536060279871,
+      "capital_usage_peak_margin_ratio": 0.032,
+      "peak_concurrent_positions": 16
+    }
+  },
+  "metrics_row_filter": {
+    "arm": "residual_mean_reversion"
+  },
+  "metrics_computation_params": {
+    "n_boot": 500,
+    "seed": 20270601,
+    "min_n_blocks_reference": 10,
+    "mde_max_reference": 1.4048,
+    "primary_metrics_rows_basis": "filtered_primary_arm"
+  },
+  "arm_metrics_seeds": {
+    "residual_trend_continuation": 20271378,
+    "residual_mean_reversion": 20270601
+  },
+  "folds": {
+    "train": {
+      "start_ts": 1788220800,
+      "end_ts": 1793491200,
+      "n_positions": 436,
+      "cluster_n": 395,
+      "net_sum": -157.17265467377726,
+      "net_mean": -0.36048774007747075,
+      "win_rate": 0.48394495412844035,
+      "left_tail_5pct": -7.376761312025988,
+      "ci_low": -0.8281012814659352,
+      "ci_high": 0.13498642628707078
+    },
+    "val": {
+      "start_ts": 1793491200,
+      "end_ts": 1796083200,
+      "n_positions": 130,
+      "cluster_n": 119,
+      "net_sum": 70.53884319339869,
+      "net_mean": 0.5426064861030668,
+      "win_rate": 0.5230769230769231,
+      "left_tail_5pct": -5.341394597170293,
+      "ci_low": -0.08749331470715167,
+      "ci_high": 1.0789433110905606
+    },
+    "lockbox": {
+      "start_ts": 1796083200,
+      "end_ts": 1798271100,
+      "n_positions": 115,
+      "cluster_n": 106,
+      "net_sum": -86.27322323658655,
+      "net_mean": -0.7502019411877091,
+      "win_rate": 0.4608695652173913,
+      "left_tail_5pct": -4.24173418531195,
+      "ci_low": -1.7986715279606322,
+      "ci_high": 0.0654257496143571
+    },
+    "folds_sign_flip_flag": true,
+    "fold_sign_flip_vs_positive": true,
+    "fold_sign_warning": "FOLD_NET_MEAN_SIGN_FLIPS_REPORTED_EXPLICITLY_NO_POOLING_CONCEALMENT"
+  },
+  "folds_by_arm": {
+    "residual_trend_continuation": {
+      "train": {
+        "start_ts": 1788220800,
+        "end_ts": 1793491200,
+        "n_positions": 2191,
+        "cluster_n": 794,
+        "net_sum": -585.7470123172654,
+        "net_mean": -0.26734231506949585,
+        "win_rate": 0.4340483797352807,
+        "left_tail_5pct": -8.557520322845765,
+        "ci_low": -0.6794983554372772,
+        "ci_high": 0.13925245512704082
+      },
+      "val": {
+        "start_ts": 1793491200,
+        "end_ts": 1796083200,
+        "n_positions": 1061,
+        "cluster_n": 396,
+        "net_sum": -233.6068048293805,
+        "net_mean": -0.22017606487217767,
+        "win_rate": 0.4524033930254477,
+        "left_tail_5pct": -6.223820895522391,
+        "ci_low": -0.5024716024380783,
+        "ci_high": 0.13828736860296112
+      },
+      "lockbox": {
+        "start_ts": 1796083200,
+        "end_ts": 1798271100,
+        "n_positions": 882,
+        "cluster_n": 323,
+        "net_sum": 128.88850841340758,
+        "net_mean": 0.14613209570681132,
+        "win_rate": 0.47392290249433106,
+        "left_tail_5pct": -6.442975915382486,
+        "ci_low": -0.38949570509340214,
+        "ci_high": 0.8306811506075075
+      },
+      "folds_sign_flip_flag": true,
+      "fold_sign_flip_vs_positive": true,
+      "fold_sign_warning": "FOLD_NET_MEAN_SIGN_FLIPS_REPORTED_EXPLICITLY_NO_POOLING_CONCEALMENT"
+    },
+    "residual_mean_reversion": {
+      "train": {
+        "start_ts": 1788220800,
+        "end_ts": 1793491200,
+        "n_positions": 436,
+        "cluster_n": 395,
+        "net_sum": -157.17265467377726,
+        "net_mean": -0.36048774007747075,
+        "win_rate": 0.48394495412844035,
+        "left_tail_5pct": -7.376761312025988,
+        "ci_low": -0.8281012814659352,
+        "ci_high": 0.13498642628707078
+      },
+      "val": {
+        "start_ts": 1793491200,
+        "end_ts": 1796083200,
+        "n_positions": 130,
+        "cluster_n": 119,
+        "net_sum": 70.53884319339869,
+        "net_mean": 0.5426064861030668,
+        "win_rate": 0.5230769230769231,
+        "left_tail_5pct": -5.341394597170293,
+        "ci_low": -0.08749331470715167,
+        "ci_high": 1.0789433110905606
+      },
+      "lockbox": {
+        "start_ts": 1796083200,
+        "end_ts": 1798271100,
+        "n_positions": 115,
+        "cluster_n": 106,
+        "net_sum": -86.27322323658655,
+        "net_mean": -0.7502019411877091,
+        "win_rate": 0.4608695652173913,
+        "left_tail_5pct": -4.24173418531195,
+        "ci_low": -1.7986715279606322,
+        "ci_high": 0.0654257496143571
+      },
+      "folds_sign_flip_flag": true,
+      "fold_sign_flip_vs_positive": true,
+      "fold_sign_warning": "FOLD_NET_MEAN_SIGN_FLIPS_REPORTED_EXPLICITLY_NO_POOLING_CONCEALMENT"
+    }
+  },
+  "folds_sign_flip_flag": true,
+  "fold_sign_warning": "FOLD_NET_MEAN_SIGN_FLIPS_REPORTED_EXPLICITLY_NO_POOLING_CONCEALMENT",
+  "fold_time_splits": {
+    "train": {
+      "start_ts": 1788220800,
+      "end_ts": 1793491200
+    },
+    "val": {
+      "start_ts": 1793491200,
+      "end_ts": 1796083200
+    },
+    "lockbox": {
+      "start_ts": 1796083200,
+      "end_ts": 1798271100
+    }
+  },
+  "fragility_sensitivity_diagnostic_only": {
+    "diagnostic_only": true,
+    "interpretation_warning": "PRE_REGISTERED_CONCENTRATION_SENSITIVITY_NOT_AN_UNBIASED_STRATEGY_ESTIMATE",
+    "exclude_single_largest_winner": {
+      "n_positions": 680,
+      "net_sum": -211.55206938482465,
+      "net_mean": -0.31110598438944803,
+      "cluster_bootstrap_ci_low": -0.6924125536131507,
+      "cluster_bootstrap_ci_high": 0.07397233757106496,
+      "status": "EVALUATED_DIAGNOSTIC_ONLY",
+      "diagnostic_only": true,
+      "interpretation_warning": "PRE_REGISTERED_CONCENTRATION_SENSITIVITY_NOT_AN_UNBIASED_STRATEGY_ESTIMATE",
+      "dropped_position_id": "A4-residual_mean_reversion-T1788840000-VVVUSDT-LONG"
+    },
+    "exclude_best_utc_day": {
+      "n_positions": 665,
+      "net_sum": -207.0191502455957,
+      "net_mean": -0.3113069928505199,
+      "cluster_bootstrap_ci_low": -0.7131070877618481,
+      "cluster_bootstrap_ci_high": 0.11127191808145162,
+      "status": "EVALUATED_DIAGNOSTIC_ONLY",
+      "diagnostic_only": true,
+      "interpretation_warning": "PRE_REGISTERED_CONCENTRATION_SENSITIVITY_NOT_AN_UNBIASED_STRATEGY_ESTIMATE",
+      "dropped_utc_day": "2026-09-08"
+    },
+    "exclude_best_net_symbol": {
+      "n_positions": 652,
+      "net_sum": -220.74061199819405,
+      "net_mean": -0.33855922085612583,
+      "cluster_bootstrap_ci_low": -0.7312619696952474,
+      "cluster_bootstrap_ci_high": 0.050311361156885955,
+      "status": "EVALUATED_DIAGNOSTIC_ONLY",
+      "diagnostic_only": true,
+      "interpretation_warning": "PRE_REGISTERED_CONCENTRATION_SENSITIVITY_NOT_AN_UNBIASED_STRATEGY_ESTIMATE",
+      "dropped_symbol": "VVVUSDT"
+    },
+    "exclude_best_utc_week": {
+      "n_positions": 628,
+      "net_sum": -198.6029705958894,
+      "net_mean": -0.316246768464792,
+      "cluster_bootstrap_ci_low": -0.7659367128064142,
+      "cluster_bootstrap_ci_high": 0.046544590737786204,
+      "status": "EVALUATED_DIAGNOSTIC_ONLY",
+      "diagnostic_only": true,
+      "interpretation_warning": "PRE_REGISTERED_CONCENTRATION_SENSITIVITY_NOT_AN_UNBIASED_STRATEGY_ESTIMATE",
+      "dropped_iso_week": "2026-W37"
+    },
+    "leave_out_largest_cluster_ci": {
+      "n_positions": 678,
+      "net_sum": -233.39883476311502,
+      "net_mean": -0.34424606897214605,
+      "cluster_bootstrap_ci_low": -0.7195231152570606,
+      "cluster_bootstrap_ci_high": -0.00572783229528814,
+      "status": "EVALUATED_DIAGNOSTIC_ONLY",
+      "diagnostic_only": true,
+      "interpretation_warning": "PRE_REGISTERED_CONCENTRATION_SENSITIVITY_NOT_AN_UNBIASED_STRATEGY_ESTIMATE",
+      "cluster_n": 619,
+      "dropped_cluster_id": "BTWUSDT|2026-09-28"
+    }
+  },
+  "p_raw": 0.16966067864271456,
+  "cost_scenarios": {
+    "base": {
+      "net_mean": -0.2539016662510501,
+      "net_sum": -172.90703471696511,
+      "n_positions": 681,
+      "fee_tier": "UNKNOWN",
+      "is_primary_cost_scenario": true
+    },
+    "P75": {
+      "net_mean": -1.0535277365792703,
+      "net_sum": -717.4523886104831,
+      "n_positions": 681,
+      "fee_tier": "UNKNOWN",
+      "is_primary_cost_scenario": false
+    },
+    "P90": {
+      "net_mean": -1.46688332525183,
+      "net_sum": -998.9475444964963,
+      "n_positions": 681,
+      "fee_tier": "UNKNOWN",
+      "is_primary_cost_scenario": false
+    },
+    "severe_stress": {
+      "net_mean": -2.9803009510341676,
+      "net_sum": -2029.584947654268,
+      "n_positions": 681,
+      "fee_tier": "UNKNOWN",
+      "is_primary_cost_scenario": false
+    },
+    "gap_open_stress": {
+      "net_mean": null,
+      "net_sum": null,
+      "n_positions": 0,
+      "fee_tier": "UNKNOWN",
+      "note": "open-gap-through-stop / fill_assumption stress variant net; None when not applicable"
+    }
+  },
+  "cost_scenarios_by_arm": {
+    "residual_trend_continuation": {
+      "base": {
+        "net_mean": -0.16702111967422315,
+        "net_sum": -690.4653087332384,
+        "n_positions": 4134,
+        "fee_tier": "UNKNOWN",
+        "is_primary_cost_scenario": true
+      },
+      "P75": {
+        "net_mean": -1.2388571268984045,
+        "net_sum": -5121.435362598005,
+        "n_positions": 4134,
+        "fee_tier": "UNKNOWN",
+        "is_primary_cost_scenario": false
+      },
+      "P90": {
+        "net_mean": -1.8037352181324084,
+        "net_sum": -7456.641391759376,
+        "n_positions": 4134,
+        "fee_tier": "UNKNOWN",
+        "is_primary_cost_scenario": false
+      },
+      "severe_stress": {
+        "net_mean": -3.7405756510325485,
+        "net_sum": -15463.539741368555,
+        "n_positions": 4134,
+        "fee_tier": "UNKNOWN",
+        "is_primary_cost_scenario": false
+      },
+      "gap_open_stress": {
+        "net_mean": null,
+        "net_sum": null,
+        "n_positions": 0,
+        "fee_tier": "UNKNOWN",
+        "note": "open-gap-through-stop / fill_assumption stress variant net; None when not applicable"
+      }
+    },
+    "residual_mean_reversion": {
+      "base": {
+        "net_mean": -0.2539016662510501,
+        "net_sum": -172.90703471696511,
+        "n_positions": 681,
+        "fee_tier": "UNKNOWN",
+        "is_primary_cost_scenario": true
+      },
+      "P75": {
+        "net_mean": -1.0535277365792703,
+        "net_sum": -717.4523886104831,
+        "n_positions": 681,
+        "fee_tier": "UNKNOWN",
+        "is_primary_cost_scenario": false
+      },
+      "P90": {
+        "net_mean": -1.46688332525183,
+        "net_sum": -998.9475444964963,
+        "n_positions": 681,
+        "fee_tier": "UNKNOWN",
+        "is_primary_cost_scenario": false
+      },
+      "severe_stress": {
+        "net_mean": -2.9803009510341676,
+        "net_sum": -2029.584947654268,
+        "n_positions": 681,
+        "fee_tier": "UNKNOWN",
+        "is_primary_cost_scenario": false
+      },
+      "gap_open_stress": {
+        "net_mean": null,
+        "net_sum": null,
+        "n_positions": 0,
+        "fee_tier": "UNKNOWN",
+        "note": "open-gap-through-stop / fill_assumption stress variant net; None when not applicable"
+      }
+    }
+  },
+  "cost_scenarios_all_arms_combined": {
+    "base": {
+      "net_mean": -0.17930889791281485,
+      "net_sum": -863.3723434502035,
+      "n_positions": 4815,
+      "fee_tier": "UNKNOWN",
+      "is_primary_cost_scenario": true
+    },
+    "P75": {
+      "net_mean": -1.2126454311959476,
+      "net_sum": -5838.887751208487,
+      "n_positions": 4815,
+      "fee_tier": "UNKNOWN",
+      "is_primary_cost_scenario": false
+    },
+    "P90": {
+      "net_mean": -1.7560932370209499,
+      "net_sum": -8455.588936255874,
+      "n_positions": 4815,
+      "fee_tier": "UNKNOWN",
+      "is_primary_cost_scenario": false
+    },
+    "severe_stress": {
+      "net_mean": -3.633047702808478,
+      "net_sum": -17493.12468902282,
+      "n_positions": 4815,
+      "fee_tier": "UNKNOWN",
+      "is_primary_cost_scenario": false
+    },
+    "gap_open_stress": {
+      "net_mean": null,
+      "net_sum": null,
+      "n_positions": 0,
+      "fee_tier": "UNKNOWN",
+      "note": "open-gap-through-stop / fill_assumption stress variant net; None when not applicable"
+    }
+  },
+  "primary_cost_scenario": "base",
+  "cost_gap_note": "A4 cross-sectional legs exit by time horizon (no intrabar stop leg); cost_gap_net is None by design and cost_severe_stress_net carries the cost stress scenario.",
+  "strategy_edge_status": "NOT_ESTABLISHED",
+  "power_reference_status": "PASS",
+  "denominator_reconciliation": {
+    "convention": "A4_LEG_AS_POSITION: each executed leg has unique position_id (1 CSV row/leg); pair_id groups a rebalance batch; skipped CSV holds 1 row per unexecuted selected leg intention. Unique leg IDs summed across arms (never blended with other ledgers).",
+    "unique_position_id_n": 4815,
+    "trades_csv_row_n": 4815,
+    "executed_position_n_for_intention": 4815,
+    "skipped_csv_row_n": 0,
+    "primary_arm_n_positions": 681,
+    "trades_leg_row_n_by_arm": {
+      "residual_trend_continuation": 4134,
+      "residual_mean_reversion": 681
+    },
+    "skipped_reason_code_histogram": {},
+    "empty_reason_code_rows_n": 0,
+    "intention_denominator_n": 4815,
+    "formula": "intention_denominator_n = unique_position_id_n_in_trades_csv + skipped_csv_row_count"
+  },
+  "gross_to_cost_ratio_sum_over_sum": -0.2676661301790392,
+  "a4_diagnostics": {
+    "rebalance_grid_n": 698,
+    "batch_records_count": 1396,
+    "executed_batch_records_sample": [
+      {
+        "pair_id": "A4-residual_trend_continuation-T1788220800",
+        "arm": "residual_trend_continuation",
+        "fill_ts": 1788220800,
+        "decision_ts": 1788220800,
+        "status": "EXECUTED_LEGS",
+        "legs_executed": 6,
+        "legs": [
+          {
+            "symbol": "XMRUSDT",
+            "side": "LONG",
+            "leg_notional_usdt": 100.0,
+            "beta": 0.92946041136917,
+            "position_id": "A4-residual_trend_continuation-T1788220800-XMRUSDT-LONG",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "NEARUSDT",
+            "side": "LONG",
+            "leg_notional_usdt": 100.0,
+            "beta": 1.8926277054975436,
+            "position_id": "A4-residual_trend_continuation-T1788220800-NEARUSDT-LONG",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "HYPEUSDT",
+            "side": "LONG",
+            "leg_notional_usdt": 100.0,
+            "beta": 1.4515396799412112,
+            "position_id": "A4-residual_trend_continuation-T1788220800-HYPEUSDT-LONG",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "ENAUSDT",
+            "side": "SHORT",
+            "leg_notional_usdt": 100.0,
+            "beta": 2.822844682146912,
+            "position_id": "A4-residual_trend_continuation-T1788220800-ENAUSDT-SHORT",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "VVVUSDT",
+            "side": "SHORT",
+            "leg_notional_usdt": 100.0,
+            "beta": 1.5996006640611367,
+            "position_id": "A4-residual_trend_continuation-T1788220800-VVVUSDT-SHORT",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "TRXUSDT",
+            "side": "SHORT",
+            "leg_notional_usdt": 100.0,
+            "beta": 0.2690885550829037,
+            "position_id": "A4-residual_trend_continuation-T1788220800-TRXUSDT-SHORT",
+            "capacity_truncated": false
+          }
+        ],
+        "long_bucket_notional_usdt": 300.0,
+        "short_bucket_abs_notional_usdt": 300.0,
+        "net_dollar_exposure_usdt": 0.0,
+        "leg_notional_imbalance_usdt": 0.0,
+        "portfolio_beta_exposure": -41.7906104483028,
+        "leg_beta_imbalance": 41.7906104483028,
+        "capacity_excess_usdt_batch_sum": 0.0
+      },
+      {
+        "pair_id": "A4-residual_trend_continuation-T1788235200",
+        "arm": "residual_trend_continuation",
+        "fill_ts": 1788235200,
+        "decision_ts": 1788235200,
+        "status": "EXECUTED_LEGS",
+        "legs_executed": 6,
+        "legs": [
+          {
+            "symbol": "BTWUSDT",
+            "side": "LONG",
+            "leg_notional_usdt": 100.0,
+            "beta": -0.0657350161653629,
+            "position_id": "A4-residual_trend_continuation-T1788235200-BTWUSDT-LONG",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "NEARUSDT",
+            "side": "LONG",
+            "leg_notional_usdt": 100.0,
+            "beta": 1.8418549648817923,
+            "position_id": "A4-residual_trend_continuation-T1788235200-NEARUSDT-LONG",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "UNIUSDT",
+            "side": "LONG",
+            "leg_notional_usdt": 100.0,
+            "beta": 2.4839520349587176,
+            "position_id": "A4-residual_trend_continuation-T1788235200-UNIUSDT-LONG",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "ENAUSDT",
+            "side": "SHORT",
+            "leg_notional_usdt": 100.0,
+            "beta": 2.3144622221103837,
+            "position_id": "A4-residual_trend_continuation-T1788235200-ENAUSDT-SHORT",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "TRXUSDT",
+            "side": "SHORT",
+            "leg_notional_usdt": 100.0,
+            "beta": 0.2657366713534446,
+            "position_id": "A4-residual_trend_continuation-T1788235200-TRXUSDT-SHORT",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "TAOUSDT",
+            "side": "SHORT",
+            "leg_notional_usdt": 100.0,
+            "beta": 1.6530805184837618,
+            "position_id": "A4-residual_trend_continuation-T1788235200-TAOUSDT-SHORT",
+            "capacity_truncated": false
+          }
+        ],
+        "long_bucket_notional_usdt": 300.0,
+        "short_bucket_abs_notional_usdt": 300.0,
+        "net_dollar_exposure_usdt": 0.0,
+        "leg_notional_imbalance_usdt": 0.0,
+        "portfolio_beta_exposure": 2.67925717275574,
+        "leg_beta_imbalance": 2.67925717275574,
+        "capacity_excess_usdt_batch_sum": 0.0
+      },
+      {
+        "pair_id": "A4-residual_mean_reversion-T1788235200",
+        "arm": "residual_mean_reversion",
+        "fill_ts": 1788235200,
+        "decision_ts": 1788235200,
+        "status": "EXECUTED_LEGS",
+        "legs_executed": 4,
+        "legs": [
+          {
+            "symbol": "MUSDT",
+            "side": "LONG",
+            "leg_notional_usdt": 100.0,
+            "beta": 0.9463318167475938,
+            "position_id": "A4-residual_mean_reversion-T1788235200-MUSDT-LONG",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "UNIUSDT",
+            "side": "SHORT",
+            "leg_notional_usdt": 100.0,
+            "beta": 2.4839520349587176,
+            "position_id": "A4-residual_mean_reversion-T1788235200-UNIUSDT-SHORT",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "BTWUSDT",
+            "side": "SHORT",
+            "leg_notional_usdt": 100.0,
+            "beta": -0.0657350161653629,
+            "position_id": "A4-residual_mean_reversion-T1788235200-BTWUSDT-SHORT",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "XRPUSDT",
+            "side": "SHORT",
+            "leg_notional_usdt": 100.0,
+            "beta": 1.542297573697038,
+            "position_id": "A4-residual_mean_reversion-T1788235200-XRPUSDT-SHORT",
+            "capacity_truncated": false
+          }
+        ],
+        "long_bucket_notional_usdt": 100.0,
+        "short_bucket_abs_notional_usdt": 300.0,
+        "net_dollar_exposure_usdt": -200.0,
+        "leg_notional_imbalance_usdt": 200.0,
+        "portfolio_beta_exposure": -301.4182775742799,
+        "leg_beta_imbalance": 301.4182775742799,
+        "capacity_excess_usdt_batch_sum": 0.0
+      },
+      {
+        "pair_id": "A4-residual_trend_continuation-T1788249600",
+        "arm": "residual_trend_continuation",
+        "fill_ts": 1788249600,
+        "decision_ts": 1788249600,
+        "status": "EXECUTED_LEGS",
+        "legs_executed": 6,
+        "legs": [
+          {
+            "symbol": "UNIUSDT",
+            "side": "LONG",
+            "leg_notional_usdt": 100.0,
+            "beta": 2.4020278599930536,
+            "position_id": "A4-residual_trend_continuation-T1788249600-UNIUSDT-LONG",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "NEARUSDT",
+            "side": "LONG",
+            "leg_notional_usdt": 100.0,
+            "beta": 1.8803148752169718,
+            "position_id": "A4-residual_trend_continuation-T1788249600-NEARUSDT-LONG",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "ZECUSDT",
+            "side": "LONG",
+            "leg_notional_usdt": 100.0,
+            "beta": 1.9659322945820477,
+            "position_id": "A4-residual_trend_continuation-T1788249600-ZECUSDT-LONG",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "BTWUSDT",
+            "side": "SHORT",
+            "leg_notional_usdt": 100.0,
+            "beta": 0.11798626354308073,
+            "position_id": "A4-residual_trend_continuation-T1788249600-BTWUSDT-SHORT",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "VVVUSDT",
+            "side": "SHORT",
+            "leg_notional_usdt": 100.0,
+            "beta": 1.6705504753583766,
+            "position_id": "A4-residual_trend_continuation-T1788249600-VVVUSDT-SHORT",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "TRXUSDT",
+            "side": "SHORT",
+            "leg_notional_usdt": 100.0,
+            "beta": 0.24301522620610252,
+            "position_id": "A4-residual_trend_continuation-T1788249600-TRXUSDT-SHORT",
+            "capacity_truncated": false
+          }
+        ],
+        "long_bucket_notional_usdt": 300.0,
+        "short_bucket_abs_notional_usdt": 300.0,
+        "net_dollar_exposure_usdt": 0.0,
+        "leg_notional_imbalance_usdt": 0.0,
+        "portfolio_beta_exposure": 421.6723064684513,
+        "leg_beta_imbalance": 421.6723064684513,
+        "capacity_excess_usdt_batch_sum": 0.0
+      },
+      {
+        "pair_id": "A4-residual_trend_continuation-T1788264000",
+        "arm": "residual_trend_continuation",
+        "fill_ts": 1788264000,
+        "decision_ts": 1788264000,
+        "status": "EXECUTED_LEGS",
+        "legs_executed": 6,
+        "legs": [
+          {
+            "symbol": "UNIUSDT",
+            "side": "LONG",
+            "leg_notional_usdt": 100.0,
+            "beta": 2.4371505699689524,
+            "position_id": "A4-residual_trend_continuation-T1788264000-UNIUSDT-LONG",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "ENAUSDT",
+            "side": "LONG",
+            "leg_notional_usdt": 100.0,
+            "beta": 2.228029330072778,
+            "position_id": "A4-residual_trend_continuation-T1788264000-ENAUSDT-LONG",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "NEARUSDT",
+            "side": "LONG",
+            "leg_notional_usdt": 100.0,
+            "beta": 1.8021289906727522,
+            "position_id": "A4-residual_trend_continuation-T1788264000-NEARUSDT-LONG",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "BTWUSDT",
+            "side": "SHORT",
+            "leg_notional_usdt": 100.0,
+            "beta": 0.28434380036983326,
+            "position_id": "A4-residual_trend_continuation-T1788264000-BTWUSDT-SHORT",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "XMRUSDT",
+            "side": "SHORT",
+            "leg_notional_usdt": 100.0,
+            "beta": 0.7872569316369786,
+            "position_id": "A4-residual_trend_continuation-T1788264000-XMRUSDT-SHORT",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "TRXUSDT",
+            "side": "SHORT",
+            "leg_notional_usdt": 100.0,
+            "beta": 0.25025119577422555,
+            "position_id": "A4-residual_trend_continuation-T1788264000-TRXUSDT-SHORT",
+            "capacity_truncated": false
+          }
+        ],
+        "long_bucket_notional_usdt": 300.0,
+        "short_bucket_abs_notional_usdt": 300.0,
+        "net_dollar_exposure_usdt": 0.0,
+        "leg_notional_imbalance_usdt": 0.0,
+        "portfolio_beta_exposure": 514.5456962933445,
+        "leg_beta_imbalance": 514.5456962933445,
+        "capacity_excess_usdt_batch_sum": 0.0
+      },
+      {
+        "pair_id": "A4-residual_trend_continuation-T1788278400",
+        "arm": "residual_trend_continuation",
+        "fill_ts": 1788278400,
+        "decision_ts": 1788278400,
+        "status": "EXECUTED_LEGS",
+        "legs_executed": 6,
+        "legs": [
+          {
+            "symbol": "UNIUSDT",
+            "side": "LONG",
+            "leg_notional_usdt": 100.0,
+            "beta": 2.5377778511942997,
+            "position_id": "A4-residual_trend_continuation-T1788278400-UNIUSDT-LONG",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "NEARUSDT",
+            "side": "LONG",
+            "leg_notional_usdt": 100.0,
+            "beta": 1.9428340503044499,
+            "position_id": "A4-residual_trend_continuation-T1788278400-NEARUSDT-LONG",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "ENAUSDT",
+            "side": "LONG",
+            "leg_notional_usdt": 100.0,
+            "beta": 2.9390654084712726,
+            "position_id": "A4-residual_trend_continuation-T1788278400-ENAUSDT-LONG",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "VVVUSDT",
+            "side": "SHORT",
+            "leg_notional_usdt": 100.0,
+            "beta": 1.9515028859886308,
+            "position_id": "A4-residual_trend_continuation-T1788278400-VVVUSDT-SHORT",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "TRXUSDT",
+            "side": "SHORT",
+            "leg_notional_usdt": 100.0,
+            "beta": 0.3032447279474615,
+            "position_id": "A4-residual_trend_continuation-T1788278400-TRXUSDT-SHORT",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "XMRUSDT",
+            "side": "SHORT",
+            "leg_notional_usdt": 100.0,
+            "beta": 0.7566476792242058,
+            "position_id": "A4-residual_trend_continuation-T1788278400-XMRUSDT-SHORT",
+            "capacity_truncated": false
+          }
+        ],
+        "long_bucket_notional_usdt": 300.0,
+        "short_bucket_abs_notional_usdt": 300.0,
+        "net_dollar_exposure_usdt": 0.0,
+        "leg_notional_imbalance_usdt": 0.0,
+        "portfolio_beta_exposure": 440.8282016809724,
+        "leg_beta_imbalance": 440.8282016809724,
+        "capacity_excess_usdt_batch_sum": 0.0
+      },
+      {
+        "pair_id": "A4-residual_trend_continuation-T1788292800",
+        "arm": "residual_trend_continuation",
+        "fill_ts": 1788292800,
+        "decision_ts": 1788292800,
+        "status": "EXECUTED_LEGS",
+        "legs_executed": 6,
+        "legs": [
+          {
+            "symbol": "UNIUSDT",
+            "side": "LONG",
+            "leg_notional_usdt": 100.0,
+            "beta": 2.516144452447701,
+            "position_id": "A4-residual_trend_continuation-T1788292800-UNIUSDT-LONG",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "ENAUSDT",
+            "side": "LONG",
+            "leg_notional_usdt": 100.0,
+            "beta": 2.9197660414736615,
+            "position_id": "A4-residual_trend_continuation-T1788292800-ENAUSDT-LONG",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "NEARUSDT",
+            "side": "LONG",
+            "leg_notional_usdt": 100.0,
+            "beta": 2.1319554546046526,
+            "position_id": "A4-residual_trend_continuation-T1788292800-NEARUSDT-LONG",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "CCUSDT",
+            "side": "SHORT",
+            "leg_notional_usdt": 100.0,
+            "beta": 1.2259490033458702,
+            "position_id": "A4-residual_trend_continuation-T1788292800-CCUSDT-SHORT",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "VVVUSDT",
+            "side": "SHORT",
+            "leg_notional_usdt": 100.0,
+            "beta": 1.78176022466076,
+            "position_id": "A4-residual_trend_continuation-T1788292800-VVVUSDT-SHORT",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "XMRUSDT",
+            "side": "SHORT",
+            "leg_notional_usdt": 100.0,
+            "beta": 0.8299944425588768,
+            "position_id": "A4-residual_trend_continuation-T1788292800-XMRUSDT-SHORT",
+            "capacity_truncated": false
+          }
+        ],
+        "long_bucket_notional_usdt": 300.0,
+        "short_bucket_abs_notional_usdt": 300.0,
+        "net_dollar_exposure_usdt": 0.0,
+        "leg_notional_imbalance_usdt": 0.0,
+        "portfolio_beta_exposure": 373.0162277960508,
+        "leg_beta_imbalance": 373.0162277960508,
+        "capacity_excess_usdt_batch_sum": 0.0
+      },
+      {
+        "pair_id": "A4-residual_mean_reversion-T1788292800",
+        "arm": "residual_mean_reversion",
+        "fill_ts": 1788292800,
+        "decision_ts": 1788292800,
+        "status": "EXECUTED_LEGS",
+        "legs_executed": 5,
+        "legs": [
+          {
+            "symbol": "NEARUSDT",
+            "side": "LONG",
+            "leg_notional_usdt": 100.0,
+            "beta": 2.1319554546046526,
+            "position_id": "A4-residual_mean_reversion-T1788292800-NEARUSDT-LONG",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "XRPUSDT",
+            "side": "LONG",
+            "leg_notional_usdt": 100.0,
+            "beta": 1.5918521933392862,
+            "position_id": "A4-residual_mean_reversion-T1788292800-XRPUSDT-LONG",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "ADAUSDT",
+            "side": "LONG",
+            "leg_notional_usdt": 100.0,
+            "beta": 1.8874247455384805,
+            "position_id": "A4-residual_mean_reversion-T1788292800-ADAUSDT-LONG",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "TRXUSDT",
+            "side": "SHORT",
+            "leg_notional_usdt": 100.0,
+            "beta": 0.35284266984681284,
+            "position_id": "A4-residual_mean_reversion-T1788292800-TRXUSDT-SHORT",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "HYPEUSDT",
+            "side": "SHORT",
+            "leg_notional_usdt": 100.0,
+            "beta": 1.2295897655862296,
+            "position_id": "A4-residual_mean_reversion-T1788292800-HYPEUSDT-SHORT",
+            "capacity_truncated": false
+          }
+        ],
+        "long_bucket_notional_usdt": 300.0,
+        "short_bucket_abs_notional_usdt": 200.0,
+        "net_dollar_exposure_usdt": 100.0,
+        "leg_notional_imbalance_usdt": 100.0,
+        "portfolio_beta_exposure": 402.87999580493766,
+        "leg_beta_imbalance": 402.87999580493766,
+        "capacity_excess_usdt_batch_sum": 0.0
+      },
+      {
+        "pair_id": "A4-residual_trend_continuation-T1788307200",
+        "arm": "residual_trend_continuation",
+        "fill_ts": 1788307200,
+        "decision_ts": 1788307200,
+        "status": "EXECUTED_LEGS",
+        "legs_executed": 6,
+        "legs": [
+          {
+            "symbol": "UNIUSDT",
+            "side": "LONG",
+            "leg_notional_usdt": 100.0,
+            "beta": 2.4826433145628712,
+            "position_id": "A4-residual_trend_continuation-T1788307200-UNIUSDT-LONG",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "ENAUSDT",
+            "side": "LONG",
+            "leg_notional_usdt": 100.0,
+            "beta": 2.9639903451213865,
+            "position_id": "A4-residual_trend_continuation-T1788307200-ENAUSDT-LONG",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "AAVEUSDT",
+            "side": "LONG",
+            "leg_notional_usdt": 100.0,
+            "beta": 1.6638468263262163,
+            "position_id": "A4-residual_trend_continuation-T1788307200-AAVEUSDT-LONG",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "CCUSDT",
+            "side": "SHORT",
+            "leg_notional_usdt": 100.0,
+            "beta": 1.1885476015562133,
+            "position_id": "A4-residual_trend_continuation-T1788307200-CCUSDT-SHORT",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "TRXUSDT",
+            "side": "SHORT",
+            "leg_notional_usdt": 100.0,
+            "beta": 0.3493705471639451,
+            "position_id": "A4-residual_trend_continuation-T1788307200-TRXUSDT-SHORT",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "MUSDT",
+            "side": "SHORT",
+            "leg_notional_usdt": 100.0,
+            "beta": 0.3059400659236111,
+            "position_id": "A4-residual_trend_continuation-T1788307200-MUSDT-SHORT",
+            "capacity_truncated": false
+          }
+        ],
+        "long_bucket_notional_usdt": 300.0,
+        "short_bucket_abs_notional_usdt": 300.0,
+        "net_dollar_exposure_usdt": 0.0,
+        "leg_notional_imbalance_usdt": 0.0,
+        "portfolio_beta_exposure": 526.6622271366705,
+        "leg_beta_imbalance": 526.6622271366705,
+        "capacity_excess_usdt_batch_sum": 0.0
+      },
+      {
+        "pair_id": "A4-residual_trend_continuation-T1788321600",
+        "arm": "residual_trend_continuation",
+        "fill_ts": 1788321600,
+        "decision_ts": 1788321600,
+        "status": "EXECUTED_LEGS",
+        "legs_executed": 6,
+        "legs": [
+          {
+            "symbol": "UNIUSDT",
+            "side": "LONG",
+            "leg_notional_usdt": 100.0,
+            "beta": 2.487101132065,
+            "position_id": "A4-residual_trend_continuation-T1788321600-UNIUSDT-LONG",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "ENAUSDT",
+            "side": "LONG",
+            "leg_notional_usdt": 100.0,
+            "beta": 2.9909734098355543,
+            "position_id": "A4-residual_trend_continuation-T1788321600-ENAUSDT-LONG",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "QNTUSDT",
+            "side": "LONG",
+            "leg_notional_usdt": 100.0,
+            "beta": 0.7820071026540016,
+            "position_id": "A4-residual_trend_continuation-T1788321600-QNTUSDT-LONG",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "CCUSDT",
+            "side": "SHORT",
+            "leg_notional_usdt": 100.0,
+            "beta": 1.2013881302136395,
+            "position_id": "A4-residual_trend_continuation-T1788321600-CCUSDT-SHORT",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "TRXUSDT",
+            "side": "SHORT",
+            "leg_notional_usdt": 100.0,
+            "beta": 0.34647112384601514,
+            "position_id": "A4-residual_trend_continuation-T1788321600-TRXUSDT-SHORT",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "NEARUSDT",
+            "side": "SHORT",
+            "leg_notional_usdt": 100.0,
+            "beta": 2.190458879559955,
+            "position_id": "A4-residual_trend_continuation-T1788321600-NEARUSDT-SHORT",
+            "capacity_truncated": false
+          }
+        ],
+        "long_bucket_notional_usdt": 300.0,
+        "short_bucket_abs_notional_usdt": 300.0,
+        "net_dollar_exposure_usdt": 0.0,
+        "leg_notional_imbalance_usdt": 0.0,
+        "portfolio_beta_exposure": 252.1763510934946,
+        "leg_beta_imbalance": 252.1763510934946,
+        "capacity_excess_usdt_batch_sum": 0.0
+      },
+      {
+        "pair_id": "A4-residual_trend_continuation-T1788336000",
+        "arm": "residual_trend_continuation",
+        "fill_ts": 1788336000,
+        "decision_ts": 1788336000,
+        "status": "EXECUTED_LEGS",
+        "legs_executed": 6,
+        "legs": [
+          {
+            "symbol": "BTWUSDT",
+            "side": "LONG",
+            "leg_notional_usdt": 100.0,
+            "beta": 0.3400583821030271,
+            "position_id": "A4-residual_trend_continuation-T1788336000-BTWUSDT-LONG",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "UNIUSDT",
+            "side": "LONG",
+            "leg_notional_usdt": 100.0,
+            "beta": 2.4860260643391583,
+            "position_id": "A4-residual_trend_continuation-T1788336000-UNIUSDT-LONG",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "ENAUSDT",
+            "side": "LONG",
+            "leg_notional_usdt": 100.0,
+            "beta": 3.009216528712656,
+            "position_id": "A4-residual_trend_continuation-T1788336000-ENAUSDT-LONG",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "CCUSDT",
+            "side": "SHORT",
+            "leg_notional_usdt": 100.0,
+            "beta": 1.2038621782671102,
+            "position_id": "A4-residual_trend_continuation-T1788336000-CCUSDT-SHORT",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "TRXUSDT",
+            "side": "SHORT",
+            "leg_notional_usdt": 100.0,
+            "beta": 0.337535159400299,
+            "position_id": "A4-residual_trend_continuation-T1788336000-TRXUSDT-SHORT",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "MUSDT",
+            "side": "SHORT",
+            "leg_notional_usdt": 100.0,
+            "beta": 0.3236456612300242,
+            "position_id": "A4-residual_trend_continuation-T1788336000-MUSDT-SHORT",
+            "capacity_truncated": false
+          }
+        ],
+        "long_bucket_notional_usdt": 300.0,
+        "short_bucket_abs_notional_usdt": 300.0,
+        "net_dollar_exposure_usdt": 0.0,
+        "leg_notional_imbalance_usdt": 0.0,
+        "portfolio_beta_exposure": 397.02579762574084,
+        "leg_beta_imbalance": 397.02579762574084,
+        "capacity_excess_usdt_batch_sum": 0.0
+      },
+      {
+        "pair_id": "A4-residual_trend_continuation-T1788350400",
+        "arm": "residual_trend_continuation",
+        "fill_ts": 1788350400,
+        "decision_ts": 1788350400,
+        "status": "EXECUTED_LEGS",
+        "legs_executed": 6,
+        "legs": [
+          {
+            "symbol": "BTWUSDT",
+            "side": "LONG",
+            "leg_notional_usdt": 100.0,
+            "beta": 0.2994802150826895,
+            "position_id": "A4-residual_trend_continuation-T1788350400-BTWUSDT-LONG",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "QNTUSDT",
+            "side": "LONG",
+            "leg_notional_usdt": 100.0,
+            "beta": 0.8216220855698303,
+            "position_id": "A4-residual_trend_continuation-T1788350400-QNTUSDT-LONG",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "UNIUSDT",
+            "side": "LONG",
+            "leg_notional_usdt": 100.0,
+            "beta": 2.403663737451336,
+            "position_id": "A4-residual_trend_continuation-T1788350400-UNIUSDT-LONG",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "ENAUSDT",
+            "side": "SHORT",
+            "leg_notional_usdt": 100.0,
+            "beta": 2.8465756937991205,
+            "position_id": "A4-residual_trend_continuation-T1788350400-ENAUSDT-SHORT",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "CCUSDT",
+            "side": "SHORT",
+            "leg_notional_usdt": 100.0,
+            "beta": 1.1954959430095786,
+            "position_id": "A4-residual_trend_continuation-T1788350400-CCUSDT-SHORT",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "VVVUSDT",
+            "side": "SHORT",
+            "leg_notional_usdt": 100.0,
+            "beta": 1.6943127489868817,
+            "position_id": "A4-residual_trend_continuation-T1788350400-VVVUSDT-SHORT",
+            "capacity_truncated": false
+          }
+        ],
+        "long_bucket_notional_usdt": 300.0,
+        "short_bucket_abs_notional_usdt": 300.0,
+        "net_dollar_exposure_usdt": 0.0,
+        "leg_notional_imbalance_usdt": 0.0,
+        "portfolio_beta_exposure": -221.16183476917251,
+        "leg_beta_imbalance": 221.16183476917251,
+        "capacity_excess_usdt_batch_sum": 0.0
+      },
+      {
+        "pair_id": "A4-residual_mean_reversion-T1788350400",
+        "arm": "residual_mean_reversion",
+        "fill_ts": 1788350400,
+        "decision_ts": 1788350400,
+        "status": "EXECUTED_LEGS",
+        "legs_executed": 4,
+        "legs": [
+          {
+            "symbol": "UNIUSDT",
+            "side": "LONG",
+            "leg_notional_usdt": 100.0,
+            "beta": 2.403663737451336,
+            "position_id": "A4-residual_mean_reversion-T1788350400-UNIUSDT-LONG",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "XMRUSDT",
+            "side": "LONG",
+            "leg_notional_usdt": 100.0,
+            "beta": 0.8444408067347954,
+            "position_id": "A4-residual_mean_reversion-T1788350400-XMRUSDT-LONG",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "PAXGUSDT",
+            "side": "SHORT",
+            "leg_notional_usdt": 100.0,
+            "beta": 0.3725286819077728,
+            "position_id": "A4-residual_mean_reversion-T1788350400-PAXGUSDT-SHORT",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "XAUTUSDT",
+            "side": "SHORT",
+            "leg_notional_usdt": 100.0,
+            "beta": 0.37241509225752323,
+            "position_id": "A4-residual_mean_reversion-T1788350400-XAUTUSDT-SHORT",
+            "capacity_truncated": false
+          }
+        ],
+        "long_bucket_notional_usdt": 200.0,
+        "short_bucket_abs_notional_usdt": 200.0,
+        "net_dollar_exposure_usdt": 0.0,
+        "leg_notional_imbalance_usdt": 0.0,
+        "portfolio_beta_exposure": 250.31607700208352,
+        "leg_beta_imbalance": 250.31607700208352,
+        "capacity_excess_usdt_batch_sum": 0.0
+      },
+      {
+        "pair_id": "A4-residual_trend_continuation-T1788364800",
+        "arm": "residual_trend_continuation",
+        "fill_ts": 1788364800,
+        "decision_ts": 1788364800,
+        "status": "EXECUTED_LEGS",
+        "legs_executed": 6,
+        "legs": [
+          {
+            "symbol": "BTWUSDT",
+            "side": "LONG",
+            "leg_notional_usdt": 100.0,
+            "beta": 0.44309969290309564,
+            "position_id": "A4-residual_trend_continuation-T1788364800-BTWUSDT-LONG",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "UNIUSDT",
+            "side": "LONG",
+            "leg_notional_usdt": 100.0,
+            "beta": 2.289223180003046,
+            "position_id": "A4-residual_trend_continuation-T1788364800-UNIUSDT-LONG",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "XMRUSDT",
+            "side": "LONG",
+            "leg_notional_usdt": 100.0,
+            "beta": 0.8638581683284702,
+            "position_id": "A4-residual_trend_continuation-T1788364800-XMRUSDT-LONG",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "NEARUSDT",
+            "side": "SHORT",
+            "leg_notional_usdt": 100.0,
+            "beta": 2.0707159544481155,
+            "position_id": "A4-residual_trend_continuation-T1788364800-NEARUSDT-SHORT",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "ENAUSDT",
+            "side": "SHORT",
+            "leg_notional_usdt": 100.0,
+            "beta": 2.7926749366586567,
+            "position_id": "A4-residual_trend_continuation-T1788364800-ENAUSDT-SHORT",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "CCUSDT",
+            "side": "SHORT",
+            "leg_notional_usdt": 100.0,
+            "beta": 1.1003250919668488,
+            "position_id": "A4-residual_trend_continuation-T1788364800-CCUSDT-SHORT",
+            "capacity_truncated": false
+          }
+        ],
+        "long_bucket_notional_usdt": 300.0,
+        "short_bucket_abs_notional_usdt": 300.0,
+        "net_dollar_exposure_usdt": 0.0,
+        "leg_notional_imbalance_usdt": 0.0,
+        "portfolio_beta_exposure": -236.7534941839009,
+        "leg_beta_imbalance": 236.7534941839009,
+        "capacity_excess_usdt_batch_sum": 0.0
+      },
+      {
+        "pair_id": "A4-residual_trend_continuation-T1788379200",
+        "arm": "residual_trend_continuation",
+        "fill_ts": 1788379200,
+        "decision_ts": 1788379200,
+        "status": "EXECUTED_LEGS",
+        "legs_executed": 6,
+        "legs": [
+          {
+            "symbol": "BTWUSDT",
+            "side": "LONG",
+            "leg_notional_usdt": 100.0,
+            "beta": 0.36159921793917094,
+            "position_id": "A4-residual_trend_continuation-T1788379200-BTWUSDT-LONG",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "MUSDT",
+            "side": "LONG",
+            "leg_notional_usdt": 100.0,
+            "beta": 0.3531075137903224,
+            "position_id": "A4-residual_trend_continuation-T1788379200-MUSDT-LONG",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "UNIUSDT",
+            "side": "LONG",
+            "leg_notional_usdt": 100.0,
+            "beta": 2.2436625973407947,
+            "position_id": "A4-residual_trend_continuation-T1788379200-UNIUSDT-LONG",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "ENAUSDT",
+            "side": "SHORT",
+            "leg_notional_usdt": 100.0,
+            "beta": 2.8140142712874443,
+            "position_id": "A4-residual_trend_continuation-T1788379200-ENAUSDT-SHORT",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "CCUSDT",
+            "side": "SHORT",
+            "leg_notional_usdt": 100.0,
+            "beta": 1.024511977380876,
+            "position_id": "A4-residual_trend_continuation-T1788379200-CCUSDT-SHORT",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "TAOUSDT",
+            "side": "SHORT",
+            "leg_notional_usdt": 100.0,
+            "beta": 1.6261523348344527,
+            "position_id": "A4-residual_trend_continuation-T1788379200-TAOUSDT-SHORT",
+            "capacity_truncated": false
+          }
+        ],
+        "long_bucket_notional_usdt": 300.0,
+        "short_bucket_abs_notional_usdt": 300.0,
+        "net_dollar_exposure_usdt": 0.0,
+        "leg_notional_imbalance_usdt": 0.0,
+        "portfolio_beta_exposure": -250.6309254432485,
+        "leg_beta_imbalance": 250.6309254432485,
+        "capacity_excess_usdt_batch_sum": 0.0
+      },
+      {
+        "pair_id": "A4-residual_mean_reversion-T1788379200",
+        "arm": "residual_mean_reversion",
+        "fill_ts": 1788379200,
+        "decision_ts": 1788379200,
+        "status": "EXECUTED_LEGS",
+        "legs_executed": 3,
+        "legs": [
+          {
+            "symbol": "XMRUSDT",
+            "side": "LONG",
+            "leg_notional_usdt": 100.0,
+            "beta": 0.9292774898917242,
+            "position_id": "A4-residual_mean_reversion-T1788379200-XMRUSDT-LONG",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "HYPEUSDT",
+            "side": "LONG",
+            "leg_notional_usdt": 100.0,
+            "beta": 1.2319192976901856,
+            "position_id": "A4-residual_mean_reversion-T1788379200-HYPEUSDT-LONG",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "MUSDT",
+            "side": "SHORT",
+            "leg_notional_usdt": 100.0,
+            "beta": 0.3531075137903224,
+            "position_id": "A4-residual_mean_reversion-T1788379200-MUSDT-SHORT",
+            "capacity_truncated": false
+          }
+        ],
+        "long_bucket_notional_usdt": 200.0,
+        "short_bucket_abs_notional_usdt": 100.0,
+        "net_dollar_exposure_usdt": 100.0,
+        "leg_notional_imbalance_usdt": 100.0,
+        "portfolio_beta_exposure": 180.80892737915872,
+        "leg_beta_imbalance": 180.80892737915872,
+        "capacity_excess_usdt_batch_sum": 0.0
+      },
+      {
+        "pair_id": "A4-residual_trend_continuation-T1788393600",
+        "arm": "residual_trend_continuation",
+        "fill_ts": 1788393600,
+        "decision_ts": 1788393600,
+        "status": "EXECUTED_LEGS",
+        "legs_executed": 6,
+        "legs": [
+          {
+            "symbol": "BTWUSDT",
+            "side": "LONG",
+            "leg_notional_usdt": 100.0,
+            "beta": 0.509494265983216,
+            "position_id": "A4-residual_trend_continuation-T1788393600-BTWUSDT-LONG",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "SUIUSDT",
+            "side": "LONG",
+            "leg_notional_usdt": 100.0,
+            "beta": 1.8011419582306658,
+            "position_id": "A4-residual_trend_continuation-T1788393600-SUIUSDT-LONG",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "ADAUSDT",
+            "side": "LONG",
+            "leg_notional_usdt": 100.0,
+            "beta": 1.8538994996738918,
+            "position_id": "A4-residual_trend_continuation-T1788393600-ADAUSDT-LONG",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "ENAUSDT",
+            "side": "SHORT",
+            "leg_notional_usdt": 100.0,
+            "beta": 2.810583676887159,
+            "position_id": "A4-residual_trend_continuation-T1788393600-ENAUSDT-SHORT",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "CCUSDT",
+            "side": "SHORT",
+            "leg_notional_usdt": 100.0,
+            "beta": 0.9813843836538113,
+            "position_id": "A4-residual_trend_continuation-T1788393600-CCUSDT-SHORT",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "XMRUSDT",
+            "side": "SHORT",
+            "leg_notional_usdt": 100.0,
+            "beta": 0.8911930181654246,
+            "position_id": "A4-residual_trend_continuation-T1788393600-XMRUSDT-SHORT",
+            "capacity_truncated": false
+          }
+        ],
+        "long_bucket_notional_usdt": 300.0,
+        "short_bucket_abs_notional_usdt": 300.0,
+        "net_dollar_exposure_usdt": 0.0,
+        "leg_notional_imbalance_usdt": 0.0,
+        "portfolio_beta_exposure": -51.862535481862096,
+        "leg_beta_imbalance": 51.862535481862096,
+        "capacity_excess_usdt_batch_sum": 0.0
+      },
+      {
+        "pair_id": "A4-residual_trend_continuation-T1788408000",
+        "arm": "residual_trend_continuation",
+        "fill_ts": 1788408000,
+        "decision_ts": 1788408000,
+        "status": "EXECUTED_LEGS",
+        "legs_executed": 6,
+        "legs": [
+          {
+            "symbol": "BTWUSDT",
+            "side": "LONG",
+            "leg_notional_usdt": 100.0,
+            "beta": 0.8109049580862369,
+            "position_id": "A4-residual_trend_continuation-T1788408000-BTWUSDT-LONG",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "SUIUSDT",
+            "side": "LONG",
+            "leg_notional_usdt": 100.0,
+            "beta": 1.9546056652669141,
+            "position_id": "A4-residual_trend_continuation-T1788408000-SUIUSDT-LONG",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "ADAUSDT",
+            "side": "LONG",
+            "leg_notional_usdt": 100.0,
+            "beta": 1.8918560943014218,
+            "position_id": "A4-residual_trend_continuation-T1788408000-ADAUSDT-LONG",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "ENAUSDT",
+            "side": "SHORT",
+            "leg_notional_usdt": 100.0,
+            "beta": 2.7842845021311766,
+            "position_id": "A4-residual_trend_continuation-T1788408000-ENAUSDT-SHORT",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "UNIUSDT",
+            "side": "SHORT",
+            "leg_notional_usdt": 100.0,
+            "beta": 2.1377774392192768,
+            "position_id": "A4-residual_trend_continuation-T1788408000-UNIUSDT-SHORT",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "CCUSDT",
+            "side": "SHORT",
+            "leg_notional_usdt": 100.0,
+            "beta": 1.201821836700269,
+            "position_id": "A4-residual_trend_continuation-T1788408000-CCUSDT-SHORT",
+            "capacity_truncated": false
+          }
+        ],
+        "long_bucket_notional_usdt": 300.0,
+        "short_bucket_abs_notional_usdt": 300.0,
+        "net_dollar_exposure_usdt": 0.0,
+        "leg_notional_imbalance_usdt": 0.0,
+        "portfolio_beta_exposure": -146.65170603961502,
+        "leg_beta_imbalance": 146.65170603961502,
+        "capacity_excess_usdt_batch_sum": 0.0
+      },
+      {
+        "pair_id": "A4-residual_mean_reversion-T1788408000",
+        "arm": "residual_mean_reversion",
+        "fill_ts": 1788408000,
+        "decision_ts": 1788408000,
+        "status": "EXECUTED_LEGS",
+        "legs_executed": 5,
+        "legs": [
+          {
+            "symbol": "ADAUSDT",
+            "side": "LONG",
+            "leg_notional_usdt": 100.0,
+            "beta": 1.8918560943014218,
+            "position_id": "A4-residual_mean_reversion-T1788408000-ADAUSDT-LONG",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "SUIUSDT",
+            "side": "LONG",
+            "leg_notional_usdt": 100.0,
+            "beta": 1.9546056652669141,
+            "position_id": "A4-residual_mean_reversion-T1788408000-SUIUSDT-LONG",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "BNBUSDT",
+            "side": "LONG",
+            "leg_notional_usdt": 100.0,
+            "beta": 0.8071801516212342,
+            "position_id": "A4-residual_mean_reversion-T1788408000-BNBUSDT-LONG",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "VVVUSDT",
+            "side": "SHORT",
+            "leg_notional_usdt": 100.0,
+            "beta": 1.7150683373068842,
+            "position_id": "A4-residual_mean_reversion-T1788408000-VVVUSDT-SHORT",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "AVAXUSDT",
+            "side": "SHORT",
+            "leg_notional_usdt": 100.0,
+            "beta": 1.2939633591568611,
+            "position_id": "A4-residual_mean_reversion-T1788408000-AVAXUSDT-SHORT",
+            "capacity_truncated": false
+          }
+        ],
+        "long_bucket_notional_usdt": 300.0,
+        "short_bucket_abs_notional_usdt": 200.0,
+        "net_dollar_exposure_usdt": 100.0,
+        "leg_notional_imbalance_usdt": 100.0,
+        "portfolio_beta_exposure": 164.4610214725825,
+        "leg_beta_imbalance": 164.4610214725825,
+        "capacity_excess_usdt_batch_sum": 0.0
+      },
+      {
+        "pair_id": "A4-residual_trend_continuation-T1788422400",
+        "arm": "residual_trend_continuation",
+        "fill_ts": 1788422400,
+        "decision_ts": 1788422400,
+        "status": "EXECUTED_LEGS",
+        "legs_executed": 6,
+        "legs": [
+          {
+            "symbol": "SUIUSDT",
+            "side": "LONG",
+            "leg_notional_usdt": 100.0,
+            "beta": 1.9272475728323564,
+            "position_id": "A4-residual_trend_continuation-T1788422400-SUIUSDT-LONG",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "ADAUSDT",
+            "side": "LONG",
+            "leg_notional_usdt": 100.0,
+            "beta": 1.8722951732974968,
+            "position_id": "A4-residual_trend_continuation-T1788422400-ADAUSDT-LONG",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "HBARUSDT",
+            "side": "LONG",
+            "leg_notional_usdt": 100.0,
+            "beta": 1.113669812166841,
+            "position_id": "A4-residual_trend_continuation-T1788422400-HBARUSDT-LONG",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "UNIUSDT",
+            "side": "SHORT",
+            "leg_notional_usdt": 100.0,
+            "beta": 2.1045695410898464,
+            "position_id": "A4-residual_trend_continuation-T1788422400-UNIUSDT-SHORT",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "ENAUSDT",
+            "side": "SHORT",
+            "leg_notional_usdt": 100.0,
+            "beta": 2.7432470348751017,
+            "position_id": "A4-residual_trend_continuation-T1788422400-ENAUSDT-SHORT",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "AAVEUSDT",
+            "side": "SHORT",
+            "leg_notional_usdt": 100.0,
+            "beta": 1.6877305796923858,
+            "position_id": "A4-residual_trend_continuation-T1788422400-AAVEUSDT-SHORT",
+            "capacity_truncated": false
+          }
+        ],
+        "long_bucket_notional_usdt": 300.0,
+        "short_bucket_abs_notional_usdt": 300.0,
+        "net_dollar_exposure_usdt": 0.0,
+        "leg_notional_imbalance_usdt": 0.0,
+        "portfolio_beta_exposure": -162.233459736064,
+        "leg_beta_imbalance": 162.233459736064,
+        "capacity_excess_usdt_batch_sum": 0.0
+      },
+      {
+        "pair_id": "A4-residual_trend_continuation-T1788436800",
+        "arm": "residual_trend_continuation",
+        "fill_ts": 1788436800,
+        "decision_ts": 1788436800,
+        "status": "EXECUTED_LEGS",
+        "legs_executed": 6,
+        "legs": [
+          {
+            "symbol": "SUIUSDT",
+            "side": "LONG",
+            "leg_notional_usdt": 100.0,
+            "beta": 1.9326245665709558,
+            "position_id": "A4-residual_trend_continuation-T1788436800-SUIUSDT-LONG",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "UNIUSDT",
+            "side": "LONG",
+            "leg_notional_usdt": 100.0,
+            "beta": 1.9651491258254454,
+            "position_id": "A4-residual_trend_continuation-T1788436800-UNIUSDT-LONG",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "MUSDT",
+            "side": "LONG",
+            "leg_notional_usdt": 100.0,
+            "beta": 0.29627264706136575,
+            "position_id": "A4-residual_trend_continuation-T1788436800-MUSDT-LONG",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "CCUSDT",
+            "side": "SHORT",
+            "leg_notional_usdt": 100.0,
+            "beta": 1.1282807598468356,
+            "position_id": "A4-residual_trend_continuation-T1788436800-CCUSDT-SHORT",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "BTWUSDT",
+            "side": "SHORT",
+            "leg_notional_usdt": 100.0,
+            "beta": 0.7671335630000118,
+            "position_id": "A4-residual_trend_continuation-T1788436800-BTWUSDT-SHORT",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "ENAUSDT",
+            "side": "SHORT",
+            "leg_notional_usdt": 100.0,
+            "beta": 2.7061858138231907,
+            "position_id": "A4-residual_trend_continuation-T1788436800-ENAUSDT-SHORT",
+            "capacity_truncated": false
+          }
+        ],
+        "long_bucket_notional_usdt": 300.0,
+        "short_bucket_abs_notional_usdt": 300.0,
+        "net_dollar_exposure_usdt": 0.0,
+        "leg_notional_imbalance_usdt": 0.0,
+        "portfolio_beta_exposure": -40.75537972122709,
+        "leg_beta_imbalance": 40.75537972122709,
+        "capacity_excess_usdt_batch_sum": 0.0
+      },
+      {
+        "pair_id": "A4-residual_mean_reversion-T1788436800",
+        "arm": "residual_mean_reversion",
+        "fill_ts": 1788436800,
+        "decision_ts": 1788436800,
+        "status": "EXECUTED_LEGS",
+        "legs_executed": 6,
+        "legs": [
+          {
+            "symbol": "ADAUSDT",
+            "side": "LONG",
+            "leg_notional_usdt": 100.0,
+            "beta": 1.8899712704955556,
+            "position_id": "A4-residual_mean_reversion-T1788436800-ADAUSDT-LONG",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "TRXUSDT",
+            "side": "LONG",
+            "leg_notional_usdt": 100.0,
+            "beta": 0.30297131499568714,
+            "position_id": "A4-residual_mean_reversion-T1788436800-TRXUSDT-LONG",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "AVAXUSDT",
+            "side": "LONG",
+            "leg_notional_usdt": 100.0,
+            "beta": 1.2712567960012602,
+            "position_id": "A4-residual_mean_reversion-T1788436800-AVAXUSDT-LONG",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "BNBUSDT",
+            "side": "SHORT",
+            "leg_notional_usdt": 100.0,
+            "beta": 0.8326457720162476,
+            "position_id": "A4-residual_mean_reversion-T1788436800-BNBUSDT-SHORT",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "ZECUSDT",
+            "side": "SHORT",
+            "leg_notional_usdt": 100.0,
+            "beta": 2.205217128377596,
+            "position_id": "A4-residual_mean_reversion-T1788436800-ZECUSDT-SHORT",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "VVVUSDT",
+            "side": "SHORT",
+            "leg_notional_usdt": 100.0,
+            "beta": 1.7432997947848714,
+            "position_id": "A4-residual_mean_reversion-T1788436800-VVVUSDT-SHORT",
+            "capacity_truncated": false
+          }
+        ],
+        "long_bucket_notional_usdt": 300.0,
+        "short_bucket_abs_notional_usdt": 300.0,
+        "net_dollar_exposure_usdt": 0.0,
+        "leg_notional_imbalance_usdt": 0.0,
+        "portfolio_beta_exposure": -131.6963313686212,
+        "leg_beta_imbalance": 131.6963313686212,
+        "capacity_excess_usdt_batch_sum": 0.0
+      },
+      {
+        "pair_id": "A4-residual_trend_continuation-T1788451200",
+        "arm": "residual_trend_continuation",
+        "fill_ts": 1788451200,
+        "decision_ts": 1788451200,
+        "status": "EXECUTED_LEGS",
+        "legs_executed": 6,
+        "legs": [
+          {
+            "symbol": "ZECUSDT",
+            "side": "LONG",
+            "leg_notional_usdt": 100.0,
+            "beta": 2.198335825057019,
+            "position_id": "A4-residual_trend_continuation-T1788451200-ZECUSDT-LONG",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "ADAUSDT",
+            "side": "LONG",
+            "leg_notional_usdt": 100.0,
+            "beta": 1.761474725528613,
+            "position_id": "A4-residual_trend_continuation-T1788451200-ADAUSDT-LONG",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "HBARUSDT",
+            "side": "LONG",
+            "leg_notional_usdt": 100.0,
+            "beta": 1.0070382996857339,
+            "position_id": "A4-residual_trend_continuation-T1788451200-HBARUSDT-LONG",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "AAVEUSDT",
+            "side": "SHORT",
+            "leg_notional_usdt": 100.0,
+            "beta": 1.4919741145228205,
+            "position_id": "A4-residual_trend_continuation-T1788451200-AAVEUSDT-SHORT",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "CCUSDT",
+            "side": "SHORT",
+            "leg_notional_usdt": 100.0,
+            "beta": 1.1045468147072133,
+            "position_id": "A4-residual_trend_continuation-T1788451200-CCUSDT-SHORT",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "HYPEUSDT",
+            "side": "SHORT",
+            "leg_notional_usdt": 100.0,
+            "beta": 1.0351034854672132,
+            "position_id": "A4-residual_trend_continuation-T1788451200-HYPEUSDT-SHORT",
+            "capacity_truncated": false
+          }
+        ],
+        "long_bucket_notional_usdt": 300.0,
+        "short_bucket_abs_notional_usdt": 300.0,
+        "net_dollar_exposure_usdt": 0.0,
+        "leg_notional_imbalance_usdt": 0.0,
+        "portfolio_beta_exposure": 133.52244355741192,
+        "leg_beta_imbalance": 133.52244355741192,
+        "capacity_excess_usdt_batch_sum": 0.0
+      },
+      {
+        "pair_id": "A4-residual_mean_reversion-T1788451200",
+        "arm": "residual_mean_reversion",
+        "fill_ts": 1788451200,
+        "decision_ts": 1788451200,
+        "status": "EXECUTED_LEGS",
+        "legs_executed": 6,
+        "legs": [
+          {
+            "symbol": "LINKUSDT",
+            "side": "LONG",
+            "leg_notional_usdt": 100.0,
+            "beta": 1.4667414875019964,
+            "position_id": "A4-residual_mean_reversion-T1788451200-LINKUSDT-LONG",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "SOLUSDT",
+            "side": "LONG",
+            "leg_notional_usdt": 100.0,
+            "beta": 1.3988811149423508,
+            "position_id": "A4-residual_mean_reversion-T1788451200-SOLUSDT-LONG",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "XRPUSDT",
+            "side": "LONG",
+            "leg_notional_usdt": 100.0,
+            "beta": 1.6542137806698594,
+            "position_id": "A4-residual_mean_reversion-T1788451200-XRPUSDT-LONG",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "ZECUSDT",
+            "side": "SHORT",
+            "leg_notional_usdt": 100.0,
+            "beta": 2.198335825057019,
+            "position_id": "A4-residual_mean_reversion-T1788451200-ZECUSDT-SHORT",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "ENAUSDT",
+            "side": "SHORT",
+            "leg_notional_usdt": 100.0,
+            "beta": 2.4043231080524725,
+            "position_id": "A4-residual_mean_reversion-T1788451200-ENAUSDT-SHORT",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "XMRUSDT",
+            "side": "SHORT",
+            "leg_notional_usdt": 100.0,
+            "beta": 0.7126610610762569,
+            "position_id": "A4-residual_mean_reversion-T1788451200-XMRUSDT-SHORT",
+            "capacity_truncated": false
+          }
+        ],
+        "long_bucket_notional_usdt": 300.0,
+        "short_bucket_abs_notional_usdt": 300.0,
+        "net_dollar_exposure_usdt": 0.0,
+        "leg_notional_imbalance_usdt": 0.0,
+        "portfolio_beta_exposure": -79.54836110715416,
+        "leg_beta_imbalance": 79.54836110715416,
+        "capacity_excess_usdt_batch_sum": 0.0
+      },
+      {
+        "pair_id": "A4-residual_trend_continuation-T1788465600",
+        "arm": "residual_trend_continuation",
+        "fill_ts": 1788465600,
+        "decision_ts": 1788465600,
+        "status": "EXECUTED_LEGS",
+        "legs_executed": 6,
+        "legs": [
+          {
+            "symbol": "ZECUSDT",
+            "side": "LONG",
+            "leg_notional_usdt": 100.0,
+            "beta": 2.1314578608899706,
+            "position_id": "A4-residual_trend_continuation-T1788465600-ZECUSDT-LONG",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "ADAUSDT",
+            "side": "LONG",
+            "leg_notional_usdt": 100.0,
+            "beta": 1.6535272560390262,
+            "position_id": "A4-residual_trend_continuation-T1788465600-ADAUSDT-LONG",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "HBARUSDT",
+            "side": "LONG",
+            "leg_notional_usdt": 100.0,
+            "beta": 0.9241312629333823,
+            "position_id": "A4-residual_trend_continuation-T1788465600-HBARUSDT-LONG",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "MUSDT",
+            "side": "SHORT",
+            "leg_notional_usdt": 100.0,
+            "beta": 0.22557926705771428,
+            "position_id": "A4-residual_trend_continuation-T1788465600-MUSDT-SHORT",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "BTWUSDT",
+            "side": "SHORT",
+            "leg_notional_usdt": 100.0,
+            "beta": 1.496463910257055,
+            "position_id": "A4-residual_trend_continuation-T1788465600-BTWUSDT-SHORT",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "CCUSDT",
+            "side": "SHORT",
+            "leg_notional_usdt": 100.0,
+            "beta": 1.0994891483749436,
+            "position_id": "A4-residual_trend_continuation-T1788465600-CCUSDT-SHORT",
+            "capacity_truncated": false
+          }
+        ],
+        "long_bucket_notional_usdt": 300.0,
+        "short_bucket_abs_notional_usdt": 300.0,
+        "net_dollar_exposure_usdt": 0.0,
+        "leg_notional_imbalance_usdt": 0.0,
+        "portfolio_beta_exposure": 188.7584054172666,
+        "leg_beta_imbalance": 188.7584054172666,
+        "capacity_excess_usdt_batch_sum": 0.0
+      },
+      {
+        "pair_id": "A4-residual_mean_reversion-T1788465600",
+        "arm": "residual_mean_reversion",
+        "fill_ts": 1788465600,
+        "decision_ts": 1788465600,
+        "status": "EXECUTED_LEGS",
+        "legs_executed": 4,
+        "legs": [
+          {
+            "symbol": "ETHUSDT",
+            "side": "LONG",
+            "leg_notional_usdt": 100.0,
+            "beta": 1.1653757769854205,
+            "position_id": "A4-residual_mean_reversion-T1788465600-ETHUSDT-LONG",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "NEARUSDT",
+            "side": "LONG",
+            "leg_notional_usdt": 100.0,
+            "beta": 1.6814667314141298,
+            "position_id": "A4-residual_mean_reversion-T1788465600-NEARUSDT-LONG",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "DOGEUSDT",
+            "side": "LONG",
+            "leg_notional_usdt": 100.0,
+            "beta": 1.582128461550417,
+            "position_id": "A4-residual_mean_reversion-T1788465600-DOGEUSDT-LONG",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "HYPEUSDT",
+            "side": "SHORT",
+            "leg_notional_usdt": 100.0,
+            "beta": 1.0430830936373332,
+            "position_id": "A4-residual_mean_reversion-T1788465600-HYPEUSDT-SHORT",
+            "capacity_truncated": false
+          }
+        ],
+        "long_bucket_notional_usdt": 300.0,
+        "short_bucket_abs_notional_usdt": 100.0,
+        "net_dollar_exposure_usdt": 200.0,
+        "leg_notional_imbalance_usdt": 200.0,
+        "portfolio_beta_exposure": 338.5887876312634,
+        "leg_beta_imbalance": 338.5887876312634,
+        "capacity_excess_usdt_batch_sum": 0.0
+      },
+      {
+        "pair_id": "A4-residual_trend_continuation-T1788480000",
+        "arm": "residual_trend_continuation",
+        "fill_ts": 1788480000,
+        "decision_ts": 1788480000,
+        "status": "EXECUTED_LEGS",
+        "legs_executed": 6,
+        "legs": [
+          {
+            "symbol": "ZECUSDT",
+            "side": "LONG",
+            "leg_notional_usdt": 100.0,
+            "beta": 1.9792284802339777,
+            "position_id": "A4-residual_trend_continuation-T1788480000-ZECUSDT-LONG",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "XMRUSDT",
+            "side": "LONG",
+            "leg_notional_usdt": 100.0,
+            "beta": 0.843072170712933,
+            "position_id": "A4-residual_trend_continuation-T1788480000-XMRUSDT-LONG",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "BNBUSDT",
+            "side": "LONG",
+            "leg_notional_usdt": 100.0,
+            "beta": 0.7030283159314783,
+            "position_id": "A4-residual_trend_continuation-T1788480000-BNBUSDT-LONG",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "BTWUSDT",
+            "side": "SHORT",
+            "leg_notional_usdt": 100.0,
+            "beta": 2.060401995644884,
+            "position_id": "A4-residual_trend_continuation-T1788480000-BTWUSDT-SHORT",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "NEARUSDT",
+            "side": "SHORT",
+            "leg_notional_usdt": 100.0,
+            "beta": 1.5442542662427026,
+            "position_id": "A4-residual_trend_continuation-T1788480000-NEARUSDT-SHORT",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "AAVEUSDT",
+            "side": "SHORT",
+            "leg_notional_usdt": 100.0,
+            "beta": 1.3692797335229552,
+            "position_id": "A4-residual_trend_continuation-T1788480000-AAVEUSDT-SHORT",
+            "capacity_truncated": false
+          }
+        ],
+        "long_bucket_notional_usdt": 300.0,
+        "short_bucket_abs_notional_usdt": 300.0,
+        "net_dollar_exposure_usdt": 0.0,
+        "leg_notional_imbalance_usdt": 0.0,
+        "portfolio_beta_exposure": -144.8607028532153,
+        "leg_beta_imbalance": 144.8607028532153,
+        "capacity_excess_usdt_batch_sum": 0.0
+      },
+      {
+        "pair_id": "A4-residual_trend_continuation-T1788494400",
+        "arm": "residual_trend_continuation",
+        "fill_ts": 1788494400,
+        "decision_ts": 1788494400,
+        "status": "EXECUTED_LEGS",
+        "legs_executed": 6,
+        "legs": [
+          {
+            "symbol": "ZECUSDT",
+            "side": "LONG",
+            "leg_notional_usdt": 100.0,
+            "beta": 1.9582299998422044,
+            "position_id": "A4-residual_trend_continuation-T1788494400-ZECUSDT-LONG",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "UNIUSDT",
+            "side": "LONG",
+            "leg_notional_usdt": 100.0,
+            "beta": 0.8776675775892337,
+            "position_id": "A4-residual_trend_continuation-T1788494400-UNIUSDT-LONG",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "ADAUSDT",
+            "side": "LONG",
+            "leg_notional_usdt": 100.0,
+            "beta": 1.4911930151220039,
+            "position_id": "A4-residual_trend_continuation-T1788494400-ADAUSDT-LONG",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "BTWUSDT",
+            "side": "SHORT",
+            "leg_notional_usdt": 100.0,
+            "beta": 2.1603025092945742,
+            "position_id": "A4-residual_trend_continuation-T1788494400-BTWUSDT-SHORT",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "SUIUSDT",
+            "side": "SHORT",
+            "leg_notional_usdt": 100.0,
+            "beta": 1.3087512977583915,
+            "position_id": "A4-residual_trend_continuation-T1788494400-SUIUSDT-SHORT",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "NEARUSDT",
+            "side": "SHORT",
+            "leg_notional_usdt": 100.0,
+            "beta": 1.4526517130593433,
+            "position_id": "A4-residual_trend_continuation-T1788494400-NEARUSDT-SHORT",
+            "capacity_truncated": false
+          }
+        ],
+        "long_bucket_notional_usdt": 300.0,
+        "short_bucket_abs_notional_usdt": 300.0,
+        "net_dollar_exposure_usdt": 0.0,
+        "leg_notional_imbalance_usdt": 0.0,
+        "portfolio_beta_exposure": -59.46149275588675,
+        "leg_beta_imbalance": 59.46149275588675,
+        "capacity_excess_usdt_batch_sum": 0.0
+      },
+      {
+        "pair_id": "A4-residual_trend_continuation-T1788508800",
+        "arm": "residual_trend_continuation",
+        "fill_ts": 1788508800,
+        "decision_ts": 1788508800,
+        "status": "EXECUTED_LEGS",
+        "legs_executed": 6,
+        "legs": [
+          {
+            "symbol": "ZECUSDT",
+            "side": "LONG",
+            "leg_notional_usdt": 100.0,
+            "beta": 1.9208379084119016,
+            "position_id": "A4-residual_trend_continuation-T1788508800-ZECUSDT-LONG",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "UNIUSDT",
+            "side": "LONG",
+            "leg_notional_usdt": 100.0,
+            "beta": 0.7986474693873493,
+            "position_id": "A4-residual_trend_continuation-T1788508800-UNIUSDT-LONG",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "XMRUSDT",
+            "side": "LONG",
+            "leg_notional_usdt": 100.0,
+            "beta": 0.7163885565254716,
+            "position_id": "A4-residual_trend_continuation-T1788508800-XMRUSDT-LONG",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "SUIUSDT",
+            "side": "SHORT",
+            "leg_notional_usdt": 100.0,
+            "beta": 1.2827705370810487,
+            "position_id": "A4-residual_trend_continuation-T1788508800-SUIUSDT-SHORT",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "MUSDT",
+            "side": "SHORT",
+            "leg_notional_usdt": 100.0,
+            "beta": 0.2379874829534473,
+            "position_id": "A4-residual_trend_continuation-T1788508800-MUSDT-SHORT",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "NEARUSDT",
+            "side": "SHORT",
+            "leg_notional_usdt": 100.0,
+            "beta": 1.4146666818506768,
+            "position_id": "A4-residual_trend_continuation-T1788508800-NEARUSDT-SHORT",
+            "capacity_truncated": false
+          }
+        ],
+        "long_bucket_notional_usdt": 300.0,
+        "short_bucket_abs_notional_usdt": 300.0,
+        "net_dollar_exposure_usdt": 0.0,
+        "leg_notional_imbalance_usdt": 0.0,
+        "portfolio_beta_exposure": 50.044923243955,
+        "leg_beta_imbalance": 50.044923243955,
+        "capacity_excess_usdt_batch_sum": 0.0
+      },
+      {
+        "pair_id": "A4-residual_mean_reversion-T1788508800",
+        "arm": "residual_mean_reversion",
+        "fill_ts": 1788508800,
+        "decision_ts": 1788508800,
+        "status": "EXECUTED_LEGS",
+        "legs_executed": 4,
+        "legs": [
+          {
+            "symbol": "BNBUSDT",
+            "side": "LONG",
+            "leg_notional_usdt": 100.0,
+            "beta": 0.7175462294396101,
+            "position_id": "A4-residual_mean_reversion-T1788508800-BNBUSDT-LONG",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "XAUTUSDT",
+            "side": "SHORT",
+            "leg_notional_usdt": 100.0,
+            "beta": 0.35477557983628216,
+            "position_id": "A4-residual_mean_reversion-T1788508800-XAUTUSDT-SHORT",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "PAXGUSDT",
+            "side": "SHORT",
+            "leg_notional_usdt": 100.0,
+            "beta": 0.35965568246478935,
+            "position_id": "A4-residual_mean_reversion-T1788508800-PAXGUSDT-SHORT",
+            "capacity_truncated": false
+          },
+          {
+            "symbol": "BCHUSDT",
+            "side": "SHORT",
+            "leg_notional_usdt": 100.0,
+            "beta": 1.2717234490496618,
+            "position_id": "A4-residual_mean_reversion-T1788508800-BCHUSDT-SHORT",
+            "capacity_truncated": false
+          }
+        ],
+        "long_bucket_notional_usdt": 100.0,
+        "short_bucket_abs_notional_usdt": 300.0,
+        "net_dollar_exposure_usdt": -200.0,
+        "leg_notional_imbalance_usdt": 200.0,
+        "portfolio_beta_exposure": -126.86084819111232,
+        "leg_beta_imbalance": 126.86084819111232,
+        "capacity_excess_usdt_batch_sum": 0.0
+      }
+    ],
+    "batches_no_signal_n": 507,
+    "net_dollar_exposure_mean_abs": 26.20922384701912,
+    "portfolio_beta_exposure_mean_abs": 181.0835367451128,
+    "residual_std_zero_symbol_grid_exclusions": 0,
+    "capacity_truncated_leg_rows_n": 0,
+    "capacity_excess_notional_usdt_total": 0.0,
+    "max_beta_source_close_minus_decision_s": 0,
+    "leg_cost_column_note": "leg_cost = entry_fee+exit_fee+entry_slippage+exit_slippage+spread+impact (primary base scenario); funding_cashflow separate overlay column (ex-funding net_pnl_full, net_incl_funding_overlay bridge).",
+    "alt_arm_summary_for_matrix_note": {
+      "residual_trend_continuation": {
+        "net_mean": -0.16702111967422315,
+        "net_sum": -690.4653087332384,
+        "n_positions": 4134,
+        "p_raw": 0.19760479041916168
+      },
+      "residual_mean_reversion": {
+        "net_mean": -0.2539016662510501,
+        "net_sum": -172.90703471696511,
+        "n_positions": 681,
+        "p_raw": 0.16966067864271456
+      }
+    }
+  },
+  "unselected_candidate_aggregate": {
+    "unit_note": "categories 前 6 项按 symbol×rebalance_grid 去重计数（互斥漏斗，合计 + valid_residual_symbol_grid_points_n == grids*symbols）；后 2 项按 arm×batch 候选计数（同一 symbol 可同时属于两个 arm 的候选）。total_unselected_or_excluded_n 为 categories 各项算术和。",
+    "symbol_grid_points_total_n": 20242,
+    "valid_residual_symbol_grid_points_n": 18225,
+    "categories": {
+      "excluded_missing_signal_bar_or_warmup": 0,
+      "excluded_fill_bar_unavailable_or_post_v2": 0,
+      "excluded_out_of_pool_at_entry": 2017,
+      "excluded_beta_unavailable": 0,
+      "excluded_residual_window_incomplete": 0,
+      "excluded_residual_std_zero": 0,
+      "arm_signal_eligible_exceeding_topk_unselected": 14782,
+      "arm_topk_chosen_but_dropped_by_side_imbalance": 838
+    },
+    "symbol_grid_excluded_subtotal_n": 2017,
+    "arm_unselected_subtotal_n": 15620,
+    "arm_selected_leg_intentions_before_leg_gates_n": 4815,
+    "total_unselected_or_excluded_n": 17637,
+    "excluded_or_unselected_breakdown_sum_check": true
+  },
+  "beta_pit_and_negative_controls": {
+    "synthetic_beta_2_max_abs_err": 0.0,
+    "synthetic_beta_2_ok": true,
+    "clean_beta_pit_verified_n": 100,
+    "clean_beta_pit_ok": true,
+    "clean_beta_alignment_ok": true,
+    "future_beta_nc": {
+      "caught": true,
+      "exception_type": "MatrixNegativeControlError",
+      "raised_code": "A4_ASSERT_BETA_WINDOW_PAST_ONLY",
+      "expected_code": "A4_ASSERT_BETA_WINDOW_PAST_ONLY",
+      "code_matched": true
+    },
+    "shuffled_beta_alignment_nc": {
+      "caught": true,
+      "exception_type": "MatrixNegativeControlError",
+      "raised_code": "A4_ASSERT_BETA_TIMESTAMP_ALIGNMENT",
+      "expected_code": "A4_ASSERT_BETA_TIMESTAMP_ALIGNMENT",
+      "code_matched": true
+    },
+    "ic_descriptive_clean_mean": 0.008213950695376221,
+    "ic_descriptive_shuffled_beta_mean": -0.024041415889468426,
+    "ic_sample_size": 59,
+    "ic_note": "Economic IC comparison is descriptive only; causal assertion red (codes A4_ASSERT_BETA_WINDOW_PAST_ONLY and A4_ASSERT_BETA_TIMESTAMP_ALIGNMENT) is the negative control proof."
+  },
+  "positive_controls": {
+    "status": "PASS",
+    "synthetic_beta_2_max_abs_err": 0.0,
+    "clean_beta_pit_ok": true
+  },
+  "negative_controls": {
+    "status": "PASS",
+    "future_beta_window_pit": {
+      "caught": true,
+      "exception_type": "MatrixNegativeControlError",
+      "raised_code": "A4_ASSERT_BETA_WINDOW_PAST_ONLY",
+      "expected_code": "A4_ASSERT_BETA_WINDOW_PAST_ONLY",
+      "code_matched": true
+    },
+    "shuffled_beta_alignment": {
+      "caught": true,
+      "exception_type": "MatrixNegativeControlError",
+      "raised_code": "A4_ASSERT_BETA_TIMESTAMP_ALIGNMENT",
+      "expected_code": "A4_ASSERT_BETA_TIMESTAMP_ALIGNMENT",
+      "code_matched": true
+    },
+    "clean_beta_verifiers_passed": true,
+    "negative_control_red": true
+  },
+  "negative_control_status": "PASS",
+  "run_id": "20270101_prereg_70f2fb84d2d5_q2_A4",
+  "trades_csv_row_n": 4815,
+  "pool_row_counts": {
+    "pool_at_entry_true_n": 1823,
+    "pool_at_entry_false_n": 2992,
+    "pre_manifest_admitted_n": 2992,
+    "known_segment_pool_at_entry_false_n": 0,
+    "basis": "trades.csv row count (A4 = leg rows across both arms)"
+  },
+  "right_censored_cost_rule": {
+    "admin_mtm_price_haircut": "10bps (price * (1 - 0.001) LONG / (1 + 0.001) SHORT)",
+    "right_censored_row_n": 22,
+    "row_basis": "trades.csv leg rows across all arms",
+    "disclosure_zh": "行政 MTM 价格已含 10bps 折让（1∓0.001），成本场景重定价另加退出 fee+slippage，属保守叠加假设（压低净额、方向保守）；为保持锁定后不改数值公式，仅披露不调整。",
+    "disclosure_en": "Admin MTM price already includes a 10bps haircut; cost-scenario repricing adds exit fee+slippage on top (conservative stacking that biases net downward). Formula unchanged post-lock."
+  },
+  "param_wiring_audit": {
+    "candidate_id": "A4",
+    "prereg_sha256": "70f2fb84d2d52a7d6d95ceb699a08c1e20aef74e27a3a59a7d0b5367a491c76f",
+    "rule_parameters": [
+      {
+        "prereg_key_path": "candidate_definitions.A4.ledger_id",
+        "value_from_prereg": "A4_RESIDUAL_LS_LEDGER",
+        "status": "NON_RULE_METADATA",
+        "code_reader": "",
+        "reason_note": "非规则标签回显：build_a4 读取后仅写 res['ledger_id'] 标识字段（experiment_matrix.py:2505），不进入信号/仓位/计价"
+      },
+      {
+        "prereg_key_path": "candidate_definitions.A4.initial_equity",
+        "value_from_prereg": 10000.0,
+        "status": "NON_RULE_METADATA",
+        "code_reader": "",
+        "reason_note": "非规则标签元数据回显：仅写 res['ledger_isolation']['initial_equity']（experiment_matrix.py:2506）；A4 腿名义固定由 notional_per_leg_usdt 决定，initial_equity 不参与仓位规模或绩效计算"
+      },
+      {
+        "prereg_key_path": "candidate_definitions.A4.beta_window",
+        "value_from_prereg": 96,
+        "status": "WIRED",
+        "code_reader": "compute_pit_betas: w = int(params['beta_window']) (candidate_signals.py:634)；build_a4 W = int(a4p['beta_window']) (experiment_matrix.py:2194)",
+        "reason_note": "读取决定滚动 OLS beta 窗口长度 W"
+      },
+      {
+        "prereg_key_path": "candidate_definitions.A4.ret_clip",
+        "value_from_prereg": 0.25,
+        "status": "WIRED",
+        "code_reader": "compute_pit_betas: clip = float(params['ret_clip']) (candidate_signals.py:635)；build_a4 传 a4p (experiment_matrix.py:2208)",
+        "reason_note": "读取决定收益 Winsorize 截断阈值"
+      },
+      {
+        "prereg_key_path": "candidate_definitions.A4.resid_lookback_L",
+        "value_from_prereg": 24,
+        "status": "WIRED",
+        "code_reader": "build_a4: L = int(a4p['resid_lookback_L']) (experiment_matrix.py:2195)",
+        "reason_note": "读取决定残差回看窗口 L（MR z 分数与 TC 残差和）"
+      },
+      {
+        "prereg_key_path": "candidate_definitions.A4.mean_reversion_z_entry",
+        "value_from_prereg": 1.5,
+        "status": "WIRED",
+        "code_reader": "build_a4: z_entry = float(a4p['mean_reversion_z_entry']) (experiment_matrix.py:2197)",
+        "reason_note": "读取决定 MR 臂 z 分数入场阈值"
+      },
+      {
+        "prereg_key_path": "candidate_definitions.A4.top_bottom_K",
+        "value_from_prereg": 3,
+        "status": "WIRED",
+        "code_reader": "build_a4: K = int(a4p['top_bottom_K']) (experiment_matrix.py:2196)",
+        "reason_note": "读取决定截面 top/bottom 选币数 K"
+      },
+      {
+        "prereg_key_path": "candidate_definitions.A4.rebalance_every_bars",
+        "value_from_prereg": 4,
+        "status": "WIRED",
+        "code_reader": "build_a4: step_h = int(a4p['rebalance_every_bars']) (experiment_matrix.py:2198)",
+        "reason_note": "读取决定调仓网格间隔小时数"
+      },
+      {
+        "prereg_key_path": "candidate_definitions.A4.holding_H_bars",
+        "value_from_prereg": 12,
+        "status": "WIRED",
+        "code_reader": "build_a4: H_bars = int(a4p['holding_H_bars']) (experiment_matrix.py:2199)",
+        "reason_note": "读取决定持仓期 H_bars"
+      },
+      {
+        "prereg_key_path": "candidate_definitions.A4.notional_per_leg_usdt",
+        "value_from_prereg": 100.0,
+        "status": "WIRED",
+        "code_reader": "build_a4: notional_target = float(a4p['notional_per_leg_usdt']) (experiment_matrix.py:2200)",
+        "reason_note": "读取作为单腿目标名义本金（容量截断前）"
+      },
+      {
+        "prereg_key_path": "candidate_definitions.A4.participation_cap",
+        "value_from_prereg": 0.01,
+        "status": "WIRED",
+        "code_reader": "build_a4: part_cap = float(a4p['participation_cap']) (experiment_matrix.py:2201)",
+        "reason_note": "读取作为单腿容量上限占 24h quote_volume 比例"
+      },
+      {
+        "prereg_key_path": "candidate_definitions.A4.min_leg_notional_usdt",
+        "value_from_prereg": 5.0,
+        "status": "WIRED",
+        "code_reader": "build_a4: min_leg_notional = float(a4p['min_leg_notional_usdt']) (experiment_matrix.py:2202)",
+        "reason_note": "读取作为最小可交易腿名义阈值（低于则跳过）"
+      },
+      {
+        "prereg_key_path": "candidate_definitions.A4.notional_target_usdt",
+        "value_from_prereg": 100.0,
+        "status": "REFERENCE_ALIAS",
+        "code_reader": "",
+        "reason_note": "A4 参考别名：实际生效读 notional_per_leg_usdt（build_a4 notional_target = float(a4p['notional_per_leg_usdt'])）（生效键为同候选 notional_per_leg_usdt；本别名键不被该规则代码路径读取）",
+        "effective_prereg_key": "candidate_definitions.A4.notional_per_leg_usdt"
+      },
+      {
+        "prereg_key_path": "candidate_definitions.A4.leverage_ref",
+        "value_from_prereg": 5.0,
+        "status": "WIRED",
+        "code_reader": "build_a4: lev_ref = float(a4p['leverage_ref']) (experiment_matrix.py:2203) -> 腿行 extra (experiment_matrix.py:1149)",
+        "reason_note": "读取决定腿保证金 margin_usdt"
+      },
+      {
+        "prereg_key_path": "candidate_definitions.A4.primary_arm",
+        "value_from_prereg": "residual_mean_reversion",
+        "status": "WIRED",
+        "code_reader": "build_a4: primary_arm = str(a4p['primary_arm']) (experiment_matrix.py:2191)",
+        "reason_note": "读取决定主臂选择（主 metrics 口径与 seed 映射 metrics_row_filter）"
+      },
+      {
+        "prereg_key_path": "candidate_definitions.A4.arms",
+        "value_from_prereg": [
+          "residual_trend_continuation",
+          "residual_mean_reversion"
+        ],
+        "status": "WIRED",
+        "code_reader": "build_a4: arms = list(a4p['arms']) (experiment_matrix.py:2190)",
+        "reason_note": "读取决定模拟的双臂列表与独立子账本迭代"
+      },
+      {
+        "prereg_key_path": "candidate_definitions.A4.rebalance_grid_rule",
+        "value_from_prereg": "1h bar close decision_ts (t+3600) where (t+3600) % (rebalance_every_bars*3600) == 0 aligned to UTC midnight epochs; rebalance ts grid aligned to epoch multiples of 4h",
+        "status": "NON_RULE_METADATA",
+        "code_reader": "",
+        "reason_note": "长公式文本说明串未读取（0 处）；规则由 A4 builder 与 candidate_signals 代码实现"
+      },
+      {
+        "prereg_key_path": "candidate_definitions.A4.residual_formula",
+        "value_from_prereg": "resid_j = r_asset_j - beta_j * r_btc_j using point-in-time historical beta_j per bar j (never full-window beta backfilled)",
+        "status": "NON_RULE_METADATA",
+        "code_reader": "",
+        "reason_note": "长公式文本说明串未读取（0 处）；规则由 A4 builder 与 candidate_signals 代码实现"
+      },
+      {
+        "prereg_key_path": "candidate_definitions.A4.tc_rule",
+        "value_from_prereg": "sum(resid over L bars) > 0 top-K LONG_BUCKET, sum < 0 bottom-K SHORT_BUCKET; require >=1 LONG and >=1 SHORT",
+        "status": "NON_RULE_METADATA",
+        "code_reader": "",
+        "reason_note": "长公式文本说明串未读取（0 处）；规则由 A4 builder 与 candidate_signals 代码实现"
+      },
+      {
+        "prereg_key_path": "candidate_definitions.A4.mr_rule",
+        "value_from_prereg": "z = (resid[i] - mean(resid[i-L+1..i]))/pstdev(resid[i-L+1..i]), sd>0 else skip RESIDUAL_STD_ZERO; z >= z_entry -> SHORT, z <= -z_entry -> LONG; top-K by |z| per side; require >=1 LONG and >=1 SHORT",
+        "status": "NON_RULE_METADATA",
+        "code_reader": "",
+        "reason_note": "长公式文本说明串未读取（0 处）；规则由 A4 builder 与 candidate_signals 代码实现"
+      },
+      {
+        "prereg_key_path": "candidate_definitions.A4.dollar_neutral_rule",
+        "value_from_prereg": "equal notional_per_leg_usdt per leg (after capacity cap truncation); net dollar & net beta exposure and leg imbalance USDT reported per rebalance batch",
+        "status": "NON_RULE_METADATA",
+        "code_reader": "",
+        "reason_note": "长公式文本说明串未读取（0 处）；规则由 A4 builder 与 candidate_signals 代码实现"
+      }
+    ],
+    "status_counts": {
+      "WIRED": 13,
+      "V2_PREREG_SOURCED_CROSS_CHECKED": 0,
+      "NON_RULE_METADATA": 7,
+      "REFERENCE_ALIAS": 1
+    },
+    "rule_formula_text_keys_not_numeric_params": [
+      "candidate_definitions.A4.rebalance_grid_rule",
+      "candidate_definitions.A4.residual_formula",
+      "candidate_definitions.A4.tc_rule",
+      "candidate_definitions.A4.mr_rule",
+      "candidate_definitions.A4.dollar_neutral_rule"
+    ],
+    "non_rule_metadata_keys": [
+      "candidate_definitions.A4.ledger_id",
+      "candidate_definitions.A4.initial_equity",
+      "candidate_definitions.A4.rebalance_grid_rule",
+      "candidate_definitions.A4.residual_formula",
+      "candidate_definitions.A4.tc_rule",
+      "candidate_definitions.A4.mr_rule",
+      "candidate_definitions.A4.dollar_neutral_rule"
+    ],
+    "non_rule_metadata_key_notes": {
+      "candidate_definitions.A4.ledger_id": "非规则标签回显：build_a4 读取后仅写 res['ledger_id'] 标识字段（experiment_matrix.py:2505），不进入信号/仓位/计价",
+      "candidate_definitions.A4.initial_equity": "非规则标签元数据回显：仅写 res['ledger_isolation']['initial_equity']（experiment_matrix.py:2506）；A4 腿名义固定由 notional_per_leg_usdt 决定，initial_equity 不参与仓位规模或绩效计算",
+      "candidate_definitions.A4.rebalance_grid_rule": "长公式文本说明串未读取（0 处）；规则由 A4 builder 与 candidate_signals 代码实现",
+      "candidate_definitions.A4.residual_formula": "长公式文本说明串未读取（0 处）；规则由 A4 builder 与 candidate_signals 代码实现",
+      "candidate_definitions.A4.tc_rule": "长公式文本说明串未读取（0 处）；规则由 A4 builder 与 candidate_signals 代码实现",
+      "candidate_definitions.A4.mr_rule": "长公式文本说明串未读取（0 处）；规则由 A4 builder 与 candidate_signals 代码实现",
+      "candidate_definitions.A4.dollar_neutral_rule": "长公式文本说明串未读取（0 处）；规则由 A4 builder 与 candidate_signals 代码实现"
+    },
+    "status_label_metadata_keys": [
+      "candidate_definitions.A4.ledger_id"
+    ],
+    "reference_alias_keys": {
+      "candidate_definitions.A4.notional_target_usdt": {
+        "effective_prereg_key": "candidate_definitions.A4.notional_per_leg_usdt",
+        "effective_value": 100.0,
+        "alias_value": 100.0,
+        "status": "REFERENCE_ALIAS_SAME_VALUE_UNUSED_BY_CODE",
+        "note": "A4 参考别名：实际生效读 notional_per_leg_usdt（build_a4 notional_target = float(a4p['notional_per_leg_usdt'])）（生效键为同候选 notional_per_leg_usdt；本别名键不被该规则代码路径读取）"
+      }
+    },
+    "locked_prereg_note_aliases": {
+      "pool_gate_status_label": "locked prereg universe.pool_gate_rule_detail 文本写作 PRE_MANIFEST_UNOBSERVED_ADMITTED；代码 _pool_info 与 trades CSV 统一标签为 PRE_MANIFEST_UNOBSERVED_ADMITTED_NO_BACKFILL（同一放行不回填语义，别名对应，prereg 原文不动）。",
+      "A9_risk_budget_rule_text": "locked prereg A9 risk_budget_rule 字符串中的 /entry_price 量纲位置为文本笔误，代码实际 qty = min(max_notional_usdt/entry_price, (equity_ref*risk_pct)/stop_dist) 两个币单位项取小；locked 字符串保持原字节不改。"
+    },
+    "code_line_reference_basis": "code_reader 中 file.py:行号 由 _src_loc 在生成时按精确代码片段 needle 在当前磁盘源码 scripts/analysis/opt20270101/ 下实测定位（行号不手填、随代码修订自动同步）；每个 WIRED 条目至少一个引用行含对应叶键名，并由测试逐条回读源码行验证。"
+  },
+  "non_rule_metadata_keys": [
+    "candidate_definitions.A4.ledger_id",
+    "candidate_definitions.A4.initial_equity",
+    "candidate_definitions.A4.rebalance_grid_rule",
+    "candidate_definitions.A4.residual_formula",
+    "candidate_definitions.A4.tc_rule",
+    "candidate_definitions.A4.mr_rule",
+    "candidate_definitions.A4.dollar_neutral_rule"
+  ],
+  "run_dir": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A4",
+  "trades_csv_sha256": "113dd09371e520a841573e2736f4492d4b5916865e3af860f6bdfa6c937e45f9",
+  "skipped_csv_sha256": "85e0a8cd5dee583e97abe086cf185044ac1be8f1b6db79c31b00cfb65ffd4568"
+}

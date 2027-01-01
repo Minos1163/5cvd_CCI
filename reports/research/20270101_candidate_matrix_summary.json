@@ -12,8 +12,8 @@
   "first_run_lock_prereg_sha256_matches": true,
   "first_run_lock_exclusively_created_now": false,
   "first_run_started_at_utc": "2027-01-01T13:30:03.612Z",
-  "matrix_started_at_utc": "2027-01-01T14:31:53.226Z",
-  "matrix_completed_at_utc": "2027-01-01T14:33:57.761Z",
+  "matrix_started_at_utc": "2027-01-01T14:56:23.035Z",
+  "matrix_completed_at_utc": "2027-01-01T14:58:26.219Z",
   "prereg_locked_before_first_matrix_run": true,
   "evaluation_scope": "EXPLORATORY_PRE_V2_NOT_CONFIRMATORY",
   "experiment_max_bar_open_ts": 1798271100,
@@ -109,22 +109,22 @@
   "runs": [
     {
       "candidate_id": "A0",
-      "run_id": "20270101_prereg_70f2fb84d2d5_q1_A0",
-      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A0",
-      "run_dir_abs": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A0",
-      "result_json_sha256": "4a7f9281f035f6452beb4d4523cdfc670dfc70ff889912fc69146354f5e45482",
+      "run_id": "20270101_prereg_70f2fb84d2d5_q2_A0",
+      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A0",
+      "run_dir_abs": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A0",
+      "result_json_sha256": "1a056094b7a4c7af9f2f8c4c8ee0a6dd46d8030835d64725a4244ffdf6bf7164",
       "trades_csv_sha256": "7baec4cbe69097f35d2ba4b8958833cfad808dd03f80f6d934b424a12f032d47",
       "skipped_csv_sha256": "9f15c5fed5f6aa32073a760e274e7e0f4be0d93bc1850bb80a9c3d48499ef617",
-      "readback_verification_json_path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A0/readback_verification.json",
-      "readback_verification_sha256": "8335497551ab73074dba70442fb9b876f90201ee5595010ed2a117a72428f2f3",
+      "readback_verification_json_path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A0/readback_verification.json",
+      "readback_verification_sha256": "8550518681f7da6d0d826a15192af056d3fc4d55335c3423f7b2392a76e089e6",
       "csv_readback_consistent": true,
       "csv_readback_verification": {
         "candidate_id": "A0",
-        "run_id": "20270101_prereg_70f2fb84d2d5_q1_A0",
-        "run_dir": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A0",
+        "run_id": "20270101_prereg_70f2fb84d2d5_q2_A0",
+        "run_dir": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A0",
         "trades_csv_sha256": "7baec4cbe69097f35d2ba4b8958833cfad808dd03f80f6d934b424a12f032d47",
         "skipped_csv_sha256": "9f15c5fed5f6aa32073a760e274e7e0f4be0d93bc1850bb80a9c3d48499ef617",
-        "result_json_sha256": "4a7f9281f035f6452beb4d4523cdfc670dfc70ff889912fc69146354f5e45482",
+        "result_json_sha256": "1a056094b7a4c7af9f2f8c4c8ee0a6dd46d8030835d64725a4244ffdf6bf7164",
         "trades_csv_rows_n": 436,
         "unique_position_n": 436,
         "skipped_csv_rows_n": 2,
@@ -156,29 +156,29 @@
         "live_permission": "NO_GO"
       },
       "status": "COMPLETED",
-      "candidate_run_started_at_utc": "2027-01-01T14:31:54.052Z",
-      "candidate_run_completed_at_utc": "2027-01-01T14:32:09.288Z",
+      "candidate_run_started_at_utc": "2027-01-01T14:56:23.880Z",
+      "candidate_run_completed_at_utc": "2027-01-01T14:56:39.085Z",
       "run_status": "COMPLETED",
       "result_status": "NOT_ESTABLISHED"
     },
     {
       "candidate_id": "A1",
-      "run_id": "20270101_prereg_70f2fb84d2d5_q1_A1",
-      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A1",
-      "run_dir_abs": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A1",
-      "result_json_sha256": "cb64176588e3634fb56a13670372ef76e04cfca148089b7d8c7596d4ca8219e5",
+      "run_id": "20270101_prereg_70f2fb84d2d5_q2_A1",
+      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A1",
+      "run_dir_abs": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A1",
+      "result_json_sha256": "2e97d884960e958fc9504b2e3d719ccbd1c30c1b06087a5de7424fea23631f81",
       "trades_csv_sha256": "9a5b0a6e3a5a7af4bbfec24610b61a687f90f23d14824d8ff01b143760cdf3c5",
       "skipped_csv_sha256": "6f3ec4757b6b6ecb1c220f883f695c7b1a646725f5ccd4f1913ce3a2772905ba",
-      "readback_verification_json_path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A1/readback_verification.json",
-      "readback_verification_sha256": "77f455d8c0e5893def640f9782098c5b406075a263e9c1d55ddf9b15c3bf7b6d",
+      "readback_verification_json_path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A1/readback_verification.json",
+      "readback_verification_sha256": "ca0cf2f5d0353041c017bab701c61894883949f38c97ce92a71cda6d6287cf57",
       "csv_readback_consistent": true,
       "csv_readback_verification": {
         "candidate_id": "A1",
-        "run_id": "20270101_prereg_70f2fb84d2d5_q1_A1",
-        "run_dir": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A1",
+        "run_id": "20270101_prereg_70f2fb84d2d5_q2_A1",
+        "run_dir": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A1",
         "trades_csv_sha256": "9a5b0a6e3a5a7af4bbfec24610b61a687f90f23d14824d8ff01b143760cdf3c5",
         "skipped_csv_sha256": "6f3ec4757b6b6ecb1c220f883f695c7b1a646725f5ccd4f1913ce3a2772905ba",
-        "result_json_sha256": "cb64176588e3634fb56a13670372ef76e04cfca148089b7d8c7596d4ca8219e5",
+        "result_json_sha256": "2e97d884960e958fc9504b2e3d719ccbd1c30c1b06087a5de7424fea23631f81",
         "trades_csv_rows_n": 436,
         "unique_position_n": 436,
         "skipped_csv_rows_n": 2,
@@ -210,29 +210,29 @@
         "live_permission": "NO_GO"
       },
       "status": "COMPLETED",
-      "candidate_run_started_at_utc": "2027-01-01T14:32:09.288Z",
-      "candidate_run_completed_at_utc": "2027-01-01T14:32:25.578Z",
+      "candidate_run_started_at_utc": "2027-01-01T14:56:39.085Z",
+      "candidate_run_completed_at_utc": "2027-01-01T14:56:55.547Z",
       "run_status": "COMPLETED",
       "result_status": "NOT_ESTABLISHED"
     },
     {
       "candidate_id": "A2",
-      "run_id": "20270101_prereg_70f2fb84d2d5_q1_A2",
-      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A2",
-      "run_dir_abs": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A2",
-      "result_json_sha256": "c568b32a5423c2a88ea13553213e271073fae0d275fab08e2588b0d99420c028",
+      "run_id": "20270101_prereg_70f2fb84d2d5_q2_A2",
+      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A2",
+      "run_dir_abs": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A2",
+      "result_json_sha256": "7772e7a464962de7938deeac35af5abd84c9dc1a15c943b3eaa5fb4a1e3c7303",
       "trades_csv_sha256": "a969960b6c1f57a7e979686a16176fdec38a538a1df553a8e9107b2d24370cd0",
       "skipped_csv_sha256": "70108f78637e41fdf5510086e21b1d7a1a36cbbda6fa3b9d72b86eb4eff333ff",
-      "readback_verification_json_path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A2/readback_verification.json",
-      "readback_verification_sha256": "829c5e3ad411674e3d514d9cafd3b6c896a4df7eb75333024e4e4471851bdc62",
+      "readback_verification_json_path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A2/readback_verification.json",
+      "readback_verification_sha256": "c89c17749f174d789545c50fdecb4972b3d28ba528c244b9ca8e49890c824e6e",
       "csv_readback_consistent": true,
       "csv_readback_verification": {
         "candidate_id": "A2",
-        "run_id": "20270101_prereg_70f2fb84d2d5_q1_A2",
-        "run_dir": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A2",
+        "run_id": "20270101_prereg_70f2fb84d2d5_q2_A2",
+        "run_dir": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A2",
         "trades_csv_sha256": "a969960b6c1f57a7e979686a16176fdec38a538a1df553a8e9107b2d24370cd0",
         "skipped_csv_sha256": "70108f78637e41fdf5510086e21b1d7a1a36cbbda6fa3b9d72b86eb4eff333ff",
-        "result_json_sha256": "c568b32a5423c2a88ea13553213e271073fae0d275fab08e2588b0d99420c028",
+        "result_json_sha256": "7772e7a464962de7938deeac35af5abd84c9dc1a15c943b3eaa5fb4a1e3c7303",
         "trades_csv_rows_n": 12585,
         "unique_position_n": 12585,
         "skipped_csv_rows_n": 9838,
@@ -266,29 +266,29 @@
         "live_permission": "NO_GO"
       },
       "status": "COMPLETED",
-      "candidate_run_started_at_utc": "2027-01-01T14:32:25.578Z",
-      "candidate_run_completed_at_utc": "2027-01-01T14:32:39.526Z",
+      "candidate_run_started_at_utc": "2027-01-01T14:56:55.547Z",
+      "candidate_run_completed_at_utc": "2027-01-01T14:57:09.591Z",
       "run_status": "COMPLETED",
       "result_status": "NOT_ESTABLISHED"
     },
     {
       "candidate_id": "A3",
-      "run_id": "20270101_prereg_70f2fb84d2d5_q1_A3",
-      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A3",
-      "run_dir_abs": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A3",
-      "result_json_sha256": "096be0afdcf10fdfee84a2cae66e8f514426dbb1d49403e3866e4d3e5293ba3a",
+      "run_id": "20270101_prereg_70f2fb84d2d5_q2_A3",
+      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A3",
+      "run_dir_abs": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A3",
+      "result_json_sha256": "e6c4a8d60adcb5db679d33cfd43d0133ae6643768ab2c024126f89a7b24cd263",
       "trades_csv_sha256": "aec627fb98d2e623a6d126cebf7935200be5846ef578c9e64ed2838f0ed181f4",
       "skipped_csv_sha256": "7fee6073df2241f732757f8bae2bb38a5609bb526eac16ce95dcece301bc31d4",
-      "readback_verification_json_path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A3/readback_verification.json",
-      "readback_verification_sha256": "5b42e050c8b5b59cbb4c59934a56fc1544c13f32d518447c6f326a89d2fa2692",
+      "readback_verification_json_path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A3/readback_verification.json",
+      "readback_verification_sha256": "6adb0f724cd8bc72e20e5d7145a3706cf2af476649054086f275e54abc91e354",
       "csv_readback_consistent": true,
       "csv_readback_verification": {
         "candidate_id": "A3",
-        "run_id": "20270101_prereg_70f2fb84d2d5_q1_A3",
-        "run_dir": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A3",
+        "run_id": "20270101_prereg_70f2fb84d2d5_q2_A3",
+        "run_dir": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A3",
         "trades_csv_sha256": "aec627fb98d2e623a6d126cebf7935200be5846ef578c9e64ed2838f0ed181f4",
         "skipped_csv_sha256": "7fee6073df2241f732757f8bae2bb38a5609bb526eac16ce95dcece301bc31d4",
-        "result_json_sha256": "096be0afdcf10fdfee84a2cae66e8f514426dbb1d49403e3866e4d3e5293ba3a",
+        "result_json_sha256": "e6c4a8d60adcb5db679d33cfd43d0133ae6643768ab2c024126f89a7b24cd263",
         "trades_csv_rows_n": 9077,
         "unique_position_n": 9077,
         "skipped_csv_rows_n": 22821,
@@ -322,29 +322,29 @@
         "live_permission": "NO_GO"
       },
       "status": "COMPLETED",
-      "candidate_run_started_at_utc": "2027-01-01T14:32:39.526Z",
-      "candidate_run_completed_at_utc": "2027-01-01T14:33:07.680Z",
+      "candidate_run_started_at_utc": "2027-01-01T14:57:09.591Z",
+      "candidate_run_completed_at_utc": "2027-01-01T14:57:37.863Z",
       "run_status": "COMPLETED",
       "result_status": "NOT_ESTABLISHED"
     },
     {
       "candidate_id": "A4",
-      "run_id": "20270101_prereg_70f2fb84d2d5_q1_A4",
-      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A4",
-      "run_dir_abs": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A4",
-      "result_json_sha256": "095d62f81a05738224e6cee85d5277a32ee0b05a274bc0246937ca54656d7594",
+      "run_id": "20270101_prereg_70f2fb84d2d5_q2_A4",
+      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A4",
+      "run_dir_abs": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A4",
+      "result_json_sha256": "a57ffcaecf81dbae5fed18dcc61f2f3b3bbf253a366b15714e999acebf4478cc",
       "trades_csv_sha256": "113dd09371e520a841573e2736f4492d4b5916865e3af860f6bdfa6c937e45f9",
       "skipped_csv_sha256": "85e0a8cd5dee583e97abe086cf185044ac1be8f1b6db79c31b00cfb65ffd4568",
-      "readback_verification_json_path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A4/readback_verification.json",
-      "readback_verification_sha256": "cb6d2d56ad7ef18891f6d36839770086410e4b43eec29ab5df59d0375d8a0ee9",
+      "readback_verification_json_path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A4/readback_verification.json",
+      "readback_verification_sha256": "c5ef3a87b19ba596a6fd529c170be840acb530fc34ad1db48f5a7e2a3c1febe6",
       "csv_readback_consistent": true,
       "csv_readback_verification": {
         "candidate_id": "A4",
-        "run_id": "20270101_prereg_70f2fb84d2d5_q1_A4",
-        "run_dir": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A4",
+        "run_id": "20270101_prereg_70f2fb84d2d5_q2_A4",
+        "run_dir": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A4",
         "trades_csv_sha256": "113dd09371e520a841573e2736f4492d4b5916865e3af860f6bdfa6c937e45f9",
         "skipped_csv_sha256": "85e0a8cd5dee583e97abe086cf185044ac1be8f1b6db79c31b00cfb65ffd4568",
-        "result_json_sha256": "095d62f81a05738224e6cee85d5277a32ee0b05a274bc0246937ca54656d7594",
+        "result_json_sha256": "a57ffcaecf81dbae5fed18dcc61f2f3b3bbf253a366b15714e999acebf4478cc",
         "trades_csv_rows_n": 4815,
         "unique_position_n": 4815,
         "skipped_csv_rows_n": 0,
@@ -377,29 +377,29 @@
         "live_permission": "NO_GO"
       },
       "status": "COMPLETED",
-      "candidate_run_started_at_utc": "2027-01-01T14:33:07.680Z",
-      "candidate_run_completed_at_utc": "2027-01-01T14:33:18.914Z",
+      "candidate_run_started_at_utc": "2027-01-01T14:57:37.863Z",
+      "candidate_run_completed_at_utc": "2027-01-01T14:57:48.355Z",
       "run_status": "COMPLETED",
       "result_status": "NOT_ESTABLISHED"
     },
     {
       "candidate_id": "A5",
-      "run_id": "20270101_prereg_70f2fb84d2d5_q1_A5",
-      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A5",
-      "run_dir_abs": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A5",
-      "result_json_sha256": "3b27362acb86659bb98b1dc670209499f0159ac836f38b99024aed1e05efd75b",
+      "run_id": "20270101_prereg_70f2fb84d2d5_q2_A5",
+      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A5",
+      "run_dir_abs": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A5",
+      "result_json_sha256": "e52f82d85a95858c95cd6b25cb4030c42c7faf6c06931a7488574a44f86aad25",
       "trades_csv_sha256": "c6ba67ca80e575ae16b1173c93321238e49da64ffce5072e46f26d1237dfee0c",
       "skipped_csv_sha256": "c1672b89216b1d386151376df75bfed072f81de2bc274cda50df2e8ec83e11c7",
-      "readback_verification_json_path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A5/readback_verification.json",
-      "readback_verification_sha256": "a3f1cbffad1cd5e23a5bfd82e599058bf1c73240a5a983806191836026aa2c38",
+      "readback_verification_json_path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A5/readback_verification.json",
+      "readback_verification_sha256": "8bc62b5c297b4d73297bfcddbdec856d58290a970fe79a55d0372d5d106ef5bf",
       "csv_readback_consistent": true,
       "csv_readback_verification": {
         "candidate_id": "A5",
-        "run_id": "20270101_prereg_70f2fb84d2d5_q1_A5",
-        "run_dir": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A5",
+        "run_id": "20270101_prereg_70f2fb84d2d5_q2_A5",
+        "run_dir": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A5",
         "trades_csv_sha256": "c6ba67ca80e575ae16b1173c93321238e49da64ffce5072e46f26d1237dfee0c",
         "skipped_csv_sha256": "c1672b89216b1d386151376df75bfed072f81de2bc274cda50df2e8ec83e11c7",
-        "result_json_sha256": "3b27362acb86659bb98b1dc670209499f0159ac836f38b99024aed1e05efd75b",
+        "result_json_sha256": "e52f82d85a95858c95cd6b25cb4030c42c7faf6c06931a7488574a44f86aad25",
         "trades_csv_rows_n": 436,
         "unique_position_n": 436,
         "skipped_csv_rows_n": 2,
@@ -431,29 +431,29 @@
         "live_permission": "NO_GO"
       },
       "status": "COMPLETED",
-      "candidate_run_started_at_utc": "2027-01-01T14:33:18.914Z",
-      "candidate_run_completed_at_utc": "2027-01-01T14:33:34.523Z",
+      "candidate_run_started_at_utc": "2027-01-01T14:57:48.355Z",
+      "candidate_run_completed_at_utc": "2027-01-01T14:58:03.605Z",
       "run_status": "COMPLETED",
       "result_status": "NOT_ESTABLISHED"
     },
     {
       "candidate_id": "A6",
-      "run_id": "20270101_prereg_70f2fb84d2d5_q1_A6",
-      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A6",
-      "run_dir_abs": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A6",
-      "result_json_sha256": "67ecf98b4da2a92f1dc92ce60a81d9fcdff5e2e7ac13c0dbb62ab67905cc853e",
+      "run_id": "20270101_prereg_70f2fb84d2d5_q2_A6",
+      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A6",
+      "run_dir_abs": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A6",
+      "result_json_sha256": "cd45bd395a6dc79fcabef748f2f13fd5b2bd827fa46892386dc7593a02bb2ed0",
       "trades_csv_sha256": "e1ff45c7c804eec78507cad85d7195f596ae5020cd77472e060542953dda3a26",
       "skipped_csv_sha256": "85e0a8cd5dee583e97abe086cf185044ac1be8f1b6db79c31b00cfb65ffd4568",
-      "readback_verification_json_path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A6/readback_verification.json",
-      "readback_verification_sha256": "e78f1d81686daea1e4e3f5ebc6c791d647f00fe7b4bc54d10d38a7f197b6a656",
+      "readback_verification_json_path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A6/readback_verification.json",
+      "readback_verification_sha256": "9c714a6f7f806106cc49bfb62b0ecdf592a4b93227ba7223b5b99e392b281fe8",
       "csv_readback_consistent": true,
       "csv_readback_verification": {
         "candidate_id": "A6",
-        "run_id": "20270101_prereg_70f2fb84d2d5_q1_A6",
-        "run_dir": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A6",
+        "run_id": "20270101_prereg_70f2fb84d2d5_q2_A6",
+        "run_dir": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A6",
         "trades_csv_sha256": "e1ff45c7c804eec78507cad85d7195f596ae5020cd77472e060542953dda3a26",
         "skipped_csv_sha256": "85e0a8cd5dee583e97abe086cf185044ac1be8f1b6db79c31b00cfb65ffd4568",
-        "result_json_sha256": "67ecf98b4da2a92f1dc92ce60a81d9fcdff5e2e7ac13c0dbb62ab67905cc853e",
+        "result_json_sha256": "cd45bd395a6dc79fcabef748f2f13fd5b2bd827fa46892386dc7593a02bb2ed0",
         "trades_csv_rows_n": 0,
         "unique_position_n": 0,
         "skipped_csv_rows_n": 0,
@@ -483,29 +483,29 @@
         "live_permission": "NO_GO"
       },
       "status": "COMPLETED",
-      "candidate_run_started_at_utc": "2027-01-01T14:33:34.523Z",
-      "candidate_run_completed_at_utc": "2027-01-01T14:33:34.720Z",
+      "candidate_run_started_at_utc": "2027-01-01T14:58:03.605Z",
+      "candidate_run_completed_at_utc": "2027-01-01T14:58:03.822Z",
       "run_status": "COMPLETED",
       "result_status": "NOT_EVALUATED"
     },
     {
       "candidate_id": "A7",
-      "run_id": "20270101_prereg_70f2fb84d2d5_q1_A7",
-      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A7",
-      "run_dir_abs": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A7",
-      "result_json_sha256": "4b19c14a3c389740d2c3cfc4bc09c43da01ed84f8b1390a62d17e7d8d453a526",
+      "run_id": "20270101_prereg_70f2fb84d2d5_q2_A7",
+      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A7",
+      "run_dir_abs": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A7",
+      "result_json_sha256": "cc0dcdc2237b765393512959bf871fdb3cf12b862cdf2bc087db4b4b432cd435",
       "trades_csv_sha256": "e1ff45c7c804eec78507cad85d7195f596ae5020cd77472e060542953dda3a26",
       "skipped_csv_sha256": "85e0a8cd5dee583e97abe086cf185044ac1be8f1b6db79c31b00cfb65ffd4568",
-      "readback_verification_json_path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A7/readback_verification.json",
-      "readback_verification_sha256": "2677eb93fd28bb7126bafedd4092252a60dd92ecc2af4fb7723b15b514cd8417",
+      "readback_verification_json_path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A7/readback_verification.json",
+      "readback_verification_sha256": "d2bc216db6d316d77c8dc9227f8ff017e18282863bab05fee255fcc298090175",
       "csv_readback_consistent": true,
       "csv_readback_verification": {
         "candidate_id": "A7",
-        "run_id": "20270101_prereg_70f2fb84d2d5_q1_A7",
-        "run_dir": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A7",
+        "run_id": "20270101_prereg_70f2fb84d2d5_q2_A7",
+        "run_dir": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A7",
         "trades_csv_sha256": "e1ff45c7c804eec78507cad85d7195f596ae5020cd77472e060542953dda3a26",
         "skipped_csv_sha256": "85e0a8cd5dee583e97abe086cf185044ac1be8f1b6db79c31b00cfb65ffd4568",
-        "result_json_sha256": "4b19c14a3c389740d2c3cfc4bc09c43da01ed84f8b1390a62d17e7d8d453a526",
+        "result_json_sha256": "cc0dcdc2237b765393512959bf871fdb3cf12b862cdf2bc087db4b4b432cd435",
         "trades_csv_rows_n": 0,
         "unique_position_n": 0,
         "skipped_csv_rows_n": 0,
@@ -535,29 +535,29 @@
         "live_permission": "NO_GO"
       },
       "status": "COMPLETED",
-      "candidate_run_started_at_utc": "2027-01-01T14:33:34.720Z",
-      "candidate_run_completed_at_utc": "2027-01-01T14:33:34.874Z",
+      "candidate_run_started_at_utc": "2027-01-01T14:58:03.822Z",
+      "candidate_run_completed_at_utc": "2027-01-01T14:58:03.981Z",
       "run_status": "COMPLETED",
       "result_status": "NOT_EVALUATED"
     },
     {
       "candidate_id": "A8",
-      "run_id": "20270101_prereg_70f2fb84d2d5_q1_A8",
-      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A8",
-      "run_dir_abs": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A8",
-      "result_json_sha256": "c5265c67ba9750cf61d7d08a0ef24bbb49b6321fdc07af6edf9cd3fe09075013",
+      "run_id": "20270101_prereg_70f2fb84d2d5_q2_A8",
+      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A8",
+      "run_dir_abs": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A8",
+      "result_json_sha256": "c8e6a32ad16a8983609f76c455c8c16a5849c832e1d31b2fb67097c84ddd94cf",
       "trades_csv_sha256": "df8968227d2956a3d20ea6f9c87b7c45acaca6d151307546d7044bdf1c28ba7e",
       "skipped_csv_sha256": "6197bda7aeb1e3f5fc19c9f4cdf8573146da77aed7055d2f4a3d1bc0d321317d",
-      "readback_verification_json_path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A8/readback_verification.json",
-      "readback_verification_sha256": "f681e071e153412ad62bb0fd54ddcca68d4dfc3933313418c4705da165e9df43",
+      "readback_verification_json_path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A8/readback_verification.json",
+      "readback_verification_sha256": "654e36e08f1dd03c323c4182166450631047f3009bd975fc03d7c657ca9c6b9f",
       "csv_readback_consistent": true,
       "csv_readback_verification": {
         "candidate_id": "A8",
-        "run_id": "20270101_prereg_70f2fb84d2d5_q1_A8",
-        "run_dir": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A8",
+        "run_id": "20270101_prereg_70f2fb84d2d5_q2_A8",
+        "run_dir": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A8",
         "trades_csv_sha256": "df8968227d2956a3d20ea6f9c87b7c45acaca6d151307546d7044bdf1c28ba7e",
         "skipped_csv_sha256": "6197bda7aeb1e3f5fc19c9f4cdf8573146da77aed7055d2f4a3d1bc0d321317d",
-        "result_json_sha256": "c5265c67ba9750cf61d7d08a0ef24bbb49b6321fdc07af6edf9cd3fe09075013",
+        "result_json_sha256": "c8e6a32ad16a8983609f76c455c8c16a5849c832e1d31b2fb67097c84ddd94cf",
         "trades_csv_rows_n": 1904,
         "unique_position_n": 1904,
         "skipped_csv_rows_n": 190,
@@ -590,29 +590,29 @@
         "live_permission": "NO_GO"
       },
       "status": "COMPLETED",
-      "candidate_run_started_at_utc": "2027-01-01T14:33:34.874Z",
-      "candidate_run_completed_at_utc": "2027-01-01T14:33:38.532Z",
+      "candidate_run_started_at_utc": "2027-01-01T14:58:03.981Z",
+      "candidate_run_completed_at_utc": "2027-01-01T14:58:07.409Z",
       "run_status": "COMPLETED",
       "result_status": "NOT_ESTABLISHED"
     },
     {
       "candidate_id": "A9",
-      "run_id": "20270101_prereg_70f2fb84d2d5_q1_A9",
-      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A9",
-      "run_dir_abs": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A9",
-      "result_json_sha256": "41451c6fdf43cc1859a19655e546106363a9c743d121889e31d46d5e173049b0",
+      "run_id": "20270101_prereg_70f2fb84d2d5_q2_A9",
+      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A9",
+      "run_dir_abs": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A9",
+      "result_json_sha256": "538b24695ecc956ed62d0c7f166794b9898d56841a8a01b3c4fdd0595ecacfce",
       "trades_csv_sha256": "ed4c8f5344015610507efdc8a14cae5193c988b5c9949e1d668bd774850d8e6b",
       "skipped_csv_sha256": "50a2eb5a16bfc9e5a6b8c90d04eb9c3b4a54ababed554dd59b62df043c88c2e3",
-      "readback_verification_json_path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A9/readback_verification.json",
-      "readback_verification_sha256": "915d2bc34e37caf65168b4b62a85dc6dfef2047f42a6d293c9f9b4c88fd52e32",
+      "readback_verification_json_path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A9/readback_verification.json",
+      "readback_verification_sha256": "6559471897092461b901478fc12d5e9af650071f5162a16c0a2b91f22b9d6b48",
       "csv_readback_consistent": true,
       "csv_readback_verification": {
         "candidate_id": "A9",
-        "run_id": "20270101_prereg_70f2fb84d2d5_q1_A9",
-        "run_dir": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A9",
+        "run_id": "20270101_prereg_70f2fb84d2d5_q2_A9",
+        "run_dir": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A9",
         "trades_csv_sha256": "ed4c8f5344015610507efdc8a14cae5193c988b5c9949e1d668bd774850d8e6b",
         "skipped_csv_sha256": "50a2eb5a16bfc9e5a6b8c90d04eb9c3b4a54ababed554dd59b62df043c88c2e3",
-        "result_json_sha256": "41451c6fdf43cc1859a19655e546106363a9c743d121889e31d46d5e173049b0",
+        "result_json_sha256": "538b24695ecc956ed62d0c7f166794b9898d56841a8a01b3c4fdd0595ecacfce",
         "trades_csv_rows_n": 15342,
         "unique_position_n": 15342,
         "skipped_csv_rows_n": 52702,
@@ -648,8 +648,8 @@
         "live_permission": "NO_GO"
       },
       "status": "COMPLETED",
-      "candidate_run_started_at_utc": "2027-01-01T14:33:38.532Z",
-      "candidate_run_completed_at_utc": "2027-01-01T14:33:56.935Z",
+      "candidate_run_started_at_utc": "2027-01-01T14:58:07.409Z",
+      "candidate_run_completed_at_utc": "2027-01-01T14:58:25.363Z",
       "run_status": "COMPLETED",
       "result_status": "NOT_ESTABLISHED"
     }
@@ -657,22 +657,22 @@
   "all_run_records": [
     {
       "candidate_id": "A0",
-      "run_id": "20270101_prereg_70f2fb84d2d5_q1_A0",
-      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A0",
-      "run_dir_abs": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A0",
-      "result_json_sha256": "4a7f9281f035f6452beb4d4523cdfc670dfc70ff889912fc69146354f5e45482",
+      "run_id": "20270101_prereg_70f2fb84d2d5_q2_A0",
+      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A0",
+      "run_dir_abs": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A0",
+      "result_json_sha256": "1a056094b7a4c7af9f2f8c4c8ee0a6dd46d8030835d64725a4244ffdf6bf7164",
       "trades_csv_sha256": "7baec4cbe69097f35d2ba4b8958833cfad808dd03f80f6d934b424a12f032d47",
       "skipped_csv_sha256": "9f15c5fed5f6aa32073a760e274e7e0f4be0d93bc1850bb80a9c3d48499ef617",
-      "readback_verification_json_path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A0/readback_verification.json",
-      "readback_verification_sha256": "8335497551ab73074dba70442fb9b876f90201ee5595010ed2a117a72428f2f3",
+      "readback_verification_json_path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A0/readback_verification.json",
+      "readback_verification_sha256": "8550518681f7da6d0d826a15192af056d3fc4d55335c3423f7b2392a76e089e6",
       "csv_readback_consistent": true,
       "csv_readback_verification": {
         "candidate_id": "A0",
-        "run_id": "20270101_prereg_70f2fb84d2d5_q1_A0",
-        "run_dir": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A0",
+        "run_id": "20270101_prereg_70f2fb84d2d5_q2_A0",
+        "run_dir": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A0",
         "trades_csv_sha256": "7baec4cbe69097f35d2ba4b8958833cfad808dd03f80f6d934b424a12f032d47",
         "skipped_csv_sha256": "9f15c5fed5f6aa32073a760e274e7e0f4be0d93bc1850bb80a9c3d48499ef617",
-        "result_json_sha256": "4a7f9281f035f6452beb4d4523cdfc670dfc70ff889912fc69146354f5e45482",
+        "result_json_sha256": "1a056094b7a4c7af9f2f8c4c8ee0a6dd46d8030835d64725a4244ffdf6bf7164",
         "trades_csv_rows_n": 436,
         "unique_position_n": 436,
         "skipped_csv_rows_n": 2,
@@ -704,29 +704,29 @@
         "live_permission": "NO_GO"
       },
       "status": "COMPLETED",
-      "candidate_run_started_at_utc": "2027-01-01T14:31:54.052Z",
-      "candidate_run_completed_at_utc": "2027-01-01T14:32:09.288Z",
+      "candidate_run_started_at_utc": "2027-01-01T14:56:23.880Z",
+      "candidate_run_completed_at_utc": "2027-01-01T14:56:39.085Z",
       "run_status": "COMPLETED",
       "result_status": "NOT_ESTABLISHED"
     },
     {
       "candidate_id": "A1",
-      "run_id": "20270101_prereg_70f2fb84d2d5_q1_A1",
-      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A1",
-      "run_dir_abs": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A1",
-      "result_json_sha256": "cb64176588e3634fb56a13670372ef76e04cfca148089b7d8c7596d4ca8219e5",
+      "run_id": "20270101_prereg_70f2fb84d2d5_q2_A1",
+      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A1",
+      "run_dir_abs": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A1",
+      "result_json_sha256": "2e97d884960e958fc9504b2e3d719ccbd1c30c1b06087a5de7424fea23631f81",
       "trades_csv_sha256": "9a5b0a6e3a5a7af4bbfec24610b61a687f90f23d14824d8ff01b143760cdf3c5",
       "skipped_csv_sha256": "6f3ec4757b6b6ecb1c220f883f695c7b1a646725f5ccd4f1913ce3a2772905ba",
-      "readback_verification_json_path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A1/readback_verification.json",
-      "readback_verification_sha256": "77f455d8c0e5893def640f9782098c5b406075a263e9c1d55ddf9b15c3bf7b6d",
+      "readback_verification_json_path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A1/readback_verification.json",
+      "readback_verification_sha256": "ca0cf2f5d0353041c017bab701c61894883949f38c97ce92a71cda6d6287cf57",
       "csv_readback_consistent": true,
       "csv_readback_verification": {
         "candidate_id": "A1",
-        "run_id": "20270101_prereg_70f2fb84d2d5_q1_A1",
-        "run_dir": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A1",
+        "run_id": "20270101_prereg_70f2fb84d2d5_q2_A1",
+        "run_dir": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A1",
         "trades_csv_sha256": "9a5b0a6e3a5a7af4bbfec24610b61a687f90f23d14824d8ff01b143760cdf3c5",
         "skipped_csv_sha256": "6f3ec4757b6b6ecb1c220f883f695c7b1a646725f5ccd4f1913ce3a2772905ba",
-        "result_json_sha256": "cb64176588e3634fb56a13670372ef76e04cfca148089b7d8c7596d4ca8219e5",
+        "result_json_sha256": "2e97d884960e958fc9504b2e3d719ccbd1c30c1b06087a5de7424fea23631f81",
         "trades_csv_rows_n": 436,
         "unique_position_n": 436,
         "skipped_csv_rows_n": 2,
@@ -758,29 +758,29 @@
         "live_permission": "NO_GO"
       },
       "status": "COMPLETED",
-      "candidate_run_started_at_utc": "2027-01-01T14:32:09.288Z",
-      "candidate_run_completed_at_utc": "2027-01-01T14:32:25.578Z",
+      "candidate_run_started_at_utc": "2027-01-01T14:56:39.085Z",
+      "candidate_run_completed_at_utc": "2027-01-01T14:56:55.547Z",
       "run_status": "COMPLETED",
       "result_status": "NOT_ESTABLISHED"
     },
     {
       "candidate_id": "A2",
-      "run_id": "20270101_prereg_70f2fb84d2d5_q1_A2",
-      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A2",
-      "run_dir_abs": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A2",
-      "result_json_sha256": "c568b32a5423c2a88ea13553213e271073fae0d275fab08e2588b0d99420c028",
+      "run_id": "20270101_prereg_70f2fb84d2d5_q2_A2",
+      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A2",
+      "run_dir_abs": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A2",
+      "result_json_sha256": "7772e7a464962de7938deeac35af5abd84c9dc1a15c943b3eaa5fb4a1e3c7303",
       "trades_csv_sha256": "a969960b6c1f57a7e979686a16176fdec38a538a1df553a8e9107b2d24370cd0",
       "skipped_csv_sha256": "70108f78637e41fdf5510086e21b1d7a1a36cbbda6fa3b9d72b86eb4eff333ff",
-      "readback_verification_json_path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A2/readback_verification.json",
-      "readback_verification_sha256": "829c5e3ad411674e3d514d9cafd3b6c896a4df7eb75333024e4e4471851bdc62",
+      "readback_verification_json_path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A2/readback_verification.json",
+      "readback_verification_sha256": "c89c17749f174d789545c50fdecb4972b3d28ba528c244b9ca8e49890c824e6e",
       "csv_readback_consistent": true,
       "csv_readback_verification": {
         "candidate_id": "A2",
-        "run_id": "20270101_prereg_70f2fb84d2d5_q1_A2",
-        "run_dir": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A2",
+        "run_id": "20270101_prereg_70f2fb84d2d5_q2_A2",
+        "run_dir": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A2",
         "trades_csv_sha256": "a969960b6c1f57a7e979686a16176fdec38a538a1df553a8e9107b2d24370cd0",
         "skipped_csv_sha256": "70108f78637e41fdf5510086e21b1d7a1a36cbbda6fa3b9d72b86eb4eff333ff",
-        "result_json_sha256": "c568b32a5423c2a88ea13553213e271073fae0d275fab08e2588b0d99420c028",
+        "result_json_sha256": "7772e7a464962de7938deeac35af5abd84c9dc1a15c943b3eaa5fb4a1e3c7303",
         "trades_csv_rows_n": 12585,
         "unique_position_n": 12585,
         "skipped_csv_rows_n": 9838,
@@ -814,29 +814,29 @@
         "live_permission": "NO_GO"
       },
       "status": "COMPLETED",
-      "candidate_run_started_at_utc": "2027-01-01T14:32:25.578Z",
-      "candidate_run_completed_at_utc": "2027-01-01T14:32:39.526Z",
+      "candidate_run_started_at_utc": "2027-01-01T14:56:55.547Z",
+      "candidate_run_completed_at_utc": "2027-01-01T14:57:09.591Z",
       "run_status": "COMPLETED",
       "result_status": "NOT_ESTABLISHED"
     },
     {
       "candidate_id": "A3",
-      "run_id": "20270101_prereg_70f2fb84d2d5_q1_A3",
-      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A3",
-      "run_dir_abs": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A3",
-      "result_json_sha256": "096be0afdcf10fdfee84a2cae66e8f514426dbb1d49403e3866e4d3e5293ba3a",
+      "run_id": "20270101_prereg_70f2fb84d2d5_q2_A3",
+      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A3",
+      "run_dir_abs": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A3",
+      "result_json_sha256": "e6c4a8d60adcb5db679d33cfd43d0133ae6643768ab2c024126f89a7b24cd263",
       "trades_csv_sha256": "aec627fb98d2e623a6d126cebf7935200be5846ef578c9e64ed2838f0ed181f4",
       "skipped_csv_sha256": "7fee6073df2241f732757f8bae2bb38a5609bb526eac16ce95dcece301bc31d4",
-      "readback_verification_json_path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A3/readback_verification.json",
-      "readback_verification_sha256": "5b42e050c8b5b59cbb4c59934a56fc1544c13f32d518447c6f326a89d2fa2692",
+      "readback_verification_json_path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A3/readback_verification.json",
+      "readback_verification_sha256": "6adb0f724cd8bc72e20e5d7145a3706cf2af476649054086f275e54abc91e354",
       "csv_readback_consistent": true,
       "csv_readback_verification": {
         "candidate_id": "A3",
-        "run_id": "20270101_prereg_70f2fb84d2d5_q1_A3",
-        "run_dir": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A3",
+        "run_id": "20270101_prereg_70f2fb84d2d5_q2_A3",
+        "run_dir": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A3",
         "trades_csv_sha256": "aec627fb98d2e623a6d126cebf7935200be5846ef578c9e64ed2838f0ed181f4",
         "skipped_csv_sha256": "7fee6073df2241f732757f8bae2bb38a5609bb526eac16ce95dcece301bc31d4",
-        "result_json_sha256": "096be0afdcf10fdfee84a2cae66e8f514426dbb1d49403e3866e4d3e5293ba3a",
+        "result_json_sha256": "e6c4a8d60adcb5db679d33cfd43d0133ae6643768ab2c024126f89a7b24cd263",
         "trades_csv_rows_n": 9077,
         "unique_position_n": 9077,
         "skipped_csv_rows_n": 22821,
@@ -870,29 +870,29 @@
         "live_permission": "NO_GO"
       },
       "status": "COMPLETED",
-      "candidate_run_started_at_utc": "2027-01-01T14:32:39.526Z",
-      "candidate_run_completed_at_utc": "2027-01-01T14:33:07.680Z",
+      "candidate_run_started_at_utc": "2027-01-01T14:57:09.591Z",
+      "candidate_run_completed_at_utc": "2027-01-01T14:57:37.863Z",
       "run_status": "COMPLETED",
       "result_status": "NOT_ESTABLISHED"
     },
     {
       "candidate_id": "A4",
-      "run_id": "20270101_prereg_70f2fb84d2d5_q1_A4",
-      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A4",
-      "run_dir_abs": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A4",
-      "result_json_sha256": "095d62f81a05738224e6cee85d5277a32ee0b05a274bc0246937ca54656d7594",
+      "run_id": "20270101_prereg_70f2fb84d2d5_q2_A4",
+      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A4",
+      "run_dir_abs": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A4",
+      "result_json_sha256": "a57ffcaecf81dbae5fed18dcc61f2f3b3bbf253a366b15714e999acebf4478cc",
       "trades_csv_sha256": "113dd09371e520a841573e2736f4492d4b5916865e3af860f6bdfa6c937e45f9",
       "skipped_csv_sha256": "85e0a8cd5dee583e97abe086cf185044ac1be8f1b6db79c31b00cfb65ffd4568",
-      "readback_verification_json_path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A4/readback_verification.json",
-      "readback_verification_sha256": "cb6d2d56ad7ef18891f6d36839770086410e4b43eec29ab5df59d0375d8a0ee9",
+      "readback_verification_json_path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A4/readback_verification.json",
+      "readback_verification_sha256": "c5ef3a87b19ba596a6fd529c170be840acb530fc34ad1db48f5a7e2a3c1febe6",
       "csv_readback_consistent": true,
       "csv_readback_verification": {
         "candidate_id": "A4",
-        "run_id": "20270101_prereg_70f2fb84d2d5_q1_A4",
-        "run_dir": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A4",
+        "run_id": "20270101_prereg_70f2fb84d2d5_q2_A4",
+        "run_dir": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A4",
         "trades_csv_sha256": "113dd09371e520a841573e2736f4492d4b5916865e3af860f6bdfa6c937e45f9",
         "skipped_csv_sha256": "85e0a8cd5dee583e97abe086cf185044ac1be8f1b6db79c31b00cfb65ffd4568",
-        "result_json_sha256": "095d62f81a05738224e6cee85d5277a32ee0b05a274bc0246937ca54656d7594",
+        "result_json_sha256": "a57ffcaecf81dbae5fed18dcc61f2f3b3bbf253a366b15714e999acebf4478cc",
         "trades_csv_rows_n": 4815,
         "unique_position_n": 4815,
         "skipped_csv_rows_n": 0,
@@ -925,29 +925,29 @@
         "live_permission": "NO_GO"
       },
       "status": "COMPLETED",
-      "candidate_run_started_at_utc": "2027-01-01T14:33:07.680Z",
-      "candidate_run_completed_at_utc": "2027-01-01T14:33:18.914Z",
+      "candidate_run_started_at_utc": "2027-01-01T14:57:37.863Z",
+      "candidate_run_completed_at_utc": "2027-01-01T14:57:48.355Z",
       "run_status": "COMPLETED",
       "result_status": "NOT_ESTABLISHED"
     },
     {
       "candidate_id": "A5",
-      "run_id": "20270101_prereg_70f2fb84d2d5_q1_A5",
-      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A5",
-      "run_dir_abs": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A5",
-      "result_json_sha256": "3b27362acb86659bb98b1dc670209499f0159ac836f38b99024aed1e05efd75b",
+      "run_id": "20270101_prereg_70f2fb84d2d5_q2_A5",
+      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A5",
+      "run_dir_abs": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A5",
+      "result_json_sha256": "e52f82d85a95858c95cd6b25cb4030c42c7faf6c06931a7488574a44f86aad25",
       "trades_csv_sha256": "c6ba67ca80e575ae16b1173c93321238e49da64ffce5072e46f26d1237dfee0c",
       "skipped_csv_sha256": "c1672b89216b1d386151376df75bfed072f81de2bc274cda50df2e8ec83e11c7",
-      "readback_verification_json_path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A5/readback_verification.json",
-      "readback_verification_sha256": "a3f1cbffad1cd5e23a5bfd82e599058bf1c73240a5a983806191836026aa2c38",
+      "readback_verification_json_path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A5/readback_verification.json",
+      "readback_verification_sha256": "8bc62b5c297b4d73297bfcddbdec856d58290a970fe79a55d0372d5d106ef5bf",
       "csv_readback_consistent": true,
       "csv_readback_verification": {
         "candidate_id": "A5",
-        "run_id": "20270101_prereg_70f2fb84d2d5_q1_A5",
-        "run_dir": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A5",
+        "run_id": "20270101_prereg_70f2fb84d2d5_q2_A5",
+        "run_dir": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A5",
         "trades_csv_sha256": "c6ba67ca80e575ae16b1173c93321238e49da64ffce5072e46f26d1237dfee0c",
         "skipped_csv_sha256": "c1672b89216b1d386151376df75bfed072f81de2bc274cda50df2e8ec83e11c7",
-        "result_json_sha256": "3b27362acb86659bb98b1dc670209499f0159ac836f38b99024aed1e05efd75b",
+        "result_json_sha256": "e52f82d85a95858c95cd6b25cb4030c42c7faf6c06931a7488574a44f86aad25",
         "trades_csv_rows_n": 436,
         "unique_position_n": 436,
         "skipped_csv_rows_n": 2,
@@ -979,29 +979,29 @@
         "live_permission": "NO_GO"
       },
       "status": "COMPLETED",
-      "candidate_run_started_at_utc": "2027-01-01T14:33:18.914Z",
-      "candidate_run_completed_at_utc": "2027-01-01T14:33:34.523Z",
+      "candidate_run_started_at_utc": "2027-01-01T14:57:48.355Z",
+      "candidate_run_completed_at_utc": "2027-01-01T14:58:03.605Z",
       "run_status": "COMPLETED",
       "result_status": "NOT_ESTABLISHED"
     },
     {
       "candidate_id": "A6",
-      "run_id": "20270101_prereg_70f2fb84d2d5_q1_A6",
-      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A6",
-      "run_dir_abs": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A6",
-      "result_json_sha256": "67ecf98b4da2a92f1dc92ce60a81d9fcdff5e2e7ac13c0dbb62ab67905cc853e",
+      "run_id": "20270101_prereg_70f2fb84d2d5_q2_A6",
+      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A6",
+      "run_dir_abs": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A6",
+      "result_json_sha256": "cd45bd395a6dc79fcabef748f2f13fd5b2bd827fa46892386dc7593a02bb2ed0",
       "trades_csv_sha256": "e1ff45c7c804eec78507cad85d7195f596ae5020cd77472e060542953dda3a26",
       "skipped_csv_sha256": "85e0a8cd5dee583e97abe086cf185044ac1be8f1b6db79c31b00cfb65ffd4568",
-      "readback_verification_json_path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A6/readback_verification.json",
-      "readback_verification_sha256": "e78f1d81686daea1e4e3f5ebc6c791d647f00fe7b4bc54d10d38a7f197b6a656",
+      "readback_verification_json_path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A6/readback_verification.json",
+      "readback_verification_sha256": "9c714a6f7f806106cc49bfb62b0ecdf592a4b93227ba7223b5b99e392b281fe8",
       "csv_readback_consistent": true,
       "csv_readback_verification": {
         "candidate_id": "A6",
-        "run_id": "20270101_prereg_70f2fb84d2d5_q1_A6",
-        "run_dir": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A6",
+        "run_id": "20270101_prereg_70f2fb84d2d5_q2_A6",
+        "run_dir": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A6",
         "trades_csv_sha256": "e1ff45c7c804eec78507cad85d7195f596ae5020cd77472e060542953dda3a26",
         "skipped_csv_sha256": "85e0a8cd5dee583e97abe086cf185044ac1be8f1b6db79c31b00cfb65ffd4568",
-        "result_json_sha256": "67ecf98b4da2a92f1dc92ce60a81d9fcdff5e2e7ac13c0dbb62ab67905cc853e",
+        "result_json_sha256": "cd45bd395a6dc79fcabef748f2f13fd5b2bd827fa46892386dc7593a02bb2ed0",
         "trades_csv_rows_n": 0,
         "unique_position_n": 0,
         "skipped_csv_rows_n": 0,
@@ -1031,29 +1031,29 @@
         "live_permission": "NO_GO"
       },
       "status": "COMPLETED",
-      "candidate_run_started_at_utc": "2027-01-01T14:33:34.523Z",
-      "candidate_run_completed_at_utc": "2027-01-01T14:33:34.720Z",
+      "candidate_run_started_at_utc": "2027-01-01T14:58:03.605Z",
+      "candidate_run_completed_at_utc": "2027-01-01T14:58:03.822Z",
       "run_status": "COMPLETED",
       "result_status": "NOT_EVALUATED"
     },
     {
       "candidate_id": "A7",
-      "run_id": "20270101_prereg_70f2fb84d2d5_q1_A7",
-      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A7",
-      "run_dir_abs": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A7",
-      "result_json_sha256": "4b19c14a3c389740d2c3cfc4bc09c43da01ed84f8b1390a62d17e7d8d453a526",
+      "run_id": "20270101_prereg_70f2fb84d2d5_q2_A7",
+      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A7",
+      "run_dir_abs": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A7",
+      "result_json_sha256": "cc0dcdc2237b765393512959bf871fdb3cf12b862cdf2bc087db4b4b432cd435",
       "trades_csv_sha256": "e1ff45c7c804eec78507cad85d7195f596ae5020cd77472e060542953dda3a26",
       "skipped_csv_sha256": "85e0a8cd5dee583e97abe086cf185044ac1be8f1b6db79c31b00cfb65ffd4568",
-      "readback_verification_json_path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A7/readback_verification.json",
-      "readback_verification_sha256": "2677eb93fd28bb7126bafedd4092252a60dd92ecc2af4fb7723b15b514cd8417",
+      "readback_verification_json_path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A7/readback_verification.json",
+      "readback_verification_sha256": "d2bc216db6d316d77c8dc9227f8ff017e18282863bab05fee255fcc298090175",
       "csv_readback_consistent": true,
       "csv_readback_verification": {
         "candidate_id": "A7",
-        "run_id": "20270101_prereg_70f2fb84d2d5_q1_A7",
-        "run_dir": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A7",
+        "run_id": "20270101_prereg_70f2fb84d2d5_q2_A7",
+        "run_dir": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A7",
         "trades_csv_sha256": "e1ff45c7c804eec78507cad85d7195f596ae5020cd77472e060542953dda3a26",
         "skipped_csv_sha256": "85e0a8cd5dee583e97abe086cf185044ac1be8f1b6db79c31b00cfb65ffd4568",
-        "result_json_sha256": "4b19c14a3c389740d2c3cfc4bc09c43da01ed84f8b1390a62d17e7d8d453a526",
+        "result_json_sha256": "cc0dcdc2237b765393512959bf871fdb3cf12b862cdf2bc087db4b4b432cd435",
         "trades_csv_rows_n": 0,
         "unique_position_n": 0,
         "skipped_csv_rows_n": 0,
@@ -1083,29 +1083,29 @@
         "live_permission": "NO_GO"
       },
       "status": "COMPLETED",
-      "candidate_run_started_at_utc": "2027-01-01T14:33:34.720Z",
-      "candidate_run_completed_at_utc": "2027-01-01T14:33:34.874Z",
+      "candidate_run_started_at_utc": "2027-01-01T14:58:03.822Z",
+      "candidate_run_completed_at_utc": "2027-01-01T14:58:03.981Z",
       "run_status": "COMPLETED",
       "result_status": "NOT_EVALUATED"
     },
     {
       "candidate_id": "A8",
-      "run_id": "20270101_prereg_70f2fb84d2d5_q1_A8",
-      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A8",
-      "run_dir_abs": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A8",
-      "result_json_sha256": "c5265c67ba9750cf61d7d08a0ef24bbb49b6321fdc07af6edf9cd3fe09075013",
+      "run_id": "20270101_prereg_70f2fb84d2d5_q2_A8",
+      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A8",
+      "run_dir_abs": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A8",
+      "result_json_sha256": "c8e6a32ad16a8983609f76c455c8c16a5849c832e1d31b2fb67097c84ddd94cf",
       "trades_csv_sha256": "df8968227d2956a3d20ea6f9c87b7c45acaca6d151307546d7044bdf1c28ba7e",
       "skipped_csv_sha256": "6197bda7aeb1e3f5fc19c9f4cdf8573146da77aed7055d2f4a3d1bc0d321317d",
-      "readback_verification_json_path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A8/readback_verification.json",
-      "readback_verification_sha256": "f681e071e153412ad62bb0fd54ddcca68d4dfc3933313418c4705da165e9df43",
+      "readback_verification_json_path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A8/readback_verification.json",
+      "readback_verification_sha256": "654e36e08f1dd03c323c4182166450631047f3009bd975fc03d7c657ca9c6b9f",
       "csv_readback_consistent": true,
       "csv_readback_verification": {
         "candidate_id": "A8",
-        "run_id": "20270101_prereg_70f2fb84d2d5_q1_A8",
-        "run_dir": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A8",
+        "run_id": "20270101_prereg_70f2fb84d2d5_q2_A8",
+        "run_dir": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A8",
         "trades_csv_sha256": "df8968227d2956a3d20ea6f9c87b7c45acaca6d151307546d7044bdf1c28ba7e",
         "skipped_csv_sha256": "6197bda7aeb1e3f5fc19c9f4cdf8573146da77aed7055d2f4a3d1bc0d321317d",
-        "result_json_sha256": "c5265c67ba9750cf61d7d08a0ef24bbb49b6321fdc07af6edf9cd3fe09075013",
+        "result_json_sha256": "c8e6a32ad16a8983609f76c455c8c16a5849c832e1d31b2fb67097c84ddd94cf",
         "trades_csv_rows_n": 1904,
         "unique_position_n": 1904,
         "skipped_csv_rows_n": 190,
@@ -1138,29 +1138,29 @@
         "live_permission": "NO_GO"
       },
       "status": "COMPLETED",
-      "candidate_run_started_at_utc": "2027-01-01T14:33:34.874Z",
-      "candidate_run_completed_at_utc": "2027-01-01T14:33:38.532Z",
+      "candidate_run_started_at_utc": "2027-01-01T14:58:03.981Z",
+      "candidate_run_completed_at_utc": "2027-01-01T14:58:07.409Z",
       "run_status": "COMPLETED",
       "result_status": "NOT_ESTABLISHED"
     },
     {
       "candidate_id": "A9",
-      "run_id": "20270101_prereg_70f2fb84d2d5_q1_A9",
-      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A9",
-      "run_dir_abs": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A9",
-      "result_json_sha256": "41451c6fdf43cc1859a19655e546106363a9c743d121889e31d46d5e173049b0",
+      "run_id": "20270101_prereg_70f2fb84d2d5_q2_A9",
+      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A9",
+      "run_dir_abs": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A9",
+      "result_json_sha256": "538b24695ecc956ed62d0c7f166794b9898d56841a8a01b3c4fdd0595ecacfce",
       "trades_csv_sha256": "ed4c8f5344015610507efdc8a14cae5193c988b5c9949e1d668bd774850d8e6b",
       "skipped_csv_sha256": "50a2eb5a16bfc9e5a6b8c90d04eb9c3b4a54ababed554dd59b62df043c88c2e3",
-      "readback_verification_json_path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A9/readback_verification.json",
-      "readback_verification_sha256": "915d2bc34e37caf65168b4b62a85dc6dfef2047f42a6d293c9f9b4c88fd52e32",
+      "readback_verification_json_path": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A9/readback_verification.json",
+      "readback_verification_sha256": "6559471897092461b901478fc12d5e9af650071f5162a16c0a2b91f22b9d6b48",
       "csv_readback_consistent": true,
       "csv_readback_verification": {
         "candidate_id": "A9",
-        "run_id": "20270101_prereg_70f2fb84d2d5_q1_A9",
-        "run_dir": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A9",
+        "run_id": "20270101_prereg_70f2fb84d2d5_q2_A9",
+        "run_dir": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_q2_A9",
         "trades_csv_sha256": "ed4c8f5344015610507efdc8a14cae5193c988b5c9949e1d668bd774850d8e6b",
         "skipped_csv_sha256": "50a2eb5a16bfc9e5a6b8c90d04eb9c3b4a54ababed554dd59b62df043c88c2e3",
-        "result_json_sha256": "41451c6fdf43cc1859a19655e546106363a9c743d121889e31d46d5e173049b0",
+        "result_json_sha256": "538b24695ecc956ed62d0c7f166794b9898d56841a8a01b3c4fdd0595ecacfce",
         "trades_csv_rows_n": 15342,
         "unique_position_n": 15342,
         "skipped_csv_rows_n": 52702,
@@ -1196,60 +1196,60 @@
         "live_permission": "NO_GO"
       },
       "status": "COMPLETED",
-      "candidate_run_started_at_utc": "2027-01-01T14:33:38.532Z",
-      "candidate_run_completed_at_utc": "2027-01-01T14:33:56.935Z",
+      "candidate_run_started_at_utc": "2027-01-01T14:58:07.409Z",
+      "candidate_run_completed_at_utc": "2027-01-01T14:58:25.363Z",
       "run_status": "COMPLETED",
       "result_status": "NOT_ESTABLISHED"
     }
   ],
   "run_attempts": [
     {
-      "run_id": "20270101_prereg_70f2fb84d2d5_q1_A0",
+      "run_id": "20270101_prereg_70f2fb84d2d5_q2_A0",
       "candidate_id": "A0",
       "status": "COMPLETED"
     },
     {
-      "run_id": "20270101_prereg_70f2fb84d2d5_q1_A1",
+      "run_id": "20270101_prereg_70f2fb84d2d5_q2_A1",
       "candidate_id": "A1",
       "status": "COMPLETED"
     },
     {
-      "run_id": "20270101_prereg_70f2fb84d2d5_q1_A2",
+      "run_id": "20270101_prereg_70f2fb84d2d5_q2_A2",
       "candidate_id": "A2",
       "status": "COMPLETED"
     },
     {
-      "run_id": "20270101_prereg_70f2fb84d2d5_q1_A3",
+      "run_id": "20270101_prereg_70f2fb84d2d5_q2_A3",
       "candidate_id": "A3",
       "status": "COMPLETED"
     },
     {
-      "run_id": "20270101_prereg_70f2fb84d2d5_q1_A4",
+      "run_id": "20270101_prereg_70f2fb84d2d5_q2_A4",
       "candidate_id": "A4",
       "status": "COMPLETED"
     },
     {
-      "run_id": "20270101_prereg_70f2fb84d2d5_q1_A5",
+      "run_id": "20270101_prereg_70f2fb84d2d5_q2_A5",
       "candidate_id": "A5",
       "status": "COMPLETED"
     },
     {
-      "run_id": "20270101_prereg_70f2fb84d2d5_q1_A6",
+      "run_id": "20270101_prereg_70f2fb84d2d5_q2_A6",
       "candidate_id": "A6",
       "status": "COMPLETED"
     },
     {
-      "run_id": "20270101_prereg_70f2fb84d2d5_q1_A7",
+      "run_id": "20270101_prereg_70f2fb84d2d5_q2_A7",
       "candidate_id": "A7",
       "status": "COMPLETED"
     },
     {
-      "run_id": "20270101_prereg_70f2fb84d2d5_q1_A8",
+      "run_id": "20270101_prereg_70f2fb84d2d5_q2_A8",
       "candidate_id": "A8",
       "status": "COMPLETED"
     },
     {
-      "run_id": "20270101_prereg_70f2fb84d2d5_q1_A9",
+      "run_id": "20270101_prereg_70f2fb84d2d5_q2_A9",
       "candidate_id": "A9",
       "status": "COMPLETED"
     }
@@ -1600,6 +1600,96 @@
       "trades_csv_sha256": "89fa451ecb59b3a4f171de50a2d5f50d5d4125b9cbb741aefc6adf6f12901f83",
       "skipped_csv_sha256": "50a2eb5a16bfc9e5a6b8c90d04eb9c3b4a54ababed554dd59b62df043c88c2e3",
       "reason": "QUALITY_REVIEW_SUPERSEDED_PRESERVED_NOT_OVERWRITTEN"
+    },
+    {
+      "candidate_id": "A0",
+      "run_id": "20270101_prereg_70f2fb84d2d5_q1_A0",
+      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A0",
+      "result_json_sha256": "4a7f9281f035f6452beb4d4523cdfc670dfc70ff889912fc69146354f5e45482",
+      "trades_csv_sha256": "7baec4cbe69097f35d2ba4b8958833cfad808dd03f80f6d934b424a12f032d47",
+      "skipped_csv_sha256": "9f15c5fed5f6aa32073a760e274e7e0f4be0d93bc1850bb80a9c3d48499ef617",
+      "reason": "PARAM_WIRING_AUDIT_METADATA_ACCURACY_FIX_SUPERSEDED_PRESERVED_NOT_OVERWRITTEN"
+    },
+    {
+      "candidate_id": "A1",
+      "run_id": "20270101_prereg_70f2fb84d2d5_q1_A1",
+      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A1",
+      "result_json_sha256": "cb64176588e3634fb56a13670372ef76e04cfca148089b7d8c7596d4ca8219e5",
+      "trades_csv_sha256": "9a5b0a6e3a5a7af4bbfec24610b61a687f90f23d14824d8ff01b143760cdf3c5",
+      "skipped_csv_sha256": "6f3ec4757b6b6ecb1c220f883f695c7b1a646725f5ccd4f1913ce3a2772905ba",
+      "reason": "PARAM_WIRING_AUDIT_METADATA_ACCURACY_FIX_SUPERSEDED_PRESERVED_NOT_OVERWRITTEN"
+    },
+    {
+      "candidate_id": "A2",
+      "run_id": "20270101_prereg_70f2fb84d2d5_q1_A2",
+      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A2",
+      "result_json_sha256": "c568b32a5423c2a88ea13553213e271073fae0d275fab08e2588b0d99420c028",
+      "trades_csv_sha256": "a969960b6c1f57a7e979686a16176fdec38a538a1df553a8e9107b2d24370cd0",
+      "skipped_csv_sha256": "70108f78637e41fdf5510086e21b1d7a1a36cbbda6fa3b9d72b86eb4eff333ff",
+      "reason": "PARAM_WIRING_AUDIT_METADATA_ACCURACY_FIX_SUPERSEDED_PRESERVED_NOT_OVERWRITTEN"
+    },
+    {
+      "candidate_id": "A3",
+      "run_id": "20270101_prereg_70f2fb84d2d5_q1_A3",
+      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A3",
+      "result_json_sha256": "096be0afdcf10fdfee84a2cae66e8f514426dbb1d49403e3866e4d3e5293ba3a",
+      "trades_csv_sha256": "aec627fb98d2e623a6d126cebf7935200be5846ef578c9e64ed2838f0ed181f4",
+      "skipped_csv_sha256": "7fee6073df2241f732757f8bae2bb38a5609bb526eac16ce95dcece301bc31d4",
+      "reason": "PARAM_WIRING_AUDIT_METADATA_ACCURACY_FIX_SUPERSEDED_PRESERVED_NOT_OVERWRITTEN"
+    },
+    {
+      "candidate_id": "A4",
+      "run_id": "20270101_prereg_70f2fb84d2d5_q1_A4",
+      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A4",
+      "result_json_sha256": "095d62f81a05738224e6cee85d5277a32ee0b05a274bc0246937ca54656d7594",
+      "trades_csv_sha256": "113dd09371e520a841573e2736f4492d4b5916865e3af860f6bdfa6c937e45f9",
+      "skipped_csv_sha256": "85e0a8cd5dee583e97abe086cf185044ac1be8f1b6db79c31b00cfb65ffd4568",
+      "reason": "PARAM_WIRING_AUDIT_METADATA_ACCURACY_FIX_SUPERSEDED_PRESERVED_NOT_OVERWRITTEN"
+    },
+    {
+      "candidate_id": "A5",
+      "run_id": "20270101_prereg_70f2fb84d2d5_q1_A5",
+      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A5",
+      "result_json_sha256": "3b27362acb86659bb98b1dc670209499f0159ac836f38b99024aed1e05efd75b",
+      "trades_csv_sha256": "c6ba67ca80e575ae16b1173c93321238e49da64ffce5072e46f26d1237dfee0c",
+      "skipped_csv_sha256": "c1672b89216b1d386151376df75bfed072f81de2bc274cda50df2e8ec83e11c7",
+      "reason": "PARAM_WIRING_AUDIT_METADATA_ACCURACY_FIX_SUPERSEDED_PRESERVED_NOT_OVERWRITTEN"
+    },
+    {
+      "candidate_id": "A6",
+      "run_id": "20270101_prereg_70f2fb84d2d5_q1_A6",
+      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A6",
+      "result_json_sha256": "67ecf98b4da2a92f1dc92ce60a81d9fcdff5e2e7ac13c0dbb62ab67905cc853e",
+      "trades_csv_sha256": "e1ff45c7c804eec78507cad85d7195f596ae5020cd77472e060542953dda3a26",
+      "skipped_csv_sha256": "85e0a8cd5dee583e97abe086cf185044ac1be8f1b6db79c31b00cfb65ffd4568",
+      "reason": "PARAM_WIRING_AUDIT_METADATA_ACCURACY_FIX_SUPERSEDED_PRESERVED_NOT_OVERWRITTEN"
+    },
+    {
+      "candidate_id": "A7",
+      "run_id": "20270101_prereg_70f2fb84d2d5_q1_A7",
+      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A7",
+      "result_json_sha256": "4b19c14a3c389740d2c3cfc4bc09c43da01ed84f8b1390a62d17e7d8d453a526",
+      "trades_csv_sha256": "e1ff45c7c804eec78507cad85d7195f596ae5020cd77472e060542953dda3a26",
+      "skipped_csv_sha256": "85e0a8cd5dee583e97abe086cf185044ac1be8f1b6db79c31b00cfb65ffd4568",
+      "reason": "PARAM_WIRING_AUDIT_METADATA_ACCURACY_FIX_SUPERSEDED_PRESERVED_NOT_OVERWRITTEN"
+    },
+    {
+      "candidate_id": "A8",
+      "run_id": "20270101_prereg_70f2fb84d2d5_q1_A8",
+      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A8",
+      "result_json_sha256": "c5265c67ba9750cf61d7d08a0ef24bbb49b6321fdc07af6edf9cd3fe09075013",
+      "trades_csv_sha256": "df8968227d2956a3d20ea6f9c87b7c45acaca6d151307546d7044bdf1c28ba7e",
+      "skipped_csv_sha256": "6197bda7aeb1e3f5fc19c9f4cdf8573146da77aed7055d2f4a3d1bc0d321317d",
+      "reason": "PARAM_WIRING_AUDIT_METADATA_ACCURACY_FIX_SUPERSEDED_PRESERVED_NOT_OVERWRITTEN"
+    },
+    {
+      "candidate_id": "A9",
+      "run_id": "20270101_prereg_70f2fb84d2d5_q1_A9",
+      "run_dir": "reports/research/runs/20270101_prereg_70f2fb84d2d5_q1_A9",
+      "result_json_sha256": "41451c6fdf43cc1859a19655e546106363a9c743d121889e31d46d5e173049b0",
+      "trades_csv_sha256": "ed4c8f5344015610507efdc8a14cae5193c988b5c9949e1d668bd774850d8e6b",
+      "skipped_csv_sha256": "50a2eb5a16bfc9e5a6b8c90d04eb9c3b4a54ababed554dd59b62df043c88c2e3",
+      "reason": "PARAM_WIRING_AUDIT_METADATA_ACCURACY_FIX_SUPERSEDED_PRESERVED_NOT_OVERWRITTEN"
     }
   ],
   "param_wiring_audit": {
@@ -1610,84 +1700,104 @@
         {
           "prereg_key_path": "candidate_definitions.A0.profile",
           "value_from_prereg": "legacy",
-          "code_reader": "build_a0 / candidate signal builder reads a0p['profile']",
-          "status": "WIRED"
+          "status": "NON_RULE_METADATA",
+          "code_reader": "",
+          "reason_note": "未按键读取（0 处 a0p['profile']）；'legacy' 出场由 _legacy_exit_and_row 固定 profile='legacy' 字面量执行"
         },
         {
           "prereg_key_path": "candidate_definitions.A0.fill_assumption",
           "value_from_prereg": "paper_stop_exact_legacy_order",
-          "code_reader": "build_a0 / candidate signal builder reads a0p['fill_assumption']",
-          "status": "WIRED"
+          "status": "NON_RULE_METADATA",
+          "code_reader": "",
+          "reason_note": "非规则标签回显：仅在 build_a0 写入 res['fill_model']['fill_assumption'] 说明字段（experiment_matrix.py:1484）；实际模拟用字面量 fill_assumption='paper_stop_exact_legacy_order'"
         },
         {
           "prereg_key_path": "candidate_definitions.A0.admin_benchmark_fill_assumption",
           "value_from_prereg": "paper_stop_exact_legacy_order",
-          "code_reader": "build_a0 / candidate signal builder reads a0p['admin_benchmark_fill_assumption']",
-          "status": "WIRED"
+          "status": "NON_RULE_METADATA",
+          "code_reader": "",
+          "reason_note": "未按键读取（0 处）；admin 32bar 基准在 build_a0 用字面量 fill_assumption='paper_stop_exact_legacy_order' 与 admin_followup_bars=32"
         },
         {
           "prereg_key_path": "candidate_definitions.A0.primary_mode",
           "value_from_prereg": "natural_legacy_exit",
-          "code_reader": "build_a0 / candidate signal builder reads a0p['primary_mode']",
-          "status": "WIRED"
+          "status": "NON_RULE_METADATA",
+          "code_reader": "",
+          "reason_note": "非规则标签回显：仅在 build_a0 写 res['primary_mode']（experiment_matrix.py:1483），出场模式由固定 legacy 调用决定"
         },
         {
           "prereg_key_path": "candidate_definitions.A0.admin_followup_bars_benchmark",
           "value_from_prereg": 32,
-          "code_reader": "build_a0 / candidate signal builder reads a0p['admin_followup_bars_benchmark']",
-          "status": "WIRED"
+          "status": "NON_RULE_METADATA",
+          "code_reader": "",
+          "reason_note": "未按键读取（0 处）；admin 32bar 基准参数写死字面量 admin_followup_bars=32（simulate_exit 调用行）"
         },
         {
           "prereg_key_path": "candidate_definitions.A0.fee_bps_per_side",
           "value_from_prereg": 5.0,
-          "code_reader": "build_a0 / candidate signal builder reads a0p['fee_bps_per_side']",
-          "status": "WIRED"
+          "status": "NON_RULE_METADATA",
+          "code_reader": "",
+          "reason_note": "未从 A0 prereg 读取；实际费率来自 Task 3 cost_scenarios_prereg.json 场景 spec（ctx.scen_specs），由 reprice_legs_cost_scenarios 的 spec.get('fee_bps_per_side', 5.0) 读取"
         },
         {
           "prereg_key_path": "candidate_definitions.A0.slippage_bps_per_side",
           "value_from_prereg": 5.0,
-          "code_reader": "build_a0 / candidate signal builder reads a0p['slippage_bps_per_side']",
-          "status": "WIRED"
+          "status": "NON_RULE_METADATA",
+          "code_reader": "",
+          "reason_note": "未从 A0 prereg 读取；实际滑点来自 Task 3 cost_scenarios_prereg.json 场景 spec（fixed 模式 spec.get('slippage_bps_per_side', 5.0)，分位模式按 quantile/multiplier）"
         },
         {
           "prereg_key_path": "candidate_definitions.A0.notional_usdt",
           "value_from_prereg": 200.0,
-          "code_reader": "build_a0 / candidate signal builder reads a0p['notional_usdt']",
-          "status": "WIRED"
+          "status": "WIRED",
+          "code_reader": "build_a0: qty = float(a0p['notional_usdt']) / fill_price (experiment_matrix.py:1451) -> 决定入场数量 qty",
+          "reason_note": "读取决定每笔入场数量 qty"
         },
         {
           "prereg_key_path": "candidate_definitions.A0.leverage_ref",
           "value_from_prereg": 5.0,
-          "code_reader": "_run_a3_param_set / _position_trade_row_from_legs: lev_ref = float(aXp['leverage_ref']); margin_usdt = notional / lev_ref",
-          "status": "WIRED"
+          "status": "WIRED",
+          "code_reader": "build_a0: extra_cols 传 a0p['leverage_ref'] (experiment_matrix.py:1457) -> _position_trade_row_from_legs margin = notional / lev_ref (experiment_matrix.py:1129)",
+          "reason_note": "读取经 extra 进入保证金 margin_usdt 计算；a0p_lev 亦在 A2/A3 引用同键"
         },
         {
           "prereg_key_path": "candidate_definitions.A0.stop_pct_source_priority",
           "value_from_prereg": [
             "decision.entry_context.stop_pct"
           ],
-          "code_reader": "build_a0 neighbor/arm parameter iteration over stop_pct_source_priority",
-          "status": "WIRED"
+          "status": "NON_RULE_METADATA",
+          "code_reader": "",
+          "reason_note": "未按键读取；代码直接在 build_a0 检查 rec.get('stop_pct_logged') 是否有效数值并在缺失时回退"
         },
         {
           "prereg_key_path": "candidate_definitions.A0.stop_pct_fallback",
           "value_from_prereg": 0.011216014466850308,
-          "code_reader": "build_a0 / candidate signal builder reads a0p['stop_pct_fallback']",
-          "status": "WIRED"
+          "status": "WIRED",
+          "code_reader": "build_a0: sp_val = float(a0p['stop_pct_fallback']) (experiment_matrix.py:1439)",
+          "reason_note": "日志缺少有效 entry_context.stop_pct 时读取回退止损比例参与 exit_sim 止损模拟"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A0.stop_pct_fallback_reason_code",
+          "value_from_prereg": "FALLBACK_TO_LOCKED_MEDIAN_STOP_PCT_DECISION_ENTRY_CONTEXT_MISSING",
+          "status": "NON_RULE_METADATA",
+          "code_reader": "",
+          "reason_note": "非规则审计标签：build_a0 读取后仅作回退来源标签写入 sp_src/stop_pct_source（不改 stop_pct 数值与价格计算）"
         },
         {
           "prereg_key_path": "candidate_definitions.A0.exclude_entry_channels",
           "value_from_prereg": [
             "mirror_ab_sample"
           ],
-          "code_reader": "build_a0 neighbor/arm parameter iteration over exclude_entry_channels",
-          "status": "WIRED"
+          "status": "WIRED",
+          "code_reader": "collect_logged_baseline_intentions: exclude_channels = set(a0p['exclude_entry_channels']) (experiment_matrix.py:1192) -> is_mirror 过滤 (experiment_matrix.py:1224)",
+          "reason_note": "读取决定排除哪些 entry_channel（信号队列过滤）"
         },
         {
           "prereg_key_path": "candidate_definitions.A0.exclude_mirror_flags",
           "value_from_prereg": true,
-          "code_reader": "build_a0 / candidate signal builder reads a0p['exclude_mirror_flags']",
-          "status": "WIRED"
+          "status": "NON_RULE_METADATA",
+          "code_reader": "",
+          "reason_note": "未按键读取；镜像过滤由 exclude_entry_channels 集合与记录自带布尔字段 bool(r.get('is_mirror')) 实现"
         },
         {
           "prereg_key_path": "candidate_definitions.A0.dedupe_key",
@@ -1697,10 +1807,45 @@
             "kline.timestamp",
             "action"
           ],
-          "code_reader": "build_a0 neighbor/arm parameter iteration over dedupe_key",
-          "status": "WIRED"
+          "status": "NON_RULE_METADATA",
+          "code_reader": "",
+          "reason_note": "未按键读取；去重键在 collect_logged_baseline_intentions 中写死元组 (symbol, side, signal_bar_open_ts, action)"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A0.dedupe_rule",
+          "value_from_prereg": "keep earliest decision timestamp; later duplicates to skipped CSV with DUPLICATE_DECISION_DEDUPED",
+          "status": "NON_RULE_METADATA",
+          "code_reader": "",
+          "reason_note": "文本规则说明串未读取；去重排序保留最早 decision_wall_ts 的逻辑在 collect_logged_baseline_intentions 代码实现"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A0.signal_bar_rule",
+          "value_from_prereg": "require signal_bar_open_ts + 900 <= decision_wall_ts_logged; fill_bar_open_ts = signal_bar_open_ts + 900; lag_cost_usdt = side_sign*(fill_price - signal_close)*qty",
+          "status": "NON_RULE_METADATA",
+          "code_reader": "",
+          "reason_note": "长公式文本说明串未读取；下一根 15m open 成交逻辑由 fill_bar_idx_15m 与 bars15 代码实现"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A0.pool_gate_rule",
+          "value_from_prereg": "PIT_MANIFEST_KNOWN_SEGMENTS_GATE_PRE_MANIFEST_ADMIT_AND_RECORD",
+          "status": "NON_RULE_METADATA",
+          "code_reader": "",
+          "reason_note": "池规则标签串未按键读取；实际 PIT 池门控逻辑由 ctx.pool_entry_flags / _pool_info 实现"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A0.w_all_bridge_label",
+          "value_from_prereg": "W_ALL_PUBLISHED_DESCRIPTIVE_BRIDGE_ONLY_NOT_PRE_V2_METRICS",
+          "status": "NON_RULE_METADATA",
+          "code_reader": "",
+          "reason_note": "未按键读取（0 处）；W_all 桥接标签在桥接构造函数中以字面量写入"
         }
       ],
+      "status_counts": {
+        "WIRED": 4,
+        "V2_PREREG_SOURCED_CROSS_CHECKED": 0,
+        "NON_RULE_METADATA": 15,
+        "REFERENCE_ALIAS": 0
+      },
       "rule_formula_text_keys_not_numeric_params": [
         "candidate_definitions.A0.stop_pct_fallback_reason_code",
         "candidate_definitions.A0.dedupe_rule",
@@ -1708,14 +1853,50 @@
         "candidate_definitions.A0.pool_gate_rule",
         "candidate_definitions.A0.w_all_bridge_label"
       ],
-      "non_rule_metadata_keys": [],
-      "non_rule_metadata_key_notes": {},
+      "non_rule_metadata_keys": [
+        "candidate_definitions.A0.profile",
+        "candidate_definitions.A0.fill_assumption",
+        "candidate_definitions.A0.admin_benchmark_fill_assumption",
+        "candidate_definitions.A0.primary_mode",
+        "candidate_definitions.A0.admin_followup_bars_benchmark",
+        "candidate_definitions.A0.fee_bps_per_side",
+        "candidate_definitions.A0.slippage_bps_per_side",
+        "candidate_definitions.A0.stop_pct_source_priority",
+        "candidate_definitions.A0.stop_pct_fallback_reason_code",
+        "candidate_definitions.A0.exclude_mirror_flags",
+        "candidate_definitions.A0.dedupe_key",
+        "candidate_definitions.A0.dedupe_rule",
+        "candidate_definitions.A0.signal_bar_rule",
+        "candidate_definitions.A0.pool_gate_rule",
+        "candidate_definitions.A0.w_all_bridge_label"
+      ],
+      "non_rule_metadata_key_notes": {
+        "candidate_definitions.A0.profile": "未按键读取（0 处 a0p['profile']）；'legacy' 出场由 _legacy_exit_and_row 固定 profile='legacy' 字面量执行",
+        "candidate_definitions.A0.fill_assumption": "非规则标签回显：仅在 build_a0 写入 res['fill_model']['fill_assumption'] 说明字段（experiment_matrix.py:1484）；实际模拟用字面量 fill_assumption='paper_stop_exact_legacy_order'",
+        "candidate_definitions.A0.admin_benchmark_fill_assumption": "未按键读取（0 处）；admin 32bar 基准在 build_a0 用字面量 fill_assumption='paper_stop_exact_legacy_order' 与 admin_followup_bars=32",
+        "candidate_definitions.A0.primary_mode": "非规则标签回显：仅在 build_a0 写 res['primary_mode']（experiment_matrix.py:1483），出场模式由固定 legacy 调用决定",
+        "candidate_definitions.A0.admin_followup_bars_benchmark": "未按键读取（0 处）；admin 32bar 基准参数写死字面量 admin_followup_bars=32（simulate_exit 调用行）",
+        "candidate_definitions.A0.fee_bps_per_side": "未从 A0 prereg 读取；实际费率来自 Task 3 cost_scenarios_prereg.json 场景 spec（ctx.scen_specs），由 reprice_legs_cost_scenarios 的 spec.get('fee_bps_per_side', 5.0) 读取",
+        "candidate_definitions.A0.slippage_bps_per_side": "未从 A0 prereg 读取；实际滑点来自 Task 3 cost_scenarios_prereg.json 场景 spec（fixed 模式 spec.get('slippage_bps_per_side', 5.0)，分位模式按 quantile/multiplier）",
+        "candidate_definitions.A0.stop_pct_source_priority": "未按键读取；代码直接在 build_a0 检查 rec.get('stop_pct_logged') 是否有效数值并在缺失时回退",
+        "candidate_definitions.A0.stop_pct_fallback_reason_code": "非规则审计标签：build_a0 读取后仅作回退来源标签写入 sp_src/stop_pct_source（不改 stop_pct 数值与价格计算）",
+        "candidate_definitions.A0.exclude_mirror_flags": "未按键读取；镜像过滤由 exclude_entry_channels 集合与记录自带布尔字段 bool(r.get('is_mirror')) 实现",
+        "candidate_definitions.A0.dedupe_key": "未按键读取；去重键在 collect_logged_baseline_intentions 中写死元组 (symbol, side, signal_bar_open_ts, action)",
+        "candidate_definitions.A0.dedupe_rule": "文本规则说明串未读取；去重排序保留最早 decision_wall_ts 的逻辑在 collect_logged_baseline_intentions 代码实现",
+        "candidate_definitions.A0.signal_bar_rule": "长公式文本说明串未读取；下一根 15m open 成交逻辑由 fill_bar_idx_15m 与 bars15 代码实现",
+        "candidate_definitions.A0.pool_gate_rule": "池规则标签串未按键读取；实际 PIT 池门控逻辑由 ctx.pool_entry_flags / _pool_info 实现",
+        "candidate_definitions.A0.w_all_bridge_label": "未按键读取（0 处）；W_all 桥接标签在桥接构造函数中以字面量写入"
+      },
+      "status_label_metadata_keys": [
+        "candidate_definitions.A0.profile",
+        "candidate_definitions.A0.primary_mode"
+      ],
       "reference_alias_keys": {},
       "locked_prereg_note_aliases": {
         "pool_gate_status_label": "locked prereg universe.pool_gate_rule_detail 文本写作 PRE_MANIFEST_UNOBSERVED_ADMITTED；代码 _pool_info 与 trades CSV 统一标签为 PRE_MANIFEST_UNOBSERVED_ADMITTED_NO_BACKFILL（同一放行不回填语义，别名对应，prereg 原文不动）。",
         "A9_risk_budget_rule_text": "locked prereg A9 risk_budget_rule 字符串中的 /entry_price 量纲位置为文本笔误，代码实际 qty = min(max_notional_usdt/entry_price, (equity_ref*risk_pct)/stop_dist) 两个币单位项取小；locked 字符串保持原字节不改。"
       },
-      "code_line_reference_basis": "按模块函数名与精确读取表达式定位（行号随修订移动，函数名与表达式为稳定锚点）。"
+      "code_line_reference_basis": "code_reader 中 file.py:行号 由 _src_loc 在生成时按精确代码片段 needle 在当前磁盘源码 scripts/analysis/opt20270101/ 下实测定位（行号不手填、随代码修订自动同步）；每个 WIRED 条目至少一个引用行含对应叶键名，并由测试逐条回读源码行验证。"
     },
     "A1": {
       "candidate_id": "A1",
@@ -1724,121 +1905,161 @@
         {
           "prereg_key_path": "candidate_definitions.A1.ema_fast",
           "value_from_prereg": 20,
-          "code_reader": "build_a1 / candidate signal builder reads a1p['ema_fast']",
-          "status": "WIRED"
+          "status": "WIRED",
+          "code_reader": "compute_btc_regime_series: ef = ema_series(closes, int(params['ema_fast'])) (candidate_signals.py:72)；params 由 _Context.regime_rows_1h 传入 A1 prereg (experiment_matrix.py:958)",
+          "reason_note": "读取决定 regime EMA 快线周期"
         },
         {
           "prereg_key_path": "candidate_definitions.A1.ema_slow",
           "value_from_prereg": 50,
-          "code_reader": "build_a1 / candidate signal builder reads a1p['ema_slow']",
-          "status": "WIRED"
+          "status": "WIRED",
+          "code_reader": "compute_btc_regime_series: es = ema_series(closes, int(params['ema_slow'])) (candidate_signals.py:73)",
+          "reason_note": "读取决定 regime EMA 慢线周期"
         },
         {
           "prereg_key_path": "candidate_definitions.A1.atr_period",
           "value_from_prereg": 14,
-          "code_reader": "build_a1 / candidate signal builder reads a1p['atr_period']",
-          "status": "WIRED"
+          "status": "WIRED",
+          "code_reader": "compute_btc_regime_series: atr = atr_series(bars_1h, period=int(params['atr_period'])) (candidate_signals.py:74)",
+          "reason_note": "读取决定 regime ATR 周期"
         },
         {
           "prereg_key_path": "candidate_definitions.A1.regime_atr_band",
           "value_from_prereg": 0.5,
-          "code_reader": "build_a1 / candidate signal builder reads a1p['regime_atr_band']",
-          "status": "WIRED"
+          "status": "WIRED",
+          "code_reader": "compute_btc_regime_series: band = float(params['regime_atr_band']) (candidate_signals.py:75)；build_a1 亦记录 a1p['regime_atr_band'] (experiment_matrix.py:1683)",
+          "reason_note": "读取决定 TREND_UP/TREND_DOWN/CHOP 阈值"
         },
         {
           "prereg_key_path": "candidate_definitions.A1.interval_s",
           "value_from_prereg": 3600,
-          "code_reader": "build_a1 / candidate signal builder reads a1p['interval_s']",
-          "status": "WIRED"
+          "status": "NON_RULE_METADATA",
+          "code_reader": "",
+          "reason_note": "未按键读取（0 处）；1h interval 在 build_a1 regime_label_at_decision/validate_feature_pit 中以字面量 3600 传入，K 线来自 ctx.bars1h"
         },
         {
           "prereg_key_path": "candidate_definitions.A1.m18.shift_bars",
           "value_from_prereg": 4,
-          "code_reader": "build_a1 / rule helper reads candidate_definitions.A1.m18.shift_bars",
-          "status": "WIRED"
+          "status": "WIRED",
+          "code_reader": "build_a1: m18p = a1p['m18'] (experiment_matrix.py:1623)；real_nc = cs.evaluate_a1_m18_series 传参 int(m18p['shift_bars']) (experiment_matrix.py:1658)",
+          "reason_note": "读取作为真实 BTC M18 负控 evaluate_a1_m18_series 的 shift_bars 参数"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A1.m18.shift_bars_also_reported",
+          "value_from_prereg": [
+            1
+          ],
+          "status": "NON_RULE_METADATA",
+          "code_reader": "",
+          "reason_note": "未按键读取（0 处）；shift+1 sidecar 负控在 build_a1 直接以字面量 1 调用 evaluate_a1_m18_series"
         },
         {
           "prereg_key_path": "candidate_definitions.A1.m18.n_null",
           "value_from_prereg": 500,
-          "code_reader": "build_a1 / rule helper reads candidate_definitions.A1.m18.n_null",
-          "status": "WIRED"
+          "status": "WIRED",
+          "code_reader": "build_a1: m18p = a1p['m18'] (experiment_matrix.py:1623)；real_nc = cs.evaluate_a1_m18_series 传参 int(m18p['n_null']) (experiment_matrix.py:1658)",
+          "reason_note": "读取作为真实 BTC M18 负控 evaluate_a1_m18_series 的 n_null 参数"
         },
         {
           "prereg_key_path": "candidate_definitions.A1.m18.seed",
           "value_from_prereg": 20270101,
-          "code_reader": "build_a1 / rule helper reads candidate_definitions.A1.m18.seed",
-          "status": "WIRED"
+          "status": "WIRED",
+          "code_reader": "build_a1: m18p = a1p['m18'] (experiment_matrix.py:1623)；real_nc = cs.evaluate_a1_m18_series 传参 int(m18p['seed']) (experiment_matrix.py:1658)",
+          "reason_note": "读取作为真实 BTC M18 负控 evaluate_a1_m18_series 的 seed 参数"
         },
         {
           "prereg_key_path": "candidate_definitions.A1.m18.kappa",
           "value_from_prereg": 1.0,
-          "code_reader": "build_a1 / rule helper reads candidate_definitions.A1.m18.kappa",
-          "status": "WIRED"
+          "status": "WIRED",
+          "code_reader": "build_a1: m18p = a1p['m18'] (experiment_matrix.py:1623)；real_nc = cs.evaluate_a1_m18_series 传参 float(m18p['kappa']) (experiment_matrix.py:1658)",
+          "reason_note": "读取作为真实 BTC M18 负控 evaluate_a1_m18_series 的 kappa 参数"
         },
         {
           "prereg_key_path": "candidate_definitions.A1.m18.delta_floor",
           "value_from_prereg": 0.0005,
-          "code_reader": "build_a1 / rule helper reads candidate_definitions.A1.m18.delta_floor",
-          "status": "WIRED"
+          "status": "WIRED",
+          "code_reader": "build_a1: m18p = a1p['m18'] (experiment_matrix.py:1623)；real_nc = cs.evaluate_a1_m18_series 传参 float(m18p['delta_floor']) (experiment_matrix.py:1658)",
+          "reason_note": "读取作为真实 BTC M18 负控 evaluate_a1_m18_series 的 delta_floor 参数"
         },
         {
           "prereg_key_path": "candidate_definitions.A1.m18.null_block_size",
           "value_from_prereg": 8,
-          "code_reader": "build_a1 / rule helper reads candidate_definitions.A1.m18.null_block_size",
-          "status": "WIRED"
+          "status": "WIRED",
+          "code_reader": "build_a1: m18p = a1p['m18'] (experiment_matrix.py:1623)；real_nc = cs.evaluate_a1_m18_series 传参 int(m18p['null_block_size']) (experiment_matrix.py:1658)",
+          "reason_note": "读取作为真实 BTC M18 负控 evaluate_a1_m18_series 的 null_block_size 参数"
         },
         {
           "prereg_key_path": "candidate_definitions.A1.synthetic_m18.shift_bars",
           "value_from_prereg": 2,
-          "code_reader": "build_a1 / rule helper reads candidate_definitions.A1.synthetic_m18.shift_bars",
-          "status": "WIRED"
+          "status": "WIRED",
+          "code_reader": "build_a1: sm18p = a1p['synthetic_m18'] (experiment_matrix.py:1624)；cs.run_a1_m18_synthetic_control 参数 (experiment_matrix.py:1654)",
+          "reason_note": "读取作为合成植入 M18 负控 run_a1_m18_synthetic_control 的 shift_bars 参数"
         },
         {
           "prereg_key_path": "candidate_definitions.A1.synthetic_m18.n_null",
           "value_from_prereg": 500,
-          "code_reader": "build_a1 / rule helper reads candidate_definitions.A1.synthetic_m18.n_null",
-          "status": "WIRED"
+          "status": "WIRED",
+          "code_reader": "build_a1: sm18p = a1p['synthetic_m18'] (experiment_matrix.py:1624)；cs.run_a1_m18_synthetic_control 参数 (experiment_matrix.py:1654)",
+          "reason_note": "读取作为合成植入 M18 负控 run_a1_m18_synthetic_control 的 n_null 参数"
         },
         {
           "prereg_key_path": "candidate_definitions.A1.synthetic_m18.seed",
           "value_from_prereg": 20270101,
-          "code_reader": "build_a1 / rule helper reads candidate_definitions.A1.synthetic_m18.seed",
-          "status": "WIRED"
+          "status": "WIRED",
+          "code_reader": "build_a1: sm18p = a1p['synthetic_m18'] (experiment_matrix.py:1624)；cs.run_a1_m18_synthetic_control 参数 (experiment_matrix.py:1654)",
+          "reason_note": "读取作为合成植入 M18 负控 run_a1_m18_synthetic_control 的 seed 参数"
         },
         {
           "prereg_key_path": "candidate_definitions.A1.synthetic_m18.kappa",
           "value_from_prereg": 1.0,
-          "code_reader": "build_a1 / rule helper reads candidate_definitions.A1.synthetic_m18.kappa",
-          "status": "WIRED"
+          "status": "WIRED",
+          "code_reader": "build_a1: sm18p = a1p['synthetic_m18'] (experiment_matrix.py:1624)；cs.run_a1_m18_synthetic_control 参数 (experiment_matrix.py:1655)",
+          "reason_note": "读取作为合成植入 M18 负控 run_a1_m18_synthetic_control 的 kappa 参数"
         },
         {
           "prereg_key_path": "candidate_definitions.A1.synthetic_m18.delta_floor",
           "value_from_prereg": 0.0005,
-          "code_reader": "build_a1 / rule helper reads candidate_definitions.A1.synthetic_m18.delta_floor",
-          "status": "WIRED"
+          "status": "WIRED",
+          "code_reader": "build_a1: sm18p = a1p['synthetic_m18'] (experiment_matrix.py:1624)；cs.run_a1_m18_synthetic_control 参数 (experiment_matrix.py:1655)",
+          "reason_note": "读取作为合成植入 M18 负控 run_a1_m18_synthetic_control 的 delta_floor 参数"
         },
         {
           "prereg_key_path": "candidate_definitions.A1.min_bucket_cluster_n_for_power",
           "value_from_prereg": 10,
-          "code_reader": "build_a1 / candidate signal builder reads a1p['min_bucket_cluster_n_for_power']",
-          "status": "WIRED"
+          "status": "WIRED",
+          "code_reader": "build_a1: bucket_power_status 比较 (experiment_matrix.py:1646)",
+          "reason_note": "读取决定 regime 分桶 power 状态 PASS/UNDERPOWERED 的 cluster_n 阈值"
         },
         {
           "prereg_key_path": "candidate_definitions.A1.positive_control_expected_match_rate",
           "value_from_prereg": 1.0,
-          "code_reader": "build_a1 / candidate signal builder reads a1p['positive_control_expected_match_rate']",
-          "status": "WIRED"
+          "status": "WIRED",
+          "code_reader": "build_a1: eng_ok 比较 pc['positive_control_label_match_rate'] == float(a1p['positive_control_expected_match_rate']) (experiment_matrix.py:1674)",
+          "reason_note": "读取作为正控期望匹配率阈值影响 execution_integrity 判定"
         }
       ],
+      "status_counts": {
+        "WIRED": 17,
+        "V2_PREREG_SOURCED_CROSS_CHECKED": 0,
+        "NON_RULE_METADATA": 2,
+        "REFERENCE_ALIAS": 0
+      },
       "rule_formula_text_keys_not_numeric_params": [],
-      "non_rule_metadata_keys": [],
-      "non_rule_metadata_key_notes": {},
+      "non_rule_metadata_keys": [
+        "candidate_definitions.A1.interval_s",
+        "candidate_definitions.A1.m18.shift_bars_also_reported"
+      ],
+      "non_rule_metadata_key_notes": {
+        "candidate_definitions.A1.interval_s": "未按键读取（0 处）；1h interval 在 build_a1 regime_label_at_decision/validate_feature_pit 中以字面量 3600 传入，K 线来自 ctx.bars1h",
+        "candidate_definitions.A1.m18.shift_bars_also_reported": "未按键读取（0 处）；shift+1 sidecar 负控在 build_a1 直接以字面量 1 调用 evaluate_a1_m18_series"
+      },
+      "status_label_metadata_keys": [],
       "reference_alias_keys": {},
       "locked_prereg_note_aliases": {
         "pool_gate_status_label": "locked prereg universe.pool_gate_rule_detail 文本写作 PRE_MANIFEST_UNOBSERVED_ADMITTED；代码 _pool_info 与 trades CSV 统一标签为 PRE_MANIFEST_UNOBSERVED_ADMITTED_NO_BACKFILL（同一放行不回填语义，别名对应，prereg 原文不动）。",
         "A9_risk_budget_rule_text": "locked prereg A9 risk_budget_rule 字符串中的 /entry_price 量纲位置为文本笔误，代码实际 qty = min(max_notional_usdt/entry_price, (equity_ref*risk_pct)/stop_dist) 两个币单位项取小；locked 字符串保持原字节不改。"
       },
-      "code_line_reference_basis": "按模块函数名与精确读取表达式定位（行号随修订移动，函数名与表达式为稳定锚点）。"
+      "code_line_reference_basis": "code_reader 中 file.py:行号 由 _src_loc 在生成时按精确代码片段 needle 在当前磁盘源码 scripts/analysis/opt20270101/ 下实测定位（行号不手填、随代码修订自动同步）；每个 WIRED 条目至少一个引用行含对应叶键名，并由测试逐条回读源码行验证。"
     },
     "A2": {
       "candidate_id": "A2",
@@ -1847,70 +2068,106 @@
         {
           "prereg_key_path": "candidate_definitions.A2.ema_trend_fast_1h",
           "value_from_prereg": 20,
-          "code_reader": "build_a2 / candidate signal builder reads a2p['ema_trend_fast_1h']",
-          "status": "WIRED"
+          "status": "WIRED",
+          "code_reader": "generate_a2_signals: e1_fast = ema_series(h1_closes, int(params[\"ema_trend_fast_1h\"])) (candidate_signals.py:338)；build_a2 调 cs.generate_a2_signals(..., a2p) (experiment_matrix.py:1737)",
+          "reason_note": "读取决定 A2 信号规则参数 ema_trend_fast_1h"
         },
         {
           "prereg_key_path": "candidate_definitions.A2.ema_trend_slow_1h",
           "value_from_prereg": 50,
-          "code_reader": "build_a2 / candidate signal builder reads a2p['ema_trend_slow_1h']",
-          "status": "WIRED"
+          "status": "WIRED",
+          "code_reader": "generate_a2_signals: e1_slow = ema_series(h1_closes, int(params[\"ema_trend_slow_1h\"])) (candidate_signals.py:339)；build_a2 调 cs.generate_a2_signals(..., a2p) (experiment_matrix.py:1737)",
+          "reason_note": "读取决定 A2 信号规则参数 ema_trend_slow_1h"
         },
         {
           "prereg_key_path": "candidate_definitions.A2.pullback_ema_15m",
           "value_from_prereg": 20,
-          "code_reader": "build_a2 / candidate signal builder reads a2p['pullback_ema_15m']",
-          "status": "WIRED"
+          "status": "WIRED",
+          "code_reader": "generate_a2_signals: e15 = ema_series([_c(b) for b in bars_15m], int(params[\"pullback_ema_15m\"])) (candidate_signals.py:335)；build_a2 调 cs.generate_a2_signals(..., a2p) (experiment_matrix.py:1737)",
+          "reason_note": "读取决定 A2 信号规则参数 pullback_ema_15m"
         },
         {
           "prereg_key_path": "candidate_definitions.A2.atr_period_15m",
           "value_from_prereg": 14,
-          "code_reader": "build_a2 / candidate signal builder reads a2p['atr_period_15m']",
-          "status": "WIRED"
+          "status": "WIRED",
+          "code_reader": "generate_a2_signals: atr15 = atr_series(bars_15m, period=int(params[\"atr_period_15m\"])) (candidate_signals.py:336)；build_a2 调 cs.generate_a2_signals(..., a2p) (experiment_matrix.py:1737)",
+          "reason_note": "读取决定 A2 信号规则参数 atr_period_15m"
         },
         {
           "prereg_key_path": "candidate_definitions.A2.pullback_touch_tol_atr_mult",
           "value_from_prereg": 0.5,
-          "code_reader": "build_a2 / candidate signal builder reads a2p['pullback_touch_tol_atr_mult']",
-          "status": "WIRED"
+          "status": "WIRED",
+          "code_reader": "generate_a2_signals: tol_atr = float(params[\"pullback_touch_tol_atr_mult\"]) (candidate_signals.py:314)；build_a2 调 cs.generate_a2_signals(..., a2p) (experiment_matrix.py:1737)",
+          "reason_note": "读取决定 A2 信号规则参数 pullback_touch_tol_atr_mult"
         },
         {
           "prereg_key_path": "candidate_definitions.A2.pullback_lookback_bars",
           "value_from_prereg": 4,
-          "code_reader": "build_a2 / candidate signal builder reads a2p['pullback_lookback_bars']",
-          "status": "WIRED"
+          "status": "WIRED",
+          "code_reader": "generate_a2_signals: lb = int(params[\"pullback_lookback_bars\"]) (candidate_signals.py:315)；build_a2 调 cs.generate_a2_signals(..., a2p) (experiment_matrix.py:1737)",
+          "reason_note": "读取决定 A2 信号规则参数 pullback_lookback_bars"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A2.stop_pct_fixed_rule",
+          "value_from_prereg": "FIXED_MEDIAN_OF_LOGGED_PRE_V2_A0_ENTRY_CONTEXT_STOP_PCT_LOCKED_EX_ANTE",
+          "status": "NON_RULE_METADATA",
+          "code_reader": "",
+          "reason_note": "文本规则说明串未读取；止损数值取自 stop_pct_fixed 键"
         },
         {
           "prereg_key_path": "candidate_definitions.A2.stop_pct_fixed",
           "value_from_prereg": 0.011216014466850308,
-          "code_reader": "build_a2 / candidate signal builder reads a2p['stop_pct_fixed']",
-          "status": "WIRED"
+          "status": "WIRED",
+          "code_reader": "_legacy_exit_and_row 调用: stop_pct=float(a2p['stop_pct_fixed']) (experiment_matrix.py:1770)",
+          "reason_note": "读取决定固定止损比例并传入 exit_sim 止损模拟"
         },
         {
           "prereg_key_path": "candidate_definitions.A2.non_overlap_per_symbol",
           "value_from_prereg": true,
-          "code_reader": "_run_a3_param_set: non_overlap_cfg = bool(a3_cfg['non_overlap_per_symbol']); if non_overlap_cfg and fill_ts < busy_until: skip POSITION_ALREADY_OPEN",
-          "status": "WIRED"
+          "status": "WIRED",
+          "code_reader": "_run_a2: if a2p.get('non_overlap_per_symbol', True) and fill_ts < busy_until: skip POSITION_ALREADY_OPEN (experiment_matrix.py:1762)",
+          "reason_note": "读取（.get 默认 True）控制同 symbol 持仓重叠拒绝"
         },
         {
           "prereg_key_path": "candidate_definitions.A2.notional_usdt",
           "value_from_prereg": 200.0,
-          "code_reader": "build_a2 / candidate signal builder reads a2p['notional_usdt']",
-          "status": "WIRED"
+          "status": "WIRED",
+          "code_reader": "qty = float(a2p['notional_usdt']) / float(rows15[fi]['o']) (experiment_matrix.py:1766)",
+          "reason_note": "读取决定入场数量 qty"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A2.position_open_filter_rule",
+          "value_from_prereg": "skip new entry on same symbol while prior position open with reason_code POSITION_ALREADY_OPEN",
+          "status": "NON_RULE_METADATA",
+          "code_reader": "",
+          "reason_note": "文本规则说明串未读取；持仓重叠过滤由 non_overlap_per_symbol 与 busy_until 代码实现"
         }
       ],
+      "status_counts": {
+        "WIRED": 9,
+        "V2_PREREG_SOURCED_CROSS_CHECKED": 0,
+        "NON_RULE_METADATA": 2,
+        "REFERENCE_ALIAS": 0
+      },
       "rule_formula_text_keys_not_numeric_params": [
         "candidate_definitions.A2.stop_pct_fixed_rule",
         "candidate_definitions.A2.position_open_filter_rule"
       ],
-      "non_rule_metadata_keys": [],
-      "non_rule_metadata_key_notes": {},
+      "non_rule_metadata_keys": [
+        "candidate_definitions.A2.stop_pct_fixed_rule",
+        "candidate_definitions.A2.position_open_filter_rule"
+      ],
+      "non_rule_metadata_key_notes": {
+        "candidate_definitions.A2.stop_pct_fixed_rule": "文本规则说明串未读取；止损数值取自 stop_pct_fixed 键",
+        "candidate_definitions.A2.position_open_filter_rule": "文本规则说明串未读取；持仓重叠过滤由 non_overlap_per_symbol 与 busy_until 代码实现"
+      },
+      "status_label_metadata_keys": [],
       "reference_alias_keys": {},
       "locked_prereg_note_aliases": {
         "pool_gate_status_label": "locked prereg universe.pool_gate_rule_detail 文本写作 PRE_MANIFEST_UNOBSERVED_ADMITTED；代码 _pool_info 与 trades CSV 统一标签为 PRE_MANIFEST_UNOBSERVED_ADMITTED_NO_BACKFILL（同一放行不回填语义，别名对应，prereg 原文不动）。",
         "A9_risk_budget_rule_text": "locked prereg A9 risk_budget_rule 字符串中的 /entry_price 量纲位置为文本笔误，代码实际 qty = min(max_notional_usdt/entry_price, (equity_ref*risk_pct)/stop_dist) 两个币单位项取小；locked 字符串保持原字节不改。"
       },
-      "code_line_reference_basis": "按模块函数名与精确读取表达式定位（行号随修订移动，函数名与表达式为稳定锚点）。"
+      "code_line_reference_basis": "code_reader 中 file.py:行号 由 _src_loc 在生成时按精确代码片段 needle 在当前磁盘源码 scripts/analysis/opt20270101/ 下实测定位（行号不手填、随代码修订自动同步）；每个 WIRED 条目至少一个引用行含对应叶键名，并由测试逐条回读源码行验证。"
     },
     "A3": {
       "candidate_id": "A3",
@@ -1919,50 +2176,62 @@
         {
           "prereg_key_path": "candidate_definitions.A3.entry_lookback",
           "value_from_prereg": 20,
-          "code_reader": "build_a3 / candidate signal builder reads a3p['entry_lookback']",
-          "status": "WIRED"
+          "status": "REFERENCE_ALIAS",
+          "code_reader": "",
+          "reason_note": "A3 主/邻组规则模拟均传 a3p['base_params']（build_a3 base_params = dict(a3p['base_params'])），顶层同名键在 A3 自身规则中未直接读取（生效键为同候选 base_params.entry_lookback；本别名键不被该规则代码路径读取）",
+          "effective_prereg_key": "candidate_definitions.A3.base_params.entry_lookback"
         },
         {
           "prereg_key_path": "candidate_definitions.A3.exit_lookback",
           "value_from_prereg": 10,
-          "code_reader": "build_a3 / candidate signal builder reads a3p['exit_lookback']",
-          "status": "WIRED"
+          "status": "REFERENCE_ALIAS",
+          "code_reader": "",
+          "reason_note": "A3 主/邻组规则模拟均传 a3p['base_params']（build_a3 base_params = dict(a3p['base_params'])），顶层同名键在 A3 自身规则中未直接读取（生效键为同候选 base_params.exit_lookback；本别名键不被该规则代码路径读取）",
+          "effective_prereg_key": "candidate_definitions.A3.base_params.exit_lookback"
         },
         {
           "prereg_key_path": "candidate_definitions.A3.stop_atr_mult",
           "value_from_prereg": 2.0,
-          "code_reader": "build_a3 / candidate signal builder reads a3p['stop_atr_mult']",
-          "status": "WIRED"
+          "status": "REFERENCE_ALIAS",
+          "code_reader": "",
+          "reason_note": "A3 主/邻组规则模拟均传 a3p['base_params']（build_a3 base_params = dict(a3p['base_params'])），顶层同名键在 A3 自身规则中未直接读取（生效键为同候选 base_params.stop_atr_mult；本别名键不被该规则代码路径读取）",
+          "effective_prereg_key": "candidate_definitions.A3.base_params.stop_atr_mult"
         },
         {
           "prereg_key_path": "candidate_definitions.A3.atr_period",
           "value_from_prereg": 14,
-          "code_reader": "build_a3 / candidate signal builder reads a3p['atr_period']",
-          "status": "WIRED"
+          "status": "REFERENCE_ALIAS",
+          "code_reader": "",
+          "reason_note": "A3 主/邻组规则模拟均传 a3p['base_params']（build_a3 base_params = dict(a3p['base_params'])），顶层同名键在 A3 自身规则中未直接读取；补充事实：该顶层 atr_period 另被 A9 resolve_a9_atr_period 作为 A9 回退周期读取（非 A3 自身规则读取）（生效键为同候选 base_params.atr_period；本别名键不被该规则代码路径读取）",
+          "effective_prereg_key": "candidate_definitions.A3.base_params.atr_period"
         },
         {
           "prereg_key_path": "candidate_definitions.A3.base_params.entry_lookback",
           "value_from_prereg": 20,
-          "code_reader": "_run_a3_param_set: lb = int(params['entry_lookback']) for Donchian entry AND atr_pct_rank window length atr_rank_lookback = int(params['entry_lookback']) (descriptive ATR percentile column only, never borrows A9 keys)",
-          "status": "WIRED"
+          "status": "WIRED",
+          "code_reader": "build_a3 传 base_params 入 _run_a3_param_set (experiment_matrix.py:2025)；lb = int(params['entry_lookback']) (experiment_matrix.py:1920) 与描述列 atr_rank_lookback (experiment_matrix.py:1927)",
+          "reason_note": "读取决定 Donchian 入场通道长度、ATR 分位描述列窗口与信号重算验证"
         },
         {
           "prereg_key_path": "candidate_definitions.A3.base_params.exit_lookback",
           "value_from_prereg": 10,
-          "code_reader": "build_a3 / rule helper reads candidate_definitions.A3.base_params.exit_lookback",
-          "status": "WIRED"
+          "status": "WIRED",
+          "code_reader": "_run_a3_param_set: elb = int(params['exit_lookback']) (experiment_matrix.py:1921)；反向通道验证 (experiment_matrix.py:2080)",
+          "reason_note": "读取决定 Donchian 出场反向通道长度"
         },
         {
           "prereg_key_path": "candidate_definitions.A3.base_params.stop_atr_mult",
           "value_from_prereg": 2.0,
-          "code_reader": "build_a3 / rule helper reads candidate_definitions.A3.base_params.stop_atr_mult",
-          "status": "WIRED"
+          "status": "WIRED",
+          "code_reader": "_run_a3_param_set: mult = float(params['stop_atr_mult']) (experiment_matrix.py:1922)",
+          "reason_note": "读取决定初始止损 ATR 倍数"
         },
         {
           "prereg_key_path": "candidate_definitions.A3.base_params.atr_period",
           "value_from_prereg": 14,
-          "code_reader": "build_a3 / rule helper reads candidate_definitions.A3.base_params.atr_period",
-          "status": "WIRED"
+          "status": "WIRED",
+          "code_reader": "_run_a3_param_set: aper = int(params['atr_period']) (experiment_matrix.py:1923)；generate_a3_signals period (candidate_signals.py:416)",
+          "reason_note": "读取决定 ATR 周期"
         },
         {
           "prereg_key_path": "candidate_definitions.A3.neighbor_param_sets",
@@ -1980,57 +2249,115 @@
               "atr_period": 14
             }
           ],
-          "code_reader": "build_a3 neighbor/arm parameter iteration over neighbor_param_sets",
-          "status": "WIRED"
+          "status": "WIRED",
+          "code_reader": "build_a3: neighbors = [dict(x) for x in a3p['neighbor_param_sets']] (experiment_matrix.py:2023) 并迭代 (experiment_matrix.py:2030)",
+          "reason_note": "读取作为两组邻参数 SANITY_CHECK_NOT_FOR_SELECTION 的参数集列表"
         },
         {
           "prereg_key_path": "candidate_definitions.A3.notional_usdt",
           "value_from_prereg": 200.0,
-          "code_reader": "build_a3 / candidate signal builder reads a3p['notional_usdt']",
-          "status": "WIRED"
+          "status": "WIRED",
+          "code_reader": "build_a3 传 _run_a3_param_set 名义参数 (experiment_matrix.py:2025)",
+          "reason_note": "读取作为 A3 仓位名义本金传入 _run_a3_param_set"
         },
         {
           "prereg_key_path": "candidate_definitions.A3.leverage_ref",
           "value_from_prereg": 5.0,
-          "code_reader": "_run_a3_param_set / _position_trade_row_from_legs: lev_ref = float(aXp['leverage_ref']); margin_usdt = notional / lev_ref",
-          "status": "WIRED"
+          "status": "WIRED",
+          "code_reader": "_run_a3_param_set: lev_ref_cfg = float(a3_cfg['leverage_ref']) (experiment_matrix.py:1926) -> extra leverage_ref (experiment_matrix.py:2004)",
+          "reason_note": "读取经 extra 进入 margin_usdt = notional / lev_ref"
         },
         {
           "prereg_key_path": "candidate_definitions.A3.non_overlap_per_symbol",
           "value_from_prereg": true,
-          "code_reader": "_run_a3_param_set: non_overlap_cfg = bool(a3_cfg['non_overlap_per_symbol']); if non_overlap_cfg and fill_ts < busy_until: skip POSITION_ALREADY_OPEN",
-          "status": "WIRED"
+          "status": "WIRED",
+          "code_reader": "_run_a3_param_set: non_overlap_cfg = bool(a3_cfg['non_overlap_per_symbol']) (experiment_matrix.py:1925)",
+          "reason_note": "读取控制 busy_until 持仓重叠拒绝"
         },
         {
           "prereg_key_path": "candidate_definitions.A3.whipsaw_max_bars",
           "value_from_prereg": 4,
-          "code_reader": "build_a3 / candidate signal builder reads a3p['whipsaw_max_bars']",
-          "status": "WIRED"
+          "status": "WIRED",
+          "code_reader": "build_a3: whipsaw_max = int(a3p['whipsaw_max_bars']) (experiment_matrix.py:2024) -> _whipsaw_flag 计算 (experiment_matrix.py:2013)",
+          "reason_note": "读取决定 whipsaw 诊断标志的最大持仓 bar 数"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A3.stop_fill_rule_primary",
+          "value_from_prereg": "exact initial stop intrabar (fill at stop_price); gap-through-open stress separately reported with gap_through_stop=True",
+          "status": "NON_RULE_METADATA",
+          "code_reader": "",
+          "reason_note": "文本规则说明串未按键读取；止损成交价由 _legacy_exit_and_row 中 exit_sim.simulate_exit 实现"
         },
         {
           "prereg_key_path": "candidate_definitions.A3.regime_breakdown_btc_1h",
           "value_from_prereg": true,
-          "code_reader": "build_a3 / candidate signal builder reads a3p['regime_breakdown_btc_1h']",
-          "status": "WIRED"
+          "status": "NON_RULE_METADATA",
+          "code_reader": "",
+          "reason_note": "布尔键未按键读取（0 处）；regime breakdown 在 build_a3 无条件计算（regime_bd 循环）"
         },
         {
           "prereg_key_path": "candidate_definitions.A3.sanity_check_selection_allowed",
           "value_from_prereg": false,
-          "code_reader": "build_a3 / candidate signal builder reads a3p['sanity_check_selection_allowed']",
-          "status": "WIRED"
+          "status": "NON_RULE_METADATA",
+          "code_reader": "",
+          "reason_note": "布尔键未按键读取（0 处）；build_a3 硬编码字面量 res['selection_from_sanity_checks_performed'] = False"
         }
       ],
+      "status_counts": {
+        "WIRED": 9,
+        "V2_PREREG_SOURCED_CROSS_CHECKED": 0,
+        "NON_RULE_METADATA": 3,
+        "REFERENCE_ALIAS": 4
+      },
       "rule_formula_text_keys_not_numeric_params": [
         "candidate_definitions.A3.stop_fill_rule_primary"
       ],
-      "non_rule_metadata_keys": [],
-      "non_rule_metadata_key_notes": {},
-      "reference_alias_keys": {},
+      "non_rule_metadata_keys": [
+        "candidate_definitions.A3.stop_fill_rule_primary",
+        "candidate_definitions.A3.regime_breakdown_btc_1h",
+        "candidate_definitions.A3.sanity_check_selection_allowed"
+      ],
+      "non_rule_metadata_key_notes": {
+        "candidate_definitions.A3.stop_fill_rule_primary": "文本规则说明串未按键读取；止损成交价由 _legacy_exit_and_row 中 exit_sim.simulate_exit 实现",
+        "candidate_definitions.A3.regime_breakdown_btc_1h": "布尔键未按键读取（0 处）；regime breakdown 在 build_a3 无条件计算（regime_bd 循环）",
+        "candidate_definitions.A3.sanity_check_selection_allowed": "布尔键未按键读取（0 处）；build_a3 硬编码字面量 res['selection_from_sanity_checks_performed'] = False"
+      },
+      "status_label_metadata_keys": [],
+      "reference_alias_keys": {
+        "candidate_definitions.A3.entry_lookback": {
+          "effective_prereg_key": "candidate_definitions.A3.base_params.entry_lookback",
+          "effective_value": 20,
+          "alias_value": 20,
+          "status": "REFERENCE_ALIAS_SAME_VALUE_UNUSED_BY_CODE",
+          "note": "A3 主/邻组规则模拟均传 a3p['base_params']（build_a3 base_params = dict(a3p['base_params'])），顶层同名键在 A3 自身规则中未直接读取（生效键为同候选 base_params.entry_lookback；本别名键不被该规则代码路径读取）"
+        },
+        "candidate_definitions.A3.exit_lookback": {
+          "effective_prereg_key": "candidate_definitions.A3.base_params.exit_lookback",
+          "effective_value": 10,
+          "alias_value": 10,
+          "status": "REFERENCE_ALIAS_SAME_VALUE_UNUSED_BY_CODE",
+          "note": "A3 主/邻组规则模拟均传 a3p['base_params']（build_a3 base_params = dict(a3p['base_params'])），顶层同名键在 A3 自身规则中未直接读取（生效键为同候选 base_params.exit_lookback；本别名键不被该规则代码路径读取）"
+        },
+        "candidate_definitions.A3.stop_atr_mult": {
+          "effective_prereg_key": "candidate_definitions.A3.base_params.stop_atr_mult",
+          "effective_value": 2.0,
+          "alias_value": 2.0,
+          "status": "REFERENCE_ALIAS_SAME_VALUE_UNUSED_BY_CODE",
+          "note": "A3 主/邻组规则模拟均传 a3p['base_params']（build_a3 base_params = dict(a3p['base_params'])），顶层同名键在 A3 自身规则中未直接读取（生效键为同候选 base_params.stop_atr_mult；本别名键不被该规则代码路径读取）"
+        },
+        "candidate_definitions.A3.atr_period": {
+          "effective_prereg_key": "candidate_definitions.A3.base_params.atr_period",
+          "effective_value": 14,
+          "alias_value": 14,
+          "status": "REFERENCE_ALIAS_SAME_VALUE_UNUSED_BY_CODE",
+          "note": "A3 主/邻组规则模拟均传 a3p['base_params']（build_a3 base_params = dict(a3p['base_params'])），顶层同名键在 A3 自身规则中未直接读取；补充事实：该顶层 atr_period 另被 A9 resolve_a9_atr_period 作为 A9 回退周期读取（非 A3 自身规则读取）（生效键为同候选 base_params.atr_period；本别名键不被该规则代码路径读取）"
+        }
+      },
       "locked_prereg_note_aliases": {
         "pool_gate_status_label": "locked prereg universe.pool_gate_rule_detail 文本写作 PRE_MANIFEST_UNOBSERVED_ADMITTED；代码 _pool_info 与 trades CSV 统一标签为 PRE_MANIFEST_UNOBSERVED_ADMITTED_NO_BACKFILL（同一放行不回填语义，别名对应，prereg 原文不动）。",
         "A9_risk_budget_rule_text": "locked prereg A9 risk_budget_rule 字符串中的 /entry_price 量纲位置为文本笔误，代码实际 qty = min(max_notional_usdt/entry_price, (equity_ref*risk_pct)/stop_dist) 两个币单位项取小；locked 字符串保持原字节不改。"
       },
-      "code_line_reference_basis": "按模块函数名与精确读取表达式定位（行号随修订移动，函数名与表达式为稳定锚点）。"
+      "code_line_reference_basis": "code_reader 中 file.py:行号 由 _src_loc 在生成时按精确代码片段 needle 在当前磁盘源码 scripts/analysis/opt20270101/ 下实测定位（行号不手填、随代码修订自动同步）；每个 WIRED 条目至少一个引用行含对应叶键名，并由测试逐条回读源码行验证。"
     },
     "A4": {
       "candidate_id": "A4",
@@ -2039,86 +2366,108 @@
         {
           "prereg_key_path": "candidate_definitions.A4.ledger_id",
           "value_from_prereg": "A4_RESIDUAL_LS_LEDGER",
-          "code_reader": "build_a4 / candidate signal builder reads a4p['ledger_id']",
-          "status": "WIRED"
+          "status": "NON_RULE_METADATA",
+          "code_reader": "",
+          "reason_note": "非规则标签回显：build_a4 读取后仅写 res['ledger_id'] 标识字段（experiment_matrix.py:2505），不进入信号/仓位/计价"
         },
         {
           "prereg_key_path": "candidate_definitions.A4.initial_equity",
           "value_from_prereg": 10000.0,
-          "code_reader": "build_a4 / candidate signal builder reads a4p['initial_equity']",
-          "status": "WIRED"
+          "status": "NON_RULE_METADATA",
+          "code_reader": "",
+          "reason_note": "非规则标签元数据回显：仅写 res['ledger_isolation']['initial_equity']（experiment_matrix.py:2506）；A4 腿名义固定由 notional_per_leg_usdt 决定，initial_equity 不参与仓位规模或绩效计算"
         },
         {
           "prereg_key_path": "candidate_definitions.A4.beta_window",
           "value_from_prereg": 96,
-          "code_reader": "build_a4 / candidate signal builder reads a4p['beta_window']",
-          "status": "WIRED"
+          "status": "WIRED",
+          "code_reader": "compute_pit_betas: w = int(params['beta_window']) (candidate_signals.py:634)；build_a4 W = int(a4p['beta_window']) (experiment_matrix.py:2194)",
+          "reason_note": "读取决定滚动 OLS beta 窗口长度 W"
         },
         {
           "prereg_key_path": "candidate_definitions.A4.ret_clip",
           "value_from_prereg": 0.25,
-          "code_reader": "build_a4 / candidate signal builder reads a4p['ret_clip']",
-          "status": "WIRED"
+          "status": "WIRED",
+          "code_reader": "compute_pit_betas: clip = float(params['ret_clip']) (candidate_signals.py:635)；build_a4 传 a4p (experiment_matrix.py:2208)",
+          "reason_note": "读取决定收益 Winsorize 截断阈值"
         },
         {
           "prereg_key_path": "candidate_definitions.A4.resid_lookback_L",
           "value_from_prereg": 24,
-          "code_reader": "build_a4 / candidate signal builder reads a4p['resid_lookback_L']",
-          "status": "WIRED"
+          "status": "WIRED",
+          "code_reader": "build_a4: L = int(a4p['resid_lookback_L']) (experiment_matrix.py:2195)",
+          "reason_note": "读取决定残差回看窗口 L（MR z 分数与 TC 残差和）"
         },
         {
           "prereg_key_path": "candidate_definitions.A4.mean_reversion_z_entry",
           "value_from_prereg": 1.5,
-          "code_reader": "build_a4 / candidate signal builder reads a4p['mean_reversion_z_entry']",
-          "status": "WIRED"
+          "status": "WIRED",
+          "code_reader": "build_a4: z_entry = float(a4p['mean_reversion_z_entry']) (experiment_matrix.py:2197)",
+          "reason_note": "读取决定 MR 臂 z 分数入场阈值"
         },
         {
           "prereg_key_path": "candidate_definitions.A4.top_bottom_K",
           "value_from_prereg": 3,
-          "code_reader": "build_a4 / candidate signal builder reads a4p['top_bottom_K']",
-          "status": "WIRED"
+          "status": "WIRED",
+          "code_reader": "build_a4: K = int(a4p['top_bottom_K']) (experiment_matrix.py:2196)",
+          "reason_note": "读取决定截面 top/bottom 选币数 K"
         },
         {
           "prereg_key_path": "candidate_definitions.A4.rebalance_every_bars",
           "value_from_prereg": 4,
-          "code_reader": "build_a4 / candidate signal builder reads a4p['rebalance_every_bars']",
-          "status": "WIRED"
+          "status": "WIRED",
+          "code_reader": "build_a4: step_h = int(a4p['rebalance_every_bars']) (experiment_matrix.py:2198)",
+          "reason_note": "读取决定调仓网格间隔小时数"
         },
         {
           "prereg_key_path": "candidate_definitions.A4.holding_H_bars",
           "value_from_prereg": 12,
-          "code_reader": "build_a4 / candidate signal builder reads a4p['holding_H_bars']",
-          "status": "WIRED"
+          "status": "WIRED",
+          "code_reader": "build_a4: H_bars = int(a4p['holding_H_bars']) (experiment_matrix.py:2199)",
+          "reason_note": "读取决定持仓期 H_bars"
         },
         {
           "prereg_key_path": "candidate_definitions.A4.notional_per_leg_usdt",
           "value_from_prereg": 100.0,
-          "code_reader": "build_a4 / build_a8: notional_target / notional_per_leg = float(aXp['notional_per_leg_usdt'])",
-          "status": "WIRED"
+          "status": "WIRED",
+          "code_reader": "build_a4: notional_target = float(a4p['notional_per_leg_usdt']) (experiment_matrix.py:2200)",
+          "reason_note": "读取作为单腿目标名义本金（容量截断前）"
         },
         {
           "prereg_key_path": "candidate_definitions.A4.participation_cap",
           "value_from_prereg": 0.01,
-          "code_reader": "build_a4 / candidate signal builder reads a4p['participation_cap']",
-          "status": "WIRED"
+          "status": "WIRED",
+          "code_reader": "build_a4: part_cap = float(a4p['participation_cap']) (experiment_matrix.py:2201)",
+          "reason_note": "读取作为单腿容量上限占 24h quote_volume 比例"
         },
         {
           "prereg_key_path": "candidate_definitions.A4.min_leg_notional_usdt",
           "value_from_prereg": 5.0,
-          "code_reader": "build_a4 / candidate signal builder reads a4p['min_leg_notional_usdt']",
-          "status": "WIRED"
+          "status": "WIRED",
+          "code_reader": "build_a4: min_leg_notional = float(a4p['min_leg_notional_usdt']) (experiment_matrix.py:2202)",
+          "reason_note": "读取作为最小可交易腿名义阈值（低于则跳过）"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A4.notional_target_usdt",
+          "value_from_prereg": 100.0,
+          "status": "REFERENCE_ALIAS",
+          "code_reader": "",
+          "reason_note": "A4 参考别名：实际生效读 notional_per_leg_usdt（build_a4 notional_target = float(a4p['notional_per_leg_usdt'])）（生效键为同候选 notional_per_leg_usdt；本别名键不被该规则代码路径读取）",
+          "effective_prereg_key": "candidate_definitions.A4.notional_per_leg_usdt"
         },
         {
           "prereg_key_path": "candidate_definitions.A4.leverage_ref",
           "value_from_prereg": 5.0,
-          "code_reader": "_run_a3_param_set / _position_trade_row_from_legs: lev_ref = float(aXp['leverage_ref']); margin_usdt = notional / lev_ref",
-          "status": "WIRED"
+          "status": "WIRED",
+          "code_reader": "build_a4: lev_ref = float(a4p['leverage_ref']) (experiment_matrix.py:2203) -> 腿行 extra (experiment_matrix.py:1149)",
+          "reason_note": "读取决定腿保证金 margin_usdt"
         },
         {
           "prereg_key_path": "candidate_definitions.A4.primary_arm",
           "value_from_prereg": "residual_mean_reversion",
-          "code_reader": "build_a4 / candidate signal builder reads a4p['primary_arm']",
-          "status": "WIRED"
+          "status": "WIRED",
+          "code_reader": "build_a4: primary_arm = str(a4p['primary_arm']) (experiment_matrix.py:2191)",
+          "reason_note": "读取决定主臂选择（主 metrics 口径与 seed 映射 metrics_row_filter）"
         },
         {
           "prereg_key_path": "candidate_definitions.A4.arms",
@@ -2126,10 +2475,52 @@
             "residual_trend_continuation",
             "residual_mean_reversion"
           ],
-          "code_reader": "build_a4 / candidate signal builder reads a4p['arms']",
-          "status": "WIRED"
+          "status": "WIRED",
+          "code_reader": "build_a4: arms = list(a4p['arms']) (experiment_matrix.py:2190)",
+          "reason_note": "读取决定模拟的双臂列表与独立子账本迭代"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A4.rebalance_grid_rule",
+          "value_from_prereg": "1h bar close decision_ts (t+3600) where (t+3600) % (rebalance_every_bars*3600) == 0 aligned to UTC midnight epochs; rebalance ts grid aligned to epoch multiples of 4h",
+          "status": "NON_RULE_METADATA",
+          "code_reader": "",
+          "reason_note": "长公式文本说明串未读取（0 处）；规则由 A4 builder 与 candidate_signals 代码实现"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A4.residual_formula",
+          "value_from_prereg": "resid_j = r_asset_j - beta_j * r_btc_j using point-in-time historical beta_j per bar j (never full-window beta backfilled)",
+          "status": "NON_RULE_METADATA",
+          "code_reader": "",
+          "reason_note": "长公式文本说明串未读取（0 处）；规则由 A4 builder 与 candidate_signals 代码实现"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A4.tc_rule",
+          "value_from_prereg": "sum(resid over L bars) > 0 top-K LONG_BUCKET, sum < 0 bottom-K SHORT_BUCKET; require >=1 LONG and >=1 SHORT",
+          "status": "NON_RULE_METADATA",
+          "code_reader": "",
+          "reason_note": "长公式文本说明串未读取（0 处）；规则由 A4 builder 与 candidate_signals 代码实现"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A4.mr_rule",
+          "value_from_prereg": "z = (resid[i] - mean(resid[i-L+1..i]))/pstdev(resid[i-L+1..i]), sd>0 else skip RESIDUAL_STD_ZERO; z >= z_entry -> SHORT, z <= -z_entry -> LONG; top-K by |z| per side; require >=1 LONG and >=1 SHORT",
+          "status": "NON_RULE_METADATA",
+          "code_reader": "",
+          "reason_note": "长公式文本说明串未读取（0 处）；规则由 A4 builder 与 candidate_signals 代码实现"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A4.dollar_neutral_rule",
+          "value_from_prereg": "equal notional_per_leg_usdt per leg (after capacity cap truncation); net dollar & net beta exposure and leg imbalance USDT reported per rebalance batch",
+          "status": "NON_RULE_METADATA",
+          "code_reader": "",
+          "reason_note": "长公式文本说明串未读取（0 处）；规则由 A4 builder 与 candidate_signals 代码实现"
         }
       ],
+      "status_counts": {
+        "WIRED": 13,
+        "V2_PREREG_SOURCED_CROSS_CHECKED": 0,
+        "NON_RULE_METADATA": 7,
+        "REFERENCE_ALIAS": 1
+      },
       "rule_formula_text_keys_not_numeric_params": [
         "candidate_definitions.A4.rebalance_grid_rule",
         "candidate_definitions.A4.residual_formula",
@@ -2137,22 +2528,41 @@
         "candidate_definitions.A4.mr_rule",
         "candidate_definitions.A4.dollar_neutral_rule"
       ],
-      "non_rule_metadata_keys": [],
-      "non_rule_metadata_key_notes": {},
+      "non_rule_metadata_keys": [
+        "candidate_definitions.A4.ledger_id",
+        "candidate_definitions.A4.initial_equity",
+        "candidate_definitions.A4.rebalance_grid_rule",
+        "candidate_definitions.A4.residual_formula",
+        "candidate_definitions.A4.tc_rule",
+        "candidate_definitions.A4.mr_rule",
+        "candidate_definitions.A4.dollar_neutral_rule"
+      ],
+      "non_rule_metadata_key_notes": {
+        "candidate_definitions.A4.ledger_id": "非规则标签回显：build_a4 读取后仅写 res['ledger_id'] 标识字段（experiment_matrix.py:2505），不进入信号/仓位/计价",
+        "candidate_definitions.A4.initial_equity": "非规则标签元数据回显：仅写 res['ledger_isolation']['initial_equity']（experiment_matrix.py:2506）；A4 腿名义固定由 notional_per_leg_usdt 决定，initial_equity 不参与仓位规模或绩效计算",
+        "candidate_definitions.A4.rebalance_grid_rule": "长公式文本说明串未读取（0 处）；规则由 A4 builder 与 candidate_signals 代码实现",
+        "candidate_definitions.A4.residual_formula": "长公式文本说明串未读取（0 处）；规则由 A4 builder 与 candidate_signals 代码实现",
+        "candidate_definitions.A4.tc_rule": "长公式文本说明串未读取（0 处）；规则由 A4 builder 与 candidate_signals 代码实现",
+        "candidate_definitions.A4.mr_rule": "长公式文本说明串未读取（0 处）；规则由 A4 builder 与 candidate_signals 代码实现",
+        "candidate_definitions.A4.dollar_neutral_rule": "长公式文本说明串未读取（0 处）；规则由 A4 builder 与 candidate_signals 代码实现"
+      },
+      "status_label_metadata_keys": [
+        "candidate_definitions.A4.ledger_id"
+      ],
       "reference_alias_keys": {
         "candidate_definitions.A4.notional_target_usdt": {
           "effective_prereg_key": "candidate_definitions.A4.notional_per_leg_usdt",
           "effective_value": 100.0,
           "alias_value": 100.0,
           "status": "REFERENCE_ALIAS_SAME_VALUE_UNUSED_BY_CODE",
-          "note": "A4 实际生效键为 notional_per_leg_usdt（build_a4: notional_target = float(a4p['notional_per_leg_usdt'])）"
+          "note": "A4 参考别名：实际生效读 notional_per_leg_usdt（build_a4 notional_target = float(a4p['notional_per_leg_usdt'])）（生效键为同候选 notional_per_leg_usdt；本别名键不被该规则代码路径读取）"
         }
       },
       "locked_prereg_note_aliases": {
         "pool_gate_status_label": "locked prereg universe.pool_gate_rule_detail 文本写作 PRE_MANIFEST_UNOBSERVED_ADMITTED；代码 _pool_info 与 trades CSV 统一标签为 PRE_MANIFEST_UNOBSERVED_ADMITTED_NO_BACKFILL（同一放行不回填语义，别名对应，prereg 原文不动）。",
         "A9_risk_budget_rule_text": "locked prereg A9 risk_budget_rule 字符串中的 /entry_price 量纲位置为文本笔误，代码实际 qty = min(max_notional_usdt/entry_price, (equity_ref*risk_pct)/stop_dist) 两个币单位项取小；locked 字符串保持原字节不改。"
       },
-      "code_line_reference_basis": "按模块函数名与精确读取表达式定位（行号随修订移动，函数名与表达式为稳定锚点）。"
+      "code_line_reference_basis": "code_reader 中 file.py:行号 由 _src_loc 在生成时按精确代码片段 needle 在当前磁盘源码 scripts/analysis/opt20270101/ 下实测定位（行号不手填、随代码修订自动同步）；每个 WIRED 条目至少一个引用行含对应叶键名，并由测试逐条回读源码行验证。"
     },
     "A5": {
       "candidate_id": "A5",
@@ -2161,72 +2571,145 @@
         {
           "prereg_key_path": "candidate_definitions.A5.primary_cost_scenario",
           "value_from_prereg": "P90",
-          "code_reader": "build_a8 / build_a5: primary_scen = str(aXp['primary_cost_scenario']); override_primary_scenario=primary_scen and _cost_scenarios_summary_from_rows(trade_rows, primary_scen, ...)",
-          "status": "WIRED"
+          "status": "WIRED",
+          "code_reader": "build_a5: primary_scen = str(a5p['primary_cost_scenario']) (experiment_matrix.py:2622) -> build_a0 调用 (experiment_matrix.py:2625)",
+          "reason_note": "读取决定 A5 主成本场景（锁定 P90），作为 override_primary_scenario 计算主 net_pnl_full"
         },
         {
           "prereg_key_path": "candidate_definitions.A5.fee_tier",
           "value_from_prereg": "UNKNOWN",
-          "code_reader": "build_a5 / candidate signal builder reads a5p['fee_tier']",
-          "status": "WIRED"
+          "status": "NON_RULE_METADATA",
+          "code_reader": "",
+          "reason_note": "非规则标签回显：仅写 res['fee_tier']（experiment_matrix.py:2631）；成本场景数值由 Task 3 cost_scenarios_prereg.json 固定 spec 决定，fee_tier 不修改费率计算"
         },
         {
           "prereg_key_path": "candidate_definitions.A5.notional_usdt",
           "value_from_prereg": 200.0,
-          "code_reader": "build_a5 / candidate signal builder reads a5p['notional_usdt']",
-          "status": "WIRED"
+          "status": "NON_RULE_METADATA",
+          "code_reader": "",
+          "reason_note": "未从 a5p 读取（0 处 a5p['notional_usdt']）；A5 调用 build_a0 固定复用 A0 信号仓位，有效名义键为 candidate_definitions.A0.notional_usdt（build_a0 内读取）"
         },
         {
           "prereg_key_path": "candidate_definitions.A5.leverage_ref",
           "value_from_prereg": 5.0,
-          "code_reader": "_run_a3_param_set / _position_trade_row_from_legs: lev_ref = float(aXp['leverage_ref']); margin_usdt = notional / lev_ref",
-          "status": "WIRED"
+          "status": "NON_RULE_METADATA",
+          "code_reader": "",
+          "reason_note": "未从 a5p 读取（0 处 a5p['leverage_ref']）；A5 仓位保证金沿用 build_a0 内 a0p['leverage_ref']，有效来源 candidate_definitions.A0.leverage_ref"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A5.task3_cost_prereg_path",
+          "value_from_prereg": "research/strategy_brainstorm_20270101/cost_scenarios_prereg.json",
+          "status": "WIRED",
+          "code_reader": "build_a5 task3_cost_prereg_binding: sha256_file(root / a5p['task3_cost_prereg_path']) 比对 (experiment_matrix.py:2640)",
+          "reason_note": "读取决定被核验的 Task 3 成本 prereg 路径（影响 bound_ok 绑定核验结果）"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A5.task3_cost_prereg_sha256",
+          "value_from_prereg": "73a898f2a3ec9f1f23c63aede72b32927e459261503e0738847c09eadf145a31",
+          "status": "WIRED",
+          "code_reader": "build_a5 task3_cost_prereg_binding: canonical sha 比对 (experiment_matrix.py:2639)",
+          "reason_note": "读取作为 canonical sha 期望值参与 bound_ok 核验"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A5.task3_cost_prereg_file_sha256",
+          "value_from_prereg": "20f484f65fca7ebe980185cee8cd8cff94a17f33b34c1b2e259da171fa2d05d6",
+          "status": "WIRED",
+          "code_reader": "build_a5 task3_cost_prereg_binding: 文件 sha 期望值比对 (experiment_matrix.py:2640)",
+          "reason_note": "读取作为文件字节 sha 期望值参与 bound_ok 核验"
         },
         {
           "prereg_key_path": "candidate_definitions.A5.tradeability_rule.bar_interval_s",
           "value_from_prereg": 900,
-          "code_reader": "build_a5 / rule helper reads candidate_definitions.A5.tradeability_rule.bar_interval_s",
-          "status": "WIRED"
+          "status": "NON_RULE_METADATA",
+          "code_reader": "",
+          "reason_note": "未按键读取（0 处）；sidecar 直接以信号 bar 15m 时间戳 kts = int(r['signal_bar_open_ts']) 与 t15 索引定位该 15m bar，时间偏移写死 900"
         },
         {
           "prereg_key_path": "candidate_definitions.A5.tradeability_rule.use_prior_closed_15m_bar",
           "value_from_prereg": true,
-          "code_reader": "build_a5 / rule helper reads candidate_definitions.A5.tradeability_rule.use_prior_closed_15m_bar",
-          "status": "WIRED"
+          "status": "NON_RULE_METADATA",
+          "code_reader": "",
+          "reason_note": "未按键读取（0 处）；取信号 bar（上一根已收盘 15m）由 bisect_left(ts_l, kts) 及 bar['t']==kts 判断无条件执行"
         },
         {
           "prereg_key_path": "candidate_definitions.A5.tradeability_rule.min_entry_15m_quote_volume_usdt",
           "value_from_prereg": 50000.0,
-          "code_reader": "build_a5 / rule helper reads candidate_definitions.A5.tradeability_rule.min_entry_15m_quote_volume_usdt",
-          "status": "WIRED"
+          "status": "WIRED",
+          "code_reader": "build_a5 sidecar: min_q = float(tr['min_entry_15m_quote_volume_usdt']) (experiment_matrix.py:2658) -> if qv < min_q (experiment_matrix.py:2680)",
+          "reason_note": "读取决定 sidecar 最低 quote_volume 可交易阈值"
         },
         {
           "prereg_key_path": "candidate_definitions.A5.tradeability_rule.max_entry_15m_range_bps_for_tradable",
           "value_from_prereg": 80.0,
-          "code_reader": "build_a5 / rule helper reads candidate_definitions.A5.tradeability_rule.max_entry_15m_range_bps_for_tradable",
-          "status": "WIRED"
+          "status": "WIRED",
+          "code_reader": "build_a5 sidecar: max_r = float(tr['max_entry_15m_range_bps_for_tradable']) (experiment_matrix.py:2659) -> if rng_bps > max_r (experiment_matrix.py:2682)",
+          "reason_note": "读取决定 sidecar 最大振幅 bps 可交易阈值"
         },
         {
           "prereg_key_path": "candidate_definitions.A5.tradeability_rule.reason_code_prefix",
           "value_from_prereg": "UNTRADEABLE",
-          "code_reader": "build_a5 / rule helper reads candidate_definitions.A5.tradeability_rule.reason_code_prefix",
-          "status": "WIRED"
+          "status": "NON_RULE_METADATA",
+          "code_reader": "",
+          "reason_note": "未按键读取（0 处）；缺 bar 原因码写死字面量 'UNTRADEABLE_PRIOR_15M_BAR_MISSING'"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A5.tradeability_rule.reason_codes.range",
+          "value_from_prereg": "UNTRADEABLE_15M_RANGE_ABOVE_PREREG_MAX",
+          "status": "WIRED",
+          "code_reader": "build_a5 sidecar: reasons.append(str(tr['reason_codes']['range'])) (experiment_matrix.py:2683)",
+          "reason_note": "读取决定 range 超限时写入 sidecar CSV 的 reason_code 值"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A5.tradeability_rule.reason_codes.quote_volume",
+          "value_from_prereg": "UNTRADEABLE_15M_QUOTE_VOLUME_BELOW_PREREG_MIN",
+          "status": "WIRED",
+          "code_reader": "build_a5 sidecar: reasons.append(str(tr['reason_codes']['quote_volume'])) (experiment_matrix.py:2681)",
+          "reason_note": "读取决定 quote_volume 不足时写入 sidecar CSV 的 reason_code 值"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A5.cost_headroom_negative_control_rule",
+          "value_from_prereg": "reuse Task 3 cost_gate_negative_controls baseline_input (cost 3.0, expectancy 5.0, CI [3,7]); cost_double cost_per_trade=6.0 and wide spread cost_per_trade+5.0 must both return non-PASS from production classify_cost_headroom",
+          "status": "NON_RULE_METADATA",
+          "code_reader": "",
+          "reason_note": "长文本说明串未按键读取；负控输入直接读 ctx.cost_prereg['cost_scenarios']['cost_gate_negative_controls']（Task 3 锁定 JSON）并调用 classify_cost_headroom"
         }
       ],
+      "status_counts": {
+        "WIRED": 8,
+        "V2_PREREG_SOURCED_CROSS_CHECKED": 0,
+        "NON_RULE_METADATA": 7,
+        "REFERENCE_ALIAS": 0
+      },
       "rule_formula_text_keys_not_numeric_params": [
-        "candidate_definitions.A5.task3_cost_prereg_path",
-        "candidate_definitions.A5.task3_cost_prereg_sha256",
-        "candidate_definitions.A5.task3_cost_prereg_file_sha256",
         "candidate_definitions.A5.cost_headroom_negative_control_rule"
       ],
-      "non_rule_metadata_keys": [],
-      "non_rule_metadata_key_notes": {},
+      "non_rule_metadata_keys": [
+        "candidate_definitions.A5.fee_tier",
+        "candidate_definitions.A5.notional_usdt",
+        "candidate_definitions.A5.leverage_ref",
+        "candidate_definitions.A5.tradeability_rule.bar_interval_s",
+        "candidate_definitions.A5.tradeability_rule.use_prior_closed_15m_bar",
+        "candidate_definitions.A5.tradeability_rule.reason_code_prefix",
+        "candidate_definitions.A5.cost_headroom_negative_control_rule"
+      ],
+      "non_rule_metadata_key_notes": {
+        "candidate_definitions.A5.fee_tier": "非规则标签回显：仅写 res['fee_tier']（experiment_matrix.py:2631）；成本场景数值由 Task 3 cost_scenarios_prereg.json 固定 spec 决定，fee_tier 不修改费率计算",
+        "candidate_definitions.A5.notional_usdt": "未从 a5p 读取（0 处 a5p['notional_usdt']）；A5 调用 build_a0 固定复用 A0 信号仓位，有效名义键为 candidate_definitions.A0.notional_usdt（build_a0 内读取）",
+        "candidate_definitions.A5.leverage_ref": "未从 a5p 读取（0 处 a5p['leverage_ref']）；A5 仓位保证金沿用 build_a0 内 a0p['leverage_ref']，有效来源 candidate_definitions.A0.leverage_ref",
+        "candidate_definitions.A5.tradeability_rule.bar_interval_s": "未按键读取（0 处）；sidecar 直接以信号 bar 15m 时间戳 kts = int(r['signal_bar_open_ts']) 与 t15 索引定位该 15m bar，时间偏移写死 900",
+        "candidate_definitions.A5.tradeability_rule.use_prior_closed_15m_bar": "未按键读取（0 处）；取信号 bar（上一根已收盘 15m）由 bisect_left(ts_l, kts) 及 bar['t']==kts 判断无条件执行",
+        "candidate_definitions.A5.tradeability_rule.reason_code_prefix": "未按键读取（0 处）；缺 bar 原因码写死字面量 'UNTRADEABLE_PRIOR_15M_BAR_MISSING'",
+        "candidate_definitions.A5.cost_headroom_negative_control_rule": "长文本说明串未按键读取；负控输入直接读 ctx.cost_prereg['cost_scenarios']['cost_gate_negative_controls']（Task 3 锁定 JSON）并调用 classify_cost_headroom"
+      },
+      "status_label_metadata_keys": [
+        "candidate_definitions.A5.fee_tier"
+      ],
       "reference_alias_keys": {},
       "locked_prereg_note_aliases": {
         "pool_gate_status_label": "locked prereg universe.pool_gate_rule_detail 文本写作 PRE_MANIFEST_UNOBSERVED_ADMITTED；代码 _pool_info 与 trades CSV 统一标签为 PRE_MANIFEST_UNOBSERVED_ADMITTED_NO_BACKFILL（同一放行不回填语义，别名对应，prereg 原文不动）。",
         "A9_risk_budget_rule_text": "locked prereg A9 risk_budget_rule 字符串中的 /entry_price 量纲位置为文本笔误，代码实际 qty = min(max_notional_usdt/entry_price, (equity_ref*risk_pct)/stop_dist) 两个币单位项取小；locked 字符串保持原字节不改。"
       },
-      "code_line_reference_basis": "按模块函数名与精确读取表达式定位（行号随修订移动，函数名与表达式为稳定锚点）。"
+      "code_line_reference_basis": "code_reader 中 file.py:行号 由 _src_loc 在生成时按精确代码片段 needle 在当前磁盘源码 scripts/analysis/opt20270101/ 下实测定位（行号不手填、随代码修订自动同步）；每个 WIRED 条目至少一个引用行含对应叶键名，并由测试逐条回读源码行验证。"
     },
     "A6": {
       "candidate_id": "A6",
@@ -2235,32 +2718,37 @@
         {
           "prereg_key_path": "candidate_definitions.A6.status",
           "value_from_prereg": "NOT_EVALUATED",
-          "code_reader": "build_a6 / candidate signal builder reads a6p['status']",
-          "status": "WIRED"
+          "status": "NON_RULE_METADATA",
+          "code_reader": "",
+          "reason_note": "状态元数据键未从 a6p 读取；A6 result status 由静态审计固定 'NOT_EVALUATED' 字面量写入"
         },
         {
           "prereg_key_path": "candidate_definitions.A6.confirmatory_status",
           "value_from_prereg": "NOT_EVALUATED",
-          "code_reader": "build_a6 / candidate signal builder reads a6p['confirmatory_status']",
-          "status": "WIRED"
+          "status": "NON_RULE_METADATA",
+          "code_reader": "",
+          "reason_note": "状态元数据键未从 a6p 读取；结果中的 confirmatory_status 由 _base_result 固定 NOT_EVALUATED 状态给出"
         },
         {
           "prereg_key_path": "candidate_definitions.A6.v2_member",
           "value_from_prereg": "H5",
-          "code_reader": "build_a6 / candidate signal builder reads a6p['v2_member']",
-          "status": "WIRED"
+          "status": "NON_RULE_METADATA",
+          "code_reader": "",
+          "reason_note": "标签字段未按键读取；代码硬编码字面量 res['v2_member'] = 'H5'（experiment_matrix.py:2832）"
         },
         {
           "prereg_key_path": "candidate_definitions.A6.r_pct",
           "value_from_prereg": 0.006,
-          "code_reader": "build_a6 / candidate signal builder reads a6p['r_pct']",
-          "status": "WIRED"
+          "status": "V2_PREREG_SOURCED_CROSS_CHECKED",
+          "code_reader": "docs/plans/ai300_oos_prereg_v2.json confirmatory_family.H5.r_pct (experiment_matrix.py:2848 r_pct = float(h5['r_pct']))",
+          "reason_note": "prereg A6 同名键未被 a6p 直接读取；实际静态审计值读自 v2 prereg h5['r_pct'] 并用于风险金额计算及 checks 核对"
         },
         {
           "prereg_key_path": "candidate_definitions.A6.leverage_max_margin_cap",
           "value_from_prereg": 4.0,
-          "code_reader": "build_a6 / candidate signal builder reads a6p['leverage_max_margin_cap']",
-          "status": "WIRED"
+          "status": "V2_PREREG_SOURCED_CROSS_CHECKED",
+          "code_reader": "docs/plans/ai300_oos_prereg_v2.json confirmatory_family.H5.leverage_max_margin_cap (experiment_matrix.py:2849 cap = float(h5['leverage_max_margin_cap']))",
+          "reason_note": "prereg A6 同名键未被 a6p 直接读取；杠杆上限值读自 v2 prereg h5['leverage_max_margin_cap'] 用于名义上限计算与静态核对"
         },
         {
           "prereg_key_path": "candidate_definitions.A6.synthetic_audit_symbols",
@@ -2269,27 +2757,57 @@
             "BCHUSDT",
             "ETHUSDT"
           ],
-          "code_reader": "build_a6 neighbor/arm parameter iteration over synthetic_audit_symbols",
-          "status": "WIRED"
+          "status": "WIRED",
+          "code_reader": "_build_a6_or_a7_static_only: req_syms = list(a6p['synthetic_audit_symbols']) (experiment_matrix.py:2837) -> actual_syms 过滤 (experiment_matrix.py:2838)",
+          "reason_note": "读取决定 A6 静态精度审计请求的 symbol 列表（A6 为静态审计，未运行交易模拟）"
         },
         {
           "prereg_key_path": "candidate_definitions.A6.synthetic_equity_ref",
           "value_from_prereg": 10000.0,
-          "code_reader": "build_a6 / candidate signal builder reads a6p['synthetic_equity_ref']",
-          "status": "WIRED"
+          "status": "WIRED",
+          "code_reader": "_build_a6_or_a7_static_only: equity = float(a6p['synthetic_equity_ref']) (experiment_matrix.py:2847) -> risk_amt 计算 (experiment_matrix.py:2861)",
+          "reason_note": "读取作为静态精度审计参考权益计算 risk_amt 与 cap_notional"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A6.synthetic_prices_source",
+          "value_from_prereg": "frozen last pre-v2 1h close (static precision audit only, no return simulation)",
+          "status": "NON_RULE_METADATA",
+          "code_reader": "",
+          "reason_note": "说明文本标签未按键读取；实际价格取自 ctx.bars1h.get(sym)[-1]['c'] 与 rows1h[-1]['t']"
         }
       ],
+      "status_counts": {
+        "WIRED": 2,
+        "V2_PREREG_SOURCED_CROSS_CHECKED": 2,
+        "NON_RULE_METADATA": 4,
+        "REFERENCE_ALIAS": 0
+      },
       "rule_formula_text_keys_not_numeric_params": [
         "candidate_definitions.A6.synthetic_prices_source"
       ],
-      "non_rule_metadata_keys": [],
-      "non_rule_metadata_key_notes": {},
+      "non_rule_metadata_keys": [
+        "candidate_definitions.A6.status",
+        "candidate_definitions.A6.confirmatory_status",
+        "candidate_definitions.A6.v2_member",
+        "candidate_definitions.A6.synthetic_prices_source"
+      ],
+      "non_rule_metadata_key_notes": {
+        "candidate_definitions.A6.status": "状态元数据键未从 a6p 读取；A6 result status 由静态审计固定 'NOT_EVALUATED' 字面量写入",
+        "candidate_definitions.A6.confirmatory_status": "状态元数据键未从 a6p 读取；结果中的 confirmatory_status 由 _base_result 固定 NOT_EVALUATED 状态给出",
+        "candidate_definitions.A6.v2_member": "标签字段未按键读取；代码硬编码字面量 res['v2_member'] = 'H5'（experiment_matrix.py:2832）",
+        "candidate_definitions.A6.synthetic_prices_source": "说明文本标签未按键读取；实际价格取自 ctx.bars1h.get(sym)[-1]['c'] 与 rows1h[-1]['t']"
+      },
+      "status_label_metadata_keys": [
+        "candidate_definitions.A6.status",
+        "candidate_definitions.A6.confirmatory_status",
+        "candidate_definitions.A6.v2_member"
+      ],
       "reference_alias_keys": {},
       "locked_prereg_note_aliases": {
         "pool_gate_status_label": "locked prereg universe.pool_gate_rule_detail 文本写作 PRE_MANIFEST_UNOBSERVED_ADMITTED；代码 _pool_info 与 trades CSV 统一标签为 PRE_MANIFEST_UNOBSERVED_ADMITTED_NO_BACKFILL（同一放行不回填语义，别名对应，prereg 原文不动）。",
         "A9_risk_budget_rule_text": "locked prereg A9 risk_budget_rule 字符串中的 /entry_price 量纲位置为文本笔误，代码实际 qty = min(max_notional_usdt/entry_price, (equity_ref*risk_pct)/stop_dist) 两个币单位项取小；locked 字符串保持原字节不改。"
       },
-      "code_line_reference_basis": "按模块函数名与精确读取表达式定位（行号随修订移动，函数名与表达式为稳定锚点）。"
+      "code_line_reference_basis": "code_reader 中 file.py:行号 由 _src_loc 在生成时按精确代码片段 needle 在当前磁盘源码 scripts/analysis/opt20270101/ 下实测定位（行号不手填、随代码修订自动同步）；每个 WIRED 条目至少一个引用行含对应叶键名，并由测试逐条回读源码行验证。"
     },
     "A7": {
       "candidate_id": "A7",
@@ -2298,61 +2816,91 @@
         {
           "prereg_key_path": "candidate_definitions.A7.status",
           "value_from_prereg": "NOT_EVALUATED",
-          "code_reader": "build_a7 / candidate signal builder reads a7p['status']",
-          "status": "WIRED"
+          "status": "NON_RULE_METADATA",
+          "code_reader": "",
+          "reason_note": "状态元数据键未从 a7p 读取；A7 result status 由静态审计固定 'NOT_EVALUATED' 写入"
         },
         {
           "prereg_key_path": "candidate_definitions.A7.confirmatory_status",
           "value_from_prereg": "NOT_EVALUATED",
-          "code_reader": "build_a7 / candidate signal builder reads a7p['confirmatory_status']",
-          "status": "WIRED"
+          "status": "NON_RULE_METADATA",
+          "code_reader": "",
+          "reason_note": "状态元数据键未从 a7p 读取；由结果固定 NOT_EVALUATED 字段给出"
         },
         {
           "prereg_key_path": "candidate_definitions.A7.v2_member",
           "value_from_prereg": "H4",
-          "code_reader": "build_a7 / candidate signal builder reads a7p['v2_member']",
-          "status": "WIRED"
+          "status": "NON_RULE_METADATA",
+          "code_reader": "",
+          "reason_note": "标签字段未按键读取；代码硬编码字面量 res['v2_member'] = 'H4'（experiment_matrix.py:2924）"
         },
         {
           "prereg_key_path": "candidate_definitions.A7.candidate_profile_label",
           "value_from_prereg": "early_be_1r",
-          "code_reader": "build_a7 / candidate signal builder reads a7p['candidate_profile_label']",
-          "status": "WIRED"
+          "status": "NON_RULE_METADATA",
+          "code_reader": "",
+          "reason_note": "标签字段未按键读取（0 处）；实际 profile 名以字面量 'early_be_1r' 用于 EXIT_PROFILES.get('early_be_1r') 与 'early_be_1r' in prof_str 核对"
         },
         {
           "prereg_key_path": "candidate_definitions.A7.trigger_r",
           "value_from_prereg": 1.0,
-          "code_reader": "build_a7 / candidate signal builder reads a7p['trigger_r']",
-          "status": "WIRED"
+          "status": "WIRED",
+          "code_reader": "_build_a6_or_a7_static_only (A7 checks) prereg_h4_trigger_r_matches_prereg_json_A7 比对 (experiment_matrix.py:2976)",
+          "reason_note": "直接从 prereg a7p['trigger_r'] 读取并与 v2 h4 candidate_profile 正则解析值比对（A7 为静态审计）"
         },
         {
           "prereg_key_path": "candidate_definitions.A7.early_breakeven_enabled",
           "value_from_prereg": true,
-          "code_reader": "build_a7 / candidate signal builder reads a7p['early_breakeven_enabled']",
-          "status": "WIRED"
+          "status": "V2_PREREG_SOURCED_CROSS_CHECKED",
+          "code_reader": "scripts/analysis/opt20261226/exit_sim.py EXIT_PROFILES['early_be_1r'].early_breakeven_enabled (ex_prof.get，experiment_matrix.py:2974) 与 docs/plans/ai300_oos_prereg_v2.json confirmatory_family.H4.candidate_profile 正则解析 be_enabled_val (experiment_matrix.py:2928)",
+          "reason_note": "prereg A7 的 early_breakeven_enabled 键本身未被 a7p 直接读取；真实来源为 EXIT_PROFILES['early_be_1r'] 与 v2 H4 candidate_profile 文本解析，并在 checks 交叉核对"
         },
         {
           "prereg_key_path": "candidate_definitions.A7.control_profile",
           "value_from_prereg": "legacy",
-          "code_reader": "build_a7 / candidate signal builder reads a7p['control_profile']",
-          "status": "WIRED"
+          "status": "V2_PREREG_SOURCED_CROSS_CHECKED",
+          "code_reader": "docs/plans/ai300_oos_prereg_v2.json confirmatory_family.H4.control_profile (h4.get('control_profile')，experiment_matrix.py:2972)",
+          "reason_note": "prereg A7 control_profile 键未从 a7p 直接读取；核对值读自 v2 prereg h4.get('control_profile') 与 'legacy' 比较"
         },
         {
           "prereg_key_path": "candidate_definitions.A7.admin_bars",
           "value_from_prereg": 32,
-          "code_reader": "build_a7 / candidate signal builder reads a7p['admin_bars']",
-          "status": "WIRED"
+          "status": "V2_PREREG_SOURCED_CROSS_CHECKED",
+          "code_reader": "docs/plans/ai300_oos_prereg_v2.json confirmatory_family.H4.endpoint_primary 文本含 '32' 检查 (experiment_matrix.py:2973) 与 exit_sim EXIT_PROFILES['early_be_1r'].max_hold_bars == 32 交叉核对 (experiment_matrix.py:2974)",
+          "reason_note": "prereg A7 admin_bars 键本身未按键读取；数值 32 由 v2 endpoint_primary 文本与 EXIT_PROFILES max_hold_bars==32 字面量交叉核对确认"
         }
       ],
+      "status_counts": {
+        "WIRED": 1,
+        "V2_PREREG_SOURCED_CROSS_CHECKED": 3,
+        "NON_RULE_METADATA": 4,
+        "REFERENCE_ALIAS": 0
+      },
       "rule_formula_text_keys_not_numeric_params": [],
-      "non_rule_metadata_keys": [],
-      "non_rule_metadata_key_notes": {},
+      "non_rule_metadata_keys": [
+        "candidate_definitions.A7.status",
+        "candidate_definitions.A7.confirmatory_status",
+        "candidate_definitions.A7.v2_member",
+        "candidate_definitions.A7.candidate_profile_label"
+      ],
+      "non_rule_metadata_key_notes": {
+        "candidate_definitions.A7.status": "状态元数据键未从 a7p 读取；A7 result status 由静态审计固定 'NOT_EVALUATED' 写入",
+        "candidate_definitions.A7.confirmatory_status": "状态元数据键未从 a7p 读取；由结果固定 NOT_EVALUATED 字段给出",
+        "candidate_definitions.A7.v2_member": "标签字段未按键读取；代码硬编码字面量 res['v2_member'] = 'H4'（experiment_matrix.py:2924）",
+        "candidate_definitions.A7.candidate_profile_label": "标签字段未按键读取（0 处）；实际 profile 名以字面量 'early_be_1r' 用于 EXIT_PROFILES.get('early_be_1r') 与 'early_be_1r' in prof_str 核对"
+      },
+      "status_label_metadata_keys": [
+        "candidate_definitions.A7.status",
+        "candidate_definitions.A7.confirmatory_status",
+        "candidate_definitions.A7.v2_member",
+        "candidate_definitions.A7.candidate_profile_label"
+      ],
       "reference_alias_keys": {},
       "locked_prereg_note_aliases": {
         "pool_gate_status_label": "locked prereg universe.pool_gate_rule_detail 文本写作 PRE_MANIFEST_UNOBSERVED_ADMITTED；代码 _pool_info 与 trades CSV 统一标签为 PRE_MANIFEST_UNOBSERVED_ADMITTED_NO_BACKFILL（同一放行不回填语义，别名对应，prereg 原文不动）。",
         "A9_risk_budget_rule_text": "locked prereg A9 risk_budget_rule 字符串中的 /entry_price 量纲位置为文本笔误，代码实际 qty = min(max_notional_usdt/entry_price, (equity_ref*risk_pct)/stop_dist) 两个币单位项取小；locked 字符串保持原字节不改。"
       },
-      "code_line_reference_basis": "按模块函数名与精确读取表达式定位（行号随修订移动，函数名与表达式为稳定锚点）。"
+      "code_line_reference_basis": "code_reader 中 file.py:行号 由 _src_loc 在生成时按精确代码片段 needle 在当前磁盘源码 scripts/analysis/opt20270101/ 下实测定位（行号不手填、随代码修订自动同步）；每个 WIRED 条目至少一个引用行含对应叶键名，并由测试逐条回读源码行验证。"
     },
     "A8": {
       "candidate_id": "A8",
@@ -2361,89 +2909,141 @@
         {
           "prereg_key_path": "candidate_definitions.A8.ledger_id",
           "value_from_prereg": "FUNDING_CARRY_RESEARCH",
-          "code_reader": "build_a8 / candidate signal builder reads a8p['ledger_id']",
-          "status": "WIRED"
+          "status": "NON_RULE_METADATA",
+          "code_reader": "",
+          "reason_note": "非规则标签回显：build_a8 读取后仅写 res['ledger_id']（experiment_matrix.py:3114），不进入信号/仓位/计价"
         },
         {
           "prereg_key_path": "candidate_definitions.A8.initial_equity",
           "value_from_prereg": 10000.0,
-          "code_reader": "build_a8 / candidate signal builder reads a8p['initial_equity']",
-          "status": "WIRED"
+          "status": "WIRED",
+          "code_reader": "build_a8: eq0 = float(a8p['initial_equity']) (experiment_matrix.py:3152) -> ledger_final_eq = eq0 + net_sum (experiment_matrix.py:3288)",
+          "reason_note": "读取作为独立账本初始权益计算 ledger_final_eq 与 bridge_ok 恒等式"
         },
         {
           "prereg_key_path": "candidate_definitions.A8.min_symbol_coverage_ratio",
           "value_from_prereg": 0.9,
-          "code_reader": "build_a8 / candidate signal builder reads a8p['min_symbol_coverage_ratio']",
-          "status": "WIRED"
+          "status": "WIRED",
+          "code_reader": "build_a8 coverage_audit 阈值: a8p['min_symbol_coverage_ratio'] (experiment_matrix.py:3087)",
+          "reason_note": "读取作为 symbol 覆盖率门槛参与 coverage_thresholds_passed 判定"
         },
         {
           "prereg_key_path": "candidate_definitions.A8.min_settlement_coverage_ratio",
           "value_from_prereg": 0.95,
-          "code_reader": "build_a8 / candidate signal builder reads a8p['min_settlement_coverage_ratio']",
-          "status": "WIRED"
+          "status": "WIRED",
+          "code_reader": "build_a8 coverage_audit 阈值: a8p['min_settlement_coverage_ratio'] (experiment_matrix.py:3088)",
+          "reason_note": "读取作为结算覆盖率 min 门槛参与覆盖审计判定"
         },
         {
           "prereg_key_path": "candidate_definitions.A8.min_per_symbol_settlement_coverage_ratio",
           "value_from_prereg": 0.9,
-          "code_reader": "build_a8 / candidate signal builder reads a8p['min_per_symbol_settlement_coverage_ratio']",
-          "status": "WIRED"
+          "status": "WIRED",
+          "code_reader": "build_a8 coverage_audit 阈值: a8p['min_per_symbol_settlement_coverage_ratio'] (experiment_matrix.py:3089)",
+          "reason_note": "读取作为逐 symbol 结算覆盖率门槛参与覆盖审计判定"
         },
         {
           "prereg_key_path": "candidate_definitions.A8.rebalance_every_hours",
           "value_from_prereg": 8,
-          "code_reader": "build_a8: a8p['rebalance_every_hours'] -> build_a8_rebalance_grid(rebalance_every_hours, ...) grid_all",
-          "status": "WIRED"
+          "status": "WIRED",
+          "code_reader": "build_a8: rebalance_every_hours = float(a8p['rebalance_every_hours']) (experiment_matrix.py:3117) -> build_a8_rebalance_grid (experiment_matrix.py:3123)",
+          "reason_note": "读取（小时×3600 转秒步长）生成调仓时间网格"
         },
         {
           "prereg_key_path": "candidate_definitions.A8.K",
           "value_from_prereg": 3,
-          "code_reader": "build_a8 / candidate signal builder reads a8p['K']",
-          "status": "WIRED"
+          "status": "WIRED",
+          "code_reader": "build_a8: K = int(a8p['K']) (experiment_matrix.py:3147)",
+          "reason_note": "读取决定 funding 截面最低/最高 K 腿数"
         },
         {
           "prereg_key_path": "candidate_definitions.A8.max_staleness_s",
           "value_from_prereg": 28800,
-          "code_reader": "build_a8 / candidate signal builder reads a8p['max_staleness_s']",
-          "status": "WIRED"
+          "status": "WIRED",
+          "code_reader": "build_a8: max_stale = float(a8p['max_staleness_s']) (experiment_matrix.py:3148)",
+          "reason_note": "读取决定 funding 数据最大陈旧秒数过滤"
         },
         {
           "prereg_key_path": "candidate_definitions.A8.holding_H_hours",
           "value_from_prereg": 24,
-          "code_reader": "build_a8 / candidate signal builder reads a8p['holding_H_hours']",
-          "status": "WIRED"
+          "status": "WIRED",
+          "code_reader": "build_a8: H_h = int(a8p['holding_H_hours']) (experiment_matrix.py:3149)",
+          "reason_note": "读取决定持仓小时数 H（24h 退出时间）"
         },
         {
           "prereg_key_path": "candidate_definitions.A8.notional_per_leg_usdt",
           "value_from_prereg": 200.0,
-          "code_reader": "build_a4 / build_a8: notional_target / notional_per_leg = float(aXp['notional_per_leg_usdt'])",
-          "status": "WIRED"
+          "status": "WIRED",
+          "code_reader": "build_a8: notional_per_leg = float(a8p['notional_per_leg_usdt']) (experiment_matrix.py:3150)",
+          "reason_note": "读取决定每条 funding 腿名义本金"
         },
         {
           "prereg_key_path": "candidate_definitions.A8.leverage_ref",
           "value_from_prereg": 5.0,
-          "code_reader": "_run_a3_param_set / _position_trade_row_from_legs: lev_ref = float(aXp['leverage_ref']); margin_usdt = notional / lev_ref",
-          "status": "WIRED"
+          "status": "WIRED",
+          "code_reader": "build_a8: lev_ref = float(a8p['leverage_ref']) (experiment_matrix.py:3151) -> 腿 extra (experiment_matrix.py:2391)",
+          "reason_note": "读取决定腿保证金 margin_usdt"
         },
         {
           "prereg_key_path": "candidate_definitions.A8.primary_cost_scenario",
           "value_from_prereg": "base",
-          "code_reader": "build_a8 / build_a5: primary_scen = str(aXp['primary_cost_scenario']); override_primary_scenario=primary_scen and _cost_scenarios_summary_from_rows(trade_rows, primary_scen, ...)",
-          "status": "WIRED"
+          "status": "WIRED",
+          "code_reader": "build_a8: primary_scen = str(a8p['primary_cost_scenario']) (experiment_matrix.py:3116) -> override_primary_scenario (experiment_matrix.py:3267)",
+          "reason_note": "读取决定 A8 主成本场景（锁定 'base'）用于主净盈亏与场景汇总"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A8.signal_grid_rule",
+          "value_from_prereg": "t_grid multiples of 8*3600s UTC in pre-v2 window; decision_ts = t_grid; last settled funding with funding_time_s <= t_grid and t_grid - funding_time_s <= max_staleness_s (published_at=funding_time_s)",
+          "status": "NON_RULE_METADATA",
+          "code_reader": "",
+          "reason_note": "长公式文本说明串未读取（0 处）；规则由 build_a8 代码实现"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A8.fill_rule",
+          "value_from_prereg": "next 15m bar open at t_grid + 900 (strictly after decision_ts); exit at open of 15m bar t_grid + 900 + H_hours*3600 if < 1798272000 else admin MTM at last pre-v2 15m close with 10bps close cost",
+          "status": "NON_RULE_METADATA",
+          "code_reader": "",
+          "reason_note": "长公式文本说明串未读取（0 处）；规则由 build_a8 代码实现"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A8.funding_cf_rule",
+          "value_from_prereg": "settlement inclusion (entry_time_s, exit_time_s]; sign formula -sign*qty*price_ref*rate (SHORT sign=-1 receives positive rate); mark_price_if_present else entry_price; 5-state funding_status",
+          "status": "NON_RULE_METADATA",
+          "code_reader": "",
+          "reason_note": "长公式文本说明串未读取（0 处）；规则由 build_a8 代码实现"
         }
       ],
+      "status_counts": {
+        "WIRED": 11,
+        "V2_PREREG_SOURCED_CROSS_CHECKED": 0,
+        "NON_RULE_METADATA": 4,
+        "REFERENCE_ALIAS": 0
+      },
       "rule_formula_text_keys_not_numeric_params": [
         "candidate_definitions.A8.signal_grid_rule",
         "candidate_definitions.A8.fill_rule",
         "candidate_definitions.A8.funding_cf_rule"
       ],
-      "non_rule_metadata_keys": [],
-      "non_rule_metadata_key_notes": {},
+      "non_rule_metadata_keys": [
+        "candidate_definitions.A8.ledger_id",
+        "candidate_definitions.A8.signal_grid_rule",
+        "candidate_definitions.A8.fill_rule",
+        "candidate_definitions.A8.funding_cf_rule"
+      ],
+      "non_rule_metadata_key_notes": {
+        "candidate_definitions.A8.ledger_id": "非规则标签回显：build_a8 读取后仅写 res['ledger_id']（experiment_matrix.py:3114），不进入信号/仓位/计价",
+        "candidate_definitions.A8.signal_grid_rule": "长公式文本说明串未读取（0 处）；规则由 build_a8 代码实现",
+        "candidate_definitions.A8.fill_rule": "长公式文本说明串未读取（0 处）；规则由 build_a8 代码实现",
+        "candidate_definitions.A8.funding_cf_rule": "长公式文本说明串未读取（0 处）；规则由 build_a8 代码实现"
+      },
+      "status_label_metadata_keys": [
+        "candidate_definitions.A8.ledger_id"
+      ],
       "reference_alias_keys": {},
       "locked_prereg_note_aliases": {
         "pool_gate_status_label": "locked prereg universe.pool_gate_rule_detail 文本写作 PRE_MANIFEST_UNOBSERVED_ADMITTED；代码 _pool_info 与 trades CSV 统一标签为 PRE_MANIFEST_UNOBSERVED_ADMITTED_NO_BACKFILL（同一放行不回填语义，别名对应，prereg 原文不动）。",
         "A9_risk_budget_rule_text": "locked prereg A9 risk_budget_rule 字符串中的 /entry_price 量纲位置为文本笔误，代码实际 qty = min(max_notional_usdt/entry_price, (equity_ref*risk_pct)/stop_dist) 两个币单位项取小；locked 字符串保持原字节不改。"
       },
-      "code_line_reference_basis": "按模块函数名与精确读取表达式定位（行号随修订移动，函数名与表达式为稳定锚点）。"
+      "code_line_reference_basis": "code_reader 中 file.py:行号 由 _src_loc 在生成时按精确代码片段 needle 在当前磁盘源码 scripts/analysis/opt20270101/ 下实测定位（行号不手填、随代码修订自动同步）；每个 WIRED 条目至少一个引用行含对应叶键名，并由测试逐条回读源码行验证。"
     },
     "A9": {
       "candidate_id": "A9",
@@ -2452,112 +3052,159 @@
         {
           "prereg_key_path": "candidate_definitions.A9.N",
           "value_from_prereg": 20,
-          "code_reader": "build_a9 / candidate signal builder reads a9p['N']",
-          "status": "WIRED"
+          "status": "WIRED",
+          "code_reader": "generate_a9_signals: n = int(params[\"N\"]) (candidate_signals.py:755)；build_a9 传 a9p (experiment_matrix.py:3500)",
+          "reason_note": "读取决定 A9 假突破信号规则参数 N"
         },
         {
           "prereg_key_path": "candidate_definitions.A9.K",
           "value_from_prereg": 3,
-          "code_reader": "build_a9 / candidate signal builder reads a9p['K']",
-          "status": "WIRED"
+          "status": "WIRED",
+          "code_reader": "generate_a9_signals: k = int(params[\"K\"]) (candidate_signals.py:756)；build_a9 传 a9p (experiment_matrix.py:3500)",
+          "reason_note": "读取决定 A9 假突破信号规则参数 K"
         },
         {
           "prereg_key_path": "candidate_definitions.A9.vol_lookback",
           "value_from_prereg": 20,
-          "code_reader": "build_a9 / candidate signal builder reads a9p['vol_lookback']",
-          "status": "WIRED"
+          "status": "WIRED",
+          "code_reader": "generate_a9_signals: vlb = int(params[\"vol_lookback\"]) (candidate_signals.py:757)；build_a9 传 a9p (experiment_matrix.py:3500)",
+          "reason_note": "读取决定 A9 假突破信号规则参数 vol_lookback"
         },
         {
           "prereg_key_path": "candidate_definitions.A9.vol_ratio_min",
           "value_from_prereg": 1.2,
-          "code_reader": "build_a9 / candidate signal builder reads a9p['vol_ratio_min']",
-          "status": "WIRED"
+          "status": "WIRED",
+          "code_reader": "generate_a9_signals: vmin = float(params[\"vol_ratio_min\"]) (candidate_signals.py:758)；build_a9 传 a9p (experiment_matrix.py:3500)",
+          "reason_note": "读取决定 A9 假突破信号规则参数 vol_ratio_min"
         },
         {
           "prereg_key_path": "candidate_definitions.A9.cooldown_bars",
           "value_from_prereg": 8,
-          "code_reader": "build_a9 / candidate signal builder reads a9p['cooldown_bars']",
-          "status": "WIRED"
+          "status": "WIRED",
+          "code_reader": "generate_a9_signals: cd = int(params[\"cooldown_bars\"]) (candidate_signals.py:759)；build_a9 传 a9p (experiment_matrix.py:3500)",
+          "reason_note": "读取决定 A9 假突破信号规则参数 cooldown_bars"
         },
         {
           "prereg_key_path": "candidate_definitions.A9.H_exit_bars",
           "value_from_prereg": 16,
-          "code_reader": "build_a9 / candidate signal builder reads a9p['H_exit_bars']",
-          "status": "WIRED"
+          "status": "WIRED",
+          "code_reader": "_simulate_a9_reversal_position: a9p['H_exit_bars'] (experiment_matrix.py:3400)",
+          "reason_note": "读取决定时间出场 bar 数 H_exit_bars"
         },
         {
           "prereg_key_path": "candidate_definitions.A9.stop_buffer_bps",
           "value_from_prereg": 10.0,
-          "code_reader": "build_a9 / candidate signal builder reads a9p['stop_buffer_bps']",
-          "status": "WIRED"
+          "status": "WIRED",
+          "code_reader": "_simulate_a9_reversal_position: a9p['stop_buffer_bps'] (experiment_matrix.py:3383)",
+          "reason_note": "读取决定突破极值外止损缓冲 bps"
         },
         {
           "prereg_key_path": "candidate_definitions.A9.min_stop_dist_bps",
           "value_from_prereg": 25.0,
-          "code_reader": "build_a9 / candidate signal builder reads a9p['min_stop_dist_bps']",
-          "status": "WIRED"
+          "status": "WIRED",
+          "code_reader": "_simulate_a9_reversal_position: a9p['min_stop_dist_bps'] (experiment_matrix.py:3384)",
+          "reason_note": "读取决定最小止损距离比例下限 bps"
         },
         {
           "prereg_key_path": "candidate_definitions.A9.equity_ref",
           "value_from_prereg": 10000.0,
-          "code_reader": "build_a9 / candidate signal builder reads a9p['equity_ref']",
-          "status": "WIRED"
+          "status": "WIRED",
+          "code_reader": "_simulate_a9_reversal_position: a9p['equity_ref'] (experiment_matrix.py:3394)",
+          "reason_note": "读取作为风险预算参考权益 equity_ref"
         },
         {
           "prereg_key_path": "candidate_definitions.A9.risk_pct",
           "value_from_prereg": 0.003,
-          "code_reader": "build_a9 / candidate signal builder reads a9p['risk_pct']",
-          "status": "WIRED"
+          "status": "WIRED",
+          "code_reader": "_simulate_a9_reversal_position: a9p['risk_pct'] (experiment_matrix.py:3395)",
+          "reason_note": "读取决定单笔风险百分比 risk_amt = equity_ref * risk_pct"
         },
         {
           "prereg_key_path": "candidate_definitions.A9.max_notional_usdt",
           "value_from_prereg": 500.0,
-          "code_reader": "_simulate_a9_reversal_position: max_notional = float(a9p['max_notional_usdt']); qty_notional_cap = max_notional / ep",
-          "status": "WIRED"
+          "status": "WIRED",
+          "code_reader": "_simulate_a9_reversal_position: a9p['max_notional_usdt'] (experiment_matrix.py:3396)",
+          "reason_note": "读取决定单笔名义本金上限（币单位量纲）"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A9.notional_usdt_cap_ref",
+          "value_from_prereg": 500.0,
+          "status": "REFERENCE_ALIAS",
+          "code_reader": "",
+          "reason_note": "A9 参考别名：实际生效名义上限键为 max_notional_usdt（_simulate_a9_reversal_position 读 a9p['max_notional_usdt']）（生效键为同候选 max_notional_usdt；本别名键不被该规则代码路径读取）",
+          "effective_prereg_key": "candidate_definitions.A9.max_notional_usdt"
         },
         {
           "prereg_key_path": "candidate_definitions.A9.leverage_ref",
           "value_from_prereg": 5.0,
-          "code_reader": "_run_a3_param_set / _position_trade_row_from_legs: lev_ref = float(aXp['leverage_ref']); margin_usdt = notional / lev_ref",
-          "status": "WIRED"
+          "status": "WIRED",
+          "code_reader": "_simulate_a9_reversal_position extra leverage_ref (experiment_matrix.py:3476)",
+          "reason_note": "读取经 extra 决定保证金 margin_usdt"
+        },
+        {
+          "prereg_key_path": "candidate_definitions.A9.risk_budget_rule",
+          "value_from_prereg": "independent risk_amt = equity_ref(10000) * risk_pct(0.003) = 30 USDT; stop anchored beyond failed-breakout extreme +/- stop_buffer_bps with min_stop_dist_bps floor; qty = min(max_notional_usdt, risk_amt/stop_dist)/entry_price; NEVER uses prior position outcome or main-ledger stop",
+          "status": "NON_RULE_METADATA",
+          "code_reader": "",
+          "reason_note": "长公式文本说明串未按键参与计算；qty 公式由 equity_ref/risk_pct/max_notional_usdt 与 stop_dist 代码实现（文本 /entry_price 笔误仅在 locked_prereg_note_aliases 说明，原文不改）"
         },
         {
           "prereg_key_path": "candidate_definitions.A9.atr_pct_lookback_bars",
           "value_from_prereg": 96,
-          "code_reader": "build_a9 / candidate signal builder reads a9p['atr_pct_lookback_bars']",
-          "status": "WIRED"
+          "status": "WIRED",
+          "code_reader": "_simulate_a9_reversal_position: a9p['atr_pct_lookback_bars'] (experiment_matrix.py:3401)",
+          "reason_note": "读取决定描述列 atr_pct_rank 回看窗口（不进信号过滤）"
         },
         {
-          "prereg_key_path": "candidate_definitions.A3.atr_period",
-          "value_from_prereg": 14,
-          "code_reader": "_simulate_a9_reversal_position: atr_period_resolved, atr_period_source_key = resolve_a9_atr_period(a9p, ctx.prereg); atr_arr = ctx.atr15_cached(sym, atr_period_resolved)",
-          "status": "WIRED",
-          "param_source_key_note": "Locked A9 prereg has NO own numeric atr_period key (only atr_pct_lookback_bars=96 and non-rule atr_pct_quantile); canonical resolves shared locked 15m ATR period key candidate_definitions.A3.atr_period (=14), and explicit candidate_definitions.A9.atr_period override takes precedence in tests."
+          "prereg_key_path": "candidate_definitions.A9.atr_pct_quantile",
+          "value_from_prereg": 0.5,
+          "status": "NON_RULE_METADATA",
+          "code_reader": "",
+          "reason_note": "预注册非规则说明键（锁定值 0.5）：未按键读取（0 处），不参与信号过滤、分位过滤、仓位计算或任何输出过滤"
         }
       ],
+      "status_counts": {
+        "WIRED": 13,
+        "V2_PREREG_SOURCED_CROSS_CHECKED": 0,
+        "NON_RULE_METADATA": 2,
+        "REFERENCE_ALIAS": 1
+      },
       "rule_formula_text_keys_not_numeric_params": [
         "candidate_definitions.A9.risk_budget_rule"
       ],
       "non_rule_metadata_keys": [
+        "candidate_definitions.A9.risk_budget_rule",
         "candidate_definitions.A9.atr_pct_quantile"
       ],
       "non_rule_metadata_key_notes": {
-        "candidate_definitions.A9.atr_pct_quantile": "预注册非规则说明键（锁定值 0.5）：不参与信号过滤、分位过滤、仓位计算或任何输出过滤；代码与 MD 均声明为非规则元数据，locked prereg 键不删改。"
+        "candidate_definitions.A9.risk_budget_rule": "长公式文本说明串未按键参与计算；qty 公式由 equity_ref/risk_pct/max_notional_usdt 与 stop_dist 代码实现（文本 /entry_price 笔误仅在 locked_prereg_note_aliases 说明，原文不改）",
+        "candidate_definitions.A9.atr_pct_quantile": "预注册非规则说明键（锁定值 0.5）：未按键读取（0 处），不参与信号过滤、分位过滤、仓位计算或任何输出过滤"
       },
+      "status_label_metadata_keys": [],
       "reference_alias_keys": {
         "candidate_definitions.A9.notional_usdt_cap_ref": {
           "effective_prereg_key": "candidate_definitions.A9.max_notional_usdt",
           "effective_value": 500.0,
           "alias_value": 500.0,
           "status": "REFERENCE_ALIAS_SAME_VALUE_UNUSED_BY_CODE",
-          "note": "A9 实际生效名义上限键为 max_notional_usdt（_simulate_a9_reversal_position: max_notional = float(a9p['max_notional_usdt'])）"
+          "note": "A9 参考别名：实际生效名义上限键为 max_notional_usdt（_simulate_a9_reversal_position 读 a9p['max_notional_usdt']）（生效键为同候选 max_notional_usdt；本别名键不被该规则代码路径读取）"
         }
       },
+      "cross_candidate_param_sources": [
+        {
+          "param_role": "A9 ATR 周期（ctx.atr15_cached 周期参数，非 candidate_definitions.A9 自有叶键）",
+          "prereg_key_path_of_consumer": null,
+          "resolved_param_source_key": "candidate_definitions.A3.atr_period",
+          "resolved_value": 14,
+          "code_reader": "resolve_a9_atr_period (experiment_matrix.py:224)；_simulate_a9_reversal_position (experiment_matrix.py:3405) -> ctx.atr15_cached(sym, atr_period_resolved)",
+          "note": "锁定 A9 prereg 无自有数值 atr_period 键（不虚构该键为 WIRED）；正式运行回退共享锁定键 candidate_definitions.A3.atr_period=14，显式 A9.atr_period 覆盖在测试中验证。"
+        }
+      ],
       "locked_prereg_note_aliases": {
         "pool_gate_status_label": "locked prereg universe.pool_gate_rule_detail 文本写作 PRE_MANIFEST_UNOBSERVED_ADMITTED；代码 _pool_info 与 trades CSV 统一标签为 PRE_MANIFEST_UNOBSERVED_ADMITTED_NO_BACKFILL（同一放行不回填语义，别名对应，prereg 原文不动）。",
         "A9_risk_budget_rule_text": "locked prereg A9 risk_budget_rule 字符串中的 /entry_price 量纲位置为文本笔误，代码实际 qty = min(max_notional_usdt/entry_price, (equity_ref*risk_pct)/stop_dist) 两个币单位项取小；locked 字符串保持原字节不改。"
       },
-      "code_line_reference_basis": "按模块函数名与精确读取表达式定位（行号随修订移动，函数名与表达式为稳定锚点）。"
+      "code_line_reference_basis": "code_reader 中 file.py:行号 由 _src_loc 在生成时按精确代码片段 needle 在当前磁盘源码 scripts/analysis/opt20270101/ 下实测定位（行号不手填、随代码修订自动同步）；每个 WIRED 条目至少一个引用行含对应叶键名，并由测试逐条回读源码行验证。"
     }
   },
   "pool_gate_label_note": "代码与 CSV 统一标签 PRE_MANIFEST_UNOBSERVED_ADMITTED_NO_BACKFILL 对应 locked prereg 文本 PRE_MANIFEST_UNOBSERVED_ADMITTED（锁定 prereg 字节不动）；首 manifest 前无历史池证据，pool_at_entry=False 仅代表空池未观测而非拒入，已知 manifest 段内 pool_at_entry!=True 成交 = 0。",
@@ -2648,5 +3295,5 @@
     "p_holm_exploration": "present ONLY for locked exploration_family member_ids; non-members empty; v2 H1/H4/H5 never entered holm_adjust."
   },
   "matrix_csv_path": "reports/research/20270101_candidate_matrix.csv",
-  "matrix_csv_sha256": "72fdceb83181685d91228724134ead8b1f550eb8f3af259b44c8ec830675169a"
+  "matrix_csv_sha256": "ae4851b2125ac66ade07192f069a79b6ca05290cec8ca12fe48a241a60bef4bb"
 }
