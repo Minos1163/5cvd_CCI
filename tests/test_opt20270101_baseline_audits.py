@@ -65,7 +65,11 @@ def test_f01_f14_hashes_f10_sealed_blob_and_criterion_hash():
     assert criterion_hash() == EXPECTED_CRITERION_HASH
     assert criterion_hash() == "9b3a17eff99c445b9669cd01b24603ba883ee286e2d39d1b3c6c9a97f4fa97c4"
     rep_fast = br.run_baseline_reproduction(ROOT, run_isolated_reruns=False)
-    assert rep_fast["baseline_status"] == "BASELINE_REPRODUCED"
+    assert rep_fast["baseline_status"] == "NOT_RUN"
+    assert rep_fast["detail_status"] == "BASELINE_REPRODUCTION_RERUNS_NOT_RUN"
+    assert rep_fast["isolated_reruns"]["executed"] is False
+    assert rep_fast["protected_paths_zero_diff_vs_5aa9a8f"] is True
+    assert rep_fast["protected_paths_check"]["clean"] is True
     assert rep_fast["criterion_hash_matches"] is True
 
 
@@ -83,6 +87,14 @@ def test_baseline_full_report_and_real_isolated_reruns(baseline_full):
 
     rr = rep["isolated_reruns"]
     assert rr["executed"] is True
+    assert rr["status"] == "PASS"
+    assert rr["passed"] is True
+    assert rr["protected_outputs_untouched"] is True
+    assert rr["protected_outputs_sha256_before"] == rr["protected_outputs_sha256_after"]
+    assert rr["protected_outputs_sha256_before_list"] == rr["protected_outputs_sha256_after_list"]
+    assert set(rr["protected_outputs_sha256_before"]) == {"F01", "F02", "F03"}
+    assert rep["protected_paths_zero_diff_vs_5aa9a8f"] is True
+    assert rep["protected_paths_check"]["clean"] is True
     assert rr["c"]["exit_code"] == 0
     assert rr["c"]["byte_identical"] is True
     assert rr["c"]["out_sha256"] == br.F01_F14_EXPECTED["F02"]["sha256"]
@@ -161,10 +173,13 @@ def test_baseline_full_report_and_real_isolated_reruns(baseline_full):
 def test_baseline_cli_skip_reruns_to_tmp(tmp_path):
     out = tmp_path / "b.json"
     rc = br.main(["--root", str(ROOT), "--out", str(out), "--skip-reruns"])
-    assert rc == 0
+    assert rc != 0
+    assert rc == 3
     obj = json.loads(out.read_text(encoding="utf-8"))
-    assert obj["baseline_status"] == "BASELINE_REPRODUCED"
+    assert obj["baseline_status"] == "NOT_RUN"
+    assert obj["detail_status"] == "BASELINE_REPRODUCTION_RERUNS_NOT_RUN"
     assert obj["isolated_reruns"]["executed"] is False
+    assert obj["protected_paths_check"]["clean"] is True
 
 
 def test_manifest_binding_sidecar_fields_and_readonly_invariants():
@@ -425,6 +440,8 @@ def test_no_production_imports_opt20270101_and_protected_paths_zero_diff():
             "scripts/analysis/opt20261226/exit_sim.py",
             "docs/plans/ai300_oos_prereg_v2.json",
             "docs/plans/ai300_oos_prereg_v2.md",
+            "reports/analysis/",
+            "reports/strategy_optimization/",
         ],
         cwd=str(ROOT),
         capture_output=True,

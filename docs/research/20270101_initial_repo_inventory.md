@@ -11,9 +11,9 @@
 | `git rev-parse --show-toplevel` | `D:/AIDCA/AI300-fwdlib` | 【代码事实】 |
 | `git branch --show-current` | `20270101`（开工第一步即核验为该分支，未自行 checkout/reset） | 【代码事实】 |
 | 任务包 BASE SHA（`5aa9a8f`） | `5aa9a8fb80bee2ce5f198556411ce7f5de6802db` | 【代码事实】 |
-| 生成本文时的 `git rev-parse HEAD` | `5aa9a8fb80bee2ce5f198556411ce7f5de6802db`（本文与产物提交后 HEAD 会前移，属本轮白名单提交；进程重启时的运行 commit 另见 §3 的 `9814ae6`） | 【代码事实】 |
+| 生成本文时的 `git rev-parse HEAD`（初稿盘点快照） | `5aa9a8fb80bee2ce5f198556411ce7f5de6802db`（本文与产物首次提交 `10bfdac` 及 reviewer 修复提交后 HEAD 已前移，属本轮白名单提交；F01 封存时点 HEAD 与进程重启时的运行 commit `9814ae6` 是更早的历史封存点，另见 §3） | 【代码事实】 |
 | `git remote get-url origin` | `https://github.com/Minos1163/5cvd_CCI.git` | 【代码事实】 |
-| 受保护路径 `git diff 5aa9a8f` | `src/`、`configs/`、`scripts/run_live_dry_run.py`、`scripts/vps_dry_run_healthcheck.py`、`scripts/analysis/opt20261226/exit_sim.py`、`docs/plans/ai300_oos_prereg_v2.json`/`.md` 全部 **0 diff** | 【代码事实】 |
+| 受保护路径 `git diff 5aa9a8f` | `src/`、`configs/`、`scripts/run_live_dry_run.py`、`scripts/vps_dry_run_healthcheck.py`、`scripts/analysis/opt20261226/exit_sim.py`、`docs/plans/ai300_oos_prereg_v2.json`/`.md` 全部 **0 diff**（reviewer 修复轮亦将 `reports/analysis/`、`reports/strategy_optimization/` 纳入实测保护路径） | 【代码事实】 |
 
 ### 1.1 `git status --short` 现场分类（生成时刻快照）
 
@@ -43,7 +43,7 @@
 | 项目 | 位置与实测值 | 证据等级 |
 | --- | --- | --- |
 | `orders_submitted` 初始化 | `scripts/run_live_dry_run.py:261`：`orders_submitted = 0` | 【代码事实】 |
-| `orders_submitted` 读取点 | `scripts/run_live_dry_run.py:464`（日志字符串）、`:470`/`:551`（传入 `write_summary`）、`:560`（结束打印）；另有 summary 构建默认 `4561`、`4567` 处字面量 `0` | 【代码事实】 |
+| `orders_submitted` 读取点 | `scripts/run_live_dry_run.py:464`（运行日志字符串 `runtime_lines.append(f"...orders_submitted={orders_submitted}")`）、`:467-478`（调用 `write_health(output_dir, symbols, orders_submitted, ...)`，其中 `:470` 将 `orders_submitted` 传入 `write_health`）、`:551`（调用 `write_summary(..., orders_submitted=orders_submitted, ...)`，传给 `write_summary`）、`:560`（结束打印 `dry_run_completed`）；另有 dry-run order draft 返回字典 `:4561`、`:4567` 处字面量 `"orders_submitted": 0` | 【代码事实】 |
 | `orders_submitted` 自增检查 | 全文搜索 `orders_submitted +=` / `orders_submitted =`：除 `:261` 赋 `0` 外无任何重新赋值或自增 | 【代码事实】 |
 | `exchange_mutation_enabled` | `scripts/run_live_dry_run.py:4700`：`"exchange_mutation_enabled": False`（写入 `health.json`）；`:4810` 启动横幅 `DRY-RUN安全: exchange_mutation_enabled=False, orders_submitted=0, ...` | 【代码事实】 |
 | 无交易所下单客户端 | `scripts/run_live_dry_run.py` 中 `create_order`、`fapi/v1/order`、`/order`、私有下单接口出现次数均为 0；行情模式为 `public-binance`（公共只读 K 线/行情拉取），纸面账本为 `src/observability/paper_trading.py` 本地模拟 | 【代码事实】 |
@@ -62,7 +62,7 @@
 | F02（C-JSON） | 工作树 sha256 = `2d27d9f57e8a4068482e05d6ce78c304b85ec9eac7998b81a10639820091e2d7` 完全一致；隔离重跑 C（`--out`）逐字节相等（`byte_identical=True`） | 【日志实跑】 |
 | F11（`ai300_oos_prereg_v2.json`） | 文件 sha256 = `caf7f71bb9736341ef96c394137fdd6f209ef26f817cf026f67d1f5c569d7560` 完全一致；canonical compact（剔除 `prereg_hash` 自引用键、`separators=(',',':')`）重算 = `82e6d96503391426df2c15ca571d16c101e58f77b734fd2663888ca502644730` 匹配（默认分隔符 sha = `a8b3a4c2…` 不同，已记录） | 【配置声明】 |
 | F13（运行 manifest） | 文件 sha256 = `35b54edd7b2d691b3294cf66f86faca102e81098a9e13365f3ca515dbfe0a40e` 完全一致；`is_tracked_by_git=False`（位于 gitignored 的 `logs/` 内，直接按磁盘原始字节核验） | 【日志实跑】 |
-| 其余 F01–F14 | F03–F09、F12、F14 共 11 项工作树 sha 亦直接匹配（其中 F09 `.workbuddy/weekly_0101/build_deliverables.py` 未被 git 跟踪，sha 匹配为 True）；**F10（`cost_headroom.py`）特殊如实处理**：工作树 sha=`56ef6c04…` 不等于原封存 sha `40d86e57…`（`working_tree_matches_expected=False`），因 S6 提交 `5aa9a8f` 为封口历史窗口在 `window_cost_headroom` 加了 `recorded_before_ts=end_ts` 过滤；已从 `9814ae6f98b7397ffa23220470cb045bdf32fda0` 提取封存 git blob 验证 sha=`40d86e57…`（`sealed_git_blob_sha256_verified=True`），且 `classify_cost_headroom` 的 AST dump 与工作树完全一致（`classify_cost_headroom_ast_identical=True`），状态 `SEALED_BLOB_VERIFIED_WITH_DOCUMENTED_LOCAL_FIX` | 【代码事实】 |
+| 其余 F01–F14 | F03–F09、F12、F14 共 11 项工作树 sha 亦直接匹配（其中 F09 `.workbuddy/weekly_0101/build_deliverables.py` 未被 git 跟踪，sha 匹配为 True）；**F10（`cost_headroom.py`）特殊如实处理**：工作树 sha=`56ef6c04…` 不等于原封存 sha `40d86e57…`（`working_tree_matches_expected=False`），因 S6 提交 `5aa9a8f` 为封口历史窗口在 `window_cost_headroom` 加了 `recorded_before_ts=end_ts` 过滤；已从 F01 封存时点 HEAD `9814ae6f98b7397ffa23220470cb045bdf32fda0` 提取封存 git blob 验证 sha=`40d86e57…`（`sealed_git_blob_sha256_verified=True`），且 `classify_cost_headroom` 的 AST dump 与工作树完全一致（`classify_cost_headroom_ast_identical=True`），状态 `SEALED_BLOB_VERIFIED_WITH_DOCUMENTED_LOCAL_FIX` | 【代码事实】 |
 | 进程 `working_tree_dirty` | F13 `working_tree_dirty = true`、`git_commit = "9814ae6"`、`exit_mode = "legacy"`、`main_ledger_exit_mode_guard = "LOCKED_TO_CONFIG"` | 【日志实跑】 |
 | F13 缺失字段缺口 | F13 **不含** `prereg_hash` 与 `v2_restart_process_start_unix` 字段（`prereg_hash_present_in_manifest=False`、`v2_restart_process_start_unix_present_in_manifest=False`） | 【日志实跑】 |
 | process_start 绑定 | `logs/2026-12/2026-12-26/runtime.out.06.log` 程序实测第 **396** 行：`=== AI300_DRY_RUN process_start @ 2026-12-26 07:52:16 UTC === [mode=public-binance, kline_align=ON, tf=900s]`；epoch `1798271536`（UTC `2026-12-26T07:52:16+00:00`、北京 `15:52:16`），`start_ts - restart_epoch = 1798272000 - 1798271536 = 464` 秒，`start_ts` = BJT `2026-12-26 16:00:00` / UTC `2026-12-26 08:00:00` | 【日志实跑】 |

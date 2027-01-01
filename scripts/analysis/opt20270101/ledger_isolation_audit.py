@@ -478,7 +478,7 @@ def compute_ledger_isolation(root) -> dict:
         "status": "COLLINEAR_NOT_IDENTIFIABLE",
         "primary_cramers_v": v_cfg,
         "code_config_evidence": {
-            "source_ref": "scripts/run_live_dry_run.py:1182-1200 build_paper_exit_ab_ledgers（只读引用）",
+            "source_ref": "scripts/run_live_dry_run.py:1178-1200 build_paper_exit_ab_ledgers（函数定义起于 :1178，只读引用）",
             "ab_legacy_exit_config": "PaperExitConfig(mode='legacy', enforce_ledger_exit_mode=True) → early_breakeven_enabled 取默认值 False（实测默认=False）",
             "ab_trend_capture_exit_config": f"PaperExitConfig(mode='trend_capture', early_breakeven_enabled=config.mirror_ab_payoff_pilot_enabled, ...) → manifest resolved_config.mirror_ab_payoff_pilot_enabled={pilot_enabled}",
             "ab_legacy_paper_exit_config_default_early_breakeven_enabled": eb_default,

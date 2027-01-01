@@ -41,7 +41,24 @@ V2_RESTART_PROCESS_START_TS = 1798271536
 
 DEFAULT_OUT_REL = "reports/research/20270101_baseline_reproduction.json"
 SEALED_F10_COMMIT = "9814ae6f98b7397ffa23220470cb045bdf32fda0"
+BASE_COMMIT_5AA9A8F = "5aa9a8fb80bee2ce5f198556411ce7f5de6802db"
 EXPECTED_CRITERION_HASH = "9b3a17eff99c445b9669cd01b24603ba883ee286e2d39d1b3c6c9a97f4fa97c4"
+
+PROTECTED_PATHS_SPEC = [
+    "src/",
+    "configs/",
+    "scripts/run_live_dry_run.py",
+    "scripts/vps_dry_run_healthcheck.py",
+    "scripts/analysis/opt20261226/exit_sim.py",
+    "docs/plans/ai300_oos_prereg_v2.json",
+    "docs/plans/ai300_oos_prereg_v2.md",
+    "reports/analysis/",
+    "reports/strategy_optimization/",
+]
+# 报告类受保护目录内非忽略的 untracked 文件也纳入违规检查；
+# configs/ 与 docs/plans/ 下存在 3 个任务前已存在的历史 untracked 文件，故未跟踪检查只针对上述报告目录
+# （已跟踪文件修改/暂存/相对 BASE 差异对全部 PROTECTED_PATHS_SPEC 生效）。
+PROTECTED_UNTRACKED_REPORT_DIRS = ["reports/analysis/", "reports/strategy_optimization/"]
 
 F01_F14_EXPECTED = {
     "F01": {"path": "reports/analysis/weekly_20270101/attribution_20261226_20270101.json", "sha256": "ddb13026aba959018323b4486f00a2db34d377e8e8c2850faa1b6e46d44d73d4"},
@@ -78,6 +95,32 @@ def write_json_lf(path, obj) -> None:
 
 def _git(root: Path, args: list[str], *, check: bool = True) -> subprocess.CompletedProcess:
     return subprocess.run(["git", *args], cwd=str(root), capture_output=True, text=True, check=check)
+
+
+def check_protected_paths_clean(root: Path) -> dict:
+    """实测受保护路径相对 BASE 5aa9a8f 及未提交（staged/unstaged）变更是否为 0，报告目录无新增未忽略 untracked。"""
+    root = Path(root)
+    diff_vs_base = sorted(set(_git(root, ["diff", "--name-only", BASE_COMMIT_5AA9A8F, "--", *PROTECTED_PATHS_SPEC]).stdout.split()))
+    unstaged = sorted(set(_git(root, ["diff", "--name-only", "--", *PROTECTED_PATHS_SPEC]).stdout.split()))
+    staged = sorted(set(_git(root, ["diff", "--cached", "--name-only", "--", *PROTECTED_PATHS_SPEC]).stdout.split()))
+    untracked_report = sorted(set(_git(
+        root, ["ls-files", "--others", "--exclude-standard", "--", *PROTECTED_UNTRACKED_REPORT_DIRS]
+    ).stdout.split()))
+    flagged = sorted(set(diff_vs_base) | set(unstaged) | set(staged) | set(untracked_report))
+    return {
+        "clean": not flagged,
+        "protected_paths": list(PROTECTED_PATHS_SPEC),
+        "base_commit": BASE_COMMIT_5AA9A8F,
+        "diff_vs_base_paths": diff_vs_base,
+        "unstaged_tracked_diff_paths": unstaged,
+        "staged_tracked_diff_paths": staged,
+        "untracked_nonignored_paths_in_protected_report_dirs": untracked_report,
+        "flagged_paths": flagged,
+        "note": (
+            "已跟踪文件覆盖全部 9 类保护路径（含 src/ configs/ 等）；configs/、docs/plans/ 下 3 个任务前已存在的历史 untracked 文件"
+            "非本轮改动，不作为保护路径被改证据；reports/analysis/ 与 reports/strategy_optimization/ 另检查非忽略 untracked（尊重 .gitignore）。"
+        ),
+    }
 
 
 def trade_key(r: dict):
@@ -339,6 +382,9 @@ def run_isolated_reruns(root) -> dict:
     c_script = root / "scripts/analysis/weekly_counterfactual_20270101.py"
     f01_bytes = (root / F01_F14_EXPECTED["F01"]["path"]).read_bytes()
     f02_bytes = (root / F01_F14_EXPECTED["F02"]["path"]).read_bytes()
+    protected_ids = ["F01", "F02", "F03"]
+    protected_paths = {fid: root / F01_F14_EXPECTED[fid]["path"] for fid in protected_ids}
+    protected_before = {fid: sha256_file(p) for fid, p in protected_paths.items()}
     with tempfile.TemporaryDirectory(prefix="opt20270101_rerun_") as td:
         tdp = Path(td)
         a_json_out = tdp / "a.json"
@@ -444,23 +490,32 @@ def run_isolated_reruns(root) -> dict:
                 "semantic_and_metric_fields_identical": bool(not unexpected and not non_git_block_diffs and masked_equal),
                 "identical_after_masking_env_git_fields": masked_equal,
             }
-        passed = bool(
-            a_info["exit_code"] == 0
-            and c_info["exit_code"] == 0
-            and c_info["byte_identical"]
-            and a_diff["semantic_and_metric_fields_identical"]
-            and not a_diff["unexpected_diff_paths"]
-        )
-        return {
-            "executed": True,
-            "status": "PASS" if passed else "FAIL",
-            "passed": passed,
-            "a": a_info,
-            "c": c_info,
-            "a_diff": a_diff,
-            "temporary_directory_cleaned_up": True,
-            "protected_outputs_untouched": True,
-        }
+    protected_after = {fid: sha256_file(p) for fid, p in protected_paths.items()}
+    protected_untouched = protected_before == protected_after
+    passed = bool(
+        a_info["exit_code"] == 0
+        and c_info["exit_code"] == 0
+        and c_info["byte_identical"]
+        and a_diff["semantic_and_metric_fields_identical"]
+        and not a_diff["unexpected_diff_paths"]
+        and protected_untouched
+    )
+    return {
+        "executed": True,
+        "status": "PASS" if passed else "FAIL",
+        "passed": passed,
+        "a": a_info,
+        "c": c_info,
+        "a_diff": a_diff,
+        "temporary_directory_cleaned_up": True,
+        "protected_outputs_untouched": protected_untouched,
+        "protected_output_ids_order": protected_ids,
+        "protected_outputs_paths": {fid: F01_F14_EXPECTED[fid]["path"] for fid in protected_ids},
+        "protected_outputs_sha256_before": protected_before,
+        "protected_outputs_sha256_after": protected_after,
+        "protected_outputs_sha256_before_list": [protected_before[fid] for fid in protected_ids],
+        "protected_outputs_sha256_after_list": [protected_after[fid] for fid in protected_ids],
+    }
 
 
 def _spearman_rho(xs: list[float], ys: list[float]) -> float:
@@ -978,25 +1033,39 @@ def run_baseline_reproduction(root, *, run_isolated_reruns=True, out_path=None) 
     else:
         rr_block = {"executed": False, "status": "NOT_RUN", "passed": None, "reason": "run_isolated_reruns=False / --skip-reruns（调用方显式跳过）"}
 
-    core_pass = bool(
+    protected_check = check_protected_paths_clean(root)
+    non_rerun_core_pass = bool(
         non_f10_ok and f10_ok and crit_val == EXPECTED_CRITERION_HASH
         and w_block["passed"] and le_block["four_non_winner_buckets_cover_15_only"] and le_block["all_23_unique_assignment"]
         and stale_block["passed"] and bridge_block["passed"] and h4_block["passed"]
+        and protected_check["clean"]
     )
-    if run_isolated_reruns:
-        core_pass = core_pass and bool(rr_block["passed"])
-    status = "BASELINE_REPRODUCED" if core_pass else "BASELINE_REPRODUCTION_FAIL"
+    if not run_isolated_reruns:
+        core_pass = False
+        status = "NOT_RUN"
+        detail_status = "BASELINE_REPRODUCTION_RERUNS_NOT_RUN"
+    elif non_rerun_core_pass and bool(rr_block.get("passed")) and rr_block.get("protected_outputs_untouched") is True:
+        core_pass = True
+        status = "BASELINE_REPRODUCED"
+        detail_status = "ALL_CORE_CHECKS_AND_ISOLATED_RERUNS_PASSED"
+    else:
+        core_pass = False
+        status = "BASELINE_REPRODUCTION_FAIL"
+        detail_status = "BASELINE_REPRODUCTION_CORE_CHECK_FAILED"
     rep = {
         "report_id": "20270101_task1_baseline_reproduction",
         "baseline_status": status,
+        "detail_status": detail_status,
+        "core_pass": core_pass,
+        "non_rerun_core_checks_pass": non_rerun_core_pass,
         "orders_submitted": 0,
         "exchange_mutation_enabled": False,
         "vps_restarted": False,
         "network_access_performed": False,
         "pnl_caliber": "net_pnl_full",
-        "protected_paths_zero_diff_vs_5aa9a8f": bool(
-            _git(root, ["diff", "--name-only", "5aa9a8f", "--", "src/", "configs/", "scripts/run_live_dry_run.py", "scripts/vps_dry_run_healthcheck.py", "scripts/analysis/opt20261226/exit_sim.py"], check=False).stdout.strip() == ""
-        ),
+        "protected_paths_zero_diff_vs_5aa9a8f": not protected_check["diff_vs_base_paths"],
+        "protected_paths_clean_including_uncommitted": protected_check["clean"],
+        "protected_paths_check": protected_check,
         "f01_f14_hash_checks": hash_checks,
         "f10_hash_policy_passed": f10_ok,
         "non_f10_13_hashes_all_matched": non_f10_ok,
@@ -1030,11 +1099,16 @@ def main(argv=None) -> int:
     rep = run_baseline_reproduction(root, run_isolated_reruns=not args.skip_reruns, out_path=out)
     print(json.dumps({
         "baseline_status": rep["baseline_status"],
+        "detail_status": rep["detail_status"],
         "out": str(out),
         "reruns_executed": rep["isolated_reruns"]["executed"],
         "unexpected_diff_paths": rep["isolated_reruns"].get("a_diff", {}).get("unexpected_diff_paths") if rep["isolated_reruns"]["executed"] else None,
     }, ensure_ascii=False))
-    return 0 if rep["baseline_status"] == "BASELINE_REPRODUCED" else 1
+    if rep["baseline_status"] == "BASELINE_REPRODUCED":
+        return 0
+    if rep["baseline_status"] == "NOT_RUN":
+        return 3
+    return 2
 
 
 if __name__ == "__main__":
