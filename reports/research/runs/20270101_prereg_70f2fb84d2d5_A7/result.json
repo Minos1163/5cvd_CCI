@@ -1,0 +1,246 @@
+{
+  "candidate_id": "A7",
+  "schema_version": "task4-candidate-result-v1",
+  "evaluation_scope": "V2_LOCKED_READOUT_PENDING",
+  "strategy_verdict": "NO_GO",
+  "live_permission": "NO_GO",
+  "prereg_sha256": "70f2fb84d2d52a7d6d95ceb699a08c1e20aef74e27a3a59a7d0b5367a491c76f",
+  "prereg_hash": "70f2fb84d2d52a7d6d95ceb699a08c1e20aef74e27a3a59a7d0b5367a491c76f",
+  "prereg_locked_at_utc": "2027-01-01T13:09:27.045Z",
+  "prereg_file_sha256": "b5939a065a80e0d3aaefe603afb0fc27fd178b4a45f01b8add764cde7b7ed172",
+  "created_at_utc": "2027-01-01T13:31:47.099Z",
+  "status": "NOT_EVALUATED",
+  "confirmatory_status": "NOT_EVALUATED",
+  "execution_status": "NOT_EVALUATED",
+  "execution_integrity_status": "NOT_EVALUATED",
+  "status_semantics": "execution_integrity_status/execution_status = ENGINEERING_AND_CONTROL_COMPLETENESS_ONLY_NOT_STRATEGY_EDGE_PASS; status/strategy_edge_status = exploratory economic edge label",
+  "fee_tier": "UNKNOWN",
+  "metrics": null,
+  "n_positions": 0,
+  "n_skipped": 0,
+  "intention_denominator_n": 0,
+  "experiment_max_bar_open_ts": 1798271100,
+  "v2_oos_bar_violation_count": 0,
+  "parameter_tuning_performed": false,
+  "parameter_search_count": 0,
+  "fit_required": false,
+  "parameter_provenance": "EX_ANTE_LOCKED_BEFORE_MATRIX_RUN_NOT_FITTED_ON_DATA",
+  "strategy_edge_status": "NOT_EVALUATED",
+  "reason_code": "V2_PREREG_LOCKED_FORMAL_READOUT_AFTER_2027_01_11_16_00_BJT",
+  "folds": null,
+  "fragility_sensitivity_diagnostic_only": null,
+  "p_raw": null,
+  "holm_family": "v2_confirmatory_family",
+  "v2_family_not_executed": true,
+  "formal_holm_status": "NOT_RUN",
+  "denominator_reconciliation": {
+    "unique_position_id_n": 0,
+    "trades_csv_row_n": 0,
+    "executed_position_n_for_intention": 0,
+    "skipped_csv_row_n": 0,
+    "skipped_reason_code_histogram": {},
+    "empty_reason_code_rows_n": 0,
+    "intention_denominator_n": 0,
+    "formula": "NOT_EVALUATED formal v2 candidate: trades.csv 0 rows and skipped_opportunities.csv 0 rows; n_positions==0 is empty row count, all performance metrics are None (never 0)"
+  },
+  "cost_scenarios": null,
+  "parameter_drift_count": 0,
+  "deferred_items_status": "NOT_RUN",
+  "positive_controls": {
+    "status": "NOT_RUN",
+    "reason_code": "FORMAL_V2_READOUT_DEFERRED"
+  },
+  "negative_controls": {
+    "status": "NOT_RUN",
+    "reason_code": "NO_FRESH_CONFIRMATORIAL_PAIRED_TEST_RUN"
+  },
+  "primary_cost_scenario": "base",
+  "experiment_tier": "EXIT_EXPERIMENT",
+  "name": "A7 H4 early_be_1r — NOT_EVALUATED static audit & published descriptive reference only",
+  "primary_variable": "H4 exit profile early_be_1r (early_breakeven_enabled=True, trigger_r=1.0) vs legacy control (v2 confirmatory family H4)",
+  "v2_member": "H4",
+  "static_audit": {
+    "v2_prereg_path": "docs/plans/ai300_oos_prereg_v2.json",
+    "v2_prereg_file_sha256": "caf7f71bb9736341ef96c394137fdd6f209ef26f817cf026f67d1f5c569d7560",
+    "v2_prereg_hash_recorded": "82e6d96503391426df2c15ca571d16c101e58f77b734fd2663888ca502644730",
+    "v2_prereg_hash_recomputed": "82e6d96503391426df2c15ca571d16c101e58f77b734fd2663888ca502644730",
+    "v2_prereg_hash_algorithm": "sha256(json.dumps({k:v for k,v in v2.items() if k!='prereg_hash'}, sort_keys=True, separators=(',',':'), ensure_ascii=False).encode('utf-8'))",
+    "prereg_hash_matches_expected": true,
+    "locked_at_unix": 1798267750,
+    "start_ts": 1798272000,
+    "start_ts_provenance": "manifest_binding_sidecar.EXPECTED_START_TS (v2 restart run_manifest bound start epoch; start_rule formula in v2 prereg window.start_rule)",
+    "locked_before_start": true,
+    "git_diff_vs_base_v2_prereg_and_config_empty": true,
+    "git_diff_vs_local_base_commit_empty": true,
+    "formal_holm_status": "NOT_RUN",
+    "no_confirmatory_holm_run": true,
+    "parameter_drift_count": 0,
+    "audit_type": "STATIC_PARAMETER_AUDIT_AND_PUBLISHED_DESCRIPTIVE_REFERENCE_ONLY",
+    "h4_source": {
+      "candidate_profile_verbatim": "early_be_1r（唯一确认性保本变体：early_breakeven_enabled=True, trigger_r=1.0，其余与 legacy 完全一致）",
+      "control_profile_verbatim": "legacy",
+      "endpoint_primary_verbatim": "固定行政随访 32 根 15m（8h）的 MTM 净价值（含建仓份额成本与假设平仓成本 10bps）",
+      "endpoint_sensitivity_verbatim": "自然生命周期闭合全腿 net_pnl_full（并列报告右删失数）",
+      "fill_assumptions_both_reported_verbatim": [
+        "paper_stop_exact_legacy_order",
+        "tp_first_and_open_gap_stress"
+      ],
+      "pass_extra_conditions_verbatim": "paired mean_diff ci_low>0 且 Holm p_adj<0.05 且 left_tail_5pct_diff >= -5 USDT 且 top5_right_tail_retention >= 0.5 且 mfe_mirage=False（随机时点同持有期安慰剂均值 < 0.5*真实改善）且 n_blocks>=10"
+    },
+    "checks": {
+      "candidate_profile_is_early_be_1r": true,
+      "trigger_r_equals_1_0": true,
+      "trigger_r_parsed": 1.0,
+      "early_breakeven_enabled_true": true,
+      "early_breakeven_enabled_parsed": true,
+      "control_profile_is_legacy": true,
+      "endpoint_admin_32_bars_15m_mtm_text_present": true,
+      "exit_sim_profile_cross_check_early_be_1r": true,
+      "exit_sim_py_diff_vs_base_empty": true,
+      "prereg_h4_trigger_r_matches_prereg_json_A7": true
+    },
+    "exit_sim_profile_facts_readonly": {
+      "profile": "early_be_1r",
+      "early_breakeven_enabled": true,
+      "early_breakeven_trigger_r": 1.0,
+      "max_hold_bars": 32
+    },
+    "published_descriptive_references": {
+      "h4_mean_diff": {
+        "source_file": "reports/analysis/weekly_20270101/attribution_20261226_20270101.json",
+        "json_key_path": "section6_counterfactual_and_mechanism_audit.counterfactual_scenarios_W_all_from_C.H4_early_be_1r__paper_stop_exact_legacy_order.mean_diff",
+        "value": -0.4741,
+        "status": "PUBLISHED_DESCRIPTIVE_VALUE",
+        "label": "A_JSON_PUBLISHED_DESCRIPTIVE_REFERENCE_ONLY_NOT_NEW_CONFIRMATION"
+      },
+      "h4_ci95_diff": {
+        "source_file": "reports/analysis/weekly_20270101/attribution_20261226_20270101.json",
+        "json_key_path": "section6_counterfactual_and_mechanism_audit.counterfactual_scenarios_W_all_from_C.H4_early_be_1r__paper_stop_exact_legacy_order.ci95_diff",
+        "value": [
+          -1.3392,
+          0.3245
+        ],
+        "status": "PUBLISHED_DESCRIPTIVE_VALUE",
+        "label": "A_JSON_PUBLISHED_DESCRIPTIVE_REFERENCE_ONLY_NOT_NEW_CONFIRMATION"
+      },
+      "h4_left_tail_5pct_diff": {
+        "source_file": "reports/analysis/weekly_20270101/attribution_20261226_20270101.json",
+        "json_key_path": "section6_counterfactual_and_mechanism_audit.counterfactual_scenarios_W_all_from_C.H4_early_be_1r__paper_stop_exact_legacy_order.left_tail_5pct_diff",
+        "value": -5.7078,
+        "status": "PUBLISHED_DESCRIPTIVE_VALUE",
+        "label": "A_JSON_PUBLISHED_DESCRIPTIVE_REFERENCE_ONLY_NOT_NEW_CONFIRMATION"
+      },
+      "h4_top5_right_tail_retention": {
+        "source_file": "reports/analysis/weekly_20270101/attribution_20261226_20270101.json",
+        "json_key_path": "section6_counterfactual_and_mechanism_audit.counterfactual_scenarios_W_all_from_C.H4_early_be_1r__paper_stop_exact_legacy_order.top5_right_tail_retention",
+        "value": 0.9094,
+        "status": "PUBLISHED_DESCRIPTIVE_VALUE",
+        "label": "A_JSON_PUBLISHED_DESCRIPTIVE_REFERENCE_ONLY_NOT_NEW_CONFIRMATION"
+      },
+      "h4_baseline_sum": {
+        "source_file": "reports/analysis/weekly_20270101/attribution_20261226_20270101.json",
+        "json_key_path": "section6_counterfactual_and_mechanism_audit.counterfactual_scenarios_W_all_from_C.H4_early_be_1r__paper_stop_exact_legacy_order.baseline_sum",
+        "value": -61.397,
+        "status": "PUBLISHED_DESCRIPTIVE_VALUE",
+        "label": "A_JSON_PUBLISHED_DESCRIPTIVE_REFERENCE_ONLY_NOT_NEW_CONFIRMATION"
+      },
+      "h4_candidate_sum": {
+        "source_file": "reports/analysis/weekly_20270101/attribution_20261226_20270101.json",
+        "json_key_path": "section6_counterfactual_and_mechanism_audit.counterfactual_scenarios_W_all_from_C.H4_early_be_1r__paper_stop_exact_legacy_order.candidate_sum",
+        "value": -72.3022,
+        "status": "PUBLISHED_DESCRIPTIVE_VALUE",
+        "label": "A_JSON_PUBLISHED_DESCRIPTIVE_REFERENCE_ONLY_NOT_NEW_CONFIRMATION"
+      },
+      "h4_n_pairs": {
+        "source_file": "reports/analysis/weekly_20270101/attribution_20261226_20270101.json",
+        "json_key_path": "section6_counterfactual_and_mechanism_audit.counterfactual_scenarios_W_all_from_C.H4_early_be_1r__paper_stop_exact_legacy_order.n_pairs",
+        "value": 23,
+        "status": "PUBLISHED_DESCRIPTIVE_VALUE",
+        "label": "A_JSON_PUBLISHED_DESCRIPTIVE_REFERENCE_ONLY_NOT_NEW_CONFIRMATION"
+      },
+      "h4_mde": {
+        "source_file": "reports/analysis/weekly_20270101/attribution_20261226_20270101.json",
+        "json_key_path": "section6_counterfactual_and_mechanism_audit.counterfactual_scenarios_W_all_from_C.H4_early_be_1r__paper_stop_exact_legacy_order.mde",
+        "value": 1.4845,
+        "status": "PUBLISHED_DESCRIPTIVE_VALUE",
+        "label": "A_JSON_PUBLISHED_DESCRIPTIVE_REFERENCE_ONLY_NOT_NEW_CONFIRMATION"
+      },
+      "h4_natural_lifecycle_mean_diff": {
+        "source_file": "reports/analysis/weekly_20270101/attribution_20261226_20270101.json",
+        "json_key_path": "section6_counterfactual_and_mechanism_audit.counterfactual_scenarios_W_all_from_C.H4_early_be_1r__paper_stop_exact_legacy_order.natural_lifecycle_sensitivity.mean_natural_diff",
+        "value": -0.47414173278982585,
+        "status": "PUBLISHED_DESCRIPTIVE_VALUE",
+        "label": "A_JSON_PUBLISHED_DESCRIPTIVE_REFERENCE_ONLY_NOT_NEW_CONFIRMATION"
+      },
+      "h4_tp_first_mean_diff": {
+        "source_file": "reports/analysis/weekly_20270101/attribution_20261226_20270101.json",
+        "json_key_path": "section6_counterfactual_and_mechanism_audit.counterfactual_scenarios_W_all_from_C.H4_early_be_1r__tp_first_and_open_gap_stress.mean_diff",
+        "value": 0.1482,
+        "status": "PUBLISHED_DESCRIPTIVE_VALUE",
+        "label": "A_JSON_PUBLISHED_DESCRIPTIVE_REFERENCE_ONLY_NOT_NEW_CONFIRMATION"
+      },
+      "placebo_mean_diff_paper_stop": {
+        "source_file": "reports/analysis/weekly_20270101/attribution_20261226_20270101.json",
+        "json_key_path": "section6_counterfactual_and_mechanism_audit.early_be_placebo_from_C.paper_stop_exact_legacy_order.placebo_mean_diff",
+        "value": -0.2514,
+        "status": "PUBLISHED_DESCRIPTIVE_VALUE",
+        "label": "A_JSON_PUBLISHED_DESCRIPTIVE_REFERENCE_ONLY_NOT_NEW_CONFIRMATION"
+      },
+      "mfe_mirage_descriptive_flag": {
+        "source_file": "reports/analysis/weekly_20270101/attribution_20261226_20270101.json",
+        "json_key_path": "section6_counterfactual_and_mechanism_audit.early_be_placebo_from_C.paper_stop_exact_legacy_order.mfe_mirage_descriptive_flag",
+        "value": false,
+        "status": "PUBLISHED_DESCRIPTIVE_VALUE",
+        "label": "A_JSON_PUBLISHED_DESCRIPTIVE_REFERENCE_ONLY_NOT_NEW_CONFIRMATION"
+      },
+      "fill_sensitivity_verdict": {
+        "source_file": "reports/research/20270101_fill_model_stress.json",
+        "json_key_path": "fill_sensitivity_verdict",
+        "value": "NOT_ESTABLISHED",
+        "status": "PUBLISHED_DESCRIPTIVE_VALUE",
+        "label": "A_JSON_PUBLISHED_DESCRIPTIVE_REFERENCE_ONLY_NOT_NEW_CONFIRMATION"
+      },
+      "fill_stress_conclusion_robustness": {
+        "source_file": "reports/research/20270101_fill_model_stress.json",
+        "json_key_path": "conclusion_robustness",
+        "value": "NOT_ESTABLISHED",
+        "status": "PUBLISHED_DESCRIPTIVE_VALUE",
+        "label": "A_JSON_PUBLISHED_DESCRIPTIVE_REFERENCE_ONLY_NOT_NEW_CONFIRMATION"
+      }
+    },
+    "task3_method_note": "Task 3 fill stress fill_sensitivity_verdict and conclusion_robustness are NOT_ESTABLISHED; published H4 mean_diff is -0.4741 with CI95 [-1.3392, 0.3245] crossing zero and mfe_mirage descriptive flag False (placebo -0.2514 also negative). None of these constitute new confirmatory evidence.",
+    "required_h4_readout_items_mapping": {
+      "admin_32_bars": {
+        "status": "PUBLISHED_DESCRIPTIVE_REFERENCE_ONLY_NOT_NEW_CONFIRMATION",
+        "formal_v2_readout_status": "NOT_RUN"
+      },
+      "natural_lifecycle": {
+        "status": "PUBLISHED_DESCRIPTIVE_REFERENCE_ONLY_NOT_NEW_CONFIRMATION",
+        "formal_v2_readout_status": "NOT_RUN"
+      },
+      "fill_stress": {
+        "status": "PUBLISHED_NOT_ESTABLISHED",
+        "formal_v2_readout_status": "NOT_RUN",
+        "reason_code": "FILL_SENSITIVITY_NOT_ESTABLISHED_IN_TASK3"
+      },
+      "mfe_mirage": {
+        "status": "PUBLISHED_DESCRIPTIVE_REFERENCE_ONLY_NOT_NEW_CONFIRMATION",
+        "formal_v2_readout_status": "NOT_RUN"
+      },
+      "top5_right_tail_retention": {
+        "status": "PUBLISHED_DESCRIPTIVE_REFERENCE_ONLY_NOT_NEW_CONFIRMATION",
+        "formal_v2_readout_status": "NOT_RUN"
+      },
+      "paired_holm_on_v2_oos": {
+        "status": "NOT_RUN",
+        "formal_v2_readout_after_bjt": "2027-01-11 16:00 BJT",
+        "reason_code": "V2_PREREG_LOCKED_FORMAL_READOUT_AFTER_2027_01_11_16_00_BJT"
+      }
+    },
+    "deferred_items_status": "NOT_RUN"
+  },
+  "run_id": "20270101_prereg_70f2fb84d2d5_A7",
+  "run_dir": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_A7",
+  "trades_csv_sha256": "e1ff45c7c804eec78507cad85d7195f596ae5020cd77472e060542953dda3a26",
+  "skipped_csv_sha256": "85e0a8cd5dee583e97abe086cf185044ac1be8f1b6db79c31b00cfb65ffd4568"
+}

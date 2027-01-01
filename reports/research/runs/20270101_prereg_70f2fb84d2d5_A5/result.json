@@ -1,0 +1,1135 @@
+{
+  "candidate_id": "A5",
+  "schema_version": "task4-candidate-result-v1",
+  "evaluation_scope": "EXPLORATORY_PRE_V2_NOT_CONFIRMATORY",
+  "strategy_verdict": "NO_GO",
+  "live_permission": "NO_GO",
+  "prereg_sha256": "70f2fb84d2d52a7d6d95ceb699a08c1e20aef74e27a3a59a7d0b5367a491c76f",
+  "prereg_hash": "70f2fb84d2d52a7d6d95ceb699a08c1e20aef74e27a3a59a7d0b5367a491c76f",
+  "prereg_locked_at_utc": "2027-01-01T13:09:27.045Z",
+  "prereg_file_sha256": "b5939a065a80e0d3aaefe603afb0fc27fd178b4a45f01b8add764cde7b7ed172",
+  "created_at_utc": "2027-01-01T13:31:45.563Z",
+  "status": "NOT_ESTABLISHED",
+  "confirmatory_status": "NOT_RUN",
+  "execution_status": "PASS",
+  "execution_integrity_status": "PASS",
+  "status_semantics": "execution_integrity_status/execution_status = ENGINEERING_AND_CONTROL_COMPLETENESS_ONLY_NOT_STRATEGY_EDGE_PASS; status/strategy_edge_status = exploratory economic edge label",
+  "fee_tier": "UNKNOWN",
+  "metrics": {
+    "n_positions": 436,
+    "expectancy": -3.322153737918018,
+    "net_mean": -3.322153737918018,
+    "net_sum": -1448.4590297322559,
+    "net_pnl_full_sum": -1448.4590297322559,
+    "median_trade": -3.5904203325803876,
+    "win_rate": 0.14678899082568808,
+    "payoff": 0.46010701008089083,
+    "profit_factor": 0.0791581952827339,
+    "gross_pnl_sum": -106.48504288306027,
+    "fees_sum": 87.2163375293614,
+    "slippage_cost_sum": 1254.7576493198342,
+    "funding_overlay_sum": -1.4048290380648696,
+    "close_only_net_pnl_sum": -193.70138041242168,
+    "r_mean": -1.4434918307108844,
+    "r_median": -1.659254676970769,
+    "r_multiple_mean": -1.4434918307108844,
+    "r_multiple_median": -1.659254676970769,
+    "max_drawdown": 1448.4590297322757,
+    "max_drawdown_pct": 0.14484590297322758,
+    "max_drawdown_curve_definition": "CLOSED_POSITION_CUMULATIVE_NET_ORDERED_BY_EXIT_TIME",
+    "left_tail_5pct": -7.133149067662333,
+    "cvar_5pct": -11.733163998226694,
+    "turnover_usdt": 174432.6750587228,
+    "turnover_x_initial_equity": 17.443267505872278,
+    "top1_profit_share": 0.06608051515431264,
+    "top3_profit_share": 0.16712004515117565,
+    "top5_profit_share": 0.2439081435078744,
+    "top1_share_of_net_sum": null,
+    "top3_share_of_net_sum": null,
+    "top5_share_of_net_sum": null,
+    "largest_loss_share": 0.011108101862785939,
+    "gini_of_positive_profits": 0.4218085223608524,
+    "gini_net_pnl": 0.4218085223608524,
+    "largest_winning_cluster_share": 0.10595833660666973,
+    "by_symbol_net": {
+      "AAVEUSDT": {
+        "n_positions": 12,
+        "net_sum": -52.22066307316282
+      },
+      "ADAUSDT": {
+        "n_positions": 8,
+        "net_sum": -21.30776348024241
+      },
+      "AVAXUSDT": {
+        "n_positions": 10,
+        "net_sum": -31.413470516772026
+      },
+      "BCHUSDT": {
+        "n_positions": 35,
+        "net_sum": -90.21428790581845
+      },
+      "BNBUSDT": {
+        "n_positions": 14,
+        "net_sum": -27.92136294360175
+      },
+      "BTWUSDT": {
+        "n_positions": 20,
+        "net_sum": -225.38925288129428
+      },
+      "CCUSDT": {
+        "n_positions": 23,
+        "net_sum": -92.03758064240337
+      },
+      "DOGEUSDT": {
+        "n_positions": 26,
+        "net_sum": -83.06981974161006
+      },
+      "ENAUSDT": {
+        "n_positions": 5,
+        "net_sum": -32.50901102793185
+      },
+      "ETHUSDT": {
+        "n_positions": 1,
+        "net_sum": -4.509341163161638
+      },
+      "HBARUSDT": {
+        "n_positions": 7,
+        "net_sum": -21.849109926530083
+      },
+      "HYPEUSDT": {
+        "n_positions": 33,
+        "net_sum": -94.09521695331497
+      },
+      "LINKUSDT": {
+        "n_positions": 33,
+        "net_sum": -97.1439476231715
+      },
+      "LTCUSDT": {
+        "n_positions": 13,
+        "net_sum": -32.617388399287364
+      },
+      "MUSDT": {
+        "n_positions": 17,
+        "net_sum": -34.69683383819758
+      },
+      "NEARUSDT": {
+        "n_positions": 68,
+        "net_sum": -167.99131467101262
+      },
+      "PAXGUSDT": {
+        "n_positions": 3,
+        "net_sum": -2.9553941683052796
+      },
+      "QNTUSDT": {
+        "n_positions": 12,
+        "net_sum": -29.315188837275777
+      },
+      "SOLUSDT": {
+        "n_positions": 16,
+        "net_sum": -48.165324246087586
+      },
+      "SUIUSDT": {
+        "n_positions": 6,
+        "net_sum": -22.23412032311262
+      },
+      "TAOUSDT": {
+        "n_positions": 14,
+        "net_sum": -56.39268495818812
+      },
+      "TRXUSDT": {
+        "n_positions": 7,
+        "net_sum": 1.4054007116564575
+      },
+      "UNIUSDT": {
+        "n_positions": 41,
+        "net_sum": -132.566625366503
+      },
+      "VVVUSDT": {
+        "n_positions": 6,
+        "net_sum": -24.865390449642042
+      },
+      "XAUTUSDT": {
+        "n_positions": 2,
+        "net_sum": -3.5596023430189243
+      },
+      "XMRUSDT": {
+        "n_positions": 4,
+        "net_sum": -20.82373496426617
+      }
+    },
+    "by_utc_day_net": {
+      "2026-09-01": {
+        "n_positions": 5,
+        "net_sum": -23.809609149666407
+      },
+      "2026-09-02": {
+        "n_positions": 1,
+        "net_sum": -0.10814038548804872
+      },
+      "2026-09-03": {
+        "n_positions": 2,
+        "net_sum": -9.805404287323148
+      },
+      "2026-09-04": {
+        "n_positions": 1,
+        "net_sum": -5.476989735115096
+      },
+      "2026-09-05": {
+        "n_positions": 3,
+        "net_sum": -7.03368557886529
+      },
+      "2026-09-06": {
+        "n_positions": 1,
+        "net_sum": -4.718907161315784
+      },
+      "2026-09-07": {
+        "n_positions": 7,
+        "net_sum": -20.54407034040612
+      },
+      "2026-09-08": {
+        "n_positions": 4,
+        "net_sum": -15.390718564708699
+      },
+      "2026-09-09": {
+        "n_positions": 1,
+        "net_sum": 0.49503441176874863
+      },
+      "2026-09-10": {
+        "n_positions": 1,
+        "net_sum": -5.173921666449583
+      },
+      "2026-09-11": {
+        "n_positions": 4,
+        "net_sum": -14.48922557377895
+      },
+      "2026-09-14": {
+        "n_positions": 3,
+        "net_sum": -5.400895190677115
+      },
+      "2026-09-15": {
+        "n_positions": 1,
+        "net_sum": -4.161382222078469
+      },
+      "2026-09-16": {
+        "n_positions": 4,
+        "net_sum": -4.571197862162923
+      },
+      "2026-09-17": {
+        "n_positions": 2,
+        "net_sum": -4.366563574321186
+      },
+      "2026-09-19": {
+        "n_positions": 6,
+        "net_sum": -23.47522860582736
+      },
+      "2026-09-20": {
+        "n_positions": 2,
+        "net_sum": -11.347579641231588
+      },
+      "2026-09-21": {
+        "n_positions": 1,
+        "net_sum": -7.6285262303076
+      },
+      "2026-09-22": {
+        "n_positions": 4,
+        "net_sum": -12.633583095758258
+      },
+      "2026-09-23": {
+        "n_positions": 6,
+        "net_sum": -0.2467439564923799
+      },
+      "2026-09-24": {
+        "n_positions": 5,
+        "net_sum": -17.276908293592495
+      },
+      "2026-09-25": {
+        "n_positions": 3,
+        "net_sum": -12.785354616970958
+      },
+      "2026-09-26": {
+        "n_positions": 1,
+        "net_sum": -2.914802876901113
+      },
+      "2026-09-27": {
+        "n_positions": 3,
+        "net_sum": -5.127766957310252
+      },
+      "2026-09-28": {
+        "n_positions": 2,
+        "net_sum": -7.157070733605944
+      },
+      "2026-09-29": {
+        "n_positions": 3,
+        "net_sum": -16.377483169318438
+      },
+      "2026-09-30": {
+        "n_positions": 2,
+        "net_sum": -3.61393906190442
+      },
+      "2026-10-01": {
+        "n_positions": 7,
+        "net_sum": -5.25272650225557
+      },
+      "2026-10-02": {
+        "n_positions": 4,
+        "net_sum": -12.034067724130516
+      },
+      "2026-10-03": {
+        "n_positions": 3,
+        "net_sum": -3.177934765987804
+      },
+      "2026-10-04": {
+        "n_positions": 1,
+        "net_sum": -4.920881119664898
+      },
+      "2026-10-05": {
+        "n_positions": 3,
+        "net_sum": -11.538491712451542
+      },
+      "2026-10-06": {
+        "n_positions": 3,
+        "net_sum": -9.925434091087906
+      },
+      "2026-10-07": {
+        "n_positions": 1,
+        "net_sum": 3.635759586096766
+      },
+      "2026-10-08": {
+        "n_positions": 2,
+        "net_sum": 2.87103139050848
+      },
+      "2026-10-09": {
+        "n_positions": 5,
+        "net_sum": -16.261799657919354
+      },
+      "2026-10-10": {
+        "n_positions": 1,
+        "net_sum": -1.4261524225648372
+      },
+      "2026-10-11": {
+        "n_positions": 2,
+        "net_sum": -3.92308546215216
+      },
+      "2026-10-12": {
+        "n_positions": 3,
+        "net_sum": 3.8998482613969596
+      },
+      "2026-10-13": {
+        "n_positions": 2,
+        "net_sum": -4.335486612310518
+      },
+      "2026-10-14": {
+        "n_positions": 4,
+        "net_sum": -19.240203806248694
+      },
+      "2026-10-15": {
+        "n_positions": 1,
+        "net_sum": -3.236418721932628
+      },
+      "2026-10-16": {
+        "n_positions": 2,
+        "net_sum": -11.805376838460036
+      },
+      "2026-10-17": {
+        "n_positions": 5,
+        "net_sum": -19.494708227394646
+      },
+      "2026-10-18": {
+        "n_positions": 1,
+        "net_sum": -5.5993435407132175
+      },
+      "2026-10-19": {
+        "n_positions": 5,
+        "net_sum": -20.45540751394533
+      },
+      "2026-10-20": {
+        "n_positions": 3,
+        "net_sum": -7.880130231145348
+      },
+      "2026-10-26": {
+        "n_positions": 2,
+        "net_sum": -3.4734954219128893
+      },
+      "2026-10-27": {
+        "n_positions": 1,
+        "net_sum": -5.209629024413856
+      },
+      "2026-10-28": {
+        "n_positions": 2,
+        "net_sum": -8.179127013130914
+      },
+      "2026-10-29": {
+        "n_positions": 2,
+        "net_sum": 0.3243562671841633
+      },
+      "2026-10-30": {
+        "n_positions": 5,
+        "net_sum": -12.712754364588767
+      },
+      "2026-11-01": {
+        "n_positions": 2,
+        "net_sum": -6.021047305149824
+      },
+      "2026-11-03": {
+        "n_positions": 3,
+        "net_sum": -5.772797717096204
+      },
+      "2026-11-04": {
+        "n_positions": 3,
+        "net_sum": -7.172188558071093
+      },
+      "2026-11-05": {
+        "n_positions": 2,
+        "net_sum": 2.9706865192331984
+      },
+      "2026-11-06": {
+        "n_positions": 1,
+        "net_sum": -4.55365330049974
+      },
+      "2026-11-07": {
+        "n_positions": 1,
+        "net_sum": -3.3920858959701956
+      },
+      "2026-11-09": {
+        "n_positions": 2,
+        "net_sum": -10.702432628924878
+      },
+      "2026-11-10": {
+        "n_positions": 3,
+        "net_sum": -4.688977384501026
+      },
+      "2026-11-11": {
+        "n_positions": 7,
+        "net_sum": -18.10017841699931
+      },
+      "2026-11-13": {
+        "n_positions": 4,
+        "net_sum": -10.692052204191256
+      },
+      "2026-11-14": {
+        "n_positions": 8,
+        "net_sum": -4.887074865316023
+      },
+      "2026-11-15": {
+        "n_positions": 13,
+        "net_sum": -48.138958583297786
+      },
+      "2026-11-16": {
+        "n_positions": 8,
+        "net_sum": -35.86647626047992
+      },
+      "2026-11-17": {
+        "n_positions": 10,
+        "net_sum": -44.68255840089261
+      },
+      "2026-11-18": {
+        "n_positions": 7,
+        "net_sum": -18.84472936353755
+      },
+      "2026-11-19": {
+        "n_positions": 7,
+        "net_sum": -22.84177756759495
+      },
+      "2026-11-20": {
+        "n_positions": 2,
+        "net_sum": -6.647991178212743
+      },
+      "2026-11-21": {
+        "n_positions": 9,
+        "net_sum": -18.211472984595858
+      },
+      "2026-11-22": {
+        "n_positions": 5,
+        "net_sum": -15.55328414173901
+      },
+      "2026-11-23": {
+        "n_positions": 10,
+        "net_sum": -43.40879762313794
+      },
+      "2026-11-25": {
+        "n_positions": 3,
+        "net_sum": -2.5678116671494924
+      },
+      "2026-11-26": {
+        "n_positions": 3,
+        "net_sum": -10.089620879169743
+      },
+      "2026-11-27": {
+        "n_positions": 8,
+        "net_sum": -36.46790047289562
+      },
+      "2026-11-29": {
+        "n_positions": 4,
+        "net_sum": -16.862688009324913
+      },
+      "2026-11-30": {
+        "n_positions": 7,
+        "net_sum": -26.806444879536926
+      },
+      "2026-12-01": {
+        "n_positions": 7,
+        "net_sum": -10.386037919895179
+      },
+      "2026-12-02": {
+        "n_positions": 10,
+        "net_sum": -40.31146453806411
+      },
+      "2026-12-03": {
+        "n_positions": 5,
+        "net_sum": -35.57185499757468
+      },
+      "2026-12-04": {
+        "n_positions": 10,
+        "net_sum": -19.270559153705978
+      },
+      "2026-12-05": {
+        "n_positions": 3,
+        "net_sum": -21.391723885940262
+      },
+      "2026-12-06": {
+        "n_positions": 11,
+        "net_sum": -31.08914136098198
+      },
+      "2026-12-07": {
+        "n_positions": 9,
+        "net_sum": -38.631806450010586
+      },
+      "2026-12-08": {
+        "n_positions": 5,
+        "net_sum": -29.73625594647536
+      },
+      "2026-12-09": {
+        "n_positions": 10,
+        "net_sum": -36.910277247745505
+      },
+      "2026-12-10": {
+        "n_positions": 6,
+        "net_sum": 2.2368358851524874
+      },
+      "2026-12-11": {
+        "n_positions": 2,
+        "net_sum": -8.523198829203386
+      },
+      "2026-12-12": {
+        "n_positions": 4,
+        "net_sum": -13.233519320097425
+      },
+      "2026-12-13": {
+        "n_positions": 5,
+        "net_sum": -21.279223737739354
+      },
+      "2026-12-14": {
+        "n_positions": 6,
+        "net_sum": -46.06025879393103
+      },
+      "2026-12-15": {
+        "n_positions": 7,
+        "net_sum": -14.493658281777714
+      },
+      "2026-12-16": {
+        "n_positions": 11,
+        "net_sum": -47.53779133498732
+      },
+      "2026-12-17": {
+        "n_positions": 8,
+        "net_sum": -37.51355932069691
+      },
+      "2026-12-18": {
+        "n_positions": 7,
+        "net_sum": -19.069823900074624
+      },
+      "2026-12-19": {
+        "n_positions": 3,
+        "net_sum": -21.471973269221575
+      },
+      "2026-12-20": {
+        "n_positions": 3,
+        "net_sum": -9.742014955827015
+      },
+      "2026-12-21": {
+        "n_positions": 4,
+        "net_sum": -7.070472382529299
+      },
+      "2026-12-22": {
+        "n_positions": 2,
+        "net_sum": -7.690066075074011
+      },
+      "2026-12-23": {
+        "n_positions": 4,
+        "net_sum": -18.20978772249415
+      },
+      "2026-12-24": {
+        "n_positions": 7,
+        "net_sum": -40.72786702248191
+      },
+      "2026-12-25": {
+        "n_positions": 5,
+        "net_sum": -18.766062992084315
+      },
+      "2026-12-26": {
+        "n_positions": 2,
+        "net_sum": -11.512829020709258
+      }
+    },
+    "by_month_net": {
+      "2026-09": {
+        "n_positions": 78,
+        "net_sum": -245.14066411980886
+      },
+      "2026-10": {
+        "n_positions": 70,
+        "net_sum": -179.35165926922508
+      },
+      "2026-11": {
+        "n_positions": 132,
+        "net_sum": -420.0023137690514
+      },
+      "2026-12": {
+        "n_positions": 156,
+        "net_sum": -603.9643925741701
+      }
+    },
+    "mfe_mean": 2.558978538136653,
+    "mfe_median": 1.32837801983458,
+    "mae_mean": 1.976794288440612,
+    "mae_median": 1.6167674179936051,
+    "ever_in_profit_share": 0.8165137614678899,
+    "mfe_ge_1r_share": 0.3555045871559633,
+    "touched_tp_share": 0.2889908256880734,
+    "cost_to_turnover_ratio": 0.0076933635650397484,
+    "cost_to_initial_risk_ratio": 1.2215204067882928,
+    "cluster_n": 333,
+    "market_day_cluster_n": 103,
+    "cluster_size_min": 1,
+    "cluster_size_mean": 1.3093093093093093,
+    "cluster_size_max": 4,
+    "cluster_kish_n_eff": 273.1264367816092,
+    "kish_n_eff": 273.1264367816092,
+    "cluster_bootstrap_ci_low": -3.707188465334308,
+    "cluster_bootstrap_ci_high": -2.964639018661553,
+    "ci_low": -3.707188465334308,
+    "ci_high": -2.964639018661553,
+    "market_day_bootstrap_ci_low": -3.641347216503853,
+    "market_day_bootstrap_ci_high": -2.966287698358121,
+    "cluster_se": 0.18966967322273967,
+    "mde": 0.5313757528251446,
+    "mde_formula": "(1.959963984540054 + 0.8416212335729143) * statistics.stdev(cluster_bootstrap_replicate_means)",
+    "n_blocks": 333,
+    "power_reference_status": "POWER_REFERENCES_MET_EXPLORATORY_ONLY",
+    "underpowered_by_cluster_n": false,
+    "underpowered_by_mde": false,
+    "p_raw": 0.001996007984031936,
+    "p_two_sided_cluster_bootstrap": 0.001996007984031936,
+    "funding_status_counts": {
+      "MEASURED_OK": 129,
+      "NOT_APPLICABLE_PROVEN": 304,
+      "UNKNOWN": 3
+    },
+    "funding_measured_positions_n": 433,
+    "funding_none_positions_n": 3,
+    "gini_definition": "Gini over positive net profits only: sum_{i,j}|x_i-x_j|/(2*n_pos*sum(x)); largest_winning_cluster_share by symbol|utc_day cluster net",
+    "capital_usage_mean_margin_ratio": 0.0013454024018641334,
+    "capital_usage_peak_margin_ratio": 0.04,
+    "peak_concurrent_positions": 10
+  },
+  "n_positions": 436,
+  "n_skipped": 2,
+  "intention_denominator_n": 438,
+  "experiment_max_bar_open_ts": 1798271100,
+  "v2_oos_bar_violation_count": 0,
+  "parameter_tuning_performed": false,
+  "parameter_search_count": 0,
+  "fit_required": false,
+  "parameter_provenance": "EX_ANTE_LOCKED_BEFORE_MATRIX_RUN_NOT_FITTED_ON_DATA",
+  "experiment_tier": "COST_EXPERIMENT",
+  "name": "A5 cost & tradeability experiment on fixed A0 signals (primary P90)",
+  "primary_variable": "cost scenario (base / P75 / P90 / severe_stress) on identical fixed A0 entries & legacy exits",
+  "primary_mode": "natural_legacy_exit",
+  "fill_model": {
+    "profile": "legacy",
+    "fill_assumption": "paper_stop_exact_legacy_order",
+    "execution_timing": "signal bar close decision, next bar open fill",
+    "lag_cost_rule": "lag_cost_usdt = side_sign*(fill_price - signal_close)*qty (adverse positive)"
+  },
+  "stop_pct_audit": {
+    "source": "decision.entry_context.stop_pct preferred; locked fallback only when missing",
+    "fallback_count": 0,
+    "fallback_reason_code": "FALLBACK_TO_LOCKED_MEDIAN_STOP_PCT_DECISION_ENTRY_CONTEXT_MISSING",
+    "min_stop_pct": 0.005,
+    "max_stop_pct": 0.04,
+    "median_stop_pct": 0.011203424407747832
+  },
+  "signal_log_audit": {
+    "scanned_decisions_files_n": 201,
+    "raw_nonmirror_in_window_n": 438,
+    "dedup_removed_n": 2,
+    "kept_unique_intentions_after_dedup_n": 436,
+    "mirror_ab_sample_excluded_count": 0,
+    "mirror_excluded_sample": [],
+    "post_close_delay_s_observed": {
+      "min": 5,
+      "median": 10.0,
+      "max": 10
+    },
+    "residual_wall_delay_tick_slippage_status": "MODELLED_NOT_OBSERVED",
+    "decisions_provenance_kind": "LEGACY_SCORER_CHAIN_REUSED_VIA_LOGGED_DECISIONS_NOT_REIMPLEMENTED_IN_HARNESS"
+  },
+  "pool_filter_rule": "When a manifest segment exists at entry_ts (pool_version != NO_MANIFEST_SEGMENT_YET), symbol must be in pool_members_at(entry_ts) else skipped with OUT_OF_POOL_AT_ENTRY. Before first manifest (NO_MANIFEST_SEGMENT_YET), pool is unobserved (empty set returned, never backfilled from today); signals admitted and flagged pool_gate_status=PRE_MANIFEST_UNOBSERVED_ADMITTED with pool_at_entry=False so train fold is not artificially emptied by missing manifests.",
+  "admin_32bar_mtm_benchmark": {
+    "mode": "exit_sim admin_followup_bars=32 on A0 entries (separate parallel benchmark, not primary CSV rows)",
+    "n_positions": 436,
+    "net_sum": -280.91771794178305,
+    "net_mean": -0.6443066925270253,
+    "win_rate": 0.2889908256880734,
+    "right_censored_at_horizon_count": 0,
+    "natural_closed_count": 436,
+    "note": "exit_sim legacy profile max_hold_bars=32 closes naturally on bar 32 close (MAX_HOLD_EXIT); admin_followup_bars=32 breaks before processing bar 32 and marks remaining at last processed bar close -> slight boundary convention difference vs natural_legacy_exit primary"
+  },
+  "w_all_reference_bridge": {
+    "label": "W_ALL_PUBLISHED_DESCRIPTIVE_BRIDGE_ONLY_NOT_PRE_V2_METRICS",
+    "ledger_net_pnl_full": -62.7701,
+    "ledger_net_pnl_full_exact": -62.77005875151046,
+    "sim_baseline_net_sum": -61.39695963944961,
+    "sim_baseline_net_sum_4dp": -61.397,
+    "sim_minus_book_diff_exact": 1.3730991120608493,
+    "sim_minus_book_diff_4dp": 1.3731,
+    "sources": {
+      "ledger_net_pnl_full": {
+        "file": "reports/research/20270101_fill_model_stress.json",
+        "json_key_path": "ledger_baseline_reference.net_pnl_full_sum_ledger"
+      },
+      "sim_baseline_net_sum": {
+        "file": "reports/research/20270101_fill_model_stress.json",
+        "json_key_path": "ledger_baseline_reference.sim_baseline_net_sum"
+      },
+      "also_reproduced_at": {
+        "file": "reports/research/20270101_baseline_reproduction.json",
+        "json_key_path": "w_all_independent_rebuild.net_exact"
+      }
+    },
+    "explanation_code_facts": "只读 exit_sim.py 不实现 Q3/Q4 象限防御（Q4_DEFENSIVE_EXIT）动态减仓/平仓及部分 quadrant 动态收紧规则；且模拟基线采用固定入场+固定行政 32 bar MTM 约定而账本为真实生命周期出场，成本口径亦存在 close-only 与 full cost 差异。因此 -62.7701 与 -61.3970 差值（约 -1.3731）是模拟器规则范围与窗口/行政终点差异而非计算错误。",
+    "non_q4_defensive_calibration": {
+      "mean_abs_diff_usdt_excl_q4_defensive": 0.0383,
+      "median_abs_diff_usdt_excl_q4_defensive": 0.0,
+      "median_abs_diff_usdt_all": 0.0,
+      "source_file": "reports/analysis/weekly_20270101/attribution_20261226_20270101.json",
+      "source_json_key_path": "section6_counterfactual_and_mechanism_audit.simulator_vs_book_calibration_from_C",
+      "note": "非 Q4 防御样本平均绝对差仅 0.0383 USDT、中位差 0.0000，印证差异主要来自 Q4 防御规则未建模（【代码事实】+【日志实跑】）"
+    },
+    "window_scope_difference": {
+      "w_all_window_cohort": "W_all ledger closed cohort n=23 (published window, not pre-v2 Sep-Dec full universe)",
+      "pre_v2_a0_window": "logged signals with entry bar open in [2026-09-01, pre-v2 cutoff) and fixed notional 200 USDT (n_positions in pre-v2 metrics above)",
+      "pre_v2_a0_n_positions": 436,
+      "never_mix_rule": "W_all bridge numbers are NEVER mixed into pre-v2 CSV metrics or pre-v2 mean."
+    }
+  },
+  "positive_controls": {
+    "status": "PASS",
+    "baseline_cost_headroom_status": "PASS"
+  },
+  "negative_controls": {
+    "status": "PASS",
+    "cost_headroom_baseline_pass": true,
+    "cost_headroom_variants_all_non_pass": true,
+    "production_cases": {
+      "baseline_positive_control": {
+        "status": "PASS",
+        "cost_per_trade": 3.0
+      },
+      "cost_double": {
+        "status": "NO_EDGE_OR_COST_BOUND",
+        "cost_per_trade": 6.0
+      },
+      "cost_inject_large_spread": {
+        "status": "NO_EDGE_OR_COST_BOUND",
+        "cost_per_trade": 8.0
+      },
+      "cost_missing": {
+        "status": "UNKNOWN",
+        "cost_per_trade": null
+      },
+      "mean_negative": {
+        "status": "NO_EDGE_OR_COST_BOUND",
+        "cost_per_trade": 3.0
+      },
+      "funding_missing_unknown": {
+        "status": "UNKNOWN",
+        "cost_per_trade": 3.0
+      },
+      "ci_crosses_zero": {
+        "status": "NOT_ESTABLISHED",
+        "cost_per_trade": 3.0
+      }
+    },
+    "cost_scenario_identical_signal_count": 436,
+    "cost_scenario_net_means": {
+      "base": -0.6443066925270253,
+      "P75": -2.438901969682759,
+      "P90": -3.322153737918018,
+      "severe_stress": -6.845703073305744
+    },
+    "negative_control_red": true
+  },
+  "folds": {
+    "train": {
+      "start_ts": 1788220800,
+      "end_ts": 1793491200,
+      "n_positions": 148,
+      "cluster_n": 117,
+      "net_sum": -424.4923233890339,
+      "net_mean": -2.868191374250229,
+      "win_rate": 0.12837837837837837,
+      "left_tail_5pct": -6.25364523401296,
+      "ci_low": -3.342042862869217,
+      "ci_high": -2.314428054718748
+    },
+    "val": {
+      "start_ts": 1793491200,
+      "end_ts": 1796083200,
+      "n_positions": 132,
+      "cluster_n": 100,
+      "net_sum": -420.00231376905145,
+      "net_mean": -3.181835710371602,
+      "win_rate": 0.13636363636363635,
+      "left_tail_5pct": -5.68720127687358,
+      "ci_low": -3.6125058619644785,
+      "ci_high": -2.766368527795263
+    },
+    "lockbox": {
+      "start_ts": 1796083200,
+      "end_ts": 1798271100,
+      "n_positions": 156,
+      "cluster_n": 116,
+      "net_sum": -603.9643925741705,
+      "net_mean": -3.871566619065195,
+      "win_rate": 0.17307692307692307,
+      "left_tail_5pct": -14.654875862735778,
+      "ci_low": -4.640327518276697,
+      "ci_high": -3.1660460344681343
+    },
+    "folds_sign_flip_flag": false,
+    "fold_sign_flip_vs_positive": false,
+    "fold_sign_warning": null
+  },
+  "folds_sign_flip_flag": false,
+  "fold_sign_warning": null,
+  "fold_time_splits": {
+    "train": {
+      "start_ts": 1788220800,
+      "end_ts": 1793491200
+    },
+    "val": {
+      "start_ts": 1793491200,
+      "end_ts": 1796083200
+    },
+    "lockbox": {
+      "start_ts": 1796083200,
+      "end_ts": 1798271100
+    }
+  },
+  "p_raw": 0.001996007984031936,
+  "fragility_sensitivity_diagnostic_only": {
+    "diagnostic_only": true,
+    "interpretation_warning": "PRE_REGISTERED_CONCENTRATION_SENSITIVITY_NOT_AN_UNBIASED_STRATEGY_ESTIMATE",
+    "exclude_single_largest_winner": {
+      "n_positions": 435,
+      "net_sum": -1456.686957917253,
+      "net_mean": -3.3487056503844896,
+      "cluster_bootstrap_ci_low": -3.7282526808604985,
+      "cluster_bootstrap_ci_high": -2.9808546814758126,
+      "status": "EVALUATED_DIAGNOSTIC_ONLY",
+      "diagnostic_only": true,
+      "interpretation_warning": "PRE_REGISTERED_CONCENTRATION_SENSITIVITY_NOT_AN_UNBIASED_STRATEGY_ESTIMATE",
+      "dropped_position_id": "A5-NEARUSDT-1791449100-SHORT-2"
+    },
+    "exclude_best_utc_day": {
+      "n_positions": 433,
+      "net_sum": -1452.3588779936529,
+      "net_mean": -3.3541775473294524,
+      "cluster_bootstrap_ci_low": -3.733343366426677,
+      "cluster_bootstrap_ci_high": -3.019672456733811,
+      "status": "EVALUATED_DIAGNOSTIC_ONLY",
+      "diagnostic_only": true,
+      "interpretation_warning": "PRE_REGISTERED_CONCENTRATION_SENSITIVITY_NOT_AN_UNBIASED_STRATEGY_ESTIMATE",
+      "dropped_utc_day": "2026-10-12"
+    },
+    "exclude_best_net_symbol": {
+      "n_positions": 429,
+      "net_sum": -1449.8644304439124,
+      "net_mean": -3.3796373670021267,
+      "cluster_bootstrap_ci_low": -3.7636158831836526,
+      "cluster_bootstrap_ci_high": -3.023912715250236,
+      "status": "EVALUATED_DIAGNOSTIC_ONLY",
+      "diagnostic_only": true,
+      "interpretation_warning": "PRE_REGISTERED_CONCENTRATION_SENSITIVITY_NOT_AN_UNBIASED_STRATEGY_ESTIMATE",
+      "dropped_symbol": "TRXUSDT"
+    },
+    "exclude_best_utc_week": {
+      "n_positions": 426,
+      "net_sum": -1430.5389907798517,
+      "net_mean": -3.358072748309511,
+      "cluster_bootstrap_ci_low": -3.7487920698866612,
+      "cluster_bootstrap_ci_high": -2.998095731659691,
+      "status": "EVALUATED_DIAGNOSTIC_ONLY",
+      "diagnostic_only": true,
+      "interpretation_warning": "PRE_REGISTERED_CONCENTRATION_SENSITIVITY_NOT_AN_UNBIASED_STRATEGY_ESTIMATE",
+      "dropped_iso_week": "2026-W45"
+    },
+    "leave_out_largest_cluster_ci": {
+      "n_positions": 432,
+      "net_sum": -1428.8793504012529,
+      "net_mean": -3.307591088891789,
+      "cluster_bootstrap_ci_low": -3.673099483096705,
+      "cluster_bootstrap_ci_high": -2.9146373989147487,
+      "status": "EVALUATED_DIAGNOSTIC_ONLY",
+      "diagnostic_only": true,
+      "interpretation_warning": "PRE_REGISTERED_CONCENTRATION_SENSITIVITY_NOT_AN_UNBIASED_STRATEGY_ESTIMATE",
+      "cluster_n": 332,
+      "dropped_cluster_id": "AAVEUSDT|2026-11-21"
+    }
+  },
+  "metrics_computation_params": {
+    "n_boot": 500,
+    "seed": 20270701,
+    "min_n_blocks_reference": 10,
+    "mde_max_reference": 1.4048,
+    "primary_metrics_rows_basis": "all_trades_csv_rows"
+  },
+  "strategy_edge_status": "NOT_ESTABLISHED",
+  "power_reference_status": "POWER_REFERENCES_MET_EXPLORATORY_ONLY",
+  "denominator_reconciliation": {
+    "unique_position_id_n": 436,
+    "trades_csv_row_n": 436,
+    "executed_position_n_for_intention": 436,
+    "skipped_csv_row_n": 2,
+    "skipped_reason_code_histogram": {
+      "DUPLICATE_DECISION_DEDUPED": 2
+    },
+    "empty_reason_code_rows_n": 0,
+    "intention_denominator_n": 438,
+    "formula": "intention_denominator_n = unique_position_id_n_in_trades_csv + skipped_csv_row_count (each executed position_id has unique row; every skipped intention has exactly one non-empty reason_code row)"
+  },
+  "cost_scenarios": {
+    "base": {
+      "net_mean": -0.6443066925270253,
+      "net_sum": -280.91771794178305,
+      "n_positions": 436,
+      "fee_tier": "UNKNOWN",
+      "is_primary_cost_scenario": false
+    },
+    "P75": {
+      "net_mean": -2.438901969682759,
+      "net_sum": -1063.3612587816829,
+      "n_positions": 436,
+      "fee_tier": "UNKNOWN",
+      "is_primary_cost_scenario": false
+    },
+    "P90": {
+      "net_mean": -3.322153737918018,
+      "net_sum": -1448.4590297322559,
+      "n_positions": 436,
+      "fee_tier": "UNKNOWN",
+      "is_primary_cost_scenario": true
+    },
+    "severe_stress": {
+      "net_mean": -6.845703073305744,
+      "net_sum": -2984.7265399613043,
+      "n_positions": 436,
+      "fee_tier": "UNKNOWN",
+      "is_primary_cost_scenario": false
+    },
+    "gap_open_stress": {
+      "net_mean": -0.7454004532586299,
+      "net_sum": -324.99459762076265,
+      "n_positions": 436,
+      "fee_tier": "UNKNOWN",
+      "note": "open-gap-through-stop / fill_assumption stress variant net; None when not applicable"
+    }
+  },
+  "cost_gap_note": "cost_gap_net column = open-gap-through-stop stress net where defined else None (reason documented per candidate)",
+  "gross_to_cost_ratio_sum_over_sum": -0.07934955813344431,
+  "gross_to_cost_ratio_mean_of_trade_ratios": -0.06948272317963716,
+  "cost_model": {
+    "primary_scenario": "P90",
+    "primary_formula": "net_pnl_full = scenario_gross - scenario_fees_total - scenario_slippage_cost_total (ex funding primary); funding_cashflow & net_incl_funding_overlay reported separately",
+    "fee_tier": "UNKNOWN",
+    "scenarios_model_label": "MODELLED_NOT_OBSERVED slippage proxies from pre-v2 warmup 15m half-range quantiles (P75/P90) and severe stress multipliers from locked Task 3 cost prereg",
+    "scenarios_share_fixed_signal_set": true
+  },
+  "primary_cost_scenario": "P90",
+  "task3_cost_prereg_binding": {
+    "path": "research/strategy_brainstorm_20270101/cost_scenarios_prereg.json",
+    "prereg_sha256_expected": "73a898f2a3ec9f1f23c63aede72b32927e459261503e0738847c09eadf145a31",
+    "prereg_sha256_actual": "73a898f2a3ec9f1f23c63aede72b32927e459261503e0738847c09eadf145a31",
+    "file_sha256_expected": "20f484f65fca7ebe980185cee8cd8cff94a17f33b34c1b2e259da171fa2d05d6",
+    "file_sha256_actual": "20f484f65fca7ebe980185cee8cd8cff94a17f33b34c1b2e259da171fa2d05d6",
+    "bound_ok": true
+  },
+  "tradeability_gate_sidecar": {
+    "rule_from_prereg": {
+      "bar_interval_s": 900,
+      "use_prior_closed_15m_bar": true,
+      "min_entry_15m_quote_volume_usdt": 50000.0,
+      "max_entry_15m_range_bps_for_tradable": 80.0,
+      "reason_code_prefix": "UNTRADEABLE",
+      "reason_codes": {
+        "range": "UNTRADEABLE_15M_RANGE_ABOVE_PREREG_MAX",
+        "quote_volume": "UNTRADEABLE_15M_QUOTE_VOLUME_BELOW_PREREG_MIN"
+      }
+    },
+    "examined_trade_signal_n": 436,
+    "tradeable_n": 217,
+    "untradeable_n": 219,
+    "untradeable_share_of_a5_executed_signals": 0.5022935779816514,
+    "reason_code_histogram": {
+      "UNTRADEABLE_15M_QUOTE_VOLUME_BELOW_PREREG_MIN": 14,
+      "UNTRADEABLE_15M_QUOTE_VOLUME_BELOW_PREREG_MIN;UNTRADEABLE_15M_RANGE_ABOVE_PREREG_MAX": 8,
+      "UNTRADEABLE_15M_RANGE_ABOVE_PREREG_MAX": 197
+    },
+    "sidecar_csv_filename": "tradeability_untradeable_skipped.csv",
+    "denominator_relation": "Main A5 trades.csv = ALL fixed A0 executed trades repriced at P90 (intention_denominator_n = A0 fixed trade intentions + A5 skipped). Untradeable signals are NOT removed from main trades.csv or double-counted in main skipped CSV; they are recorded 1-to-1 in sidecar CSV with UNTRADEABLE* reason codes and remain in the A0/A5 intention denominator.",
+    "untradeable_opportunity_cost_status": "MODELLED_NOT_OBSERVED",
+    "counterfactual_if_untradeable_filtered_net_mean_P90_descriptive": -2.8241475786204515
+  },
+  "cost_gate_production_checks": {
+    "production_function": "scripts.analysis.cost_headroom.classify_cost_headroom",
+    "fee_tier": "UNKNOWN",
+    "fee_tier_note": "live account fee tier not queried/assumed; locked 5bps fee bps scenario assumption is MODELLED_NOT_OBSERVED",
+    "cases": {
+      "baseline_positive_control": {
+        "input_overrides": {},
+        "input_cost_per_trade": 3.0,
+        "status": "PASS",
+        "passes": true,
+        "cost_headroom": 1.6666666666666667,
+        "result_fields_subset": {
+          "reason_code": "COST_OK",
+          "status_reason": "signed_headroom=1.666667 ≥ 1.0，CI=[3.0, 7.0] 下界>0，n_blocks=20≥10，满足 v2 成本余量判据",
+          "cost_headroom": 1.6666666666666667,
+          "signed_headroom": 1.6666666666666667,
+          "abs_cost_ratio_diagnostic": 1.6666666666666667,
+          "passes": true,
+          "criterion_rule_version": "cost-sign-rule-v2-20261226"
+        }
+      },
+      "cost_double": {
+        "input_overrides": {
+          "cost_per_trade": 6.0
+        },
+        "input_cost_per_trade": 6.0,
+        "status": "NO_EDGE_OR_COST_BOUND",
+        "passes": false,
+        "cost_headroom": 0.8333333333333334,
+        "result_fields_subset": {
+          "reason_code": "COST_HEADROOM_BELOW_ONE",
+          "status_reason": "signed_headroom=0.833333 < 1.0：正期望不足以覆盖一次往返成本",
+          "cost_headroom": 0.8333333333333334,
+          "signed_headroom": 0.8333333333333334,
+          "abs_cost_ratio_diagnostic": 0.8333333333333334,
+          "passes": false,
+          "criterion_rule_version": "cost-sign-rule-v2-20261226"
+        }
+      },
+      "cost_inject_large_spread": {
+        "input_overrides": {
+          "cost_per_trade": 8.0
+        },
+        "input_cost_per_trade": 8.0,
+        "status": "NO_EDGE_OR_COST_BOUND",
+        "passes": false,
+        "cost_headroom": 0.625,
+        "result_fields_subset": {
+          "reason_code": "COST_HEADROOM_BELOW_ONE",
+          "status_reason": "signed_headroom=0.625000 < 1.0：正期望不足以覆盖一次往返成本",
+          "cost_headroom": 0.625,
+          "signed_headroom": 0.625,
+          "abs_cost_ratio_diagnostic": 0.625,
+          "passes": false,
+          "criterion_rule_version": "cost-sign-rule-v2-20261226"
+        }
+      },
+      "cost_missing": {
+        "input_overrides": {
+          "cost_per_trade": null
+        },
+        "input_cost_per_trade": null,
+        "status": "UNKNOWN",
+        "passes": false,
+        "cost_headroom": null,
+        "result_fields_subset": {
+          "reason_code": "COST_INPUT_MISSING",
+          "status_reason": "往返成本分母缺失（cost_per_trade=None）",
+          "cost_headroom": null,
+          "signed_headroom": null,
+          "abs_cost_ratio_diagnostic": null,
+          "passes": false,
+          "criterion_rule_version": "cost-sign-rule-v2-20261226"
+        }
+      },
+      "mean_negative": {
+        "input_overrides": {
+          "expectancy_point": -1.0
+        },
+        "input_cost_per_trade": 3.0,
+        "status": "NO_EDGE_OR_COST_BOUND",
+        "passes": false,
+        "cost_headroom": -0.3333333333333333,
+        "result_fields_subset": {
+          "reason_code": "NEGATIVE_EXPECTANCY",
+          "status_reason": "单笔期望点估计 mean=-1.0 <= 0（点估计非正），signed_headroom=-0.333333",
+          "cost_headroom": -0.3333333333333333,
+          "signed_headroom": -0.3333333333333333,
+          "abs_cost_ratio_diagnostic": 0.3333333333333333,
+          "passes": false,
+          "criterion_rule_version": "cost-sign-rule-v2-20261226"
+        }
+      },
+      "funding_missing_unknown": {
+        "input_overrides": {
+          "funding_status": "UNKNOWN"
+        },
+        "input_cost_per_trade": 3.0,
+        "status": "UNKNOWN",
+        "passes": false,
+        "cost_headroom": 1.6666666666666667,
+        "result_fields_subset": {
+          "reason_code": "FUNDING_MISSING",
+          "status_reason": "funding_required=True 但 funding_status='UNKNOWN' 未实测/未记录",
+          "cost_headroom": 1.6666666666666667,
+          "signed_headroom": 1.6666666666666667,
+          "abs_cost_ratio_diagnostic": 1.6666666666666667,
+          "passes": false,
+          "criterion_rule_version": "cost-sign-rule-v2-20261226"
+        }
+      },
+      "ci_crosses_zero": {
+        "input_overrides": {
+          "ci_low": -1.0
+        },
+        "input_cost_per_trade": 3.0,
+        "status": "NOT_ESTABLISHED",
+        "passes": false,
+        "cost_headroom": 1.6666666666666667,
+        "result_fields_subset": {
+          "reason_code": "CI_CROSSES_ZERO",
+          "status_reason": "期望 95% 区间 [-1.0, 7.0] 下界未严格大于 0（H1 要求 ci_low>0）",
+          "cost_headroom": 1.6666666666666667,
+          "signed_headroom": 1.6666666666666667,
+          "abs_cost_ratio_diagnostic": 1.6666666666666667,
+          "passes": false,
+          "criterion_rule_version": "cost-sign-rule-v2-20261226"
+        }
+      }
+    },
+    "baseline_pass": true,
+    "all_negative_variants_non_pass": true
+  },
+  "intention_denominator_note": "Fixed A0 intention set: unique_position_n (436) + skipped (2) = 438 (identical fixed signal count across all 4 cost scenarios).",
+  "run_id": "20270101_prereg_70f2fb84d2d5_A5",
+  "run_dir": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_A5",
+  "trades_csv_sha256": "b3cba3dcd77ee01f92a20946e9b28c1ca854e95708186112673bd0f8d88107ee",
+  "skipped_csv_sha256": "c1672b89216b1d386151376df75bfed072f81de2bc274cda50df2e8ec83e11c7",
+  "extra_csv_file_sha256s": {
+    "tradeability_untradeable_skipped.csv": "5fa3f413962a0ddf8d0e7ddeef2b1a0454b8b2becb0cb35db5987e14b5cbc3db"
+  }
+}

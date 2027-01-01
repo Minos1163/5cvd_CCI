@@ -1,0 +1,1009 @@
+{
+  "candidate_id": "A9",
+  "schema_version": "task4-candidate-result-v1",
+  "evaluation_scope": "EXPLORATORY_PRE_V2_NOT_CONFIRMATORY",
+  "strategy_verdict": "NO_GO",
+  "live_permission": "NO_GO",
+  "prereg_sha256": "70f2fb84d2d52a7d6d95ceb699a08c1e20aef74e27a3a59a7d0b5367a491c76f",
+  "prereg_hash": "70f2fb84d2d52a7d6d95ceb699a08c1e20aef74e27a3a59a7d0b5367a491c76f",
+  "prereg_locked_at_utc": "2027-01-01T13:09:27.045Z",
+  "prereg_file_sha256": "b5939a065a80e0d3aaefe603afb0fc27fd178b4a45f01b8add764cde7b7ed172",
+  "created_at_utc": "2027-01-01T13:31:57.275Z",
+  "status": "NOT_ESTABLISHED",
+  "confirmatory_status": "NOT_RUN",
+  "execution_status": "PASS",
+  "execution_integrity_status": "PASS",
+  "status_semantics": "execution_integrity_status/execution_status = ENGINEERING_AND_CONTROL_COMPLETENESS_ONLY_NOT_STRATEGY_EDGE_PASS; status/strategy_edge_status = exploratory economic edge label",
+  "fee_tier": "UNKNOWN",
+  "metrics": {
+    "n_positions": 15342,
+    "expectancy": -1.0644045695904634,
+    "net_mean": -1.0644045695904634,
+    "net_sum": -16330.094906656888,
+    "net_pnl_full_sum": -16330.094906656888,
+    "median_trade": -2.646416957791306,
+    "win_rate": 0.26919567201147176,
+    "payoff": 1.7506595486939924,
+    "profit_factor": 0.6448647820287361,
+    "gross_pnl_sum": -1008.4042875796057,
+    "fees_sum": 7660.845309538641,
+    "slippage_cost_sum": 7660.845309538641,
+    "funding_overlay_sum": 40.105359160862086,
+    "close_only_net_pnl_sum": -8669.249597118247,
+    "r_mean": -0.41485707246515413,
+    "r_median": -1.2179700473336215,
+    "r_multiple_mean": -0.41485707246515413,
+    "r_multiple_median": -1.2179700473336215,
+    "max_drawdown": 16659.248540792312,
+    "max_drawdown_pct": 1.6659248540792313,
+    "max_drawdown_curve_definition": "CLOSED_POSITION_CUMULATIVE_NET_ORDERED_BY_EXIT_TIME",
+    "left_tail_5pct": -8.027237931010502,
+    "cvar_5pct": -12.260639384679195,
+    "turnover_usdt": 15321690.619077282,
+    "turnover_x_initial_equity": 1532.1690619077283,
+    "top1_profit_share": 0.0058741447551866775,
+    "top3_profit_share": 0.013919438719382567,
+    "top5_profit_share": 0.020779066133197598,
+    "top1_share_of_net_sum": null,
+    "top3_share_of_net_sum": null,
+    "top5_share_of_net_sum": null,
+    "largest_loss_share": 0.0006736363460157684,
+    "gini_of_positive_profits": 0.5400242385754427,
+    "gini_net_pnl": 0.5400242385754427,
+    "largest_winning_cluster_share": 0.014576847811597871,
+    "by_symbol_net": {
+      "AAVEUSDT": {
+        "n_positions": 457,
+        "net_sum": -443.45063871179576
+      },
+      "ADAUSDT": {
+        "n_positions": 563,
+        "net_sum": -418.46572498543304
+      },
+      "AVAXUSDT": {
+        "n_positions": 539,
+        "net_sum": -361.2698505301011
+      },
+      "BCHUSDT": {
+        "n_positions": 556,
+        "net_sum": -534.0590293419809
+      },
+      "BNBUSDT": {
+        "n_positions": 586,
+        "net_sum": -582.9676309873421
+      },
+      "BTCUSDT": {
+        "n_positions": 368,
+        "net_sum": -380.5436914650595
+      },
+      "BTWUSDT": {
+        "n_positions": 447,
+        "net_sum": -699.4072390556247
+      },
+      "CCUSDT": {
+        "n_positions": 466,
+        "net_sum": -243.92376790768188
+      },
+      "DOGEUSDT": {
+        "n_positions": 576,
+        "net_sum": -674.2385927821039
+      },
+      "ENAUSDT": {
+        "n_positions": 380,
+        "net_sum": -540.7049700958157
+      },
+      "ETHUSDT": {
+        "n_positions": 375,
+        "net_sum": -452.86120959738867
+      },
+      "HBARUSDT": {
+        "n_positions": 462,
+        "net_sum": -259.63254050156496
+      },
+      "HYPEUSDT": {
+        "n_positions": 606,
+        "net_sum": -548.0492450929246
+      },
+      "LINKUSDT": {
+        "n_positions": 570,
+        "net_sum": -580.4748311898718
+      },
+      "LTCUSDT": {
+        "n_positions": 577,
+        "net_sum": -725.8400492634711
+      },
+      "MUSDT": {
+        "n_positions": 439,
+        "net_sum": -631.9084165604377
+      },
+      "NEARUSDT": {
+        "n_positions": 590,
+        "net_sum": -734.1561630746764
+      },
+      "PAXGUSDT": {
+        "n_positions": 491,
+        "net_sum": -471.9906494715954
+      },
+      "QNTUSDT": {
+        "n_positions": 473,
+        "net_sum": -860.0582070481871
+      },
+      "SOLUSDT": {
+        "n_positions": 581,
+        "net_sum": -796.2367318010508
+      },
+      "SUIUSDT": {
+        "n_positions": 530,
+        "net_sum": -554.866594266374
+      },
+      "TAOUSDT": {
+        "n_positions": 582,
+        "net_sum": -550.761983736414
+      },
+      "TRXUSDT": {
+        "n_positions": 472,
+        "net_sum": -468.2460200892235
+      },
+      "UNIUSDT": {
+        "n_positions": 566,
+        "net_sum": -476.5056685253233
+      },
+      "VVVUSDT": {
+        "n_positions": 380,
+        "net_sum": -317.7746750200433
+      },
+      "XAUTUSDT": {
+        "n_positions": 453,
+        "net_sum": -426.0852606251852
+      },
+      "XLMUSDT": {
+        "n_positions": 552,
+        "net_sum": -633.5106570415389
+      },
+      "XMRUSDT": {
+        "n_positions": 540,
+        "net_sum": -675.8088267658464
+      },
+      "XRPUSDT": {
+        "n_positions": 585,
+        "net_sum": -760.5143062430805
+      },
+      "ZECUSDT": {
+        "n_positions": 580,
+        "net_sum": -525.7817348797505
+      }
+    },
+    "by_utc_day_net": {
+      "2026-09-01": {
+        "n_positions": 172,
+        "net_sum": -234.89245522341378
+      },
+      "2026-09-02": {
+        "n_positions": 147,
+        "net_sum": -98.23274690452246
+      },
+      "2026-09-03": {
+        "n_positions": 160,
+        "net_sum": -262.2205637795263
+      },
+      "2026-09-04": {
+        "n_positions": 127,
+        "net_sum": 68.24294439957745
+      },
+      "2026-09-05": {
+        "n_positions": 140,
+        "net_sum": -161.6067133578887
+      },
+      "2026-09-06": {
+        "n_positions": 145,
+        "net_sum": -82.24060806003538
+      },
+      "2026-09-07": {
+        "n_positions": 145,
+        "net_sum": -7.918546366618674
+      },
+      "2026-09-08": {
+        "n_positions": 147,
+        "net_sum": -120.67879346294464
+      },
+      "2026-09-09": {
+        "n_positions": 158,
+        "net_sum": -267.50454409086797
+      },
+      "2026-09-10": {
+        "n_positions": 142,
+        "net_sum": -154.3984366422255
+      },
+      "2026-09-11": {
+        "n_positions": 133,
+        "net_sum": 153.03731546335536
+      },
+      "2026-09-12": {
+        "n_positions": 136,
+        "net_sum": -104.08351446284696
+      },
+      "2026-09-13": {
+        "n_positions": 161,
+        "net_sum": -179.9855644090144
+      },
+      "2026-09-14": {
+        "n_positions": 155,
+        "net_sum": -194.4414183308363
+      },
+      "2026-09-15": {
+        "n_positions": 153,
+        "net_sum": -173.39527244272614
+      },
+      "2026-09-16": {
+        "n_positions": 144,
+        "net_sum": 22.317167233825746
+      },
+      "2026-09-17": {
+        "n_positions": 142,
+        "net_sum": -184.16304388553465
+      },
+      "2026-09-18": {
+        "n_positions": 158,
+        "net_sum": -299.85471231171203
+      },
+      "2026-09-19": {
+        "n_positions": 167,
+        "net_sum": -226.93536498033586
+      },
+      "2026-09-20": {
+        "n_positions": 152,
+        "net_sum": -186.94139610242453
+      },
+      "2026-09-21": {
+        "n_positions": 152,
+        "net_sum": -332.06036274368637
+      },
+      "2026-09-22": {
+        "n_positions": 151,
+        "net_sum": -224.90347775688923
+      },
+      "2026-09-23": {
+        "n_positions": 155,
+        "net_sum": -159.9861333873895
+      },
+      "2026-09-24": {
+        "n_positions": 156,
+        "net_sum": -60.27759427764657
+      },
+      "2026-09-25": {
+        "n_positions": 146,
+        "net_sum": -411.0801401743196
+      },
+      "2026-09-26": {
+        "n_positions": 145,
+        "net_sum": -211.24245428930266
+      },
+      "2026-09-27": {
+        "n_positions": 166,
+        "net_sum": -144.844005557674
+      },
+      "2026-09-28": {
+        "n_positions": 163,
+        "net_sum": -139.1680419173064
+      },
+      "2026-09-29": {
+        "n_positions": 154,
+        "net_sum": -106.61032495346417
+      },
+      "2026-09-30": {
+        "n_positions": 155,
+        "net_sum": -54.89973141442546
+      },
+      "2026-10-01": {
+        "n_positions": 148,
+        "net_sum": -108.2035734943491
+      },
+      "2026-10-02": {
+        "n_positions": 151,
+        "net_sum": -157.4394974849189
+      },
+      "2026-10-03": {
+        "n_positions": 156,
+        "net_sum": -166.6647933182182
+      },
+      "2026-10-04": {
+        "n_positions": 157,
+        "net_sum": -259.81539690130455
+      },
+      "2026-10-05": {
+        "n_positions": 139,
+        "net_sum": -113.87630776197716
+      },
+      "2026-10-06": {
+        "n_positions": 172,
+        "net_sum": -162.85887390883263
+      },
+      "2026-10-07": {
+        "n_positions": 122,
+        "net_sum": -247.134611656273
+      },
+      "2026-10-08": {
+        "n_positions": 141,
+        "net_sum": -409.71160769967753
+      },
+      "2026-10-09": {
+        "n_positions": 160,
+        "net_sum": -146.56271615063213
+      },
+      "2026-10-10": {
+        "n_positions": 140,
+        "net_sum": -174.97464499743754
+      },
+      "2026-10-11": {
+        "n_positions": 151,
+        "net_sum": -155.99758512616225
+      },
+      "2026-10-12": {
+        "n_positions": 197,
+        "net_sum": -458.7732812561154
+      },
+      "2026-10-13": {
+        "n_positions": 132,
+        "net_sum": 125.19905063293024
+      },
+      "2026-10-14": {
+        "n_positions": 163,
+        "net_sum": -257.9884739961624
+      },
+      "2026-10-15": {
+        "n_positions": 114,
+        "net_sum": -77.92913234194364
+      },
+      "2026-10-16": {
+        "n_positions": 158,
+        "net_sum": -172.25316632560202
+      },
+      "2026-10-17": {
+        "n_positions": 156,
+        "net_sum": -104.84538361791617
+      },
+      "2026-10-18": {
+        "n_positions": 153,
+        "net_sum": 314.7675196085721
+      },
+      "2026-10-19": {
+        "n_positions": 150,
+        "net_sum": -211.19537407433373
+      },
+      "2026-10-20": {
+        "n_positions": 142,
+        "net_sum": 59.82172678658882
+      },
+      "2026-10-21": {
+        "n_positions": 160,
+        "net_sum": -149.33420986171987
+      },
+      "2026-10-22": {
+        "n_positions": 161,
+        "net_sum": -375.3218702180759
+      },
+      "2026-10-23": {
+        "n_positions": 149,
+        "net_sum": -373.940729940155
+      },
+      "2026-10-24": {
+        "n_positions": 101,
+        "net_sum": -209.63725522932708
+      },
+      "2026-10-25": {
+        "n_positions": 179,
+        "net_sum": -324.52680458004716
+      },
+      "2026-10-26": {
+        "n_positions": 154,
+        "net_sum": -199.6970043377317
+      },
+      "2026-10-27": {
+        "n_positions": 172,
+        "net_sum": -295.93116524101913
+      },
+      "2026-10-28": {
+        "n_positions": 166,
+        "net_sum": -205.41017781480411
+      },
+      "2026-10-29": {
+        "n_positions": 150,
+        "net_sum": -328.17782977268973
+      },
+      "2026-10-30": {
+        "n_positions": 112,
+        "net_sum": -34.566129804820534
+      },
+      "2026-10-31": {
+        "n_positions": 124,
+        "net_sum": -45.59092392443163
+      },
+      "2026-11-01": {
+        "n_positions": 148,
+        "net_sum": -41.7506389085461
+      },
+      "2026-11-02": {
+        "n_positions": 160,
+        "net_sum": -291.299757056367
+      },
+      "2026-11-03": {
+        "n_positions": 150,
+        "net_sum": -64.83477951721633
+      },
+      "2026-11-04": {
+        "n_positions": 153,
+        "net_sum": 85.54309876901372
+      },
+      "2026-11-05": {
+        "n_positions": 134,
+        "net_sum": -84.2167292242811
+      },
+      "2026-11-06": {
+        "n_positions": 128,
+        "net_sum": -118.62814482888241
+      },
+      "2026-11-07": {
+        "n_positions": 152,
+        "net_sum": -161.9566585079824
+      },
+      "2026-11-08": {
+        "n_positions": 143,
+        "net_sum": -39.885214976630174
+      },
+      "2026-11-09": {
+        "n_positions": 85,
+        "net_sum": -119.68992050296988
+      },
+      "2026-11-10": {
+        "n_positions": 75,
+        "net_sum": -87.25598198542579
+      },
+      "2026-11-11": {
+        "n_positions": 74,
+        "net_sum": -152.1587456462425
+      },
+      "2026-11-12": {
+        "n_positions": 57,
+        "net_sum": -72.24125429827409
+      },
+      "2026-11-13": {
+        "n_positions": 75,
+        "net_sum": 101.02789860170951
+      },
+      "2026-11-14": {
+        "n_positions": 91,
+        "net_sum": -390.746999041517
+      },
+      "2026-11-15": {
+        "n_positions": 118,
+        "net_sum": 193.77169868840582
+      },
+      "2026-11-16": {
+        "n_positions": 118,
+        "net_sum": -220.94785980220146
+      },
+      "2026-11-17": {
+        "n_positions": 137,
+        "net_sum": -27.24237975776864
+      },
+      "2026-11-18": {
+        "n_positions": 128,
+        "net_sum": -219.5330367965623
+      },
+      "2026-11-19": {
+        "n_positions": 126,
+        "net_sum": -254.26983493335885
+      },
+      "2026-11-20": {
+        "n_positions": 125,
+        "net_sum": -314.7689906635892
+      },
+      "2026-11-21": {
+        "n_positions": 101,
+        "net_sum": -41.64046289842644
+      },
+      "2026-11-22": {
+        "n_positions": 132,
+        "net_sum": -193.5166007529128
+      },
+      "2026-11-23": {
+        "n_positions": 118,
+        "net_sum": -38.86426738583907
+      },
+      "2026-11-24": {
+        "n_positions": 116,
+        "net_sum": -224.11176827445018
+      },
+      "2026-11-25": {
+        "n_positions": 128,
+        "net_sum": -140.76402995115805
+      },
+      "2026-11-26": {
+        "n_positions": 110,
+        "net_sum": -83.50980800027952
+      },
+      "2026-11-27": {
+        "n_positions": 105,
+        "net_sum": -53.792484174886695
+      },
+      "2026-11-28": {
+        "n_positions": 113,
+        "net_sum": -122.45817578854695
+      },
+      "2026-11-29": {
+        "n_positions": 119,
+        "net_sum": 114.44834215788005
+      },
+      "2026-11-30": {
+        "n_positions": 119,
+        "net_sum": -157.0100855460519
+      },
+      "2026-12-01": {
+        "n_positions": 118,
+        "net_sum": -117.36075208804456
+      },
+      "2026-12-02": {
+        "n_positions": 120,
+        "net_sum": -76.16735772498454
+      },
+      "2026-12-03": {
+        "n_positions": 131,
+        "net_sum": 30.180589695655595
+      },
+      "2026-12-04": {
+        "n_positions": 161,
+        "net_sum": -502.3349720584813
+      },
+      "2026-12-05": {
+        "n_positions": 74,
+        "net_sum": -349.03861239270043
+      },
+      "2026-12-06": {
+        "n_positions": 120,
+        "net_sum": -312.27511903841895
+      },
+      "2026-12-07": {
+        "n_positions": 122,
+        "net_sum": -246.9852940031008
+      },
+      "2026-12-08": {
+        "n_positions": 120,
+        "net_sum": -120.449342984374
+      },
+      "2026-12-09": {
+        "n_positions": 127,
+        "net_sum": -53.68206544227494
+      },
+      "2026-12-10": {
+        "n_positions": 133,
+        "net_sum": 14.167246306761657
+      },
+      "2026-12-11": {
+        "n_positions": 68,
+        "net_sum": -55.02708325319504
+      },
+      "2026-12-12": {
+        "n_positions": 97,
+        "net_sum": 40.790188493795554
+      },
+      "2026-12-13": {
+        "n_positions": 86,
+        "net_sum": -73.64937315734593
+      },
+      "2026-12-14": {
+        "n_positions": 125,
+        "net_sum": -236.43371565016088
+      },
+      "2026-12-15": {
+        "n_positions": 96,
+        "net_sum": 1.2344672638425713
+      },
+      "2026-12-16": {
+        "n_positions": 110,
+        "net_sum": -171.164639057927
+      },
+      "2026-12-17": {
+        "n_positions": 112,
+        "net_sum": -265.83549033442273
+      },
+      "2026-12-18": {
+        "n_positions": 103,
+        "net_sum": -269.05649248718794
+      },
+      "2026-12-19": {
+        "n_positions": 94,
+        "net_sum": -149.86966850498783
+      },
+      "2026-12-20": {
+        "n_positions": 81,
+        "net_sum": -213.40699555953177
+      },
+      "2026-12-21": {
+        "n_positions": 93,
+        "net_sum": -175.87841233254105
+      },
+      "2026-12-22": {
+        "n_positions": 90,
+        "net_sum": 356.86857535867904
+      },
+      "2026-12-23": {
+        "n_positions": 70,
+        "net_sum": 52.21270978671775
+      },
+      "2026-12-24": {
+        "n_positions": 76,
+        "net_sum": -138.41968666684858
+      },
+      "2026-12-25": {
+        "n_positions": 97,
+        "net_sum": -64.03649215121683
+      },
+      "2026-12-26": {
+        "n_positions": 23,
+        "net_sum": -42.63478967383143
+      }
+    },
+    "by_month_net": {
+      "2026-09": {
+        "n_positions": 4527,
+        "net_sum": -4540.968534188817
+      },
+      "2026-10": {
+        "n_positions": 4630,
+        "net_sum": -5428.57022380858
+      },
+      "2026-11": {
+        "n_positions": 3538,
+        "net_sum": -3222.303571003363
+      },
+      "2026-12": {
+        "n_positions": 2647,
+        "net_sum": -3138.25257765612
+      }
+    },
+    "mfe_mean": 5.217143141290898,
+    "mfe_median": 2.535472940361381,
+    "mae_mean": 4.212199798471185,
+    "mae_median": 3.0260800999655246,
+    "ever_in_profit_share": 0.9728848911484813,
+    "mfe_ge_1r_share": 0.4565897536175205,
+    "touched_tp_share": 0.4565897536175205,
+    "cost_to_turnover_ratio": 0.001,
+    "cost_to_initial_risk_ratio": 0.2582775628219567,
+    "cluster_n": 3140,
+    "market_day_cluster_n": 117,
+    "cluster_size_min": 1,
+    "cluster_size_mean": 4.8859872611464965,
+    "cluster_size_max": 10,
+    "cluster_kish_n_eff": 2923.3564012121815,
+    "kish_n_eff": 2923.3564012121815,
+    "cluster_bootstrap_ci_low": -1.1643138359897398,
+    "cluster_bootstrap_ci_high": -0.9541954304410922,
+    "ci_low": -1.1643138359897398,
+    "ci_high": -0.9541954304410922,
+    "market_day_bootstrap_ci_low": -1.2605363563088094,
+    "market_day_bootstrap_ci_high": -0.8790925882449764,
+    "cluster_se": 0.05760292764748151,
+    "mde": 0.16137951061721503,
+    "mde_formula": "(1.959963984540054 + 0.8416212335729143) * statistics.stdev(cluster_bootstrap_replicate_means)",
+    "n_blocks": 3140,
+    "power_reference_status": "POWER_REFERENCES_MET_EXPLORATORY_ONLY",
+    "underpowered_by_cluster_n": false,
+    "underpowered_by_mde": false,
+    "p_raw": 0.001996007984031936,
+    "p_two_sided_cluster_bootstrap": 0.001996007984031936,
+    "funding_status_counts": {
+      "MEASURED_OK": 5276,
+      "NOT_APPLICABLE_PROVEN": 10036,
+      "UNKNOWN": 30
+    },
+    "funding_measured_positions_n": 15312,
+    "funding_none_positions_n": 30,
+    "gini_definition": "Gini over positive net profits only: sum_{i,j}|x_i-x_j|/(2*n_pos*sum(x)); largest_winning_cluster_share by symbol|utc_day cluster net",
+    "capital_usage_mean_margin_ratio": 0.11372837011683698,
+    "capital_usage_peak_margin_ratio": 0.37000000000000005,
+    "peak_concurrent_positions": 37
+  },
+  "n_positions": 15342,
+  "n_skipped": 52702,
+  "intention_denominator_n": 68044,
+  "experiment_max_bar_open_ts": 1798271100,
+  "v2_oos_bar_violation_count": 0,
+  "parameter_tuning_performed": false,
+  "parameter_search_count": 0,
+  "fit_required": false,
+  "parameter_provenance": "EX_ANTE_LOCKED_BEFORE_MATRIX_RUN_NOT_FITTED_ON_DATA",
+  "experiment_tier": "ENTRY_EXPERIMENT",
+  "name": "A9 failed-breakout reversal (independent risk budget, full potential denominator)",
+  "primary_variable": "failed-breakout close re-entry reversal signal (N=20, K=3, vol_ratio>=1.2) with independent risk budget",
+  "folds": {
+    "train": {
+      "start_ts": 1788220800,
+      "end_ts": 1793491200,
+      "n_positions": 9157,
+      "cluster_n": 1830,
+      "net_sum": -9969.538757997405,
+      "net_mean": -1.088734165992946,
+      "win_rate": 0.2709402642786939,
+      "left_tail_5pct": -8.11132245770997,
+      "ci_low": -1.2231808387351315,
+      "ci_high": -0.9357044974614829
+    },
+    "val": {
+      "start_ts": 1793491200,
+      "end_ts": 1796083200,
+      "n_positions": 3538,
+      "cluster_n": 756,
+      "net_sum": -3222.303571003358,
+      "net_mean": -0.9107698052581565,
+      "win_rate": 0.2781232334652346,
+      "left_tail_5pct": -7.204416238875146,
+      "ci_low": -1.0997324200477658,
+      "ci_high": -0.7181048163612709
+    },
+    "lockbox": {
+      "start_ts": 1796083200,
+      "end_ts": 1798271100,
+      "n_positions": 2647,
+      "cluster_n": 554,
+      "net_sum": -3138.2525776561242,
+      "net_mean": -1.185588431301898,
+      "win_rate": 0.2512278050623347,
+      "left_tail_5pct": -9.154596312007634,
+      "ci_low": -1.5293157639007877,
+      "ci_high": -0.8404444758897444
+    },
+    "folds_sign_flip_flag": false,
+    "fold_sign_flip_vs_positive": false,
+    "fold_sign_warning": null
+  },
+  "folds_sign_flip_flag": false,
+  "fold_sign_warning": null,
+  "fold_time_splits": {
+    "train": {
+      "start_ts": 1788220800,
+      "end_ts": 1793491200
+    },
+    "val": {
+      "start_ts": 1793491200,
+      "end_ts": 1796083200
+    },
+    "lockbox": {
+      "start_ts": 1796083200,
+      "end_ts": 1798271100
+    }
+  },
+  "p_raw": 0.001996007984031936,
+  "fragility_sensitivity_diagnostic_only": {
+    "diagnostic_only": true,
+    "interpretation_warning": "PRE_REGISTERED_CONCENTRATION_SENSITIVITY_NOT_AN_UNBIASED_STRATEGY_ESTIMATE",
+    "exclude_single_largest_winner": {
+      "n_positions": 15341,
+      "net_sum": -16504.278910970937,
+      "net_mean": -1.0758281018819462,
+      "cluster_bootstrap_ci_low": -1.1734667437212876,
+      "cluster_bootstrap_ci_high": -0.9692162333953097,
+      "status": "EVALUATED_DIAGNOSTIC_ONLY",
+      "diagnostic_only": true,
+      "interpretation_warning": "PRE_REGISTERED_CONCENTRATION_SENSITIVITY_NOT_AN_UNBIASED_STRATEGY_ESTIMATE",
+      "dropped_position_id": "A9-ZECUSDT-1797962400-LONG"
+    },
+    "exclude_best_utc_day": {
+      "n_positions": 15252,
+      "net_sum": -16686.963482015566,
+      "net_mean": -1.094083627197454,
+      "cluster_bootstrap_ci_low": -1.2031696449144176,
+      "cluster_bootstrap_ci_high": -0.9817140308063249,
+      "status": "EVALUATED_DIAGNOSTIC_ONLY",
+      "diagnostic_only": true,
+      "interpretation_warning": "PRE_REGISTERED_CONCENTRATION_SENSITIVITY_NOT_AN_UNBIASED_STRATEGY_ESTIMATE",
+      "dropped_utc_day": "2026-12-22"
+    },
+    "exclude_best_net_symbol": {
+      "n_positions": 14876,
+      "net_sum": -16086.171138749207,
+      "net_mean": -1.0813505739949723,
+      "cluster_bootstrap_ci_low": -1.1953912698105331,
+      "cluster_bootstrap_ci_high": -0.9554193263544198,
+      "status": "EVALUATED_DIAGNOSTIC_ONLY",
+      "diagnostic_only": true,
+      "interpretation_warning": "PRE_REGISTERED_CONCENTRATION_SENSITIVITY_NOT_AN_UNBIASED_STRATEGY_ESTIMATE",
+      "dropped_symbol": "CCUSDT"
+    },
+    "exclude_best_utc_week": {
+      "n_positions": 14893,
+      "net_sum": -16318.206810977847,
+      "net_mean": -1.0956964218745617,
+      "cluster_bootstrap_ci_low": -1.208600232498795,
+      "cluster_bootstrap_ci_high": -0.9844476185602198,
+      "status": "EVALUATED_DIAGNOSTIC_ONLY",
+      "diagnostic_only": true,
+      "interpretation_warning": "PRE_REGISTERED_CONCENTRATION_SENSITIVITY_NOT_AN_UNBIASED_STRATEGY_ESTIMATE",
+      "dropped_iso_week": "2026-W52"
+    },
+    "leave_out_largest_cluster_ci": {
+      "n_positions": 15332,
+      "net_sum": -16299.42702032203,
+      "net_mean": -1.0630985533734691,
+      "cluster_bootstrap_ci_low": -1.1651546386395877,
+      "cluster_bootstrap_ci_high": -0.9527945498214174,
+      "status": "EVALUATED_DIAGNOSTIC_ONLY",
+      "diagnostic_only": true,
+      "interpretation_warning": "PRE_REGISTERED_CONCENTRATION_SENSITIVITY_NOT_AN_UNBIASED_STRATEGY_ESTIMATE",
+      "cluster_n": 3139,
+      "dropped_cluster_id": "HYPEUSDT|2026-10-12"
+    }
+  },
+  "metrics_computation_params": {
+    "n_boot": 500,
+    "seed": 20271101,
+    "min_n_blocks_reference": 10,
+    "mde_max_reference": 1.4048,
+    "primary_metrics_rows_basis": "all_trades_csv_rows"
+  },
+  "strategy_edge_status": "NOT_ESTABLISHED",
+  "power_reference_status": "POWER_REFERENCES_MET_EXPLORATORY_ONLY",
+  "denominator_reconciliation": {
+    "unique_position_id_n": 15342,
+    "trades_csv_row_n": 15342,
+    "executed_position_n_for_intention": 15342,
+    "skipped_csv_row_n": 52702,
+    "skipped_reason_code_histogram": {
+      "BREAKOUT_VOLUME_BELOW_PREREG_MIN": 9121,
+      "CLOSE_DID_NOT_REENTER_WITHIN_K": 11425,
+      "COOLDOWN_ACTIVE_AFTER_SIGNAL": 30230,
+      "INSUFFICIENT_K_WINDOW_BARS_PRE_V2_CUTOFF": 1,
+      "OUT_OF_POOL_AT_ENTRY": 1925
+    },
+    "empty_reason_code_rows_n": 0,
+    "intention_denominator_n": 68044,
+    "formula": "potential_total == trades_csv_row_count + skipped_csv_row_count (every potential breakout event maps to EXACTLY ONE trade row OR ONE skipped row); unique_position_id_n == trades_csv_row_count",
+    "potential_total": 68044
+  },
+  "cost_scenarios": {
+    "base": {
+      "net_mean": -1.0644045695904634,
+      "net_sum": -16330.094906656888,
+      "n_positions": 15342,
+      "fee_tier": "UNKNOWN",
+      "is_primary_cost_scenario": true
+    },
+    "P75": {
+      "net_mean": -5.079524902224371,
+      "net_sum": -77930.0710499263,
+      "n_positions": 15342,
+      "fee_tier": "UNKNOWN",
+      "is_primary_cost_scenario": false
+    },
+    "P90": {
+      "net_mean": -7.095011350662663,
+      "net_sum": -108851.66414186657,
+      "n_positions": 15342,
+      "fee_tier": "UNKNOWN",
+      "is_primary_cost_scenario": false
+    },
+    "severe_stress": {
+      "net_mean": -15.403578622651043,
+      "net_sum": -236321.70322871231,
+      "n_positions": 15342,
+      "fee_tier": "UNKNOWN",
+      "is_primary_cost_scenario": false
+    },
+    "gap_open_stress": {
+      "net_mean": -4.474495439858864,
+      "net_sum": -42896.98778192693,
+      "n_positions": 9587,
+      "fee_tier": "UNKNOWN",
+      "note": "open-gap-through-stop / fill_assumption stress variant net; None when not applicable"
+    }
+  },
+  "cost_gap_note": "cost_gap_net = open-gap-through-stop fill (min(open,stop) LONG / max(open,stop) SHORT) with base itemized fees/slippage on stopped trades; None on non-stopped trades.",
+  "gross_to_cost_ratio_sum_over_sum": -0.06581547119376144,
+  "gross_to_cost_ratio_mean_of_trade_ratios": -0.09270604254019567,
+  "a9_params_locked": {
+    "N": 20,
+    "K": 3,
+    "vol_lookback": 20,
+    "vol_ratio_min": 1.2,
+    "cooldown_bars": 8,
+    "H_exit_bars": 16,
+    "stop_buffer_bps": 10.0,
+    "min_stop_dist_bps": 25.0,
+    "equity_ref": 10000.0,
+    "risk_pct": 0.003,
+    "max_notional_usdt": 500.0,
+    "notional_usdt_cap_ref": 500.0,
+    "leverage_ref": 5.0,
+    "risk_budget_rule": "independent risk_amt = equity_ref(10000) * risk_pct(0.003) = 30 USDT; stop anchored beyond failed-breakout extreme +/- stop_buffer_bps with min_stop_dist_bps floor; qty = min(max_notional_usdt, risk_amt/stop_dist)/entry_price; NEVER uses prior position outcome or main-ledger stop",
+    "atr_pct_lookback_bars": 96,
+    "atr_pct_quantile": 0.5
+  },
+  "risk_budget_rule": {
+    "equity_ref": 10000.0,
+    "risk_pct": 0.003,
+    "risk_amt_usdt": 30.0,
+    "max_notional_usdt": 500.0,
+    "qty_formula_exact_dimension_units": "stop_dist = abs(entry_price - stop_price); qty = min(max_notional_usdt / entry_price, (equity_ref*risk_pct) / stop_dist) [both terms in coin units; prereg string /entry_price applies to notional cap term]",
+    "initial_risk_usdt_column": "abs(entry_price - stop_price) * qty (actual initial risk USDT after notional cap)",
+    "stop_rule": "beyond failed-breakout extreme +/- stop_buffer_bps with min_stop_dist_bps floor from entry price; intrabar stop checked each 15m bar; horizon exit at next 15m open after H_exit_bars or admin MTM + 10bps close cost at cutoff",
+    "independence_note": "Never conditions on main-ledger stop, prior position PnL, or post-stop future rebound; generate_a9_signals signature has ONLY (bars, symbol, params)."
+  },
+  "a9_denominator": {
+    "potential_total": 68044,
+    "triggered_event_n": 17267,
+    "non_triggered_event_n": 50777,
+    "trade_row_count": 15342,
+    "skipped_row_count": 52702,
+    "filled_triggered_n": 15342,
+    "unfilled_or_skipped_triggered_n": 1925,
+    "non_triggered_plus_unfilled_skipped_n": 52702,
+    "potential_total_equals_trades_plus_skipped": true,
+    "triggered_plus_non_triggered_equals_potential": true,
+    "unique_event_ids_n": 68044,
+    "potential_events_csv_filename": "potential_breakout_events.csv",
+    "long_trades_n": 8033,
+    "short_trades_n": 7309
+  },
+  "independence_and_signature_audit": {
+    "generate_a9_signals_signature_params": [
+      "bars",
+      "symbol",
+      "params"
+    ],
+    "signature_has_no_position_or_stop_history_param": true,
+    "uses_main_ledger_stop_or_loss_conditioning": false,
+    "uses_post_stop_future_rebound": false,
+    "atr_pct_rank_rule": "fraction of prior atr_pct_lookback_bars ATR14 values strictly below current ATR, window EXCLUDES signal/trigger bar itself"
+  },
+  "a9_negative_controls": {
+    "clean_sample_n": 40,
+    "clean_timestamp_alignment_ok": true,
+    "shift_minus_1_bar_nc": {
+      "caught": true,
+      "exception_type": "MatrixNegativeControlError",
+      "raised_code": "A9_ASSERT_EVENT_TIMESTAMP_ALIGNMENT",
+      "expected_code": "A9_ASSERT_EVENT_TIMESTAMP_ALIGNMENT",
+      "code_matched": true
+    },
+    "shift_plus_1_bar_nc": {
+      "caught": true,
+      "exception_type": "MatrixNegativeControlError",
+      "raised_code": "A9_ASSERT_EVENT_TIMESTAMP_ALIGNMENT",
+      "expected_code": "A9_ASSERT_EVENT_TIMESTAMP_ALIGNMENT",
+      "code_matched": true
+    }
+  },
+  "positive_controls": {
+    "status": "PASS",
+    "clean_event_timestamp_alignment_passed": true,
+    "clean_sample_n": 40
+  },
+  "negative_controls": {
+    "status": "PASS",
+    "clean_alignment_passed": true,
+    "breakout_timestamp_shift_minus_1_bar": {
+      "caught": true,
+      "exception_type": "MatrixNegativeControlError",
+      "raised_code": "A9_ASSERT_EVENT_TIMESTAMP_ALIGNMENT",
+      "expected_code": "A9_ASSERT_EVENT_TIMESTAMP_ALIGNMENT",
+      "code_matched": true
+    },
+    "breakout_timestamp_shift_plus_1_bar": {
+      "caught": true,
+      "exception_type": "MatrixNegativeControlError",
+      "raised_code": "A9_ASSERT_EVENT_TIMESTAMP_ALIGNMENT",
+      "expected_code": "A9_ASSERT_EVENT_TIMESTAMP_ALIGNMENT",
+      "code_matched": true
+    },
+    "denominator_closure_ok": true,
+    "negative_control_red": true
+  },
+  "negative_control_status": "PASS",
+  "run_id": "20270101_prereg_70f2fb84d2d5_A9",
+  "run_dir": "D:/AIDCA/AI300-fwdlib/reports/research/runs/20270101_prereg_70f2fb84d2d5_A9",
+  "trades_csv_sha256": "89fa451ecb59b3a4f171de50a2d5f50d5d4125b9cbb741aefc6adf6f12901f83",
+  "skipped_csv_sha256": "50a2eb5a16bfc9e5a6b8c90d04eb9c3b4a54ababed554dd59b62df043c88c2e3",
+  "extra_csv_file_sha256s": {
+    "potential_breakout_events.csv": "848e01dd17686c3c640bd29fcc05eebc324cc864708546058db6ef141b174cdc"
+  }
+}
