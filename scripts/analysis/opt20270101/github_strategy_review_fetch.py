@@ -108,8 +108,8 @@ def resolve_commit_sha(session: requests.Session, repo: str, branch: str) -> tup
             sha = r.stdout.split()[0].strip()
             if HEX40_RE.match(sha):
                 return sha, "git ls-remote refs/heads/" + branch
-    except Exception:
-        pass
+    except (OSError, subprocess.SubprocessError, ValueError) as exc:
+        sys.stderr.write(f"[github_fetch] git ls-remote failed for {url}, falling back to REST: {type(exc).__name__}\n")
     # Fallback REST commits endpoint
     r = get_with_retry(session, f"https://api.github.com/repos/{repo}/commits/{branch}")
     if r.status_code == 200 and HEX40_RE.match(str(r.json().get("sha", ""))):
@@ -394,8 +394,8 @@ def review_repo(
         try:
             hr = subprocess.run(["git", "rev-parse", "HEAD"], cwd=str(ROOT), capture_output=True, text=True, timeout=10)
             local_head = hr.stdout.strip() if hr.returncode == 0 else None
-        except Exception:
-            pass
+        except (OSError, subprocess.SubprocessError, ValueError) as exc:
+            sys.stderr.write(f"[github_fetch] local git rev-parse HEAD failed: {type(exc).__name__}\n")
         entry["user_repo_5cvd_audit"] = {
             "gh_cli_authenticated": bool(gh_info.get("gh_authenticated")),
             "gh_api_authenticated_attempt": gh_api_result,

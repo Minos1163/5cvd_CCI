@@ -62726,3 +62726,9 @@ tests/fixtures/qnt_catchup_20261226/paper_equity.json:12: trailing whitespace.
 +}
 
 $ git diff --check -- . :!reports/research/20270101_logs (exit=0)
+warning: in the working copy of 'scripts/analysis/opt20270101/experiment_matrix.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/analysis/opt20270101/fetch_pre_v2_research_cache.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/analysis/opt20270101/fetch_public_market_cache.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/analysis/opt20270101/github_strategy_review_fetch.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/analysis/opt20270101/prereg_common.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/test_opt20270101_final_receipt.py', LF will be replaced by CRLF the next time Git touches it

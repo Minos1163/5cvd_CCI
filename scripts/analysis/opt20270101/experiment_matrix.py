@@ -601,7 +601,7 @@ def safe_execute_candidate(
                     "strategy_verdict": "NO_GO", "live_permission": "NO_GO",
                 })
             except FileExistsError:
-                pass
+                sys.stderr.write(f"[experiment_matrix] concurrent FAILED_RUN.json retained without overwrite: {marker}\n")
         raise
 
 
@@ -1668,8 +1668,8 @@ def build_a1(root: Path, ctx: _Context, prereg: Mapping[str, Any], prereg_file_s
                 ph.validate_feature_pit(fmeta["feature"], bar_interval_s=3600, as_of_cutoff=int(r["decision_time"]))
                 if fmeta["regime_bar_close_ts"] <= int(r["decision_time"]):
                     pit_ok += 1
-            except ph.PITAssertionError:
-                pass
+            except ph.PITAssertionError as exc:
+                res.setdefault("pit_sample_pit_assertion_failures", []).append({"decision_ts": int(r["decision_time"]), "error": str(exc)[:200]})
     real_status_word = "PASS" if real_nc.get("negative_control_caught") else ("WEAK_NEGATIVE" if real_nc.get("m18_verdict") == "WEAK_NEGATIVE" else "FAIL")
     eng_ok = (pc["positive_control_label_match_rate"] == float(a1p["positive_control_expected_match_rate"]) and pc["timestamp_exact_match"] and pit_ok == pit_checked and synth_nc.get("negative_control_caught") is True and ctx.v2_violations == 0)
     res["experiment_tier"] = "MEASUREMENT"

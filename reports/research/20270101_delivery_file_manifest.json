@@ -1,6 +1,6 @@
 {
   "artifact_id": "20270101_delivery_file_manifest",
-  "generated_at_utc": "2027-01-01T16:01:54.510Z",
+  "generated_at_utc": "2027-01-01T16:17:09.715Z",
   "source_rule": "git diff --name-only 5aa9a8f..HEAD 并集本轮新增 20270101 产物、30 个 run 目录全部文件、brainstorm 研究文件、代码测试文件与 20270101_logs 日志；标记是否精确命中 S1 C1–C32 表内路径。",
   "files_count": 221,
   "in_s1_c1_c32_count": 39,
@@ -170,7 +170,7 @@
     {
       "path": "reports/research/20270101_logs/git_diff_check.txt",
       "exists": true,
-      "size_bytes": 4780629,
+      "size_bytes": 4781496,
       "in_s1_c1_c32": false,
       "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
     },
@@ -1395,7 +1395,7 @@
     {
       "path": "scripts/analysis/opt20270101/experiment_matrix.py",
       "exists": true,
-      "size_bytes": 301834,
+      "size_bytes": 302068,
       "in_s1_c1_c32": true,
       "note": "S1 C1–C32 清单内文件"
     },
@@ -1409,14 +1409,14 @@
     {
       "path": "scripts/analysis/opt20270101/fetch_pre_v2_research_cache.py",
       "exists": true,
-      "size_bytes": 28852,
+      "size_bytes": 29080,
       "in_s1_c1_c32": false,
       "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
     },
     {
       "path": "scripts/analysis/opt20270101/fetch_public_market_cache.py",
       "exists": true,
-      "size_bytes": 33927,
+      "size_bytes": 33980,
       "in_s1_c1_c32": true,
       "note": "S1 C1–C32 清单内文件"
     },
@@ -1437,7 +1437,7 @@
     {
       "path": "scripts/analysis/opt20270101/github_strategy_review_fetch.py",
       "exists": true,
-      "size_bytes": 47680,
+      "size_bytes": 47969,
       "in_s1_c1_c32": false,
       "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
     },
@@ -1486,7 +1486,7 @@
     {
       "path": "scripts/analysis/opt20270101/prereg_common.py",
       "exists": true,
-      "size_bytes": 38212,
+      "size_bytes": 38220,
       "in_s1_c1_c32": false,
       "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
     },
@@ -1535,7 +1535,7 @@
     {
       "path": "tests/test_opt20270101_final_receipt.py",
       "exists": true,
-      "size_bytes": 40760,
+      "size_bytes": 41311,
       "in_s1_c1_c32": true,
       "note": "S1 C1–C32 清单内文件"
     },

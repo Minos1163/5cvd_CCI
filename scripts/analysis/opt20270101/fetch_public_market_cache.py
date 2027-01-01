@@ -387,8 +387,8 @@ class PublicHttpFetcher:
                             if isinstance(jd, dict):
                                 ecode = jd.get("code")
                                 emsg = str(jd.get("msg", body_snip))[:300]
-                        except ValueError:
-                            pass
+                        except ValueError as exc:
+                            rec["error_json_parse_error"] = type(exc).__name__
                         rec["ok"] = False
                         rec["error_code"] = ecode
                         rec["error_msg"] = emsg

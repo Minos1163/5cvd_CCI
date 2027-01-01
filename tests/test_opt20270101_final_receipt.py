@@ -808,3 +808,16 @@ def _load_summary_for_matrix_test():
         "holm_exploration_family_size_m": 0, "v2_confirmatory_family": {}, "superseded_runs": [],
         "failed_run_overwrite_n": 0, "overwrites_performed_n": 0, "all_csv_readback_consistent": True,
     }
+
+
+def test_no_bare_pass_except_handlers_in_opt20270101():
+    import ast
+    from pathlib import Path
+    root = Path(__file__).resolve().parent.parent
+    offenders = []
+    for py in sorted((root / "scripts" / "analysis" / "opt20270101").glob("*.py")):
+        tree = ast.parse(py.read_text(encoding="utf-8"))
+        for node in ast.walk(tree):
+            if isinstance(node, ast.ExceptHandler) and len(node.body) == 1 and isinstance(node.body[0], ast.Pass):
+                offenders.append(f"{py.name}:{node.lineno}")
+    assert offenders == []

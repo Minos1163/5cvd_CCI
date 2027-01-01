@@ -161,7 +161,7 @@ def load_and_verify_prereg(
     try:
         rel = p.resolve().relative_to(ROOT.resolve()).as_posix()
     except ValueError:
-        pass
+        rel = str(p)
     info = {
         "prereg_path": rel,
         "prereg_sha256": prereg["prereg_sha256"],

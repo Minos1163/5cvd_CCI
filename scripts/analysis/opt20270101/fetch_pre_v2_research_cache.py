@@ -119,8 +119,8 @@ def api_get(session: requests.Session, url: str, params: Mapping[str, Any], req_
                 if isinstance(dj, dict):
                     code = dj.get("code")
                     msg = str(dj.get("msg"))[:200]
-            except Exception:
-                pass
+            except ValueError as exc:
+                msg = f"{msg} (error_json_parse_failed={type(exc).__name__})"[:200]
             if 400 <= r.status_code < 500 and r.status_code != 429:
                 # 仅 Binance 业务码 -1121 (invalid symbol) 判 symbol 无效/退市；其余 HTTP 400 记参数/客户端错误码
                 if r.status_code == 400 and code == -1121:
@@ -435,8 +435,8 @@ def main(argv: Sequence[str] | None = None) -> int:
                     per_sym[sym] = saved
                     print(f"[{i}/{len(symbols)}] {sym} resumed from partial (15m={len(saved['bars_15m'])}, 1h={len(saved['bars_1h'])}, f={len(saved['funding'])})", flush=True)
                     continue
-            except Exception:
-                pass
+            except (OSError, ValueError, KeyError, TypeError) as exc:
+                print(f"[resume-skip] partial cache unreadable for {sym}, refetching: {type(exc).__name__}", file=sys.stderr, flush=True)
         todo.append(sym)
 
     def _work(sym: str):
