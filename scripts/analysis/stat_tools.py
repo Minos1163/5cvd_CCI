@@ -579,6 +579,7 @@ def select_window_legs(
     *,
     entry_start_ts: int,
     entry_end_ts: int | None = None,
+    recorded_before_ts: int | None = None,
 ) -> list[Mapping[str, Any]]:
     """按**持仓 entry_time** 切窗口（不是按平仓时间，也不是按事件时间）。
 
@@ -590,6 +591,13 @@ def select_window_legs(
     +7.36 USDT / 1 笔），与归因报告的口径对不上。
     """
     materialized = list(legs)
+    if recorded_before_ts is not None:
+        # 封口时点之后写入的腿（例如窗口结束后才平仓的 PAPER_CLOSE）不属于该历史快照。
+        materialized = [
+            leg for leg in materialized
+            if (leg.get("recorded_at") if leg.get("recorded_at") is not None else leg.get("timestamp") or 0)
+            < recorded_before_ts
+        ]
     entry_time_by_position: dict[str, int] = {}
     closed_positions: set[str] = set()
     for leg in materialized:
@@ -633,10 +641,12 @@ def cost_closure_windows(root: str = ".") -> dict[str, dict[str, Any]]:
     legs, stats = ledger_legs_from_logs(dirs)
     windows = {
         "11-29": select_window_legs(
-            legs, entry_start_ts=WINDOW_11_29_START_TS, entry_end_ts=WINDOW_12_05_START_TS
+            legs, entry_start_ts=WINDOW_11_29_START_TS, entry_end_ts=WINDOW_12_05_START_TS,
+            recorded_before_ts=WINDOW_12_05_START_TS,
         ),
         "12-05": select_window_legs(
-            legs, entry_start_ts=WINDOW_12_05_START_TS, entry_end_ts=WINDOW_12_12_START_TS
+            legs, entry_start_ts=WINDOW_12_05_START_TS, entry_end_ts=WINDOW_12_12_START_TS,
+            recorded_before_ts=WINDOW_12_12_START_TS,
         ),
     }
     report: dict[str, dict[str, Any]] = {"_ledger": stats}

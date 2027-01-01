@@ -62,9 +62,14 @@ from scripts.run_live_dry_run import paper_ab_closed_stats  # noqa: F401 (确认
 
 
 def run_qnt_catchup_shadow() -> dict[str, Any]:
-    snap_dir = ROOT / "logs/2026-12/2026-12-26"
+    # 原始 logs/2026-12/2026-12-26/paper_positions.json 已被后续 VPS 同步覆写为 {}。
+    # 使用已按 sha256 逐字节核验的冻结 fixture（不读可变的线上同步目录），保证回放可复现。
+    snap_dir = ROOT / "tests/fixtures/qnt_catchup_20261226"
+    orig_snap_dir = ROOT / "logs/2026-12/2026-12-26"
+    orig_pos_path = orig_snap_dir / "paper_positions.json"
     pos_path = snap_dir / "paper_positions.json"
     eq_path = snap_dir / "paper_equity.json"
+    pinned_pos_sha = "f72ce96a6499013d18e9b29441d23f91e70690eeae9e139c982850cbb3391de2"
     klines_path = ROOT / "reports/strategy_optimization/20261226_audit/qntusdt_15m_catchup_klines.json"
     kd = json.loads(klines_path.read_text(encoding="utf-8"))
     pos_snapshot_all = json.loads(pos_path.read_text(encoding="utf-8"))
@@ -196,8 +201,12 @@ def run_qnt_catchup_shadow() -> dict[str, Any]:
         "transition_adjustment_label": "LIFECYCLE_CATCHUP_TRANSITION",
         "transition_not_strategy_alpha_note": "该调整是把池外持仓补齐其在非池期间本应经历的出场生命周期，属于状态追赶过渡项（LIFECYCLE_CATCHUP_TRANSITION），不得包装为当期策略 alpha。",
         "provenance": {
-            "snapshot_path": "logs/2026-12/2026-12-26/paper_positions.json",
+            "snapshot_path": "tests/fixtures/qnt_catchup_20261226/paper_positions.json",
             "snapshot_file_sha256": sha256_file(pos_path),
+            "snapshot_matches_pinned_original_sha256": sha256_file(pos_path) == pinned_pos_sha,
+            "original_snapshot_path": "logs/2026-12/2026-12-26/paper_positions.json",
+            "original_snapshot_current_sha256": sha256_file(orig_pos_path) if orig_pos_path.exists() else None,
+            "original_snapshot_current_matches_pinned": bool(orig_pos_path.exists() and sha256_file(orig_pos_path) == pinned_pos_sha),
             "snapshot_unchanged_during_replay": prod_after_sha == prod_before_sha,
             "equity_file_sha256": sha256_file(eq_path) if eq_path.exists() else None,
             "klines_file_path": "reports/strategy_optimization/20261226_audit/qntusdt_15m_catchup_klines.json",

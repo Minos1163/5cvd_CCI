@@ -1,3 +1,12 @@
 reports/strategy_optimization/** -text
 docs/plans/ai300_oos_prereg_v2.* -text
 reports/analysis/weekly_20261226/** -text
+reports/analysis/weekly_20270101/** -text
+reports/research/** -text
+docs/research/** -text
+research/** -text
+tests/fixtures/qnt_catchup_20261226/** -text
+scripts/analysis/weekly_attribution_20270101.py -text
+scripts/analysis/weekly_counterfactual_20270101.py -text
+docs/AI300_GitHub策略研究与强制闭环优化任务书_20270101.md -text
+docs/analysis/2027-01-01_*.md -text

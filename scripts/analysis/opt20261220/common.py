@@ -229,7 +229,13 @@ def window_positions(root: str | None = None) -> tuple[list[dict[str, Any]], dic
     for d in log_dirs:
         raw.extend(load_jsonl(os.path.join(d, "paper_trades.jsonl")))
     trades = dedupe(raw, trade_key)
-    allpos = build_positions(trades)
+    # 封口纪律：不仅按 entry_time 切窗口，事件腿本身也必须 record 在封口时点之前。
+    # 否则历史窗口内开仓、封口之后才平仓的仓位，会把封口后追加的平仓腿混入窗口统计。
+    sealed_trades = [
+        r for r in trades
+        if (r.get("recorded_at") if r.get("recorded_at") is not None else r.get("timestamp") or 0) < WINDOW_12_12_END_TS
+    ]
+    allpos = build_positions(sealed_trades)
     win = [
         p for p in allpos
         if p["closed"] and p["entry_time"] and RESTART_TS <= p["entry_time"] < WINDOW_12_12_END_TS
@@ -243,6 +249,7 @@ def window_positions(root: str | None = None) -> tuple[list[dict[str, Any]], dic
         "rows_raw": len(raw),
         "rows_deduped": len(trades),
         "duplicates_removed": len(raw) - len(trades),
+        "events_after_window_seal_excluded": len(trades) - len(sealed_trades),
         "positions_total": len(allpos),
         "window_start_ts": RESTART_TS,
         "window_end_ts": WINDOW_12_12_END_TS,

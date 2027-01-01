@@ -1,0 +1,50 @@
+{
+  "QNTUSDT": {
+    "action": "DIRECT",
+    "best_price": 116.22,
+    "cost_timeout_bars": 0,
+    "entry_channel": "main_direct",
+    "entry_fee": 0.8219361999999999,
+    "entry_price": 117.93,
+    "entry_slippage": 0.8219361999999999,
+    "entry_time": 1796932800,
+    "exit_mode": "legacy",
+    "experiment_id": null,
+    "hold_bars": 7,
+    "last_price": 117.01,
+    "last_processed_kline_ts": 1796939100,
+    "leverage": 4,
+    "max_favorable_r_observed": 1.3198732199251968,
+    "notional": 1643.8724,
+    "position_id": "QNTUSDT:1796932800:SHORT",
+    "q3_reduced": false,
+    "q4_streak": 0,
+    "quantity": 13.939391164249978,
+    "realized_margin_pnl": 25.50338675568601,
+    "realized_pnl": 6.375846688921502,
+    "reasons": [
+      "FIB_PA_ARCHITECTURE_WEIGHTS"
+    ],
+    "remaining_fraction": 0.6,
+    "score": 89.59,
+    "scout_mission": null,
+    "side": "SHORT",
+    "source_quadrant": "Q1",
+    "stop_pct": 0.010986,
+    "stop_price": 117.81207,
+    "symbol": "QNTUSDT",
+    "tp_consumed": [
+      0
+    ],
+    "tp_fractions": [
+      0.4,
+      0.35,
+      0.25
+    ],
+    "tp_prices": [
+      116.375305224,
+      115.33884204,
+      114.04326306
+    ]
+  }
+}

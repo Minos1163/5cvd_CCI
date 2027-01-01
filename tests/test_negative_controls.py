@@ -78,9 +78,22 @@ def ledger() -> dict:
     paper_paths = [path for month in _month_dirs(WINDOW_START) for path in sorted(month.glob("*/paper_trades.jsonl"))]
     if not paper_paths:
         pytest.skip(f"找不到纸面账本（{LOGS}/*/*/paper_trades.jsonl），负控无法离线复核")
+    # 事件写入时间（recorded_at）必须同样早于窗口封口 WINDOW_END，否则窗口后平仓腿会改变历史仓位盈亏。
+    raw_events = load_events(paper_paths)
+    seen_keys: set = set()
+    sealed_events = []
+    for e in raw_events:
+        rec_ts = e.get("recorded_at") if e.get("recorded_at") is not None else e.get("timestamp") or 0
+        if rec_ts >= WINDOW_END:
+            continue
+        key = (e.get("position_id"), e.get("event"), e.get("recorded_at"), e.get("fraction"), e.get("reason"))
+        if key in seen_keys:
+            continue
+        seen_keys.add(key)
+        sealed_events.append(e)
     positions = [
         p
-        for p in build_positions(load_events(paper_paths))
+        for p in build_positions(sealed_events)
         if p.get("closed")
         and WINDOW_START <= (p.get("entry_time") or 0) < WINDOW_END
     ]

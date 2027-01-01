@@ -342,9 +342,14 @@ def test_p1_provenance_fields_on_open_and_non_stop_events(tmp_path):
 # ---------------------------------------------------------------------------
 
 
+#: 字节级兼容基线锚定 commit：R-04/R-00 合入前的 HEAD（ce494bc），不随分支后续提交漂移。
+BYTE_IDENTITY_BASELINE_COMMIT = "ce494bc3bea9343df5f476f60074daf9571cb9a9"
+
+
 def _load_head_module(tmp_path: Path):
     source = subprocess.check_output(
-        ["git", "show", "HEAD:src/observability/paper_trading.py"], cwd=REPO_ROOT
+        ["git", "show", f"{BYTE_IDENTITY_BASELINE_COMMIT}:src/observability/paper_trading.py"],
+        cwd=REPO_ROOT,
     )
     old_file = tmp_path / "old_pt.py"
     old_file.write_bytes(source)

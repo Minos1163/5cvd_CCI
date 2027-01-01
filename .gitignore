@@ -27,3 +27,5 @@ id_ed25519
 .mcp.json
 .mcp.json.backup.*
 logs_parallel/
+
+.devloop/

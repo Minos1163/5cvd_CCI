@@ -246,12 +246,14 @@ def _run_ledger_sequence(cls: type, exit_cfg_kwargs: Mapping[str, Any], position
 
 
 def run_disabled_switch_byte_identity_replay(cache: Mapping[str, Any], positions_wf: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
+    # 固定基线锚点：R-04/R-00 合入前最后一个 commit（原 HEAD=ce494bc），避免后续提交移动目标。
+    baseline_commit = "ce494bc3bea9343df5f476f60074daf9571cb9a9"
     head_src = subprocess.run(
-        ["git", "show", "HEAD:src/observability/paper_trading.py"],
+        ["git", "show", f"{baseline_commit}:src/observability/paper_trading.py"],
         cwd=str(ROOT), capture_output=True, check=True,
     ).stdout.decode("utf-8")
     head_mod = types.ModuleType("paper_trading_head_snapshot")
-    head_mod.__file__ = "HEAD:src/observability/paper_trading.py"
+    head_mod.__file__ = f"{baseline_commit}:src/observability/paper_trading.py"
     sys.modules[head_mod.__name__] = head_mod
     try:
         exec(compile(head_src, head_mod.__file__, "exec"), head_mod.__dict__)
@@ -305,7 +307,7 @@ def run_disabled_switch_byte_identity_replay(cache: Mapping[str, Any], positions
                 common_fields_equal = False
     r05_byte_identical = bool(trades_canon_equal and common_fields_equal)
     return {
-        "replay_scope": "前 10 个不同标的 W_full 固定入场序列 + 每笔入场后 45 分钟内共享 15m bar 路径（在 2h 成本超时前截断以保留非空未平仓仓位，避免空快照平凡一致）；对比 HEAD 的 paper_trading.py（git show HEAD）与当前代码开关关闭",
+        "replay_scope": "前 10 个不同标的 W_full 固定入场序列 + 每笔入场后 45 分钟内共享 15m bar 路径（在 2h 成本超时前截断以保留非空未平仓仓位，避免空快照平凡一致）；对比固定基线 commit ce494bc 的 paper_trading.py（原 HEAD，避免移动目标）与当前代码开关关闭",
         "head_ledger_param_note": "HEAD 模块使用其原生 PaperExitConfig()（无新参数）；新模块关闭时传 enforce_ledger_exit_mode=False, provenance_v2_enabled=False, manage_pool_external_positions 默认 False",
         "paper_trades_canonical_sha256_excluding_wallclock_recorded_at": {
             "HEAD": head_h[0], "switches_off": off_h[0], "identical": trades_canon_equal,

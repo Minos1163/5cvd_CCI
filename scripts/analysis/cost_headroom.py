@@ -369,28 +369,20 @@ def window_cost_headroom(
         if os.path.basename(d) >= "2026-11-28"
     ] + sorted(_glob.glob(os.path.join(root, "logs", "2026-12", "2026-12-*")))
     legs, ledger_stats = ledger_legs_from_logs(dirs)
+    # 每个历史封口窗口都以自身 end_ts 作为腿写入（recorded_at）上界，避免后续追加的平仓腿污染历史快照。
     if window == "12-05":
-        picked = select_window_legs(
-            legs, entry_start_ts=WINDOW_12_05_START_TS, entry_end_ts=WINDOW_12_12_START_TS
-        )
         start_ts, end_ts = WINDOW_12_05_START_TS, WINDOW_12_12_START_TS
     elif window == "12-12":
-        picked = select_window_legs(
-            legs, entry_start_ts=WINDOW_12_12_START_TS, entry_end_ts=WINDOW_12_12_END_TS
-        )
         start_ts, end_ts = WINDOW_12_12_START_TS, WINDOW_12_12_END_TS
     elif window == "11-29":
-        picked = select_window_legs(
-            legs, entry_start_ts=WINDOW_11_29_START_TS, entry_end_ts=WINDOW_12_05_START_TS
-        )
         start_ts, end_ts = WINDOW_11_29_START_TS, WINDOW_12_05_START_TS
     elif window in ("12-19", "W_full"):
-        picked = select_window_legs(
-            legs, entry_start_ts=WINDOW_12_19_START_TS, entry_end_ts=WINDOW_12_19_END_TS
-        )
         start_ts, end_ts = WINDOW_12_19_START_TS, WINDOW_12_19_END_TS
     else:
         raise ValueError(f"未知窗口 {window!r}（支持 11-29 / 12-05 / 12-12 / 12-19 / W_full）")
+    picked = select_window_legs(
+        legs, entry_start_ts=start_ts, entry_end_ts=end_ts, recorded_before_ts=end_ts
+    )
 
     report = cost_headroom(position_metrics(picked), n_boot=n_boot, seed=seed)
     report["replay_label"] = "HISTORICAL_REPLAY_CALIBER_CHECK"

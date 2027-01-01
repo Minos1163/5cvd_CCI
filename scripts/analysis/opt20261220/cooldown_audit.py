@@ -6,9 +6,9 @@ import os
 from typing import Any, Mapping, Sequence
 
 try:
-    from .common import BJT, LOG_DIRS, f, load_jsonl
+    from .common import BJT, LOG_DIRS, WINDOW_12_12_END_TS, f, load_jsonl
 except ImportError:
-    from common import BJT, LOG_DIRS, f, load_jsonl  # type: ignore[no-redef]
+    from common import BJT, LOG_DIRS, WINDOW_12_12_END_TS, f, load_jsonl  # type: ignore[no-redef]
 
 REASON_CODE = "SYMBOL_ROLLING_INITIAL_STOP_COOLDOWN"
 WINDOW_HOURS = 48
@@ -82,7 +82,7 @@ def build_cooldown_audit(positions: Sequence[Mapping[str, Any]]) -> dict[str, An
     for d in LOG_DIRS:
         for r in load_jsonl(os.path.join(d, "gate_rejections.jsonl")):
             ts = r.get("timestamp")
-            if not isinstance(ts, (int, float)) or ts < 1797073402:
+            if not isinstance(ts, (int, float)) or ts < 1797073402 or ts >= WINDOW_12_12_END_TS:
                 continue
             for token in str(r.get("reasons") or "").split("|"):
                 if token in (REASON_CODE, "SYMBOL_POST_INITIAL_STOP_COOLDOWN"):

@@ -1,0 +1,9 @@
+{
+  "purpose": "Frozen QNT catch-up snapshot fixture replacing mutable logs/ files overwritten by VPS log sync after 2026-12-26.",
+  "positions_source_path": "logs/2026-12/2026-12-14/paper_ab/legacy/paper_positions.json",
+  "positions_sha256": "f72ce96a6499013d18e9b29441d23f91e70690eeae9e139c982850cbb3391de2",
+  "original_positions_path": "logs/2026-12/2026-12-26/paper_positions.json",
+  "original_equity_expected_sha256": "353c9bd3a31cbf6c198eada4e324569606123b740b4ffba6ff1b250ad034d15b",
+  "equity_reconstruction_note": "Original paper_equity.json file no longer present on disk; realized_pnl (-433.2652581012881) and unrealized_pnl (6.715915026588669) are the pinned ledger values from qnt.json/snapshot_before, and equity=initial_equity+realized_pnl+unrealized_pnl=9573.4506569253. Replay only reads equity and unrealized_pnl plus realized_pnl on ledger init.",
+  "trades_file_note": "Empty starting trade ledger slice so closed_trade_pnls evolve deterministically during replay; ledger realized_pnl is initialized from paper_equity.json."
+}

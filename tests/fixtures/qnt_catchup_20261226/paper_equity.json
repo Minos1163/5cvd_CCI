@@ -1,0 +1,12 @@
+{
+  "equity": 9573.4506569253,
+  "initial_equity": 10000.0,
+  "latest_kline_timestamp": 1796939100,
+  "open_positions": 1,
+  "pnl_accounting_mode": "net_pnl_full",
+  "pnl_schema_version": 2,
+  "realized_notional_pnl": -433.2652581012881,
+  "realized_pnl": -433.2652581012881,
+  "timestamp": 1796939100,
+  "unrealized_pnl": 6.715915026588669
+}
