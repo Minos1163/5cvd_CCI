@@ -1,0 +1,167 @@
+{
+  "artifact_version": "task4-pit-signal-type-denominator-v1",
+  "expected_signal_type_n": 9,
+  "expected_n": 9,
+  "created_at_utc": "2027-01-01T13:09:26.949Z",
+  "locked_at_utc": "2027-01-01T13:09:26.949Z",
+  "denominator_rule": "FIXED_DENOMINATOR_NOT_EVALUATED_STAY_IN_DENOMINATOR_NEVER_COUNTED_UNBIASED",
+  "signal_types": [
+    {
+      "signal_type": "DONCHIAN_BREAKOUT_15M",
+      "role": "A3 entry",
+      "coverage_status": "COVERED_BY_HARNESS_ASSERTIONS",
+      "assertion_id": "A3_ASSERT_BREAKOUT_SIGNAL_BAR_PAIRING",
+      "not_evaluated_reason_code": null
+    },
+    {
+      "signal_type": "DONCHIAN_REVERSE_EXIT_15M",
+      "role": "A3 exit",
+      "coverage_status": "COVERED_BY_HARNESS_ASSERTIONS",
+      "assertion_id": "A3_ASSERT_REVERSE_CHANNEL_PIT",
+      "not_evaluated_reason_code": null
+    },
+    {
+      "signal_type": "PULLBACK_RECLAIM_ENTRY",
+      "role": "A2",
+      "coverage_status": "COVERED_BY_HARNESS_ASSERTIONS",
+      "assertion_id": "A2_ASSERT_RECLAIM_PAIRING_INTACT",
+      "not_evaluated_reason_code": null
+    },
+    {
+      "signal_type": "BETA_RESIDUAL_SIGNAL_1H",
+      "role": "A4",
+      "coverage_status": "COVERED_BY_HARNESS_ASSERTIONS",
+      "assertion_id": "A4_ASSERT_BETA_WINDOW_PAST_ONLY",
+      "not_evaluated_reason_code": null
+    },
+    {
+      "signal_type": "FAILED_BREAKOUT_REVERSAL_ENTRY",
+      "role": "A9",
+      "coverage_status": "COVERED_BY_HARNESS_ASSERTIONS",
+      "assertion_id": "A9_ASSERT_EVENT_TIMESTAMP_ALIGNMENT",
+      "not_evaluated_reason_code": null
+    },
+    {
+      "signal_type": "REGIME_CONTEXT_LABEL_1H",
+      "role": "A1",
+      "coverage_status": "COVERED_BY_HARNESS_ASSERTIONS",
+      "assertion_id": "PIT_ASSERT_PUBLICATION_LE_CUTOFF",
+      "not_evaluated_reason_code": null
+    },
+    {
+      "signal_type": "LEGACY_AI300_FULL_SCORER_CHAIN",
+      "role": "NOT_COVERED_FIXED_DENOMINATOR_MEMBER",
+      "coverage_status": "NOT_EVALUATED",
+      "assertion_id": null,
+      "not_evaluated_reason_code": "LEGACY_SCORER_CHAIN_REUSED_VIA_LOGGED_DECISIONS_NOT_REIMPLEMENTED_IN_HARNESS"
+    },
+    {
+      "signal_type": "CVD_ORDERFLOW_SIGNAL",
+      "role": "NOT_COVERED_FIXED_DENOMINATOR_MEMBER",
+      "coverage_status": "NOT_EVALUATED",
+      "assertion_id": null,
+      "not_evaluated_reason_code": "CVD_TICK_DATA_NOT_AVAILABLE_IN_PRE_V2_CACHE"
+    },
+    {
+      "signal_type": "ML_FEATURE_SIGNAL",
+      "role": "NOT_COVERED_FIXED_DENOMINATOR_MEMBER",
+      "coverage_status": "NOT_EVALUATED",
+      "assertion_id": null,
+      "not_evaluated_reason_code": "ML_MODEL_NOT_TRAINED_NOT_AUTHORIZED"
+    }
+  ],
+  "evaluation_summary": {
+    "expected_signal_type_n": 9,
+    "evaluated_signal_type_n": 6,
+    "pass_signal_type_n": 6,
+    "fail_signal_type_n": 0,
+    "not_evaluated_signal_type_n": 3,
+    "covered_pass_over_expected": 0.6666666666666666,
+    "pass_over_evaluated_labeled_only": 1.0,
+    "untested_types_counted_as_unbiased_n": 0,
+    "per_signal_type": [
+      {
+        "signal_type": "DONCHIAN_BREAKOUT_15M",
+        "role": "A3 entry",
+        "coverage_status": "COVERED_BY_HARNESS_ASSERTIONS",
+        "assertion_id": "A3_ASSERT_BREAKOUT_SIGNAL_BAR_PAIRING",
+        "not_evaluated_reason_code": null,
+        "evaluation_result": "PASS",
+        "counted_as_unbiased": true
+      },
+      {
+        "signal_type": "DONCHIAN_REVERSE_EXIT_15M",
+        "role": "A3 exit",
+        "coverage_status": "COVERED_BY_HARNESS_ASSERTIONS",
+        "assertion_id": "A3_ASSERT_REVERSE_CHANNEL_PIT",
+        "not_evaluated_reason_code": null,
+        "evaluation_result": "PASS",
+        "counted_as_unbiased": true
+      },
+      {
+        "signal_type": "PULLBACK_RECLAIM_ENTRY",
+        "role": "A2",
+        "coverage_status": "COVERED_BY_HARNESS_ASSERTIONS",
+        "assertion_id": "A2_ASSERT_RECLAIM_PAIRING_INTACT",
+        "not_evaluated_reason_code": null,
+        "evaluation_result": "PASS",
+        "counted_as_unbiased": true
+      },
+      {
+        "signal_type": "BETA_RESIDUAL_SIGNAL_1H",
+        "role": "A4",
+        "coverage_status": "COVERED_BY_HARNESS_ASSERTIONS",
+        "assertion_id": "A4_ASSERT_BETA_WINDOW_PAST_ONLY",
+        "not_evaluated_reason_code": null,
+        "evaluation_result": "PASS",
+        "counted_as_unbiased": true
+      },
+      {
+        "signal_type": "FAILED_BREAKOUT_REVERSAL_ENTRY",
+        "role": "A9",
+        "coverage_status": "COVERED_BY_HARNESS_ASSERTIONS",
+        "assertion_id": "A9_ASSERT_EVENT_TIMESTAMP_ALIGNMENT",
+        "not_evaluated_reason_code": null,
+        "evaluation_result": "PASS",
+        "counted_as_unbiased": true
+      },
+      {
+        "signal_type": "REGIME_CONTEXT_LABEL_1H",
+        "role": "A1",
+        "coverage_status": "COVERED_BY_HARNESS_ASSERTIONS",
+        "assertion_id": "PIT_ASSERT_PUBLICATION_LE_CUTOFF",
+        "not_evaluated_reason_code": null,
+        "evaluation_result": "PASS",
+        "counted_as_unbiased": true
+      },
+      {
+        "signal_type": "LEGACY_AI300_FULL_SCORER_CHAIN",
+        "role": "NOT_COVERED_FIXED_DENOMINATOR_MEMBER",
+        "coverage_status": "NOT_EVALUATED",
+        "assertion_id": null,
+        "not_evaluated_reason_code": "LEGACY_SCORER_CHAIN_REUSED_VIA_LOGGED_DECISIONS_NOT_REIMPLEMENTED_IN_HARNESS",
+        "evaluation_result": "NOT_EVALUATED",
+        "counted_as_unbiased": false
+      },
+      {
+        "signal_type": "CVD_ORDERFLOW_SIGNAL",
+        "role": "NOT_COVERED_FIXED_DENOMINATOR_MEMBER",
+        "coverage_status": "NOT_EVALUATED",
+        "assertion_id": null,
+        "not_evaluated_reason_code": "CVD_TICK_DATA_NOT_AVAILABLE_IN_PRE_V2_CACHE",
+        "evaluation_result": "NOT_EVALUATED",
+        "counted_as_unbiased": false
+      },
+      {
+        "signal_type": "ML_FEATURE_SIGNAL",
+        "role": "NOT_COVERED_FIXED_DENOMINATOR_MEMBER",
+        "coverage_status": "NOT_EVALUATED",
+        "assertion_id": null,
+        "not_evaluated_reason_code": "ML_MODEL_NOT_TRAINED_NOT_AUTHORIZED",
+        "evaluation_result": "NOT_EVALUATED",
+        "counted_as_unbiased": false
+      }
+    ]
+  },
+  "manifest_payload_sha256": "9fbee7b96a9ecfde76dda28c3af22731a8dda934057cfec968fe5fbe9b1f8dab"
+}

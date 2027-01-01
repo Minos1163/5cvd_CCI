@@ -1,0 +1,158 @@
+{
+  "template_status": "TEMPLATE_NOT_LOCKED",
+  "schema_version": "ai300-task4-prereg-template-v1",
+  "experiment_id": "TEMPLATE__FILL_BEFORE_LOCK",
+  "candidate_id": "TEMPLATE__FILL_A0_TO_A9",
+  "hypothesis": "TEMPLATE__NON_EMPTY_TESTABLE_HYPOTHESIS_REQUIRED_BEFORE_LOCK",
+  "min_verifiable_effect": {
+    "value": 1.4048,
+    "unit": "USDT_PER_TRADE",
+    "formula": "MDE = (1.959963984540054 + 0.8416212335729143) * stdev(cluster_bootstrap_means)"
+  },
+  "mde": {
+    "value": 1.4048,
+    "unit": "USDT_PER_TRADE",
+    "formula": "(z_alpha + z_power) * cluster_boot_SE"
+  },
+  "metrics": {
+    "primary_metric": "net_expectancy_mean_net_pnl_full",
+    "secondary_metrics": [
+      "median_trade",
+      "win_rate",
+      "payoff",
+      "profit_factor",
+      "max_drawdown",
+      "left_tail_5pct",
+      "cvar_5pct",
+      "mde",
+      "r_multiple_mean"
+    ],
+    "direction": "higher_is_better_for_net_expectancy",
+    "denominator": "intention denominator: executed unique positions + skipped opportunities (skipped stay in denominator; NOT_EVALUATED rows stay in matrix fixed denominator)",
+    "unit": "USDT",
+    "price_anchor": "fill at next bar open; MTM at last pre-v2 bar close with 10bps close cost",
+    "position_granularity": "position_id",
+    "pnl_field": "net_pnl_full",
+    "close_only_bridge_separate": true
+  },
+  "time_splits": {
+    "train": {
+      "start_ts": 1788220800,
+      "start_iso": "2026-09-01T00:00:00Z",
+      "end_ts": 1793491200,
+      "end_iso": "2026-11-01T00:00:00Z"
+    },
+    "val": {
+      "start_ts": 1793491200,
+      "start_iso": "2026-11-01T00:00:00Z",
+      "end_ts": 1796083200,
+      "end_iso": "2026-12-01T00:00:00Z"
+    },
+    "lockbox": {
+      "start_ts": 1796083200,
+      "start_iso": "2026-12-01T00:00:00Z",
+      "end_ts": 1798271100,
+      "end_iso": "2026-12-26T07:45:00Z"
+    },
+    "no_random_shuffle": true,
+    "lockbox_untouched_until_final": true
+  },
+  "data": {
+    "source": "frozen Binance public pre-v2 klines & funding caches + GitHub pinned evidence bundle",
+    "data_version": "TEMPLATE__BIND_PAYLOAD_SHA256_BEFORE_LOCK",
+    "universe_rule": "PIT manifest segments resolved_symbols piecewise constant",
+    "pit_universe_source": "research/strategy_brainstorm_20270101/pit_universe_manifest.json",
+    "cost_caliber": "base 5+5bps fee/slippage + Task 3 base/P75/P90/severe_stress (fee_tier=UNKNOWN)",
+    "fill_model": "paper_stop_exact_legacy_order (A0/A2/A5) / explicit intrabar stop + next-open reverse exit (A3/A9)",
+    "execution_timing": {
+      "signal_anchor": "signal bar close t+interval",
+      "decision_time_rule": "decision_time = signal bar close ts",
+      "fill_anchor": "next_bar_open",
+      "post_close_delay": "bar-anchored next open; residual wall-clock delay MODELLED_NOT_OBSERVED"
+    }
+  },
+  "clustering_and_bootstrap": {
+    "cluster_unit": "symbol|utc_day",
+    "sensitivity_cluster_unit": "utc_day",
+    "bootstrap_method": "cluster_resample_with_replacement",
+    "block_length_or_unit": "cluster symbol|utc_day (resample whole clusters)",
+    "n_boot": 500,
+    "seed": 20270101,
+    "min_cluster_n": 1,
+    "power_target": 0.8,
+    "mde_max": 1.4048,
+    "min_n_blocks_required": 10
+  },
+  "multiple_testing": {
+    "exploration_family": {
+      "name": "task4_pre_v2_exploration_family",
+      "member_ids": [
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A9"
+      ],
+      "family_size_m": 5,
+      "alpha": 0.05,
+      "method": "holm_step_down"
+    },
+    "confirmatory_family": {
+      "name": "v2_confirmatory_family",
+      "member_ids": [
+        "H1",
+        "H4",
+        "H5"
+      ],
+      "family_size_m": 3,
+      "alpha": 0.05,
+      "method": "holm_step_down",
+      "status": "NOT_RUN",
+      "separation_rule": "families NEVER mixed; never pass v2 members to holm_adjust; non-evaluated members stay in fixed m denominator with p_for_holm=1.0"
+    }
+  },
+  "controls": {
+    "negative_controls": [
+      {
+        "control_id": "TEMPLATE_NC_1",
+        "injection_type": "TEMPLATE_INJECTION",
+        "assertion_id": "TEMPLATE_ASSERT_CODE",
+        "expected_direction": "toward_zero_collapse_or_causal_assertion_red",
+        "delta_min_formula": "max(kappa*SE_null, q95_abs_delta_null, delta_floor)",
+        "min_shift_bars": 1
+      }
+    ],
+    "positive_controls": [
+      "clean baseline input passes all causal assertions and known planted synthetic label sequence matches 100%"
+    ],
+    "pass_fail_unknown_rules": {
+      "statuses": [
+        "PASS",
+        "FAIL",
+        "UNKNOWN",
+        "NOT_RUN",
+        "UNDERPOWERED",
+        "WEAK_NEGATIVE",
+        "NOT_EVALUATED",
+        "NO_GO"
+      ],
+      "metrics_null_for_not_evaluated": true,
+      "not_evaluated_stays_in_denominator": true
+    }
+  },
+  "stopping_and_readout": {
+    "early_stopping_allowed": false,
+    "termination_rule": "run exactly once after prereg lock over full fixed pre-v2 window; no peeking-based early stop",
+    "readout_at_utc": "TEMPLATE__FILL_PLANNED_READOUT_ISO_BEFORE_LOCK",
+    "decision_tree_prereg_ref": "research/strategy_brainstorm_20270101/cost_scenarios_prereg.json (prereg_sha256=73a898f2a3ec9f1f23c63aede72b32927e459261503e0738847c09eadf145a31)"
+  },
+  "governance": {
+    "locked_at_utc": "TEMPLATE__SET_BY_finalize_prereg_ON_ACTUAL_LOCK",
+    "locked_by_owner": "orchestrator_owner_pre_registered",
+    "canonical_json_hash_algorithm": "sha256(json.dumps(prereg_without_prereg_sha256_and_locked_at_unix, sort_keys=True, separators=(',',':'), ensure_ascii=False, allow_nan=False).encode('utf-8'))",
+    "prereg_hash": "TEMPLATE_PLACEHOLDER_NOT_LOCKED_0000000000000000000000000000000000000000",
+    "runner_must_verify_hash_before_run": true
+  },
+  "strategy_verdict": "NO_GO",
+  "live_permission": "NO_GO"
+}

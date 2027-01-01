@@ -1,0 +1,12 @@
+{
+  "artifact_version": "task4-first-matrix-run-lock-v1",
+  "first_run_started_at_utc": "2027-01-01T13:30:03.612Z",
+  "prereg_sha256": "70f2fb84d2d52a7d6d95ceb699a08c1e20aef74e27a3a59a7d0b5367a491c76f",
+  "prereg_hash": "70f2fb84d2d52a7d6d95ceb699a08c1e20aef74e27a3a59a7d0b5367a491c76f",
+  "prereg_file_sha256": "b5939a065a80e0d3aaefe603afb0fc27fd178b4a45f01b8add764cde7b7ed172",
+  "prereg_locked_at_utc": "2027-01-01T13:09:27.045Z",
+  "lock_mode": "EXCLUSIVE_X_CREATE_IF_ABSENT_NEVER_OVERWRITTEN",
+  "locked_at_utc_created": "2027-01-01T13:30:03.612Z",
+  "strategy_verdict": "NO_GO",
+  "live_permission": "NO_GO"
+}

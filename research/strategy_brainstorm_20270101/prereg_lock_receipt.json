@@ -1,0 +1,15 @@
+{
+  "artifact_version": "task4-prereg-lock-receipt-v1",
+  "prereg_path": "research/strategy_brainstorm_20270101/prereg.json",
+  "prereg_sha256": "70f2fb84d2d52a7d6d95ceb699a08c1e20aef74e27a3a59a7d0b5367a491c76f",
+  "canonical_prereg_sha256": "70f2fb84d2d52a7d6d95ceb699a08c1e20aef74e27a3a59a7d0b5367a491c76f",
+  "prereg_file_sha256": "b5939a065a80e0d3aaefe603afb0fc27fd178b4a45f01b8add764cde7b7ed172",
+  "locked_at_utc": "2027-01-01T13:09:27.045Z",
+  "locked_by": "orchestrator_owner_pre_registered",
+  "verification_recompute": true,
+  "verification_recompute_ok": true,
+  "file_bytes_sha256_matches": true,
+  "canonical_algorithm": "prereg_common.compute_prereg_sha256 (canonical json sorted keys separators (',',':') ensure_ascii=False allow_nan=False excluding prereg_sha256 and locked_at_unix)",
+  "strategy_verdict": "NO_GO",
+  "live_permission": "NO_GO"
+}

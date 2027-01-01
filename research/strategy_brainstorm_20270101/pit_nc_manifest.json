@@ -1,0 +1,55 @@
+{
+  "artifact_version": "task4-pit-nc-manifest-v1",
+  "expected_n": 5,
+  "expected_case_n": 5,
+  "created_at_utc": "2027-01-01T13:09:26.946Z",
+  "locked_at_utc": "2027-01-01T13:09:26.946Z",
+  "locked_by": "quant-research-analyst_task4_pit_nc_freeze",
+  "append_only_rule": "WRITE_ONCE_EXCLUSIVE_MODE_X_VERIFY_SHA256_ON_RERUN",
+  "capture_rule": "clean positive control must pass AND faulty input must raise PITAssertionError with exc.code == expected_failure_reason",
+  "cases": [
+    {
+      "case_id": "NC1_FUTURE_BAR_LEAKAGE",
+      "injection_type": "FUTURE_BAR_LEAKAGE",
+      "assertion_id": "PIT_ASSERT_PUBLICATION_LE_CUTOFF",
+      "expected_failure_reason": "PIT_ASSERT_PUBLICATION_LE_CUTOFF",
+      "expected_result": "PITAssertionError_WITH_MATCHING_CODE_AFTER_CLEAN_POSITIVE_PASS",
+      "input_sha256": "168cc30dea08de9fa0707d7ffb0b22b486b28ee9caac2c8fc55e633eb1660b51"
+    },
+    {
+      "case_id": "NC2_BACKFILL_OLD_VALUE",
+      "injection_type": "BACKFILL_OLD_VALUE",
+      "assertion_id": "PIT_ASSERT_NO_BACKFILL_REWRITE",
+      "expected_failure_reason": "PIT_ASSERT_NO_BACKFILL_REWRITE",
+      "expected_result": "PITAssertionError_WITH_MATCHING_CODE_AFTER_CLEAN_POSITIVE_PASS",
+      "input_sha256": "69d89eb1a946590546a66e052f9b5fb5b9a86ae54efc175fc682752249656108"
+    },
+    {
+      "case_id": "NC3_ROW_ORDER_SHUFFLED",
+      "injection_type": "ROW_ORDER_SHUFFLED",
+      "assertion_id": "PIT_ASSERT_MONOTONIC_TIMESTAMPS",
+      "expected_failure_reason": "PIT_ASSERT_MONOTONIC_TIMESTAMPS",
+      "expected_result": "PITAssertionError_WITH_MATCHING_CODE_AFTER_CLEAN_POSITIVE_PASS",
+      "input_sha256": "82ed0c5dc8d06992e78e5ddf6b0ddeb6114afb0708d51d4b98774ef14951fa64"
+    },
+    {
+      "case_id": "NC4_DELETE_INTERMEDIATE_DATA",
+      "injection_type": "DELETE_INTERMEDIATE_DATA",
+      "assertion_id": "PIT_ASSERT_GRID_COVERAGE_NO_GAP",
+      "expected_failure_reason": "PIT_ASSERT_GRID_COVERAGE_NO_GAP",
+      "expected_result": "PITAssertionError_WITH_MATCHING_CODE_AFTER_CLEAN_POSITIVE_PASS",
+      "input_sha256": "1a2bb5dcae67b318cb83633ae1911c2398f8fcce0fd873aaeb4e1809b5e1003b"
+    },
+    {
+      "case_id": "NC5_FEATURE_BAR_SHIFTED_EARLIER",
+      "injection_type": "FEATURE_BAR_SHIFTED_EARLIER",
+      "assertion_id": "PIT_ASSERT_BAR_PUBLICATION_LAG_BOUNDS",
+      "expected_failure_reason": "PIT_ASSERT_BAR_PUBLICATION_LAG_BOUNDS",
+      "expected_result": "PITAssertionError_WITH_MATCHING_CODE_AFTER_CLEAN_POSITIVE_PASS",
+      "input_sha256": "2efbfb33938d6a1cff7295c9a59b2866d8af26bf2b5d55e6ee95dc485b5e7682"
+    }
+  ],
+  "strategy_verdict": "NO_GO",
+  "live_permission": "NO_GO",
+  "manifest_payload_sha256": "f9e3274e79b03ddde68a2c10fe7b9337d28a0fb70b288d0cb88d78e52297ff31"
+}

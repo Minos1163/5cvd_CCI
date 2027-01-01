@@ -1,0 +1,904 @@
+{
+  "prereg_version": "task4-pre-v2-matrix-prereg-v1",
+  "prereg_hash_algorithm": "prereg_common.compute_prereg_sha256: sha256(canonical_json(prereg minus {'prereg_sha256','locked_at_unix'}))",
+  "prereg_hash_field": "prereg_sha256",
+  "experiment_id": "task4_pre_v2_pit_matrix_github_20270101",
+  "experiment_scope": "EXPLORATORY_PRE_V2_NOT_CONFIRMATORY",
+  "strategy_verdict": "NO_GO",
+  "live_permission": "NO_GO",
+  "safety_boundary": {
+    "no_live": true,
+    "no_exchange_mutation": true,
+    "oos_parameter_freeze": true,
+    "orders_submitted": 0,
+    "vps_restart": false
+  },
+  "governance": {
+    "locked_by_owner": "orchestrator_owner_pre_registered",
+    "locked_by": "orchestrator_owner_pre_registered",
+    "canonical_json_hash_algorithm": "sha256(json.dumps(payload_without_prereg_sha256_and_locked_at_unix, sort_keys=True, separators=(',',':'), ensure_ascii=False, allow_nan=False).encode('utf-8')) via prereg_common.compute_prereg_sha256",
+    "runner_must_verify_hash_before_run": true,
+    "runner_must_verify_lock_receipt_before_run": true,
+    "lock_receipt_path": "research/strategy_brainstorm_20270101/prereg_lock_receipt.json",
+    "first_matrix_run_lock_path": "research/strategy_brainstorm_20270101/first_matrix_run_lock.json"
+  },
+  "locked_by": "orchestrator_owner_pre_registered",
+  "runner_must_verify_hash_before_run": true,
+  "v2_window": {
+    "start_ts": 1798272000,
+    "start_iso": "2026-12-26T08:00:00Z",
+    "start_bjt_label": "2026-12-26 16:00:00 BJT",
+    "end_ts": 1799481600,
+    "end_ts_iso": "2027-01-09T08:00:00Z",
+    "end_ts_bjt_label": "2027-01-09 16:00:00 BJT",
+    "readout_iso": "2027-01-11T08:00:00Z",
+    "readout_bjt_label": "2027-01-11 16:00:00 BJT",
+    "formal_h1_h4_h5_readout_bjt": "2027-01-11 16:00 BJT",
+    "start_rule_from_v2_prereg": "start_ts = 首个满足 open_time >= max(locked_at_unix, v2_restart_process_start_unix) 的 15m bar open_time（左闭）",
+    "end_ts_formula_from_v2_prereg": "end_ts = start_ts + 14 * 86400（entry_time 左闭右开 [start_ts, end_ts)）",
+    "readout_ts_formula_from_v2_prereg": "readout_ts = end_ts + 48*3600（最长持仓 max_hold_bars=32 根 15m = 8h，48h 宽限充分闭合；届时仍未闭合者按 end_ts 收盘价 MTM + 10bps 假设平仓成本计入，并单列标记 ADMIN_MTM_FALLBACK）",
+    "source_prereg": "docs/plans/ai300_oos_prereg_v2.json"
+  },
+  "v2_prereg_hash": "82e6d96503391426df2c15ca571d16c101e58f77b734fd2663888ca502644730",
+  "v2_prereg_sha256": "82e6d96503391426df2c15ca571d16c101e58f77b734fd2663888ca502644730",
+  "v2_confirmatory_status": "NOT_RUN",
+  "time_splits": {
+    "warmup": {
+      "start_ts": 1787184000,
+      "end_ts": 1788220800,
+      "start_iso": "2026-08-20T00:00:00Z",
+      "end_iso": "2026-09-01T00:00:00Z",
+      "usage": "FEATURE_WARMUP_AND_COST_PROXY_QUANTILES_ONLY_NO_ENTRIES"
+    },
+    "train": {
+      "start_ts": 1788220800,
+      "start_iso": "2026-09-01T00:00:00Z",
+      "end_ts": 1793491200,
+      "end_iso": "2026-11-01T00:00:00Z"
+    },
+    "val": {
+      "start_ts": 1793491200,
+      "start_iso": "2026-11-01T00:00:00Z",
+      "end_ts": 1796083200,
+      "end_iso": "2026-12-01T00:00:00Z"
+    },
+    "lockbox": {
+      "start_ts": 1796083200,
+      "start_iso": "2026-12-01T00:00:00Z",
+      "end_ts": 1798271100,
+      "end_iso": "2026-12-26T07:45:00Z",
+      "lockbox_type": "PRE_V2_HISTORICAL_HOLDOUT_NOT_V2_CONFIRMATORY_OOS",
+      "note": "exclusive entry_time upper bound 1798271100 (last pre-v2 15m bar open) is strictly < v2 cutoff 1798272000; lockbox used only once for descriptive reporting of fixed preregistered rules"
+    },
+    "v2_cutoff_ts": 1798272000,
+    "no_random_shuffle": true,
+    "lockbox_untouched_until_final": true,
+    "fold_assignment": "by_position_entry_time",
+    "eligible_entry_time_rule": "entry_time (fill bar open ts) in [train.start_ts, lockbox.end_ts) = [1788220800, 1798271100) and entry_fill_bar_open_ts < 1798272000 and close <= 1798272000",
+    "parameter_tuning_performed": false,
+    "parameter_search_count": 0,
+    "hyperparameter_sweep_count": 0,
+    "parameter_provenance": "EX_ANTE_LOCKED_BEFORE_MATRIX_RUN_NOT_FITTED_ON_DATA",
+    "fit_required": false
+  },
+  "data": {
+    "bars_cache_path": "research/strategy_brainstorm_20270101/market_cache/pre_v2_bars_20270101.json",
+    "bars_payload_sha256": "6f12831944e0a71c7a41c30738c498be7d22671669bd6074146885b05dc29e3e",
+    "bars_file_sha256": "c2b09317b454ca822440a010dd95d68bf6cb2cba2874a32f49011a69c7fee40f",
+    "funding_cache_path": "research/strategy_brainstorm_20270101/market_cache/pre_v2_funding_20270101.json",
+    "funding_payload_sha256": "734b5740fc26e3844d4d16ffa72359c1fd477b092225a93b49eca2bd8e4c3c2f",
+    "funding_file_sha256": "75332968f0cf5956dc3b52567329400483303d039d2b7edf0a557f8a7682db9c",
+    "fetched_at_utc": "2027-01-01T13:03:17Z",
+    "window": {
+      "experiment_start_ts": 1788220800,
+      "experiment_start_iso": "2026-09-01T00:00:00Z",
+      "v2_start_ts": 1798272000,
+      "warmup_start_ts": 1787184000
+    },
+    "pit_universe_source": "research/strategy_brainstorm_20270101/pit_universe_manifest.json",
+    "pit_universe_file_sha256": "b8786fe24ac87f8007905d29e39d2b90f5e98e7669a3cb24bf8c4b28bae8676b",
+    "decisions_source": "logs/**/decisions.jsonl READ-ONLY (action in PROBE,DIRECT, side LONG/SHORT, kline.timestamp+900 <= decision_wall_ts)",
+    "cost_caliber": "5+5bps assumed base fee+slippage (fee_tier=UNKNOWN) + Task 3 scenarios bound by sha",
+    "fill_model": "exit_sim legacy paper_stop_exact_legacy_order for A0/A1/A2/A5; A3 intrabar stop + next-open reverse Donchian; A4/A8 next 1h/15m open fill fixed horizon; A9 intrabar stop + fixed horizon next open"
+  },
+  "universe": {
+    "rule": "PIT_MANIFEST_SEGMENTS_RESOLVED_SYMBOLS_PIECEWISE_CONSTANT",
+    "pit_universe_manifest_path": "research/strategy_brainstorm_20270101/pit_universe_manifest.json",
+    "assumption_code": "POOL_ASSUMED_HELD_FROM_MANIFEST_START_UNTIL_NEXT_MANIFEST_START",
+    "pre_first_segment_policy": "NO_MANIFEST_SEGMENT_YET_EMPTY_POOL_NO_BACKFILL_OF_LATEST_POOL",
+    "pool_gate_rule": "PIT_MANIFEST_KNOWN_SEGMENTS_GATE_PRE_MANIFEST_ADMIT_AND_RECORD",
+    "pool_gate_rule_detail": "When a manifest segment exists at entry_ts (pool_version != NO_MANIFEST_SEGMENT_YET), symbol must be in pool_members_at(entry_ts) else skipped with OUT_OF_POOL_AT_ENTRY. Before first manifest (NO_MANIFEST_SEGMENT_YET), pool is unobserved (empty set returned, never backfilled from today); signals admitted and flagged pool_gate_status=PRE_MANIFEST_UNOBSERVED_ADMITTED with pool_at_entry=False so train fold is not artificially emptied by missing manifests.",
+    "out_of_pool_skip_reason_code": "OUT_OF_POOL_AT_ENTRY",
+    "pool_at_entry_exit_recorded": true,
+    "symbol_dropped_at_exit_policy": "EXIT_NORMALLY_NEVER_DROPPED_FROM_DENOMINATOR",
+    "survival_bias_and_limitations": "manifest start times only exist from 2026-11-09; manifests record resolved_symbols snapshots not continuous membership adds/drops; hysteresis NOT_RECORDED_IN_MANIFEST; Binance delisted/failed symbols recorded honestly"
+  },
+  "execution": {
+    "signal_anchor": "signal_bar_close_t_plus_interval",
+    "decision_time_rule": "decision_time = signal_bar_open_ts + interval_s (15m +900, 1h +3600); for A0 logged decisions also record decision_wall_ts_logged >= decision_time",
+    "fill_anchor": "next_bar_open",
+    "fill_anchor_detail": "fill_bar_open_ts = signal_bar_close_ts (next bar open); require fill_bar_open_ts in frozen bars and fill_bar_open_ts < 1798272000 and close <= 1798272000",
+    "post_close_delay": "logged post_close_delay_s_observed = decision_wall_ts_logged - decision_time (~5-10s) recorded; tick slippage between wall ts and bar open MODELLED_NOT_OBSERVED",
+    "base_fee_bps_per_side": 5.0,
+    "base_slippage_bps_per_side": 5.0,
+    "fee_tier": "UNKNOWN",
+    "slippage_impact_label": "MODELLED_NOT_OBSERVED",
+    "task3_cost_scenarios_prereg_path": "research/strategy_brainstorm_20270101/cost_scenarios_prereg.json",
+    "task3_cost_scenarios_prereg_sha256": "73a898f2a3ec9f1f23c63aede72b32927e459261503e0738847c09eadf145a31",
+    "task3_cost_scenarios_prereg_file_sha256": "20f484f65fca7ebe980185cee8cd8cff94a17f33b34c1b2e259da171fa2d05d6",
+    "cost_scenarios": [
+      "base",
+      "P75",
+      "P90",
+      "severe_stress"
+    ],
+    "cost_gap_column_mapping": "cost_gap_net_mean = open-gap-through-stop stress reprice where defined (legacy tp_first_and_open_gap_stress exit re-sim / A3 gap_through_stop / A9 gap stop fill); severe_stress is separate explicit column",
+    "slippage_proxy_per_symbol_bps": {
+      "P75": {
+        "AAVEUSDT": 53.6445430447,
+        "ADAUSDT": 50.3949175824,
+        "AVAXUSDT": 34.5686380442,
+        "BCHUSDT": 41.8169796606,
+        "BNBUSDT": 21.5508684669,
+        "BTCUSDT": 21.9609606602,
+        "BTWUSDT": 136.2517432831,
+        "CCUSDT": 49.7583390678,
+        "DOGEUSDT": 42.2139834368,
+        "ENAUSDT": 96.4376237082,
+        "ETHUSDT": 28.1131538665,
+        "HBARUSDT": 35.8845290829,
+        "HYPEUSDT": 49.1799833753,
+        "LINKUSDT": 38.5661369591,
+        "LTCUSDT": 32.1799027126,
+        "MUSDT": 40.1091847096,
+        "NEARUSDT": 53.9846186902,
+        "PAXGUSDT": 9.5802056603,
+        "QNTUSDT": 30.8280529361,
+        "SOLUSDT": 38.3495350473,
+        "SUIUSDT": 52.275834814,
+        "TAOUSDT": 52.0958857683,
+        "TRXUSDT": 8.1296306161,
+        "UNIUSDT": 60.1580803442,
+        "VVVUSDT": 63.4744707106,
+        "XAUTUSDT": 9.4584483572,
+        "XLMUSDT": 44.8800610785,
+        "XMRUSDT": 49.5389831368,
+        "XRPUSDT": 53.22172785,
+        "ZECUSDT": 67.0643092108
+      },
+      "P90": {
+        "AAVEUSDT": 76.6188352921,
+        "ADAUSDT": 70.7976506488,
+        "AVAXUSDT": 49.7571322183,
+        "BCHUSDT": 66.2102973552,
+        "BNBUSDT": 31.0480716515,
+        "BTCUSDT": 31.5968246855,
+        "BTWUSDT": 227.1750269197,
+        "CCUSDT": 70.4636636578,
+        "DOGEUSDT": 59.3919077965,
+        "ENAUSDT": 137.6436241036,
+        "ETHUSDT": 41.7364253142,
+        "HBARUSDT": 53.5866330661,
+        "HYPEUSDT": 68.0340845148,
+        "LINKUSDT": 54.6530148621,
+        "LTCUSDT": 46.3958990207,
+        "MUSDT": 60.8125064906,
+        "NEARUSDT": 74.0060623168,
+        "PAXGUSDT": 14.7244552288,
+        "QNTUSDT": 44.2530630683,
+        "SOLUSDT": 53.7549222411,
+        "SUIUSDT": 71.6507308755,
+        "TAOUSDT": 71.8623196964,
+        "TRXUSDT": 11.4406135234,
+        "UNIUSDT": 80.158821597,
+        "VVVUSDT": 88.762485378,
+        "XAUTUSDT": 14.4464132546,
+        "XLMUSDT": 65.2943776604,
+        "XMRUSDT": 70.77055673,
+        "XRPUSDT": 79.4992501602,
+        "ZECUSDT": 95.6447123719
+      }
+    },
+    "slippage_proxy_rule": "per symbol from frozen warmup 15m bars [1787184000, 1788220800): range_bps=(h-l)/o*10000, slippage_bps_side(q) = 0.5*quantile_linear(range_bps, q) (linear interpolation pos=q*(n-1)); proxy nature MODELLED_NOT_OBSERVED",
+    "sizing": {
+      "rule": "FIXED_NOTIONAL_USDT except A4/A8 per-leg fixed notional and A9 independent fixed risk budget",
+      "notional_usdt": 200.0,
+      "equity_ref": 10000.0,
+      "initial_equity": 10000.0,
+      "separate_ledger_rule": "standalone sub-ledgers A4_RESIDUAL_LS_LEDGER and FUNDING_CARRY_RESEARCH each start at 10000.0 separately and are NEVER summed into main equity"
+    },
+    "leverage_and_margin": {
+      "leverage_ref": 5.0,
+      "margin_usdt_formula": "margin_usdt = position_initial_notional_usdt / leverage_ref (fixed modeling leverage for capital-usage reporting only, not account leverage change)",
+      "h5_max_margin_cap_ratio": 4.0
+    },
+    "primary_pnl_formula": "net_pnl_full = gross_pnl - fees_total - slippage_cost_total (primary ex funding for A0/A1/A2/A3/A4/A5/A9 with public historical funding overlay reported separately via funding_cashflow & net_incl_funding_overlay; for A8 carry sleeve funding cashflow IS core cashflow included in gross_pnl so net_pnl_full includes realized funding; A5 primary uses P90 cost scenario values in net_pnl_full)",
+    "right_censoring": {
+      "reason_code": "ADMIN_PRE_V2_CUTOFF_MTM",
+      "assumed_close_cost_bps": 10.0,
+      "mtm_price_rule": "close of last pre-v2 bar with bar open < 1798272000 (15m max open 1798271100, close 1798272000)",
+      "right_censored": true,
+      "never_read_bar_open_ge": 1798272000
+    }
+  },
+  "metrics": {
+    "primary_metric": "net_expectancy_mean_net_pnl_full",
+    "secondary_metrics": [
+      "median_trade",
+      "win_rate",
+      "payoff",
+      "profit_factor",
+      "max_drawdown",
+      "left_tail_5pct",
+      "cvar_5pct",
+      "mde",
+      "r_multiple_mean",
+      "gross_to_cost_ratio"
+    ],
+    "direction": "higher_is_better_for_exploratory_net_expectancy",
+    "denominator": "explicit intention denominator per candidate = executed unique positions (or leg positions for A4) + skipped CSV rows; NOT_EVALUATED stays in matrix 10-row denominator",
+    "unit": "USDT",
+    "price_anchor": "next bar open fill; pre-v2 cutoff MTM at close of last pre-v2 bar",
+    "position_granularity": "position_id",
+    "pnl_field": "net_pnl_full",
+    "close_only_bridge_separate": true,
+    "min_verifiable_effect": 1.4048,
+    "mde": {
+      "value": 1.4048,
+      "unit": "USDT_PER_TRADE",
+      "formula": "(1.959963984540054 + 0.8416212335729143) * statistics.stdev(cluster_bootstrap_replicate_means)"
+    },
+    "mfe_mae_convention": "mfe = max(0, max favorable excursion price * qty) USDT, mae = max(0, max adverse excursion magnitude price * qty) USDT; touched_tp from legacy TP1 touch (or initial 1R touch for non-exit_sim candidates documented per row)"
+  },
+  "clustering_and_bootstrap": {
+    "cluster_unit": "symbol|utc_day",
+    "sensitivity_cluster_unit": "utc_day",
+    "bootstrap_method": "cluster_resample_with_replacement",
+    "block_length_or_unit": "whole cluster symbol|utc_day",
+    "n_boot": 500,
+    "seed": 20270101,
+    "min_cluster_n": 1,
+    "power_target": 0.8,
+    "mde_max": 1.4048,
+    "min_n_blocks_required": 10
+  },
+  "bootstrap": {
+    "cluster_unit": "symbol|utc_day",
+    "sensitivity_cluster_unit": "utc_day",
+    "market_day_cluster_column": "market_cluster_id = utc_day string",
+    "method": "cluster_resample_with_replacement",
+    "n_boot": 500,
+    "seed": 20270101,
+    "ci_alpha": 0.05,
+    "ci_percentiles": [
+      0.025,
+      0.975
+    ],
+    "ci_quantile_method": "linear interpolation pos=q*(n-1)",
+    "mde_formula": "(1.959963984540054 + 0.8416212335729143) * statistics.stdev(cluster_bootstrap_replicate_means)",
+    "z_alpha": 1.959963984540054,
+    "z_power": 0.8416212335729143,
+    "min_n_blocks_reference": 10,
+    "mde_max_reference": 1.4048,
+    "reference_label": "V2_REFERENCE_BENCHMARKS_FOR_EXPLORATORY_POWER_LABELS_ONLY",
+    "p_value_formula": "min(1.0, (2*min(c_le0, c_ge0) + 1)/(n_boot + 1)) where c_le0=#boot_mean<=0, c_ge0=#boot_mean>=0",
+    "null_direction": "two-sided test of position mean net = 0",
+    "candidate_seeds": {
+      "A0": 20270201,
+      "A1": 20270301,
+      "A2": 20270401,
+      "A3": 20270501,
+      "A4": 20270601,
+      "A5": 20270701,
+      "A6": 20270801,
+      "A7": 20270901,
+      "A8": 20271001,
+      "A9": 20271101
+    },
+    "candidate_seeds_rule": "candidate seed = candidate_seeds[cid]; folds seed = seed+5000 inside compute_fold_metrics (fold i uses seed_fold+1009*(i+1)); fragility seed = seed+9000; market day cluster bootstrap seed = seed+7919"
+  },
+  "holm": {
+    "exploration_family": {
+      "name": "task4_pre_v2_exploration_family",
+      "member_ids": [
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A9"
+      ],
+      "members": [
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A9"
+      ],
+      "family_size_m": 5,
+      "m": 5,
+      "alpha": 0.05,
+      "method": "holm_step_down",
+      "non_evaluated_member_rule": "keep member in fixed denominator m=5 with p_for_holm=1.0 and p_raw=None; holm_reject_alpha_05 forced False",
+      "primary_p_definition": "two-sided cluster bootstrap test of mean net_pnl_full = 0 with formula min(1.0, (2*min(c_le0,c_ge0)+1)/(n_boot+1)); A2/A3/A9 own entry net; A4 locked primary_arm residual_mean_reversion net; A5 primary cost scenario P90 net",
+      "primary_p_by_member": {
+        "A2": "A2 fixed legacy exit net mean",
+        "A3": "A3 base (20,10,2.0) net mean",
+        "A4": "A4 primary arm residual_mean_reversion net mean",
+        "A5": "A5 P90 scenario net mean",
+        "A9": "A9 independent risk-budget reversal net mean"
+      }
+    },
+    "v2_confirmatory_family": {
+      "name": "v2_confirmatory_family",
+      "member_ids": [
+        "H1",
+        "H4",
+        "H5"
+      ],
+      "members": [
+        "H1",
+        "H4",
+        "H5"
+      ],
+      "m": 3,
+      "family_size_m": 3,
+      "alpha": 0.05,
+      "method": "holm_step_down",
+      "status": "NOT_RUN",
+      "separation_rule": "NEVER_MIXED_WITH_EXPLORATION_FAMILY; NEVER_PASSED_TO_HOLM_ADJUST; all v2_holm_p_adj remain None/NOT_RUN until formal readout",
+      "readout_after_bjt": "2027-01-11 16:00 BJT"
+    },
+    "confirmatory_family": {
+      "name": "v2_confirmatory_family",
+      "member_ids": [
+        "H1",
+        "H4",
+        "H5"
+      ],
+      "members": [
+        "H1",
+        "H4",
+        "H5"
+      ],
+      "m": 3,
+      "family_size_m": 3,
+      "alpha": 0.05,
+      "method": "holm_step_down",
+      "status": "NOT_RUN",
+      "separation_rule": "NEVER_MIXED_WITH_EXPLORATION_FAMILY; NEVER_PASSED_TO_HOLM_ADJUST; all v2_holm_p_adj remain None/NOT_RUN until formal readout",
+      "readout_after_bjt": "2027-01-11 16:00 BJT"
+    },
+    "cross_family_mixing_forbidden": true
+  },
+  "multiple_testing": {
+    "exploration_family": {
+      "name": "task4_pre_v2_exploration_family",
+      "member_ids": [
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A9"
+      ],
+      "members": [
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A9"
+      ],
+      "family_size_m": 5,
+      "m": 5,
+      "alpha": 0.05,
+      "method": "holm_step_down",
+      "non_evaluated_member_rule": "keep member in fixed denominator m=5 with p_for_holm=1.0 and p_raw=None; holm_reject_alpha_05 forced False",
+      "primary_p_definition": "two-sided cluster bootstrap test of mean net_pnl_full = 0 with formula min(1.0, (2*min(c_le0,c_ge0)+1)/(n_boot+1)); A2/A3/A9 own entry net; A4 locked primary_arm residual_mean_reversion net; A5 primary cost scenario P90 net",
+      "primary_p_by_member": {
+        "A2": "A2 fixed legacy exit net mean",
+        "A3": "A3 base (20,10,2.0) net mean",
+        "A4": "A4 primary arm residual_mean_reversion net mean",
+        "A5": "A5 P90 scenario net mean",
+        "A9": "A9 independent risk-budget reversal net mean"
+      }
+    },
+    "confirmatory_family": {
+      "name": "v2_confirmatory_family",
+      "member_ids": [
+        "H1",
+        "H4",
+        "H5"
+      ],
+      "members": [
+        "H1",
+        "H4",
+        "H5"
+      ],
+      "m": 3,
+      "family_size_m": 3,
+      "alpha": 0.05,
+      "method": "holm_step_down",
+      "status": "NOT_RUN",
+      "separation_rule": "NEVER_MIXED_WITH_EXPLORATION_FAMILY; NEVER_PASSED_TO_HOLM_ADJUST; all v2_holm_p_adj remain None/NOT_RUN until formal readout",
+      "readout_after_bjt": "2027-01-11 16:00 BJT"
+    },
+    "cross_family_mixing_forbidden": true
+  },
+  "negative_controls": [
+    {
+      "control_id": "NC_A1_M18_REGIME_SHIFT",
+      "injection_type": "REGIME_SERIES_SHIFT_BARS",
+      "assertion_id": "M18_REGIME_COLLAPSE_RULE",
+      "expected_direction": "metric spread collapses toward zero",
+      "delta_min_formula": "max(kappa*SE_null, q95_abs_delta_null, delta_floor)",
+      "min_shift_bars": 1,
+      "locked_shift_bars_real": 4,
+      "locked_shift_bars_synthetic": 2,
+      "m18_labels": [
+        "FAIL_EXPECTED_NEGATIVE_CONTROL",
+        "WEAK_NEGATIVE",
+        "MISS"
+      ]
+    },
+    {
+      "control_id": "NC_A2_PAIRING_SHUFFLE",
+      "injection_type": "SIGNAL_TO_BAR_PAIRING_PERMUTATION",
+      "assertion_id": "A2_ASSERT_RECLAIM_PAIRING_INTACT",
+      "expected_exception_code": "A2_ASSERT_RECLAIM_PAIRING_INTACT",
+      "expected_direction": "causal assertion raises MatrixNegativeControlError",
+      "delta_min_formula": "exact code match",
+      "min_shift_bars": 1
+    },
+    {
+      "control_id": "NC_A3_SIGNAL_SHUFFLE",
+      "injection_type": "BREAKOUT_SIGNAL_SEQUENCE_SHUFFLE",
+      "assertion_id": "A3_ASSERT_BREAKOUT_SIGNAL_BAR_PAIRING",
+      "expected_exception_code": "A3_ASSERT_BREAKOUT_SIGNAL_BAR_PAIRING",
+      "expected_direction": "causal assertion raises MatrixNegativeControlError",
+      "delta_min_formula": "exact code match",
+      "min_shift_bars": 1
+    },
+    {
+      "control_id": "NC_A3_FUTURE_CHANNEL",
+      "injection_type": "DONCHIAN_CHANNEL_WINDOW_SHIFTED_TO_FUTURE_BARS",
+      "assertion_id": "A3_ASSERT_CHANNEL_PIT_NO_FUTURE_BAR",
+      "expected_exception_code": "A3_ASSERT_CHANNEL_PIT_NO_FUTURE_BAR",
+      "expected_direction": "causal assertion raises MatrixNegativeControlError",
+      "delta_min_formula": "exact code match",
+      "min_shift_bars": 1
+    },
+    {
+      "control_id": "NC_A4_FUTURE_BETA",
+      "injection_type": "BETA_WINDOW_SHIFTED_TO_FUTURE_RETURNS",
+      "assertion_id": "A4_ASSERT_BETA_WINDOW_PAST_ONLY",
+      "expected_exception_code": "A4_ASSERT_BETA_WINDOW_PAST_ONLY",
+      "expected_direction": "causal assertion raises MatrixNegativeControlError",
+      "delta_min_formula": "exact code match",
+      "min_shift_bars": 1
+    },
+    {
+      "control_id": "NC_A4_SHUFFLED_BETA",
+      "injection_type": "BETA_TIME_SERIES_PERMUTED_ACROSS_TIMESTAMPS",
+      "assertion_id": "A4_ASSERT_BETA_TIMESTAMP_ALIGNMENT",
+      "expected_exception_code": "A4_ASSERT_BETA_TIMESTAMP_ALIGNMENT",
+      "expected_direction": "causal assertion raises MatrixNegativeControlError",
+      "delta_min_formula": "exact code match",
+      "min_shift_bars": 1
+    },
+    {
+      "control_id": "NC_A5_COST_DOUBLE_AND_WIDE_SPREAD",
+      "injection_type": "COST_PER_TRADE_DOUBLE_OR_SPREAD_ADDED",
+      "assertion_id": "PRODUCTION_CLASSIFY_COST_HEADROOM_NON_PASS",
+      "expected_direction": "baseline classify_cost_headroom PASS and both cost stress inputs non-PASS",
+      "delta_min_formula": "headroom ratio < min_headroom or reason code change from PASS",
+      "min_shift_bars": 0
+    },
+    {
+      "control_id": "NC_A8_FUNDING_TS_SHIFTED_LATER",
+      "injection_type": "FUNDING_SETTLEMENT_TIMESTAMP_SHIFTED_LATER",
+      "assertion_id": "A8_ASSERT_FUNDING_ASOF_ALIGNMENT",
+      "expected_exception_code": "A8_ASSERT_FUNDING_ASOF_ALIGNMENT",
+      "expected_direction": "as-of alignment vs immutable funding schedule fails",
+      "delta_min_formula": "exact code match",
+      "min_shift_bars": 1
+    },
+    {
+      "control_id": "NC_A9_EVENT_TS_MINUS_1_BAR",
+      "injection_type": "EVENT_TIMESTAMP_SHIFTED_EARLIER_BY_1_BAR",
+      "assertion_id": "A9_ASSERT_EVENT_TIMESTAMP_ALIGNMENT",
+      "expected_exception_code": "A9_ASSERT_EVENT_TIMESTAMP_ALIGNMENT",
+      "expected_direction": "causal assertion raises MatrixNegativeControlError",
+      "delta_min_formula": "exact code match",
+      "min_shift_bars": 1
+    },
+    {
+      "control_id": "NC_A9_EVENT_TS_PLUS_1_BAR",
+      "injection_type": "EVENT_TIMESTAMP_SHIFTED_LATER_BY_1_BAR",
+      "assertion_id": "A9_ASSERT_EVENT_TIMESTAMP_ALIGNMENT",
+      "expected_exception_code": "A9_ASSERT_EVENT_TIMESTAMP_ALIGNMENT",
+      "expected_direction": "causal assertion raises MatrixNegativeControlError",
+      "delta_min_formula": "exact code match",
+      "min_shift_bars": 1
+    },
+    {
+      "control_id": "NC_PIT_5_CLASS",
+      "injection_type": "PIT_FIVE_CLASS_INJECTIONS",
+      "assertion_id": "SEE_PIT_NC_MANIFEST_EXACT_CODES",
+      "expected_direction": "5/5 raise PITAssertionError with exact .code and 5/5 clean controls pass",
+      "delta_min_formula": "capture ratio == 1.0",
+      "min_shift_bars": 1
+    }
+  ],
+  "controls": {
+    "negative_controls": [
+      {
+        "control_id": "NC_A1_M18_REGIME_SHIFT",
+        "injection_type": "REGIME_SERIES_SHIFT_BARS",
+        "assertion_id": "M18_REGIME_COLLAPSE_RULE",
+        "expected_direction": "metric spread collapses toward zero",
+        "delta_min_formula": "max(kappa*SE_null, q95_abs_delta_null, delta_floor)",
+        "min_shift_bars": 1,
+        "locked_shift_bars_real": 4,
+        "locked_shift_bars_synthetic": 2,
+        "m18_labels": [
+          "FAIL_EXPECTED_NEGATIVE_CONTROL",
+          "WEAK_NEGATIVE",
+          "MISS"
+        ]
+      },
+      {
+        "control_id": "NC_A2_PAIRING_SHUFFLE",
+        "injection_type": "SIGNAL_TO_BAR_PAIRING_PERMUTATION",
+        "assertion_id": "A2_ASSERT_RECLAIM_PAIRING_INTACT",
+        "expected_exception_code": "A2_ASSERT_RECLAIM_PAIRING_INTACT",
+        "expected_direction": "causal assertion raises MatrixNegativeControlError",
+        "delta_min_formula": "exact code match",
+        "min_shift_bars": 1
+      },
+      {
+        "control_id": "NC_A3_SIGNAL_SHUFFLE",
+        "injection_type": "BREAKOUT_SIGNAL_SEQUENCE_SHUFFLE",
+        "assertion_id": "A3_ASSERT_BREAKOUT_SIGNAL_BAR_PAIRING",
+        "expected_exception_code": "A3_ASSERT_BREAKOUT_SIGNAL_BAR_PAIRING",
+        "expected_direction": "causal assertion raises MatrixNegativeControlError",
+        "delta_min_formula": "exact code match",
+        "min_shift_bars": 1
+      },
+      {
+        "control_id": "NC_A3_FUTURE_CHANNEL",
+        "injection_type": "DONCHIAN_CHANNEL_WINDOW_SHIFTED_TO_FUTURE_BARS",
+        "assertion_id": "A3_ASSERT_CHANNEL_PIT_NO_FUTURE_BAR",
+        "expected_exception_code": "A3_ASSERT_CHANNEL_PIT_NO_FUTURE_BAR",
+        "expected_direction": "causal assertion raises MatrixNegativeControlError",
+        "delta_min_formula": "exact code match",
+        "min_shift_bars": 1
+      },
+      {
+        "control_id": "NC_A4_FUTURE_BETA",
+        "injection_type": "BETA_WINDOW_SHIFTED_TO_FUTURE_RETURNS",
+        "assertion_id": "A4_ASSERT_BETA_WINDOW_PAST_ONLY",
+        "expected_exception_code": "A4_ASSERT_BETA_WINDOW_PAST_ONLY",
+        "expected_direction": "causal assertion raises MatrixNegativeControlError",
+        "delta_min_formula": "exact code match",
+        "min_shift_bars": 1
+      },
+      {
+        "control_id": "NC_A4_SHUFFLED_BETA",
+        "injection_type": "BETA_TIME_SERIES_PERMUTED_ACROSS_TIMESTAMPS",
+        "assertion_id": "A4_ASSERT_BETA_TIMESTAMP_ALIGNMENT",
+        "expected_exception_code": "A4_ASSERT_BETA_TIMESTAMP_ALIGNMENT",
+        "expected_direction": "causal assertion raises MatrixNegativeControlError",
+        "delta_min_formula": "exact code match",
+        "min_shift_bars": 1
+      },
+      {
+        "control_id": "NC_A5_COST_DOUBLE_AND_WIDE_SPREAD",
+        "injection_type": "COST_PER_TRADE_DOUBLE_OR_SPREAD_ADDED",
+        "assertion_id": "PRODUCTION_CLASSIFY_COST_HEADROOM_NON_PASS",
+        "expected_direction": "baseline classify_cost_headroom PASS and both cost stress inputs non-PASS",
+        "delta_min_formula": "headroom ratio < min_headroom or reason code change from PASS",
+        "min_shift_bars": 0
+      },
+      {
+        "control_id": "NC_A8_FUNDING_TS_SHIFTED_LATER",
+        "injection_type": "FUNDING_SETTLEMENT_TIMESTAMP_SHIFTED_LATER",
+        "assertion_id": "A8_ASSERT_FUNDING_ASOF_ALIGNMENT",
+        "expected_exception_code": "A8_ASSERT_FUNDING_ASOF_ALIGNMENT",
+        "expected_direction": "as-of alignment vs immutable funding schedule fails",
+        "delta_min_formula": "exact code match",
+        "min_shift_bars": 1
+      },
+      {
+        "control_id": "NC_A9_EVENT_TS_MINUS_1_BAR",
+        "injection_type": "EVENT_TIMESTAMP_SHIFTED_EARLIER_BY_1_BAR",
+        "assertion_id": "A9_ASSERT_EVENT_TIMESTAMP_ALIGNMENT",
+        "expected_exception_code": "A9_ASSERT_EVENT_TIMESTAMP_ALIGNMENT",
+        "expected_direction": "causal assertion raises MatrixNegativeControlError",
+        "delta_min_formula": "exact code match",
+        "min_shift_bars": 1
+      },
+      {
+        "control_id": "NC_A9_EVENT_TS_PLUS_1_BAR",
+        "injection_type": "EVENT_TIMESTAMP_SHIFTED_LATER_BY_1_BAR",
+        "assertion_id": "A9_ASSERT_EVENT_TIMESTAMP_ALIGNMENT",
+        "expected_exception_code": "A9_ASSERT_EVENT_TIMESTAMP_ALIGNMENT",
+        "expected_direction": "causal assertion raises MatrixNegativeControlError",
+        "delta_min_formula": "exact code match",
+        "min_shift_bars": 1
+      },
+      {
+        "control_id": "NC_PIT_5_CLASS",
+        "injection_type": "PIT_FIVE_CLASS_INJECTIONS",
+        "assertion_id": "SEE_PIT_NC_MANIFEST_EXACT_CODES",
+        "expected_direction": "5/5 raise PITAssertionError with exact .code and 5/5 clean controls pass",
+        "delta_min_formula": "capture ratio == 1.0",
+        "min_shift_bars": 1
+      }
+    ],
+    "positive_controls": [
+      "A1 planted regime sequence label match rate 1.0 with exact close timestamps",
+      "A2 single known pullback-reclaim trigger bar synthetic exact index and next-open fill",
+      "PIT 5 clean baseline cases pass all harness assertions",
+      "A5 cost gate baseline input classify_cost_headroom PASS"
+    ],
+    "pass_fail_unknown_rules": {
+      "closed_statuses": [
+        "PASS",
+        "FAIL",
+        "UNKNOWN",
+        "NOT_RUN",
+        "UNDERPOWERED",
+        "WEAK_NEGATIVE",
+        "NOT_EVALUATED",
+        "NO_GO"
+      ],
+      "execution_integrity_pass_rule": "PASS only for engineering/positive-control/expected-NC/readback completeness, never strategy edge PASS; strategy_edge_status uses NOT_ESTABLISHED/UNDERPOWERED and matrix status uses strategy_edge_status for evaluated rows",
+      "metrics_null_for": [
+        "NOT_EVALUATED",
+        "NOT_RUN"
+      ],
+      "not_evaluated_stays_in_denominator": true
+    }
+  },
+  "stopping_and_readout": {
+    "early_stopping_allowed": false,
+    "termination_rule": "complete all 10 fixed matrix rows in one offline pass over frozen pre-v2 caches; no interim peeking or parameter adjustment",
+    "readout_at_utc": "2027-01-01T14:09:27Z",
+    "readout_rule_note": "exploratory single readout after matrix completion; formal v2 H1/H4/H5 readout strictly deferred until 2027-01-11 16:00 BJT",
+    "decision_tree_prereg_ref": "research/strategy_brainstorm_20270101/cost_scenarios_prereg.json"
+  },
+  "decision_tree_reference": {
+    "module": "scripts/analysis/opt20270101/readout_decision_tree.py",
+    "prereg_path": "research/strategy_brainstorm_20270101/cost_scenarios_prereg.json",
+    "prereg_sha256": "73a898f2a3ec9f1f23c63aede72b32927e459261503e0738847c09eadf145a31",
+    "prereg_file_sha256": "20f484f65fca7ebe980185cee8cd8cff94a17f33b34c1b2e259da171fa2d05d6",
+    "strategy_verdict_rule": "strategy_verdict and live_permission stay NO_GO regardless of exploratory matrix outcomes"
+  },
+  "candidate_definitions": {
+    "A0": {
+      "profile": "legacy",
+      "fill_assumption": "paper_stop_exact_legacy_order",
+      "admin_benchmark_fill_assumption": "paper_stop_exact_legacy_order",
+      "primary_mode": "natural_legacy_exit",
+      "admin_followup_bars_benchmark": 32,
+      "fee_bps_per_side": 5.0,
+      "slippage_bps_per_side": 5.0,
+      "notional_usdt": 200.0,
+      "leverage_ref": 5.0,
+      "stop_pct_source_priority": [
+        "decision.entry_context.stop_pct"
+      ],
+      "stop_pct_fallback": 0.011216014466850308,
+      "stop_pct_fallback_reason_code": "FALLBACK_TO_LOCKED_MEDIAN_STOP_PCT_DECISION_ENTRY_CONTEXT_MISSING",
+      "exclude_entry_channels": [
+        "mirror_ab_sample"
+      ],
+      "exclude_mirror_flags": true,
+      "dedupe_key": [
+        "symbol",
+        "side",
+        "kline.timestamp",
+        "action"
+      ],
+      "dedupe_rule": "keep earliest decision timestamp; later duplicates to skipped CSV with DUPLICATE_DECISION_DEDUPED",
+      "signal_bar_rule": "require signal_bar_open_ts + 900 <= decision_wall_ts_logged; fill_bar_open_ts = signal_bar_open_ts + 900; lag_cost_usdt = side_sign*(fill_price - signal_close)*qty",
+      "pool_gate_rule": "PIT_MANIFEST_KNOWN_SEGMENTS_GATE_PRE_MANIFEST_ADMIT_AND_RECORD",
+      "w_all_bridge_label": "W_ALL_PUBLISHED_DESCRIPTIVE_BRIDGE_ONLY_NOT_PRE_V2_METRICS"
+    },
+    "A1": {
+      "ema_fast": 20,
+      "ema_slow": 50,
+      "atr_period": 14,
+      "regime_atr_band": 0.5,
+      "interval_s": 3600,
+      "m18": {
+        "shift_bars": 4,
+        "shift_bars_also_reported": [
+          1
+        ],
+        "n_null": 500,
+        "seed": 20270101,
+        "kappa": 1.0,
+        "delta_floor": 0.0005,
+        "null_block_size": 8
+      },
+      "synthetic_m18": {
+        "shift_bars": 2,
+        "n_null": 500,
+        "seed": 20270101,
+        "kappa": 1.0,
+        "delta_floor": 0.0005
+      },
+      "min_bucket_cluster_n_for_power": 10,
+      "positive_control_expected_match_rate": 1.0
+    },
+    "A2": {
+      "ema_trend_fast_1h": 20,
+      "ema_trend_slow_1h": 50,
+      "pullback_ema_15m": 20,
+      "atr_period_15m": 14,
+      "pullback_touch_tol_atr_mult": 0.5,
+      "pullback_lookback_bars": 4,
+      "stop_pct_fixed_rule": "FIXED_MEDIAN_OF_LOGGED_PRE_V2_A0_ENTRY_CONTEXT_STOP_PCT_LOCKED_EX_ANTE",
+      "stop_pct_fixed": 0.011216014466850308,
+      "non_overlap_per_symbol": true,
+      "notional_usdt": 200.0,
+      "position_open_filter_rule": "skip new entry on same symbol while prior position open with reason_code POSITION_ALREADY_OPEN"
+    },
+    "A3": {
+      "entry_lookback": 20,
+      "exit_lookback": 10,
+      "stop_atr_mult": 2.0,
+      "atr_period": 14,
+      "base_params": {
+        "entry_lookback": 20,
+        "exit_lookback": 10,
+        "stop_atr_mult": 2.0,
+        "atr_period": 14
+      },
+      "neighbor_param_sets": [
+        {
+          "entry_lookback": 20,
+          "exit_lookback": 10,
+          "stop_atr_mult": 1.5,
+          "atr_period": 14
+        },
+        {
+          "entry_lookback": 20,
+          "exit_lookback": 10,
+          "stop_atr_mult": 2.5,
+          "atr_period": 14
+        }
+      ],
+      "notional_usdt": 200.0,
+      "leverage_ref": 5.0,
+      "non_overlap_per_symbol": true,
+      "whipsaw_max_bars": 4,
+      "stop_fill_rule_primary": "exact initial stop intrabar (fill at stop_price); gap-through-open stress separately reported with gap_through_stop=True",
+      "regime_breakdown_btc_1h": true,
+      "sanity_check_selection_allowed": false
+    },
+    "A4": {
+      "ledger_id": "A4_RESIDUAL_LS_LEDGER",
+      "initial_equity": 10000.0,
+      "beta_window": 96,
+      "ret_clip": 0.25,
+      "resid_lookback_L": 24,
+      "mean_reversion_z_entry": 1.5,
+      "top_bottom_K": 3,
+      "rebalance_every_bars": 4,
+      "holding_H_bars": 12,
+      "notional_per_leg_usdt": 100.0,
+      "participation_cap": 0.01,
+      "min_leg_notional_usdt": 5.0,
+      "notional_target_usdt": 100.0,
+      "leverage_ref": 5.0,
+      "primary_arm": "residual_mean_reversion",
+      "arms": [
+        "residual_trend_continuation",
+        "residual_mean_reversion"
+      ],
+      "rebalance_grid_rule": "1h bar close decision_ts (t+3600) where (t+3600) % (rebalance_every_bars*3600) == 0 aligned to UTC midnight epochs; rebalance ts grid aligned to epoch multiples of 4h",
+      "residual_formula": "resid_j = r_asset_j - beta_j * r_btc_j using point-in-time historical beta_j per bar j (never full-window beta backfilled)",
+      "tc_rule": "sum(resid over L bars) > 0 top-K LONG_BUCKET, sum < 0 bottom-K SHORT_BUCKET; require >=1 LONG and >=1 SHORT",
+      "mr_rule": "z = (resid[i] - mean(resid[i-L+1..i]))/pstdev(resid[i-L+1..i]), sd>0 else skip RESIDUAL_STD_ZERO; z >= z_entry -> SHORT, z <= -z_entry -> LONG; top-K by |z| per side; require >=1 LONG and >=1 SHORT",
+      "dollar_neutral_rule": "equal notional_per_leg_usdt per leg (after capacity cap truncation); net dollar & net beta exposure and leg imbalance USDT reported per rebalance batch"
+    },
+    "A5": {
+      "primary_cost_scenario": "P90",
+      "fee_tier": "UNKNOWN",
+      "notional_usdt": 200.0,
+      "leverage_ref": 5.0,
+      "task3_cost_prereg_path": "research/strategy_brainstorm_20270101/cost_scenarios_prereg.json",
+      "task3_cost_prereg_sha256": "73a898f2a3ec9f1f23c63aede72b32927e459261503e0738847c09eadf145a31",
+      "task3_cost_prereg_file_sha256": "20f484f65fca7ebe980185cee8cd8cff94a17f33b34c1b2e259da171fa2d05d6",
+      "tradeability_rule": {
+        "bar_interval_s": 900,
+        "use_prior_closed_15m_bar": true,
+        "min_entry_15m_quote_volume_usdt": 50000.0,
+        "max_entry_15m_range_bps_for_tradable": 80.0,
+        "reason_code_prefix": "UNTRADEABLE",
+        "reason_codes": {
+          "range": "UNTRADEABLE_15M_RANGE_ABOVE_PREREG_MAX",
+          "quote_volume": "UNTRADEABLE_15M_QUOTE_VOLUME_BELOW_PREREG_MIN"
+        }
+      },
+      "cost_headroom_negative_control_rule": "reuse Task 3 cost_gate_negative_controls baseline_input (cost 3.0, expectancy 5.0, CI [3,7]); cost_double cost_per_trade=6.0 and wide spread cost_per_trade+5.0 must both return non-PASS from production classify_cost_headroom"
+    },
+    "A6": {
+      "status": "NOT_EVALUATED",
+      "confirmatory_status": "NOT_EVALUATED",
+      "v2_member": "H5",
+      "r_pct": 0.006,
+      "leverage_max_margin_cap": 4.0,
+      "synthetic_audit_symbols": [
+        "BTCUSDT",
+        "BCHUSDT",
+        "ETHUSDT"
+      ],
+      "synthetic_equity_ref": 10000.0,
+      "synthetic_prices_source": "frozen last pre-v2 1h close (static precision audit only, no return simulation)"
+    },
+    "A7": {
+      "status": "NOT_EVALUATED",
+      "confirmatory_status": "NOT_EVALUATED",
+      "v2_member": "H4",
+      "candidate_profile_label": "early_be_1r",
+      "trigger_r": 1.0,
+      "early_breakeven_enabled": true,
+      "control_profile": "legacy",
+      "admin_bars": 32
+    },
+    "A8": {
+      "ledger_id": "FUNDING_CARRY_RESEARCH",
+      "initial_equity": 10000.0,
+      "min_symbol_coverage_ratio": 0.9,
+      "min_settlement_coverage_ratio": 0.95,
+      "min_per_symbol_settlement_coverage_ratio": 0.9,
+      "rebalance_every_hours": 8,
+      "K": 3,
+      "max_staleness_s": 28800,
+      "holding_H_hours": 24,
+      "notional_per_leg_usdt": 200.0,
+      "leverage_ref": 5.0,
+      "primary_cost_scenario": "base",
+      "signal_grid_rule": "t_grid multiples of 8*3600s UTC in pre-v2 window; decision_ts = t_grid; last settled funding with funding_time_s <= t_grid and t_grid - funding_time_s <= max_staleness_s (published_at=funding_time_s)",
+      "fill_rule": "next 15m bar open at t_grid + 900 (strictly after decision_ts); exit at open of 15m bar t_grid + 900 + H_hours*3600 if < 1798272000 else admin MTM at last pre-v2 15m close with 10bps close cost",
+      "funding_cf_rule": "settlement inclusion (entry_time_s, exit_time_s]; sign formula -sign*qty*price_ref*rate (SHORT sign=-1 receives positive rate); mark_price_if_present else entry_price; 5-state funding_status"
+    },
+    "A9": {
+      "N": 20,
+      "K": 3,
+      "vol_lookback": 20,
+      "vol_ratio_min": 1.2,
+      "cooldown_bars": 8,
+      "H_exit_bars": 16,
+      "stop_buffer_bps": 10.0,
+      "min_stop_dist_bps": 25.0,
+      "equity_ref": 10000.0,
+      "risk_pct": 0.003,
+      "max_notional_usdt": 500.0,
+      "notional_usdt_cap_ref": 500.0,
+      "leverage_ref": 5.0,
+      "risk_budget_rule": "independent risk_amt = equity_ref(10000) * risk_pct(0.003) = 30 USDT; stop anchored beyond failed-breakout extreme +/- stop_buffer_bps with min_stop_dist_bps floor; qty = min(max_notional_usdt, risk_amt/stop_dist)/entry_price; NEVER uses prior position outcome or main-ledger stop",
+      "atr_pct_lookback_bars": 96,
+      "atr_pct_quantile": 0.5
+    }
+  },
+  "matrix_fixed_row_ids": [
+    "A0",
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6",
+    "A7",
+    "A8",
+    "A9"
+  ],
+  "max_publish_lag_s": 120,
+  "max_bar_timestamp_rule": "every bar read in signal/entry/exit/MTM simulation has bar open t < 1798272000 and bar close <= 1798272000",
+  "mde_value": 1.4048,
+  "locked_at_utc": "2027-01-01T13:09:27.045Z",
+  "prereg_sha256": "70f2fb84d2d52a7d6d95ceb699a08c1e20aef74e27a3a59a7d0b5367a491c76f"
+}

@@ -1,0 +1,800 @@
+{
+  "_format_note": "JSON-syntax YAML 1.2 document; PyYAML is not installed in this environment so verification uses stdlib json.loads; yaml.load verification status NOT_RUN (reason PYYAML_NOT_INSTALLED)",
+  "registry_version": "task4-candidate-registry-v1",
+  "created_at_utc": "2027-01-01T13:09:26.952Z",
+  "research_scope": "EXPLORATORY_PRE_V2_NOT_CONFIRMATORY",
+  "strategy_verdict": "NO_GO",
+  "live_permission": "NO_GO",
+  "yaml_parser_verification": "NOT_RUN",
+  "yaml_parser_not_run_reason_code": "PYYAML_NOT_INSTALLED_JSON_SUBSET_VERIFIED",
+  "candidates": [
+    {
+      "id": "A0",
+      "name": "pre-v2 日志 PROBE/DIRECT 非镜像基线（legacy 固定出场）",
+      "four_layer_classification": {
+        "layer_1_category": "BASELINE",
+        "layer_2_domain": "ENTRY",
+        "layer_3_mechanism": "LOGGED_LEGACY_BASELINE",
+        "layer_4_experiment_role": "CONTROL"
+      },
+      "experiment_tier": "BASELINE",
+      "hypothesis": "2026-09-01 至 pre-v2 cutoff 日志中非镜像 PROBE/DIRECT 信号在固定 200 USDT 名义、5+5bps 成本与 exit_sim legacy 出场下的 pre-v2 净期望作为对照基准。",
+      "math_formula": "q = notional_usdt / entry_price; net_pnl_full = gross_pnl - fees_total - slippage_cost_total (exit_sim legacy legs + residual admin MTM)",
+      "formula_variables": {
+        "notional_usdt": "锁定固定名义 200 USDT",
+        "q": "入场数量",
+        "gross_pnl": "各平仓腿毛盈亏合计(含行政 MTM)"
+      },
+      "data_requirements": [
+        "15m K 线 t/o/h/l/c/v/qv 覆盖 warmup 与 pre-v2",
+        "decisions.jsonl kline.timestamp/entry_context.stop_pct",
+        "1h BTC K 线用于 regime 上下文"
+      ],
+      "tailwind_regimes": [
+        "趋势延续且无防御性减仓干扰",
+        "流动性充足价差稳定"
+      ],
+      "failure_regimes": [
+        "Q3/Q4 防御规则缺失导致模拟与真实账本偏离",
+        "右删失行政 MTM 偏差",
+        "滑点/费率档位未知"
+      ],
+      "single_primary_variable_vs_baseline": "基线对照行；与 A2/A3/A9 的差异仅为入场信号规则（出场、名义与成本口径固定一致）；A0 自身窗口为 2026-09-01 至 pre-v2 cutoff 而非 W_all 窗口。",
+      "mde": {
+        "value": 1.4048,
+        "unit": "USDT_PER_TRADE",
+        "derivation": "v2 reference MDE benchmark 1.4048 USDT/trade (V2_REFERENCE_BENCHMARK_FOR_EXPLORATORY_POWER_LABELS_ONLY, not fitted on pre-v2 outcomes); computed MDE=(1.959963984540054+0.8416212335729143)*stdev(cluster_boot_means). A0 locked pre-run."
+      },
+      "cost_model": {
+        "scenarios": [
+          "base",
+          "P75",
+          "P90",
+          "severe_stress"
+        ],
+        "base_fee_bps_per_side": 5.0,
+        "base_slippage_bps_per_side": 5.0,
+        "fee_tier": "UNKNOWN",
+        "task3_cost_scenarios_prereg_sha256": "73a898f2a3ec9f1f23c63aede72b32927e459261503e0738847c09eadf145a31",
+        "slippage_proxy_rule": "0.5 * quantile_linear(15m warmup bar range bps, q) per symbol from [2026-08-20, 2026-09-01) (MODELLED_NOT_OBSERVED)",
+        "funding_status_handling": "five-state MEASURED_OK/STRESS_BOUND_OK/NOT_APPLICABLE_PROVEN/UNKNOWN/NOT_RECORDED; missing funding never filled 0; primary net ex funding (A8 includes realized funding cashflow)"
+      },
+      "owner": "quant-research-analyst (hypothesis/governance) + quant-backtest-engineer (offline simulation)",
+      "source": {
+        "source_kind": "LOCAL_REPO",
+        "repo": "LOCAL_AI300_REPO_ORIGIN_Minos1163_5cvd_CCI",
+        "file": "scripts/analysis/opt20261226/exit_sim.py",
+        "ref": "bf8684910df4de2fa88102b5c1e47bef83c125bd",
+        "excerpt_hash_rule": "SHA256_OF_LOCAL_FILE_BYTES_AT_SOURCE_REF",
+        "excerpt_sha256": "1a9d078c66bded69597aa70f11d8828d7bbb6b332419392331dcb0711c8252ab",
+        "license_spdx": "UNKNOWN",
+        "author_claim_status": "VERIFIED_CODE_BEHAVIOR",
+        "local_ref_note": "local git BASE commit bf8684910df4de2fa88102b5c1e47bef83c125bd full sha; file sha256 of current frozen bytes"
+      },
+      "license_spdx": "UNKNOWN",
+      "evidence_grade": "G1_CODE",
+      "author_claim_status": "VERIFIED_CODE_BEHAVIOR",
+      "status": "EXPLORATORY_PRE_V2_REGISTERED"
+    },
+    {
+      "id": "A1",
+      "name": "BTC 1h 三态 regime 上下文测量与 M18 负控",
+      "four_layer_classification": {
+        "layer_1_category": "MARKET_SIGNAL",
+        "layer_2_domain": "MEASUREMENT",
+        "layer_3_mechanism": "BTC_REGIME_CONTEXT_MEASUREMENT",
+        "layer_4_experiment_role": "CONTEXT_MEASUREMENT"
+      },
+      "experiment_tier": "MEASUREMENT",
+      "hypothesis": "BTC 1h EMA20/EMA50 相对 ATR14 偏离划分 TREND_UP/TREND_DOWN/CHOP 仅作持仓期上下文标注（绝不拒单），检验 regime 标签平移后 spread 指标是否按 M18 规则崩塌。",
+      "math_formula": "d_t = (EMA20_close(t) - EMA50_close(t)) / ATR14(t); label = TREND_UP if d_t >= b else TREND_DOWN if d_t <= -b else CHOP; spread = mean(r_4h|UP) - mean(r_4h|DOWN)",
+      "formula_variables": {
+        "b": "锁定 regime_atr_band=0.5",
+        "r_4h": "log(c[i+4]/c[i]) 前向 4h 对数收益（仅事后测量）",
+        "ATR14": "Wilder ATR14"
+      },
+      "data_requirements": [
+        "BTCUSDT 1h 已收盘 bar (close_ts <= decision_ts)",
+        "A0 基线成交记录"
+      ],
+      "tailwind_regimes": [
+        "单边趋势",
+        "趋势与震荡结构清晰可分"
+      ],
+      "failure_regimes": [
+        "标签滞后导致趋势末端反转",
+        "regime 平移后指标不塌缩（WEAK_NEGATIVE/MISS）",
+        "持仓期频繁切换"
+      ],
+      "single_primary_variable_vs_baseline": "不改变入场/拒单与出场（单一主变量=上下文标注测量）；负控为 regime 标签平移（预注册 shift_bars）相对无泄漏 null 的 delta_min 判据。",
+      "mde": {
+        "value": 1.4048,
+        "unit": "USDT_PER_TRADE",
+        "derivation": "v2 reference MDE benchmark 1.4048 USDT/trade (V2_REFERENCE_BENCHMARK_FOR_EXPLORATORY_POWER_LABELS_ONLY, not fitted on pre-v2 outcomes); computed MDE=(1.959963984540054+0.8416212335729143)*stdev(cluster_boot_means). A1 locked pre-run."
+      },
+      "cost_model": {
+        "scenarios": [
+          "base",
+          "P75",
+          "P90",
+          "severe_stress"
+        ],
+        "base_fee_bps_per_side": 5.0,
+        "base_slippage_bps_per_side": 5.0,
+        "fee_tier": "UNKNOWN",
+        "task3_cost_scenarios_prereg_sha256": "73a898f2a3ec9f1f23c63aede72b32927e459261503e0738847c09eadf145a31",
+        "slippage_proxy_rule": "0.5 * quantile_linear(15m warmup bar range bps, q) per symbol from [2026-08-20, 2026-09-01) (MODELLED_NOT_OBSERVED)",
+        "funding_status_handling": "five-state MEASURED_OK/STRESS_BOUND_OK/NOT_APPLICABLE_PROVEN/UNKNOWN/NOT_RECORDED; missing funding never filled 0; primary net ex funding (A8 includes realized funding cashflow)"
+      },
+      "owner": "quant-research-analyst (hypothesis/governance) + quant-backtest-engineer (offline simulation)",
+      "source": {
+        "source_kind": "GITHUB",
+        "repo": "nateemma/strategies",
+        "file": "regime/VERDICT.md",
+        "ref": "c950789da558b89490044288bc20a305235fc96f",
+        "excerpt_sha256": "d3823d0677e6820e35652cce9b638e6f519251600deab82c20b7112c57c5097b",
+        "start_line": 1,
+        "end_line": 25,
+        "license_spdx": "GPL-3.0",
+        "author_claim_status": "UNVERIFIED_AUTHOR_CLAIM"
+      },
+      "license_spdx": "GPL-3.0",
+      "evidence_grade": "G3_AUTHOR_REPORT_DOC",
+      "author_claim_status": "UNVERIFIED_AUTHOR_CLAIM",
+      "status": "EXPLORATORY_PRE_V2_REGISTERED"
+    },
+    {
+      "id": "A2",
+      "name": "1h 趋势方向 + 15m EMA20 回撤收回入场",
+      "four_layer_classification": {
+        "layer_1_category": "MARKET_SIGNAL",
+        "layer_2_domain": "ENTRY",
+        "layer_3_mechanism": "PULLBACK_RECLAIM_ENTRY",
+        "layer_4_experiment_role": "CANDIDATE"
+      },
+      "experiment_tier": "ENTRY_EXPERIMENT",
+      "hypothesis": "在 1h EMA20/EMA50 定趋势方向的前提下，15m 前一根跌破/站上 EMA20 后当根收回 EMA20 另一侧且低点/高点处于 ATR 容差内的信号，其 pre-v2 净期望区别于 A0 基线。",
+      "math_formula": "LONG: trend_1h_up and c[i-1] < EMA20[i-1] and c[i] > EMA20[i] and min(low[i-L+1..i]) <= EMA20[i] + tol*ATR14[i]; fill at open(t_i+900)",
+      "formula_variables": {
+        "L": "pullback_lookback_bars=4",
+        "tol": "pullback_touch_tol_atr_mult=0.5",
+        "EMA20": "15m 20 周期 EMA",
+        "trend_1h_up": "EMA20_1h > EMA50_1h（仅用已收盘 1h）"
+      },
+      "data_requirements": [
+        "15m 与 1h K 线含 2026-08-20 warmup",
+        "固定名义 200 USDT",
+        "5+5bps 及 P75/P90 滑点代理"
+      ],
+      "tailwind_regimes": [
+        "趋势中的浅回撤恢复",
+        "波动有序非崩盘"
+      ],
+      "failure_regimes": [
+        "震荡假收回（whipsaw）",
+        "1h 趋势快速翻转",
+        "高滑点吞没毛收益"
+      ],
+      "single_primary_variable_vs_baseline": "单一主变量=入场规则由 A0 日志信号改为 15m 回撤收回信号；出场固定 legacy、固定名义与成本口径不变（单标的同向持仓不重叠，重叠信号以 POSITION_ALREADY_OPEN 入 skipped 分母）。",
+      "mde": {
+        "value": 1.4048,
+        "unit": "USDT_PER_TRADE",
+        "derivation": "v2 reference MDE benchmark 1.4048 USDT/trade (V2_REFERENCE_BENCHMARK_FOR_EXPLORATORY_POWER_LABELS_ONLY, not fitted on pre-v2 outcomes); computed MDE=(1.959963984540054+0.8416212335729143)*stdev(cluster_boot_means). A2 locked pre-run."
+      },
+      "cost_model": {
+        "scenarios": [
+          "base",
+          "P75",
+          "P90",
+          "severe_stress"
+        ],
+        "base_fee_bps_per_side": 5.0,
+        "base_slippage_bps_per_side": 5.0,
+        "fee_tier": "UNKNOWN",
+        "task3_cost_scenarios_prereg_sha256": "73a898f2a3ec9f1f23c63aede72b32927e459261503e0738847c09eadf145a31",
+        "slippage_proxy_rule": "0.5 * quantile_linear(15m warmup bar range bps, q) per symbol from [2026-08-20, 2026-09-01) (MODELLED_NOT_OBSERVED)",
+        "funding_status_handling": "five-state MEASURED_OK/STRESS_BOUND_OK/NOT_APPLICABLE_PROVEN/UNKNOWN/NOT_RECORDED; missing funding never filled 0; primary net ex funding (A8 includes realized funding cashflow)"
+      },
+      "owner": "quant-research-analyst (hypothesis/governance) + quant-backtest-engineer (offline simulation)",
+      "source": {
+        "source_kind": "GITHUB",
+        "repo": "freqtrade/freqtrade",
+        "file": "docs/strategy-customization.md",
+        "ref": "c09558cf2dedba07e7b8baed327f86dce0eee35f",
+        "excerpt_sha256": "4974cbaa83e8224b4030783f8e112c1f8e2b71aa54fe2cf9e7036509db6e1732",
+        "start_line": 39,
+        "end_line": 61,
+        "license_spdx": "GPL-3.0",
+        "author_claim_status": "OFFICIAL_DOC_BEHAVIOR"
+      },
+      "license_spdx": "GPL-3.0",
+      "evidence_grade": "G1_OFFICIAL_DOC",
+      "author_claim_status": "OFFICIAL_DOC_BEHAVIOR",
+      "status": "EXPLORATORY_PRE_V2_REGISTERED"
+    },
+    {
+      "id": "A3",
+      "name": "Donchian 20/10 + 2×ATR 基准族",
+      "four_layer_classification": {
+        "layer_1_category": "MARKET_SIGNAL",
+        "layer_2_domain": "ENTRY",
+        "layer_3_mechanism": "DONCHIAN_BREAKOUT_BENCHMARK",
+        "layer_4_experiment_role": "BENCHMARK"
+      },
+      "experiment_tier": "ENTRY_EXPERIMENT",
+      "hypothesis": "15m 收盘突破严格前 20 根 Donchian 上轨/下轨、2×ATR14 初始止损、10 根反向通道下一根开盘平仓的基准族在 pre-v2 的表现（仅作 benchmark family，不用于择优）。",
+      "math_formula": "LONG entry: c[i] > max(high[i-20:i]); stop0 = fill - 2.0*ATR14; exit if c[j] < min(low[j-10:j]) fill next open; fill entry at open(t_i+900)",
+      "formula_variables": {
+        "20": "entry_lookback 严格排除当根",
+        "10": "exit_lookback 严格排除当根",
+        "ATR14": "Wilder ATR14 仅用到信号 bar i 收盘"
+      },
+      "data_requirements": [
+        "15m K 线（信号/出场/ATR/止损）",
+        "BTC 1h regime 用于条件分布拆解（不改信号）"
+      ],
+      "tailwind_regimes": [
+        "强趋势持续",
+        "低噪声突破"
+      ],
+      "failure_regimes": [
+        "区间假突破反复止损",
+        "反向通道滞后回吐",
+        "跳空穿止损"
+      ],
+      "single_primary_variable_vs_baseline": "benchmark family 单独标注：入场与出场为一个固定 Donchian 20/10+ATR 规则族（不可拆为单入场增量解释），主参数 (20,10,2.0) 与两组邻近参数 (1.5/2.5 倍 ATR) 全部预锁且标 SANITY_CHECK_NOT_FOR_SELECTION，绝不据邻近组择优。",
+      "mde": {
+        "value": 1.4048,
+        "unit": "USDT_PER_TRADE",
+        "derivation": "v2 reference MDE benchmark 1.4048 USDT/trade (V2_REFERENCE_BENCHMARK_FOR_EXPLORATORY_POWER_LABELS_ONLY, not fitted on pre-v2 outcomes); computed MDE=(1.959963984540054+0.8416212335729143)*stdev(cluster_boot_means). A3 locked pre-run."
+      },
+      "cost_model": {
+        "scenarios": [
+          "base",
+          "P75",
+          "P90",
+          "severe_stress"
+        ],
+        "base_fee_bps_per_side": 5.0,
+        "base_slippage_bps_per_side": 5.0,
+        "fee_tier": "UNKNOWN",
+        "task3_cost_scenarios_prereg_sha256": "73a898f2a3ec9f1f23c63aede72b32927e459261503e0738847c09eadf145a31",
+        "slippage_proxy_rule": "0.5 * quantile_linear(15m warmup bar range bps, q) per symbol from [2026-08-20, 2026-09-01) (MODELLED_NOT_OBSERVED)",
+        "funding_status_handling": "five-state MEASURED_OK/STRESS_BOUND_OK/NOT_APPLICABLE_PROVEN/UNKNOWN/NOT_RECORDED; missing funding never filled 0; primary net ex funding (A8 includes realized funding cashflow)"
+      },
+      "owner": "quant-research-analyst (hypothesis/governance) + quant-backtest-engineer (offline simulation)",
+      "source": {
+        "source_kind": "GITHUB",
+        "repo": "polakowo/vectorbt",
+        "file": "vectorbt/portfolio/base.py",
+        "ref": "68f943b5fe6bc35427124b0b9c62e41dcf6dad69",
+        "excerpt_sha256": "4b47010a072698002b27963c15430309de6ff193c197724a0e96e20dbc5bf956",
+        "start_line": 62,
+        "end_line": 102,
+        "license_spdx": "UNKNOWN",
+        "author_claim_status": "VERIFIED_CODE_BEHAVIOR"
+      },
+      "license_spdx": "UNKNOWN",
+      "evidence_grade": "G1_CODE",
+      "author_claim_status": "VERIFIED_CODE_BEHAVIOR",
+      "status": "EXPLORATORY_PRE_V2_REGISTERED"
+    },
+    {
+      "id": "A4",
+      "name": "Beta 残差多空双臂独立子账本",
+      "four_layer_classification": {
+        "layer_1_category": "CROSS_SECTIONAL",
+        "layer_2_domain": "EXECUTION",
+        "layer_3_mechanism": "BETA_RESIDUAL_LONG_SHORT_SLEEVE",
+        "layer_4_experiment_role": "CANDIDATE"
+      },
+      "experiment_tier": "PORTFOLIO_EXPERIMENT",
+      "hypothesis": "1h 滚动 OLS beta（96 收益窗、±0.25 截尾）残差的方向延续与均值回归两个独立臂在美元中性多空篮子上能否覆盖双腿成本与资金费。",
+      "math_formula": "r_a(t)=c_a(t)/c_a(t-1)-1 clipped ±ret_clip; beta_t = cov(r_a,r_btc)/var(r_btc) over W=96 returns; resid_j = r_asset_j - beta_j*r_btc_j; arm_MR: z=(resid[i]-mean(resid[i-L+1:i+1]))/pstdev(...), z>=z_e -> SHORT leg, z<=-z_e -> LONG leg; arm_TC: s=sum(resid[i-L+1:i+1]), top-K positive LONG, bottom-K negative SHORT",
+      "formula_variables": {
+        "W": "beta_window=96 个 1h 简单收益",
+        "ret_clip": "0.25",
+        "L": "resid_lookback_L=24 根 1h",
+        "K": "top_bottom_K=3",
+        "H": "holding_H_bars=12 根 1h"
+      },
+      "data_requirements": [
+        "各 alt 与 BTC 1h 连续对齐时间戳 K 线",
+        "PIT 币池 manifest 分段",
+        "历史 funding 结算与 24h 滚动 qv 容量上限"
+      ],
+      "tailwind_regimes": [
+        "截面均值回归结构稳定",
+        "beta 关系平稳"
+      ],
+      "failure_regimes": [
+        "相关性突变 beta 漂移",
+        "双腿成本/资金费双计",
+        "流动性/容量截断"
+      ],
+      "single_primary_variable_vs_baseline": "独立子账本 A4_RESIDUAL_LS_LEDGER 初始权益 10000 USDT；两臂共享相同美元中性腿构建、持有期与成本规则，唯一变量为残差信号方向规则（延续 vs 均值回归），主臂预锁 residual_mean_reversion，双臂全量分报。",
+      "mde": {
+        "value": 1.4048,
+        "unit": "USDT_PER_TRADE",
+        "derivation": "v2 reference MDE benchmark 1.4048 USDT/trade (V2_REFERENCE_BENCHMARK_FOR_EXPLORATORY_POWER_LABELS_ONLY, not fitted on pre-v2 outcomes); computed MDE=(1.959963984540054+0.8416212335729143)*stdev(cluster_boot_means). A4 locked pre-run."
+      },
+      "cost_model": {
+        "scenarios": [
+          "base",
+          "P75",
+          "P90",
+          "severe_stress"
+        ],
+        "base_fee_bps_per_side": 5.0,
+        "base_slippage_bps_per_side": 5.0,
+        "fee_tier": "UNKNOWN",
+        "task3_cost_scenarios_prereg_sha256": "73a898f2a3ec9f1f23c63aede72b32927e459261503e0738847c09eadf145a31",
+        "slippage_proxy_rule": "0.5 * quantile_linear(15m warmup bar range bps, q) per symbol from [2026-08-20, 2026-09-01) (MODELLED_NOT_OBSERVED)",
+        "funding_status_handling": "five-state MEASURED_OK/STRESS_BOUND_OK/NOT_APPLICABLE_PROVEN/UNKNOWN/NOT_RECORDED; missing funding never filled 0; primary net ex funding (A8 includes realized funding cashflow)"
+      },
+      "owner": "quant-research-analyst (hypothesis/governance) + quant-backtest-engineer (offline simulation)",
+      "source": {
+        "source_kind": "GITHUB",
+        "repo": "nateemma/strategies",
+        "file": "LongShort/README.md",
+        "ref": "c950789da558b89490044288bc20a305235fc96f",
+        "excerpt_sha256": "62898dbfd0f9d8465211425f20a1297840566c917cf5b9bcda81f059617595ab",
+        "start_line": 4,
+        "end_line": 107,
+        "license_spdx": "GPL-3.0",
+        "author_claim_status": "UNVERIFIED_AUTHOR_CLAIM"
+      },
+      "license_spdx": "GPL-3.0",
+      "evidence_grade": "G3_AUTHOR_REPORT_DOC",
+      "author_claim_status": "UNVERIFIED_AUTHOR_CLAIM",
+      "status": "EXPLORATORY_PRE_V2_REGISTERED"
+    },
+    {
+      "id": "A5",
+      "name": "固定 A0 信号与出场的成本场景与可交易性测量",
+      "four_layer_classification": {
+        "layer_1_category": "EXECUTION_COST",
+        "layer_2_domain": "EXECUTION",
+        "layer_3_mechanism": "COST_SCENARIO_REPRICING_GATE",
+        "layer_4_experiment_role": "CANDIDATE"
+      },
+      "experiment_tier": "COST_EXPERIMENT",
+      "hypothesis": "完全固定 A0 成交信号与 legacy 出场路径，仅改变滑点/点差/跳空成本场景（base/P75/P90/severe_stress）与 tradeability 门限时的成本敏感度；主行固定 P90 成本场景。",
+      "math_formula": "net_s = sum_leg gross(p_leg_s) - [N_entry*(fee_bps+s_bps)/1e4 + sum_exit N_leg_s*(fee_bps+s_bps)/1e4 + (N_entry+sum N_leg)*(spread_bps+impact_bps)/1e4]",
+      "formula_variables": {
+        "s_bps": "base=5, P75/P90=各币 warmup 15m range 半幅 q75/q90, severe_stress=2*q90 且止损腿额外 stop_gap_extra_slippage_bps=25 调价"
+      },
+      "data_requirements": [
+        "A0 模拟固定交易腿明细",
+        "15m warmup range bps（成本代理非观测盘口点差）",
+        "Task 3 cost_scenarios_prereg.json sha 绑定",
+        "历史 funding 覆盖层单独报告"
+      ],
+      "tailwind_regimes": [
+        "高毛盈亏对成本缓冲厚",
+        "低波动高流动性"
+      ],
+      "failure_regimes": [
+        "成本翻倍/宽点差负控应使 classify_cost_headroom 非 PASS",
+        "fee_tier UNKNOWN",
+        "UNTRADEABLE 保留分母"
+      ],
+      "single_primary_variable_vs_baseline": "单一主变量=成本场景（主行 P90 相对 A0 base 5+5bps），信号与出场逐笔完全一致（不改拒单主行）；tradeability sidecar 单独将 UNTRADEABLE 信号列入 skipped CSV 保留意图分母。",
+      "mde": {
+        "value": 1.4048,
+        "unit": "USDT_PER_TRADE",
+        "derivation": "v2 reference MDE benchmark 1.4048 USDT/trade (V2_REFERENCE_BENCHMARK_FOR_EXPLORATORY_POWER_LABELS_ONLY, not fitted on pre-v2 outcomes); computed MDE=(1.959963984540054+0.8416212335729143)*stdev(cluster_boot_means). A5 locked pre-run."
+      },
+      "cost_model": {
+        "scenarios": [
+          "base",
+          "P75",
+          "P90",
+          "severe_stress"
+        ],
+        "base_fee_bps_per_side": 5.0,
+        "base_slippage_bps_per_side": 5.0,
+        "fee_tier": "UNKNOWN",
+        "task3_cost_scenarios_prereg_sha256": "73a898f2a3ec9f1f23c63aede72b32927e459261503e0738847c09eadf145a31",
+        "slippage_proxy_rule": "0.5 * quantile_linear(15m warmup bar range bps, q) per symbol from [2026-08-20, 2026-09-01) (MODELLED_NOT_OBSERVED)",
+        "funding_status_handling": "five-state MEASURED_OK/STRESS_BOUND_OK/NOT_APPLICABLE_PROVEN/UNKNOWN/NOT_RECORDED; missing funding never filled 0; primary net ex funding (A8 includes realized funding cashflow)"
+      },
+      "owner": "quant-research-analyst (hypothesis/governance) + quant-backtest-engineer (offline simulation)",
+      "source": {
+        "source_kind": "GITHUB",
+        "repo": "freqtrade/freqtrade",
+        "file": "freqtrade/optimize/backtesting.py",
+        "ref": "c09558cf2dedba07e7b8baed327f86dce0eee35f",
+        "excerpt_sha256": "dc20cc56dddb82d21bd060f3e4efdc4a19dae5305c331cffe5ed4f097250b02b",
+        "start_line": 483,
+        "end_line": 517,
+        "license_spdx": "GPL-3.0",
+        "author_claim_status": "VERIFIED_CODE_BEHAVIOR"
+      },
+      "license_spdx": "GPL-3.0",
+      "evidence_grade": "G1_CODE",
+      "author_claim_status": "VERIFIED_CODE_BEHAVIOR",
+      "status": "EXPLORATORY_PRE_V2_REGISTERED"
+    },
+    {
+      "id": "A6",
+      "name": "v2 H5 sizing (r_pct=0.006, cap=4.0) 静态审计（本轮 NOT_EVALUATED）",
+      "four_layer_classification": {
+        "layer_1_category": "PORTFOLIO_RISK",
+        "layer_2_domain": "SIZING",
+        "layer_3_mechanism": "V2_H5_RISK_PCT_SIZING_LOCKED",
+        "layer_4_experiment_role": "LOCKED_CONFIRMATORY_ARM"
+      },
+      "experiment_tier": "SIZING_EXPERIMENT",
+      "hypothesis": "H5 风险百分比 sizing（risk_amt = equity*0.006，leverage_max_margin_cap=4.0）为 v2 正式确认臂，本轮仅在 pre-v2 窗口做公式/精度/步长/min_notional 静态审计，正式读数留待 2027-01-11 16:00 BJT 后。",
+      "math_formula": "risk_amt = equity * r_pct (r_pct=0.006); qty_raw = risk_amt / |entry_price - initial_stop_price|; qty = floor_step(qty_raw, step_size); notional <= equity*leverage_max_margin_cap else scale_down; stop_dist<=0 -> INVALID_STOP_DISTANCE",
+      "formula_variables": {
+        "r_pct": "0.006（v2 prereg H5 与 config direct_risk_pct 一致）",
+        "leverage_max_margin_cap": "4.0"
+      },
+      "data_requirements": [
+        "docs/plans/ai300_oos_prereg_v2.json（hash 82e6d965...）",
+        "configs/entry_chain.dry_run_regime_shadow.json direct_risk_pct=0.006",
+        "cache.json exchange_filters（只读冻结值）"
+      ],
+      "tailwind_regimes": [
+        "不适用（本轮不评估收益）"
+      ],
+      "failure_regimes": [
+        "提前在 v2 OOS 上做配对收益检验将污染确认家族（严格禁止）"
+      ],
+      "single_primary_variable_vs_baseline": "锁定的 v2 确认臂：不做 pre-v2 收益评估，metrics=None、trades/skipped CSV 仅表头，status=NOT_EVALUATED 且 confirmatory_status=NOT_EVALUATED 并保留在固定行分母中。",
+      "mde": {
+        "value": 1.4048,
+        "unit": "USDT_PER_TRADE",
+        "derivation": "v2 reference MDE benchmark 1.4048 USDT/trade (V2_REFERENCE_BENCHMARK_FOR_EXPLORATORY_POWER_LABELS_ONLY, not fitted on pre-v2 outcomes); computed MDE=(1.959963984540054+0.8416212335729143)*stdev(cluster_boot_means). A6 locked pre-run."
+      },
+      "cost_model": {
+        "scenarios": [
+          "base",
+          "P75",
+          "P90",
+          "severe_stress"
+        ],
+        "base_fee_bps_per_side": 5.0,
+        "base_slippage_bps_per_side": 5.0,
+        "fee_tier": "UNKNOWN",
+        "task3_cost_scenarios_prereg_sha256": "73a898f2a3ec9f1f23c63aede72b32927e459261503e0738847c09eadf145a31",
+        "slippage_proxy_rule": "0.5 * quantile_linear(15m warmup bar range bps, q) per symbol from [2026-08-20, 2026-09-01) (MODELLED_NOT_OBSERVED)",
+        "funding_status_handling": "five-state MEASURED_OK/STRESS_BOUND_OK/NOT_APPLICABLE_PROVEN/UNKNOWN/NOT_RECORDED; missing funding never filled 0; primary net ex funding (A8 includes realized funding cashflow)"
+      },
+      "owner": "quant-research-analyst (hypothesis/governance) + quant-backtest-engineer (offline simulation)",
+      "source": {
+        "source_kind": "LOCAL_REPO",
+        "repo": "LOCAL_AI300_REPO_ORIGIN_Minos1163_5cvd_CCI",
+        "file": "configs/entry_chain.dry_run_regime_shadow.json",
+        "ref": "bf8684910df4de2fa88102b5c1e47bef83c125bd",
+        "excerpt_hash_rule": "SHA256_OF_LOCAL_FILE_BYTES_AT_SOURCE_REF",
+        "excerpt_sha256": "b9ea3f16d228fbf2ce460fc684764747a77a35163a8340757b7aa70b3cb65cea",
+        "license_spdx": "UNKNOWN",
+        "author_claim_status": "VERIFIED_CODE_BEHAVIOR",
+        "local_ref_note": "local git BASE commit bf8684910df4de2fa88102b5c1e47bef83c125bd full sha; file sha256 of current frozen bytes"
+      },
+      "license_spdx": "UNKNOWN",
+      "evidence_grade": "G1_CODE",
+      "author_claim_status": "VERIFIED_CODE_BEHAVIOR",
+      "status": "NOT_EVALUATED"
+    },
+    {
+      "id": "A7",
+      "name": "v2 H4 early_be_1r 出场静态审计（本轮 NOT_EVALUATED）",
+      "four_layer_classification": {
+        "layer_1_category": "MARKET_SIGNAL",
+        "layer_2_domain": "EXIT",
+        "layer_3_mechanism": "V2_H4_EARLY_BREAKEVEN_1R_LOCKED",
+        "layer_4_experiment_role": "LOCKED_CONFIRMATORY_ARM"
+      },
+      "experiment_tier": "EXIT_EXPERIMENT",
+      "hypothesis": "H4 early_be_1r（early_breakeven_enabled=True, trigger_r=1.0，其余与 legacy 完全一致）为 v2 正式确认臂，本轮仅核对 prereg/配置/出场模拟器未漂移并只读引用 A-JSON 已发布描述数字。",
+      "math_formula": "early_breakeven: if mfe_r >= trigger_r(1.0) and no TP consumed: stop -> be_price(entry, side, be_buffer=0.001) (profile early_be_1r vs control legacy)",
+      "formula_variables": {
+        "trigger_r": "1.0（在 candidate_profile 文本与 exit_sim EXIT_PROFILES['early_be_1r'] 中核验）",
+        "admin_bars": "32 根 15m MTM 主终点"
+      },
+      "data_requirements": [
+        "docs/plans/ai300_oos_prereg_v2.json confirmatory_family.H4",
+        "scripts/analysis/opt20261226/exit_sim.py EXIT_PROFILES",
+        "A-JSON section6 已发布描述块（只读引用 key path）"
+      ],
+      "tailwind_regimes": [
+        "不适用（本轮不评估新收益）"
+      ],
+      "failure_regimes": [
+        "在 v2 OOS 上新跑配对检验或 Holm 将违反 OOS 冻结；A-JSON 已发布 H4 mean_diff=-0.4741 为描述性非确认"
+      ],
+      "single_primary_variable_vs_baseline": "锁定的 v2 确认臂：不做新配对收益计算，只读引用已发布描述字段并标 A_JSON_PUBLISHED_DESCRIPTIVE_REFERENCE_ONLY_NOT_NEW_CONFIRMATION；status=NOT_EVALUATED, confirmatory_status=NOT_EVALUATED。",
+      "mde": {
+        "value": 1.4048,
+        "unit": "USDT_PER_TRADE",
+        "derivation": "v2 reference MDE benchmark 1.4048 USDT/trade (V2_REFERENCE_BENCHMARK_FOR_EXPLORATORY_POWER_LABELS_ONLY, not fitted on pre-v2 outcomes); computed MDE=(1.959963984540054+0.8416212335729143)*stdev(cluster_boot_means). A7 locked pre-run."
+      },
+      "cost_model": {
+        "scenarios": [
+          "base",
+          "P75",
+          "P90",
+          "severe_stress"
+        ],
+        "base_fee_bps_per_side": 5.0,
+        "base_slippage_bps_per_side": 5.0,
+        "fee_tier": "UNKNOWN",
+        "task3_cost_scenarios_prereg_sha256": "73a898f2a3ec9f1f23c63aede72b32927e459261503e0738847c09eadf145a31",
+        "slippage_proxy_rule": "0.5 * quantile_linear(15m warmup bar range bps, q) per symbol from [2026-08-20, 2026-09-01) (MODELLED_NOT_OBSERVED)",
+        "funding_status_handling": "five-state MEASURED_OK/STRESS_BOUND_OK/NOT_APPLICABLE_PROVEN/UNKNOWN/NOT_RECORDED; missing funding never filled 0; primary net ex funding (A8 includes realized funding cashflow)"
+      },
+      "owner": "quant-research-analyst (hypothesis/governance) + quant-backtest-engineer (offline simulation)",
+      "source": {
+        "source_kind": "LOCAL_REPO",
+        "repo": "LOCAL_AI300_REPO_ORIGIN_Minos1163_5cvd_CCI",
+        "file": "docs/plans/ai300_oos_prereg_v2.json",
+        "ref": "bf8684910df4de2fa88102b5c1e47bef83c125bd",
+        "excerpt_hash_rule": "SHA256_OF_LOCAL_FILE_BYTES_AT_SOURCE_REF",
+        "excerpt_sha256": "caf7f71bb9736341ef96c394137fdd6f209ef26f817cf026f67d1f5c569d7560",
+        "license_spdx": "UNKNOWN",
+        "author_claim_status": "VERIFIED_CODE_BEHAVIOR",
+        "local_ref_note": "local git BASE commit bf8684910df4de2fa88102b5c1e47bef83c125bd full sha; file sha256 of current frozen bytes"
+      },
+      "license_spdx": "UNKNOWN",
+      "evidence_grade": "G1_CODE",
+      "author_claim_status": "VERIFIED_CODE_BEHAVIOR",
+      "status": "NOT_EVALUATED"
+    },
+    {
+      "id": "A8",
+      "name": "资金费截面多空 carry 独立账本（覆盖率先行）",
+      "four_layer_classification": {
+        "layer_1_category": "PORTFOLIO_RISK",
+        "layer_2_domain": "EXECUTION",
+        "layer_3_mechanism": "CROSS_SECTIONAL_FUNDING_CARRY_LS",
+        "layer_4_experiment_role": "CANDIDATE"
+      },
+      "experiment_tier": "PORTFOLIO_EXPERIMENT",
+      "hypothesis": "在满足预锁资金费覆盖率阈值（symbol>=0.90, settlement>=0.95）前提下，每 8h 网格用最近已结算 realized funding（published_at=funding_time_s <= decision_ts，max_staleness 8h）做多低费率/做空高费率美元中性永续篮子并持有 24h 的 carry 扣除双腿成本与真实 funding 后的净效应。",
+      "math_formula": "select top-K positive rate -> SHORT perp, bottom-K lowest rate -> LONG perp; funding_cf = sum_settlements (-sign*qty*price_ref*rate); net_pnl_full = price_gross - fees - slip + funding_cf",
+      "formula_variables": {
+        "K": "3",
+        "H": "24h",
+        "max_staleness_s": "28800（严格只用 funding_time_s <= decision_ts 已结算费率，缺失绝不填 0）"
+      },
+      "data_requirements": [
+        "pre_v2_funding_20270101.json 逐笔历史结算费率与中位结算间隔",
+        "15m 永续 bar 开平仓价（无伪造现货腿）",
+        "PIT 币池"
+      ],
+      "tailwind_regimes": [
+        "资金费率横截面持续分化",
+        "极端正费率品种回落"
+      ],
+      "failure_regimes": [
+        "费率突变反转",
+        "覆盖率不足阈值",
+        "极端资金费集中贡献（top-k 剔除敏感性）",
+        "双腿交易成本高于 carry"
+      ],
+      "single_primary_variable_vs_baseline": "独立账本 FUNDING_CARRY_RESEARCH 初始 10000 USDT；相对价格动量基线的唯一主变量为截面排序变量换成已结算 funding 率；覆盖率审计先于收益，阈值 ex ante 锁定绝不事后放宽。",
+      "mde": {
+        "value": 1.4048,
+        "unit": "USDT_PER_TRADE",
+        "derivation": "v2 reference MDE benchmark 1.4048 USDT/trade (V2_REFERENCE_BENCHMARK_FOR_EXPLORATORY_POWER_LABELS_ONLY, not fitted on pre-v2 outcomes); computed MDE=(1.959963984540054+0.8416212335729143)*stdev(cluster_boot_means). A8 locked pre-run."
+      },
+      "cost_model": {
+        "scenarios": [
+          "base",
+          "P75",
+          "P90",
+          "severe_stress"
+        ],
+        "base_fee_bps_per_side": 5.0,
+        "base_slippage_bps_per_side": 5.0,
+        "fee_tier": "UNKNOWN",
+        "task3_cost_scenarios_prereg_sha256": "73a898f2a3ec9f1f23c63aede72b32927e459261503e0738847c09eadf145a31",
+        "slippage_proxy_rule": "0.5 * quantile_linear(15m warmup bar range bps, q) per symbol from [2026-08-20, 2026-09-01) (MODELLED_NOT_OBSERVED)",
+        "funding_status_handling": "five-state MEASURED_OK/STRESS_BOUND_OK/NOT_APPLICABLE_PROVEN/UNKNOWN/NOT_RECORDED; missing funding never filled 0; primary net ex funding (A8 includes realized funding cashflow)"
+      },
+      "owner": "quant-research-analyst (hypothesis/governance) + quant-backtest-engineer (offline simulation)",
+      "source": {
+        "source_kind": "GITHUB",
+        "repo": "nateemma/strategies",
+        "file": "Funding/FundingCarry.py",
+        "ref": "c950789da558b89490044288bc20a305235fc96f",
+        "excerpt_sha256": "c44e6bea2ab4f26d82158a96f094488af7a7cee79c9248f95eb2c69ab07dad51",
+        "start_line": 80,
+        "end_line": 126,
+        "license_spdx": "GPL-3.0",
+        "author_claim_status": "VERIFIED_CODE_BEHAVIOR"
+      },
+      "license_spdx": "GPL-3.0",
+      "evidence_grade": "G1_CODE",
+      "author_claim_status": "VERIFIED_CODE_BEHAVIOR",
+      "status": "EXPLORATORY_PRE_V2_REGISTERED"
+    },
+    {
+      "id": "A9",
+      "name": "假突破收回反向独立风险预算入场",
+      "four_layer_classification": {
+        "layer_1_category": "MARKET_SIGNAL",
+        "layer_2_domain": "ENTRY",
+        "layer_3_mechanism": "FAILED_BREAKOUT_REVERSAL_ENTRY",
+        "layer_4_experiment_role": "CANDIDATE"
+      },
+      "experiment_tier": "ENTRY_EXPERIMENT",
+      "hypothesis": "突破严格前 N=20 通道后 K=3 根内首根收盘收回通道内且突破 bar 量比 >=1.2 的失败突破事件，在独立风险预算（不依赖原仓止损/止损后路径）与固定持有/止损规则下的 pre-v2 净期望。",
+      "math_formula": "event: h[b] > prior_high_N (prior over bars[b-N:b]); trigger j = first j in [b, b+K-1] with c[j] < prior_high_N (SHORT reversal; mirror for LONG); qty = min(max_notional, equity_ref*risk_pct / stop_dist) / entry_price; stop beyond extreme with min stop floor; exit initial stop intrabar or H_exit next open",
+      "formula_variables": {
+        "N": "20",
+        "K": "3",
+        "vol_ratio_min": "1.2（median v[b-20:b]）",
+        "cooldown_bars": "8",
+        "risk_pct": "0.003（equity_ref=10000 独立预算）",
+        "H_exit_bars": "16"
+      },
+      "data_requirements": [
+        "15m K 线 t/o/h/l/c/v（vol 与 high/low）",
+        "ATR 波动分位 rolling_quantile_at 排除当根",
+        "BTC 1h regime 上下文标注"
+      ],
+      "tailwind_regimes": [
+        "突破失败后的流动性回补反转",
+        "假突破放量冲高回落"
+      ],
+      "failure_regimes": [
+        "真突破延续导致止损",
+        "密集潜在突破事件高度重叠簇相关",
+        "成交量代理失真"
+      ],
+      "single_primary_variable_vs_baseline": "独立入场账本信号：完整潜在突破分母 potential_total 严格等于 trades 行数 + skipped 行数（未触发原因码非空）；绝不读取或使用主账本原仓止损或止损后反弹路径（inspect.signature 仅 bars/symbol/params）。",
+      "mde": {
+        "value": 1.4048,
+        "unit": "USDT_PER_TRADE",
+        "derivation": "v2 reference MDE benchmark 1.4048 USDT/trade (V2_REFERENCE_BENCHMARK_FOR_EXPLORATORY_POWER_LABELS_ONLY, not fitted on pre-v2 outcomes); computed MDE=(1.959963984540054+0.8416212335729143)*stdev(cluster_boot_means). A9 locked pre-run."
+      },
+      "cost_model": {
+        "scenarios": [
+          "base",
+          "P75",
+          "P90",
+          "severe_stress"
+        ],
+        "base_fee_bps_per_side": 5.0,
+        "base_slippage_bps_per_side": 5.0,
+        "fee_tier": "UNKNOWN",
+        "task3_cost_scenarios_prereg_sha256": "73a898f2a3ec9f1f23c63aede72b32927e459261503e0738847c09eadf145a31",
+        "slippage_proxy_rule": "0.5 * quantile_linear(15m warmup bar range bps, q) per symbol from [2026-08-20, 2026-09-01) (MODELLED_NOT_OBSERVED)",
+        "funding_status_handling": "five-state MEASURED_OK/STRESS_BOUND_OK/NOT_APPLICABLE_PROVEN/UNKNOWN/NOT_RECORDED; missing funding never filled 0; primary net ex funding (A8 includes realized funding cashflow)"
+      },
+      "owner": "quant-research-analyst (hypothesis/governance) + quant-backtest-engineer (offline simulation)",
+      "source": {
+        "source_kind": "GITHUB",
+        "repo": "Minos1163/5cvd_CCI",
+        "file": "src/backtest/engine.py",
+        "ref": "b2a6c2b6a4f991aad3f693b6590cbe4bbc220326",
+        "excerpt_sha256": "1a0413cab1c8f80153764fac18bcaee95a418742b1f3a3b6108278cbdb787414",
+        "start_line": 125,
+        "end_line": 149,
+        "license_spdx": "UNKNOWN",
+        "author_claim_status": "VERIFIED_CODE_BEHAVIOR"
+      },
+      "license_spdx": "UNKNOWN",
+      "evidence_grade": "G1_CODE",
+      "author_claim_status": "VERIFIED_CODE_BEHAVIOR",
+      "status": "EXPLORATORY_PRE_V2_REGISTERED"
+    }
+  ],
+  "brainstorm_mechanism_map": {
+    "4.1": {
+      "candidate_ids": [
+        "A1"
+      ],
+      "policy": "CONTEXT_MEASUREMENT_ONLY",
+      "explanation": "4.1 regime 上下文用于环境识别与持仓期状态切换测量，作为 A1 测量而非入场硬过滤；配对 M18 平移负控。"
+    },
+    "4.2": {
+      "candidate_ids": [
+        "A2"
+      ],
+      "policy": "ENTRY_EXPERIMENT_PRE_V2",
+      "explanation": "4.2 趋势内回撤与重新启动机制映射到 A2（1h 趋势定方向 + 15m EMA20 回撤收回触发，出场固定 legacy）。"
+    },
+    "4.3": {
+      "candidate_ids": [
+        "A3"
+      ],
+      "policy": "BENCHMARK_FAMILY_NOT_FOR_SELECTION",
+      "explanation": "4.3 通道突破基准族映射到 A3 Donchian 20/10 + ATR 止损基准及两组预锁邻近参数（SANITY_CHECK_NOT_FOR_SELECTION）。"
+    },
+    "4.4": {
+      "candidate_ids": [
+        "A4"
+      ],
+      "policy": "INDEPENDENT_SLEEVE_TWO_ARMS",
+      "explanation": "4.4 beta 残差与截面相对强弱机制映射到 A4 独立子账本 A4_RESIDUAL_LS_LEDGER，延续/均值回归两臂分开记账并计双腿成本/资金费/腿不平衡。"
+    },
+    "4.5": {
+      "candidate_ids": [
+        "A4",
+        "A8"
+      ],
+      "policy": "SHARED_PORTFOLIO_SLEEVE_RISK_BUDGET_SEPARATE_LEDGERS",
+      "explanation": "4.5 组合 sleeve/风险预算同时关联 A4（beta 残差多空 sleeve）与 A8（资金费 carry 多空 sleeve）：两者共享组合层预算与腿不平衡/双腿成本审计纪律，但各自使用完全独立的子账本（A4_RESIDUAL_LS_LEDGER 与 FUNDING_CARRY_RESEARCH，初始权益各 10000 USDT），绝不合并权益或混算敞口。"
+    },
+    "4.6": {
+      "candidate_ids": [
+        "A5"
+      ],
+      "policy": "COST_EXPERIMENT_FIXED_SIGNALS",
+      "explanation": "4.6 执行成本与可交易性机制映射到 A5：固定 A0 信号路径只改成本场景与 tradeability sidecar，成本翻倍/宽价差负控走生产 classify_cost_headroom。"
+    },
+    "4.7": {
+      "candidate_ids": [
+        "A6"
+      ],
+      "policy": "LOCKED_V2_CONFIRMATORY_DEFERRED_WITH_PORTFOLIO_HEAT_NOTE",
+      "explanation": "4.7 sizing 机制映射到 A6（v2 H5 r_pct=0.006），本轮 NOT_EVALUATED 仅静态审计；组合层组合热度（portfolio heat：多仓同向止损风险之和 / equity）须在任何未来 sizing 上线前同时受总保证金上限与相关簇敞口约束，本轮不放宽。"
+    },
+    "4.8": {
+      "candidate_ids": [
+        "A8"
+      ],
+      "policy": "PORTFOLIO_EXPERIMENT_FUNDING_COVERAGE_FIRST",
+      "explanation": "4.8 funding carry 映射到 A8：先覆盖率审计与 ex ante 阈值，再用真实历史结算费率（缺失 UNKNOWN 绝不填 0）跑截面多空 sleeve 并做 top-k 极端费率剔除敏感性。"
+    },
+    "4.9": {
+      "candidate_ids": [
+        "A9"
+      ],
+      "policy": "ENTRY_EXPERIMENT_FULL_POTENTIAL_DENOMINATOR",
+      "explanation": "4.9 失败突破/反转流动性机制映射到 A9：完整潜在突破分母（potential_total == trades + skipped），独立风险预算与独立止损极值，禁止引用原仓止损后路径。"
+    },
+    "4.10": {
+      "candidate_ids": [
+        "A0",
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A6",
+        "A7",
+        "A8",
+        "A9"
+      ],
+      "policy": "MEASUREMENT_ONLY_GOVERNANCE_ALL_CANDIDATES",
+      "explanation": "4.10 测量与治理纪律适用于全部 A0–A9：任何未来 ML 输出只允许预测中间可观测量（如波动率、成本、regime 概率）并须具备校准与版本元数据，绝不直接触碰下单链；本轮不训练也不交易任何 ML 模型。",
+      "ml_implementation_status": "NOT_RUN",
+      "ml_not_run_reason_code": "MEASUREMENT_ONLY_GOVERNANCE_NO_TRADING_MODEL_AUTHORIZED"
+    }
+  },
+  "baseline_and_v2_crosswalk": {
+    "A0": {
+      "role": "pre-v2 logged baseline control; H1 legacy control reference context",
+      "h1_v2_relation": "H1 is formal v2 net expectancy/cost gate of main ledger in locked prereg; A0 is pre-v2 exploratory reference only and does NOT execute H1"
+    },
+    "A6": {
+      "v2_member": "H5",
+      "prereg_path": "docs/plans/ai300_oos_prereg_v2.json",
+      "json_key_path": "confirmatory_family.H5",
+      "status": "NOT_EVALUATED",
+      "v2_formal_status": "NOT_RUN"
+    },
+    "A7": {
+      "v2_member": "H4",
+      "prereg_path": "docs/plans/ai300_oos_prereg_v2.json",
+      "json_key_path": "confirmatory_family.H4",
+      "status": "NOT_EVALUATED",
+      "v2_formal_status": "NOT_RUN"
+    },
+    "formal_v2_family": {
+      "member_ids": [
+        "H1",
+        "H4",
+        "H5"
+      ],
+      "status": "NOT_RUN"
+    }
+  }
+}
