@@ -1,6 +1,6 @@
 {
   "schema_version": "task5-final-execution-receipt-v1",
-  "generated_at_utc": "2027-01-01T15:41:33.890Z",
+  "generated_at_utc": "2027-01-01T15:44:44.203Z",
   "task_book_sha256": "8c5b531e59f74c63234e47f7e1a1e7fc22b8f57c4508448b7a6659a754ad133f",
   "task_book_sha256_expected": "8c5b531e59f74c63234e47f7e1a1e7fc22b8f57c4508448b7a6659a754ad133f",
   "engineering_status": "PASS",
@@ -17,7 +17,7 @@
   "production_strategy_parameters_changed": false,
   "vps_restarted": false,
   "status_semantics": {
-    "engineering_status": "PASS 仅代表离线工程、治理与测试完整性通过（pytest 0 failed/0 skipped、passed=1657>=1434、保护路径 0 diff、criterion_hash 不变、AST 0 引用、SHA256 回读一致），不代表策略有效或可上实盘。",
+    "engineering_status": "PASS 仅代表离线工程、治理与测试完整性通过（pytest 0 failed/0 skipped、passed=1660>=1434、保护路径 0 diff、criterion_hash 不变、AST 0 引用、SHA256 回读一致），不代表策略有效或可上实盘。",
     "research_status": "NO_GO：探索候选均未建立正期望（且多呈负期望显著亏损），A1 真实 M18 负控 MISS，正式确认性 readout 未到；细标签 EXPLORATORY_CANDIDATES_NOT_ESTABLISHED_OR_NEGATIVE_EXPECTANCY_CONFIRMATORY_NOT_RUN。",
     "strategy_verdict": "NO_GO：无任何策略主张通过预注册确认与风险门槛，禁止宣布盈利或晋级。",
     "live_permission": "NO_GO：live 权限恒关闭（live_permission_bool=false）；只有正式确认性 readout 与另行独立安全审批全部通过后才可能讨论，本轮绝不放开。"
@@ -133,8 +133,8 @@
       "index": 11,
       "path": "reports/research/20270101_final_execution_report.md",
       "exists": true,
-      "size_bytes": 72679,
-      "sha256": "19f01989b0c3ef863e16ac20d66e72ca6ef5a6e4bb761c5129fb30476c948579",
+      "size_bytes": 73000,
+      "sha256": "5f8368b76c5f76a6f6fb9e0d789969342a99395f3e12532170b3d880cce12bee",
       "self_reference_excluded": false,
       "sha256_source": "INLINE_VERIFIED_AGAINST_DISK"
     },
@@ -736,7 +736,7 @@
         "QNT_snapshot_overwritten_empty_object_count": 1,
         "fix_commit_sha": "5aa9a8fb80bee2ce5f198556411ce7f5de6802db",
         "fix_summary_zh": "6 项封口后 recorded_at 混入（common.window_positions/select_window_legs/cost_headroom/cooldown 加 recorded_before_ts 过滤）；2 项移动 HEAD 基线锚定到固定 commit ce494bc；1 项 QNT catchup 快照被覆写成 {} 改用冻结 fixture（sha f72ce96a…）。",
-        "current_full_pytest_passed_n": 1657
+        "current_full_pytest_passed_n": 1660
       },
       "ledger_net_4dp": -62.7701,
       "exit_sim_baseline_net_sum_4dp": -61.397
@@ -2231,7 +2231,7 @@
         "392a95c07657df4913e63c3669fedbddb2d7db8e"
       ],
       "hashes": {
-        "scripts/analysis/opt20270101/final_receipt.py": "deb7b98e1f91b6d8f4e2f3287e14d6711066610ad2b0077344e253846c1b67c6",
+        "scripts/analysis/opt20270101/final_receipt.py": "39a1805bc09e7b9c8a7a19ee7d19e680bd6d17e930bd1bed0550220086ed3295",
         "tests/test_opt20270101_final_receipt.py": "c8d28338d4098a5dc44e04615f60f7b1d83c0b4646cac7a89eaa3c57a8073aae"
       },
       "rollback_method": "git revert 2c408aa635bf1fca061e2e1c56511c1acc851352（在独立分支用 revert 生成反向提交；回滚前打备份分支，禁止无备份 reset 或手工拼回参数）"
@@ -2239,17 +2239,17 @@
   ],
   "engineering_verification": {
     "pytest": {
-      "passed_n": 1657,
+      "passed_n": 1660,
       "failed_n": 0,
       "skipped_n": 0,
       "error_n": 0,
       "exit_code": 0,
-      "summary_line": "1657 passed in 124.70s (0:02:04)",
-      "duration_seconds": 124.7,
+      "summary_line": "1660 passed in 123.95s (0:02:03)",
+      "duration_seconds": 123.95,
       "log_sha256_note": "sha recorded by caller after file finalized",
-      "log_file_sha256": "268d48f455252ead6a7ea095de71bfab831a0232c5c6e98b645075033e6855bc",
+      "log_file_sha256": "31bec6bff1d3906fa3be57b3ac0724c1ac87a419cefb054622857a30085eea55",
       "log_path": "reports/research/20270101_logs/pytest_final.log",
-      "passed": 1657,
+      "passed": 1660,
       "failed": 0,
       "skipped": 0,
       "pytest_ignore_file": "tests/test_verify_five_factor_orthogonality.py",
@@ -2295,25 +2295,25 @@
     "pyyaml_reason_code": "PYYAML_NOT_INSTALLED_JSON_SUBSET_VERIFIED",
     "git_diff_check": {
       "range_exit_code": 2,
-      "range_output_lines_n": 188185,
+      "range_output_lines_n": 62725,
       "range_output_sample": ".gitignore:1: trailing whitespace.\n+__pycache__/\r\n.gitignore:2: trailing whitespace.\n+*.py[cod]\r\n.gitignore:3: trailing whitespace.\n+.pytest_cache/\r\n.gitignore:4: trailing whitespace.\n+.mypy_cache/\r\n.gitignore:5: trailing whitespace.\n+.ruff_cache/\r\n.gitignore:6: trailing whitespace.\n+.superpowers/\r\n.gitignore:7: trailing whitespace.\n+.venv/\r\n.gitignore:8: trailing whitespace.\n+venv/\r\n.gitignore:9: trailing whitespace.\n+env/\r\n.gitignore:10: trailing whitespace.\n+logs/\r\n.gitignore:11: trailing whitespace.\n+/data/\r\n.gitignore:12: trailing whitespace.\n+/reports/\r\n.gitignore:13: trailing whitespace.\n+*.log\r\n.gitignore:14: trailing whitespace.\n+.env\r\n.gitignore:15: trailing whitespace.\n+.env.*\r\n.gitignore:16: trailing whitespace.\n+*.pem\r\n.gitignore:17: trailing whitespace.\n+*.key\r\n.gitignore:18: trailing whitespace.\n+*.p12\r\n.gitignore:19: trailing whitespace.\n+*.pfx\r\n.gitignore:20: trailing whitespace.\n+id_rsa\r\n.gitignore:21: trailing whitespace.\n+id_ed25519\r\n.gitignore:22: trailing whitespace.\n+\r\n.gitignore:23: trailing whitespace.\n+# WorkBuddy agent workspace (memory / session state; do not commit)\r\n.gitignore:24: trailing whitespace.\n+.workbuddy/\r\n.gitignore:25: trailing whitespace.\n+\r\n.gitignore:26: trailing whitespace.\n+# AOCI agent host integration (machine-bound; do not commit)\r\n.gitignore:27: trailing whitespace.\n+.mcp.json\r\n.gitignore:28: trailing whitespace.\n+.mcp.json.backup.*\r\ndocs/AI300_GitHub策略研究与强制闭环优化任务书_20270101.md:2: trailing whitespace",
-      "plus_lines_n": 94092,
-      "plus_lines_crlf_n": 94068,
-      "plus_lines_crlf_ratio": 0.999745,
+      "plus_lines_n": 31362,
+      "plus_lines_crlf_n": 31356,
+      "plus_lines_crlf_ratio": 0.999809,
       "worktree_exit_code": 0,
       "worktree_output_lines_n": 0,
-      "explanation_zh": "返回码 2 的提交区间输出主要是历史已提交 blob 中的 CRLF（\r）被 git diff --check 判为 trailing whitespace：实测以 + 开头的告警内容行 94092 行，其中以 CRLF(\r\n) 结尾的 94068 行（比例 0.9997），这些 CR 字节在多数仓库文本中原已存在，并非本轮新增 6 万余行真实空格污染；原始输出已用二进制 bytes 原样保留（text=True 会剥掉 \r 造成口径失真）。当前工作树未暂存 git diff --check 返回码为 0、输出行数 0。",
+      "explanation_zh": "返回码 2 的提交区间输出主要是历史已提交 blob 中的 CRLF（\r）被 git diff --check 判为 trailing whitespace：实测以 + 开头的告警内容行 31362 行，其中以 CRLF(\r\n) 结尾的 31356 行（比例 0.9998），这些 CR 字节在多数仓库文本中原已存在，并非本轮新增 6 万余行真实空格污染；原始输出已用二进制 bytes 原样保留（text=True 会剥掉 \r 造成口径失真）。当前工作树未暂存 git diff --check 返回码为 0、输出行数 0。路径范围说明：以上区间与工作树检查均显式排除 reports/research/20270101_logs/（本目录存放 CRLF 原始证据日志本身，若纳入 diff 会把上一轮原始日志中的 \r 当成新增 trailing whitespace 产生自引用循环放大；代码、报告、文档及其他路径均已覆盖）。",
       "raw_log_path": "reports/research/20270101_logs/git_diff_check.txt"
     }
   },
   "git_and_push": {
     "branch": "20270101",
-    "head": "18ca925c165895dd05148ad196ebc2f335e0fe13",
+    "head": "62e9b3049d4d84bb9ff811f4f09fa08c72713e79",
     "head_is_snapshot_at_generation": true,
     "head_semantics": "本字段为回执生成时刻的本地 HEAD 快照，不断言永久等于后续动态 HEAD；推送后由主 agent 用 --refresh-push-status 核验 verified_remote_sha 为当前 HEAD 祖先。",
     "baseline_commit": "9814ae6f98b7397ffa23220470cb045bdf32fda0",
     "checkpoint_commit": "5aa9a8fb80bee2ce5f198556411ce7f5de6802db",
-    "tracked_worktree_clean_at_build": true,
+    "tracked_worktree_clean_at_build": false,
     "protected_base_commit": "9814ae6f98b7397ffa23220470cb045bdf32fda0",
     "protected_paths": [
       "src/",
@@ -2337,17 +2337,17 @@
     "criterion_hash_matches": true,
     "pytest_ignore_note": "tests/test_verify_five_factor_orthogonality.py 因环境未安装 numpy 按 canonical 命令 --ignore 未收集（MISSING_OPTIONAL_DEP_NUMPY_NOT_INSTALLED），不计入 skipped_n，绝不 pip install。",
     "pytest": {
-      "passed_n": 1657,
+      "passed_n": 1660,
       "failed_n": 0,
       "skipped_n": 0,
       "error_n": 0,
       "exit_code": 0,
-      "summary_line": "1657 passed in 124.70s (0:02:04)",
-      "duration_seconds": 124.7,
+      "summary_line": "1660 passed in 123.95s (0:02:03)",
+      "duration_seconds": 123.95,
       "log_sha256_note": "sha recorded by caller after file finalized",
-      "log_file_sha256": "268d48f455252ead6a7ea095de71bfab831a0232c5c6e98b645075033e6855bc",
+      "log_file_sha256": "31bec6bff1d3906fa3be57b3ac0724c1ac87a419cefb054622857a30085eea55",
       "log_path": "reports/research/20270101_logs/pytest_final.log",
-      "passed": 1657,
+      "passed": 1660,
       "failed": 0,
       "skipped": 0,
       "pytest_ignore_file": "tests/test_verify_five_factor_orthogonality.py",
@@ -2360,11 +2360,11 @@
       "push_status": "PENDING_PUSH",
       "push_verified": false,
       "remote_sha": null,
-      "local_head_at_check": "18ca925c165895dd05148ad196ebc2f335e0fe13",
-      "expected_remote_sha": "18ca925c165895dd05148ad196ebc2f335e0fe13",
+      "local_head_at_check": "62e9b3049d4d84bb9ff811f4f09fa08c72713e79",
+      "expected_remote_sha": "62e9b3049d4d84bb9ff811f4f09fa08c72713e79",
       "verified_remote_sha": null,
       "verified_against_local_head": null,
-      "checked_at_utc": "2027-01-01T15:41:32.391Z",
+      "checked_at_utc": "2027-01-01T15:44:42.705Z",
       "command": [
         "git",
         "ls-remote",

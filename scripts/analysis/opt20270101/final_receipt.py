@@ -1751,10 +1751,11 @@ def render_report_md(r: dict) -> str:
 
 def _git_diff_check_info(root: Path) -> dict:
     # 二进制 bytes 捕获，保留 git 原始输出中的 \r，避免 text=True 剥掉 CR 掩盖 CRLF 事实
-    cp_range = subprocess.run(["git", "diff", "--check", f"{BASELINE_COMMIT}..HEAD"], cwd=str(root), capture_output=True)
-    cp_wt = subprocess.run(["git", "diff", "--check"], cwd=str(root), capture_output=True)
-    header1 = f"$ git diff --check {BASELINE_COMMIT}..HEAD (exit={cp_range.returncode})\n".encode("utf-8")
-    header2 = f"\n$ git diff --check (exit={cp_wt.returncode})\n".encode("utf-8")
+    exclude_args = ["--", ".", ":!reports/research/20270101_logs"]
+    cp_range = subprocess.run(["git", "diff", "--check", f"{BASELINE_COMMIT}..HEAD", *exclude_args], cwd=str(root), capture_output=True)
+    cp_wt = subprocess.run(["git", "diff", "--check", *exclude_args], cwd=str(root), capture_output=True)
+    header1 = f"$ git diff --check {BASELINE_COMMIT}..HEAD -- . :!reports/research/20270101_logs (exit={cp_range.returncode})\n".encode("utf-8")
+    header2 = f"\n$ git diff --check -- . :!reports/research/20270101_logs (exit={cp_wt.returncode})\n".encode("utf-8")
     combined_bytes = header1 + cp_range.stdout + cp_range.stderr + header2 + cp_wt.stdout + cp_wt.stderr
     out_p = root / GIT_DIFF_CHECK_REL
     out_p.parent.mkdir(parents=True, exist_ok=True)
@@ -1769,6 +1770,8 @@ def _git_diff_check_info(root: Path) -> dict:
         f"实测以 + 开头的告警内容行 {len(plus_lines)} 行，其中以 CRLF(\r\n) 结尾的 {len(plus_crlf)} 行（比例 {crlf_ratio:.4f}），"
         "这些 CR 字节在多数仓库文本中原已存在，并非本轮新增 6 万余行真实空格污染；原始输出已用二进制 bytes 原样保留（text=True 会剥掉 \r 造成口径失真）。"
         f"当前工作树未暂存 git diff --check 返回码为 {cp_wt.returncode}、输出行数 {len([x for x in cp_wt.stdout.splitlines() if x.strip()])}。"
+        "路径范围说明：以上区间与工作树检查均显式排除 reports/research/20270101_logs/（本目录存放 CRLF 原始证据日志本身，"
+        "若纳入 diff 会把上一轮原始日志中的 \r 当成新增 trailing whitespace 产生自引用循环放大；代码、报告、文档及其他路径均已覆盖）。"
     )
     return {
         "range_exit_code": cp_range.returncode,
