@@ -1,6 +1,6 @@
 {
   "schema_version": "task5-final-execution-receipt-v1",
-  "generated_at_utc": "2027-01-01T16:37:28.972Z",
+  "generated_at_utc": "2027-01-01T16:45:51.726Z",
   "task_book_sha256": "8c5b531e59f74c63234e47f7e1a1e7fc22b8f57c4508448b7a6659a754ad133f",
   "task_book_sha256_expected": "8c5b531e59f74c63234e47f7e1a1e7fc22b8f57c4508448b7a6659a754ad133f",
   "engineering_status": "PASS",
@@ -133,8 +133,8 @@
       "index": 11,
       "path": "reports/research/20270101_final_execution_report.md",
       "exists": true,
-      "size_bytes": 73630,
-      "sha256": "e3c7ee9a313ae5fa0203716bbc46be72934b5bbfa09790da6970165a17cc1a20",
+      "size_bytes": 73209,
+      "sha256": "a6450ce78a8780b2a5a7071dbe06d7102b16d2ffdb9ecf35d53e46fea10a7eb3",
       "self_reference_excluded": false,
       "sha256_source": "INLINE_VERIFIED_AGAINST_DISK"
     },
@@ -2038,15 +2038,6 @@
       "owner": "主理人（用户）",
       "next_step": "如实记 NOT_EVALUATED 与原因码；若未来推送代码需另起 commit 固定审查",
       "earliest_unblock_time_bjt_or_condition": "该仓库推送策略代码后"
-    },
-    {
-      "category": "push_pending",
-      "item": "推送 origin/20270101 由主 agent 在 final reviewer 与 dev-loop S2–S7 后统一执行（本次观测远端 SHA 5aa9a8fb80bee2ce5f198556411ce7f5de6802db）",
-      "status": "NOT_RUN",
-      "reason_code": "AWAITING_FINAL_PUSH_BY_MAIN_AGENT",
-      "owner": "主 agent（收口编排者）",
-      "next_step": "Task 5 implementer 绝不 push；主 agent 推送后用 --refresh-push-status 只读 ls-remote 更新回执",
-      "earliest_unblock_time_bjt_or_condition": "主 agent 完成审查并 push 后"
     }
   ],
   "task_ledger": [
@@ -2313,12 +2304,12 @@
   },
   "git_and_push": {
     "branch": "20270101",
-    "head": "148ca05c563319d3db37cd19d5e74aa178c22748",
+    "head": "a3fe68c2150a98f1c79a382de224c356b15d39b5",
     "head_is_snapshot_at_generation": true,
     "head_semantics": "本字段为回执生成时刻的本地 HEAD 快照，不断言永久等于后续动态 HEAD；推送后由主 agent 用 --refresh-push-status 核验 verified_remote_sha 为当前 HEAD 祖先。",
     "baseline_commit": "9814ae6f98b7397ffa23220470cb045bdf32fda0",
     "checkpoint_commit": "5aa9a8fb80bee2ce5f198556411ce7f5de6802db",
-    "tracked_worktree_clean_at_build": false,
+    "tracked_worktree_clean_at_build": true,
     "tracked_worktree_clean_note": "如实反映回执生成瞬间 tracked 工作树状态；生成产物后、提交前短暂为 False 属正常，最终干净树由干净树全量 pytest 与测试核验。",
     "protected_base_commit": "9814ae6f98b7397ffa23220470cb045bdf32fda0",
     "protected_paths": [
@@ -2363,24 +2354,26 @@
     "mypy_status": "NOT_RUN",
     "ci_status": "NOT_RUN",
     "push_verification": {
-      "push_status": "PENDING_PUSH",
-      "push_verified": false,
-      "remote_sha": "5aa9a8fb80bee2ce5f198556411ce7f5de6802db",
-      "observed_remote_sha": "5aa9a8fb80bee2ce5f198556411ce7f5de6802db",
-      "local_head_at_check": "148ca05c563319d3db37cd19d5e74aa178c22748",
-      "expected_remote_sha": "148ca05c563319d3db37cd19d5e74aa178c22748",
-      "verified_remote_sha": null,
-      "verified_against_local_head": null,
-      "checked_at_utc": "2027-01-01T16:37:27.706Z",
+      "push_status": "VERIFIED",
+      "push_verified": true,
+      "remote_sha": "a3fe68c2150a98f1c79a382de224c356b15d39b5",
+      "observed_remote_sha": "a3fe68c2150a98f1c79a382de224c356b15d39b5",
+      "local_head_at_check": "a3fe68c2150a98f1c79a382de224c356b15d39b5",
+      "expected_remote_sha": "a3fe68c2150a98f1c79a382de224c356b15d39b5",
+      "verified_remote_sha": "a3fe68c2150a98f1c79a382de224c356b15d39b5",
+      "verified_against_local_head": "a3fe68c2150a98f1c79a382de224c356b15d39b5",
+      "checked_at_utc": "2027-01-01T16:45:50.357Z",
       "command": [
         "git",
         "ls-remote",
         "origin",
         "20270101"
       ],
-      "reason_code": "AWAITING_FINAL_PUSH_BY_MAIN_AGENT",
-      "observed_remote_matches_local_head": false,
-      "note": "offline=True 且未请求 --refresh-push-status：本次未执行 git ls-remote，仅只读本地 HEAD 与已有记录（记录远端 SHA 5aa9a8fb80bee2ce5f198556411ce7f5de6802db）；push_status 保持 PENDING_PUSH，推送后由主 agent 运行 --refresh-push-status 只读核验。"
+      "reason_code": "LS_REMOTE_SHA_MATCHES_EXPECTED",
+      "ls_remote_raw_sha256": "001798d55fb3b46169299b73579a2ffa529a025f7188348045407abffa31845f",
+      "ls_remote_stdout_path": "reports/research/20270101_logs/ls_remote_final.txt",
+      "current_head_at_write": "a3fe68c2150a98f1c79a382de224c356b15d39b5",
+      "verified_is_ancestor_of_current_head": true
     }
   },
   "vps_handoff": {
