@@ -7,6 +7,6 @@
   "mismatches": [],
   "missing": [],
   "self_listed": false,
-  "checked_at_utc": "2027-01-01T15:38:57.307Z",
+  "checked_at_utc": "2027-01-01T15:41:34.227Z",
   "method": "独立函数 verify_sha256sums 重新打开磁盘文件流式读取重算 sha256，与 SHA256SUMS 和 receipt 内嵌值双向比对"
 }

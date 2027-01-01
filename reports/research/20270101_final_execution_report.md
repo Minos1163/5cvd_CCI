@@ -1,7 +1,7 @@
 # AI300 20270101 离线策略研究与强制闭环 —— 最终执行总结报告（Task 5 / Phase 6 收口）
 
-- 生成时间（UTC）：`2027-01-01T15:38:56.967Z`
-- 分支：`20270101`；生成时快照 HEAD（`head_is_snapshot_at_generation=true`）：`2c408aa635bf1fca061e2e1c56511c1acc851352`（生成时快照；最终提交与推送后由主 agent 用 `--refresh-push-status` 与 `git rev-parse HEAD` 更新/核验）
+- 生成时间（UTC）：`2027-01-01T15:41:33.890Z`
+- 分支：`20270101`；生成时快照 HEAD（`head_is_snapshot_at_generation=true`）：`18ca925c165895dd05148ad196ebc2f335e0fe13`（生成时快照；最终提交与推送后由主 agent 用 `--refresh-push-status` 与 `git rev-parse HEAD` 更新/核验）
 - 任务书：`docs/AI300_GitHub策略研究与强制闭环优化任务书_20270101.md`（实测 sha256 `8c5b531e59f74c63234e47f7e1a1e7fc22b8f57c4508448b7a6659a754ad133f` 与期望值一致）
 - 收口状态说明：dev-loop S2–S7、整体 final code reviewer 与远端 `git push` 均**待主 agent 在本 implementer 交接后继续执行**；本报告不对 final code reviewer 结果或远端推送状态提前下结论。
 
@@ -56,8 +56,8 @@
 | 7 | `reports/research/20270101_baseline_reproduction.json` | True | 36783 | `6559a08a93ee5a98186bd49e01548f9897ff6515db9604e51607a5568cd3d73e` |
 | 8 | `reports/research/20270101_stale_kline_audit.csv` | True | 2937 | `6ec1db904bac5d4527270daf22d5b6dca639bdf1b9da31b00987479c2d13dcff` |
 | 9 | `reports/research/20270101_candidate_matrix.csv` | True | 15112 | `ae4851b2125ac66ade07192f069a79b6ca05290cec8ca12fe48a241a60bef4bb` |
-| 10 | `reports/research/20270101_final_execution_receipt.json` | True | 120000 | 本行 sha 由外部 `SHA256SUMS.txt` 承载（自引用不可内嵌）；测试现场 `verify_sha256sums` 复核 |
-| 11 | `reports/research/20270101_final_execution_report.md` | True | 72679 | `3a215604dbf8ff1dd3cca62011553ac26133f777640c2ab2d22a547e02345933` |
+| 10 | `reports/research/20270101_final_execution_receipt.json` | True | 120060 | 本行 sha 由外部 `SHA256SUMS.txt` 承载（自引用不可内嵌）；测试现场 `verify_sha256sums` 复核 |
+| 11 | `reports/research/20270101_final_execution_report.md` | True | 72683 | `caeec48bb02c7c4f29c4b277d0246bc52ea33fadcf4a0f0db791e1fc47ab0d12` |
 | 12 | `reports/research/20270101_SHA256SUMS.txt` | True | 19157 | SHA256SUMS 清单文件本身不列自身；由外部 sha256sum 与测试独立核对 |
 
 SHA256SUMS 覆盖范围与无自引用循环设计：
@@ -142,14 +142,14 @@ SHA256SUMS.txt 覆盖：(1) 12 必交中除 #12 自身外的 11 个文件（含 
 - 保护路径相对 `9814ae6f98b7397ffa23220470cb045bdf32fda0` diff 文件数 = `0`（逐路径：{'src/': 0, 'scripts/run_live_dry_run.py': 0, 'scripts/vps_dry_run_healthcheck.py': 0, 'scripts/analysis/opt20261226/exit_sim.py': 0, 'configs/': 0, 'docs/plans/ai300_oos_prereg_v2.json': 0}），保护路径包括 `src/`、`scripts/run_live_dry_run.py`、`scripts/vps_dry_run_healthcheck.py`、`scripts/analysis/opt20261226/exit_sim.py`、`configs/`、`docs/plans/ai300_oos_prereg_v2.json`。
 - `criterion_hash()` 实测 = `9b3a17eff99c445b9669cd01b24603ba883ee286e2d39d1b3c6c9a97f4fa97c4`（期望一致=True）；生产 `src/` AST 引用 `scripts.analysis.opt20270101` 文件数 `runtime_import_ref_n=0`。
 - 全部新生成 JSON 均用 `allow_nan=False` 序列化并由严格 `parse_constant` 拒绝非有限值；代码与文本统一 LF 字节。
-- `git diff --check`：提交区间返回码 `2`、输出行数 `62738`（`+` 行 CRLF 比例 `0.999617`）；工作区未暂存返回码 `2`（原始字节输出见 `reports/research/20270101_logs/git_diff_check.txt`）。
-  - 说明：返回码 2 的提交区间输出主要是历史已提交 blob 中的 CRLF（）被 git diff --check 判为 trailing whitespace：实测以 + 开头的告警内容行 31368 行，其中以 CRLF(
-) 结尾的 31356 行（比例 0.9996），这些 CR 字节在多数仓库文本中原已存在，并非本轮新增 6 万余行真实空格污染；原始输出已用二进制 bytes 原样保留（text=True 会剥掉  造成口径失真）。当前工作树未暂存 git diff --check 返回码为 2、输出行数 62724。
+- `git diff --check`：提交区间返回码 `2`、输出行数 `188185`（`+` 行 CRLF 比例 `0.999745`）；工作区未暂存返回码 `0`（原始字节输出见 `reports/research/20270101_logs/git_diff_check.txt`）。
+  - 说明：返回码 2 的提交区间输出主要是历史已提交 blob 中的 CRLF（）被 git diff --check 判为 trailing whitespace：实测以 + 开头的告警内容行 94092 行，其中以 CRLF(
+) 结尾的 94068 行（比例 0.9997），这些 CR 字节在多数仓库文本中原已存在，并非本轮新增 6 万余行真实空格污染；原始输出已用二进制 bytes 原样保留（text=True 会剥掉  造成口径失真）。当前工作树未暂存 git diff --check 返回码为 0、输出行数 0。
   - 区间输出样本（原样披露）：`.gitignore:1: trailing whitespace. +__pycache__/ .gitignore:2: trailing whitespace. +*.py[cod] .gitignore:3: trailing whitespace. +.pytest_cache/ .gitignore:4: trailing whitespace. +.mypy_cache/ .gitignore:5: trailing whitespace. +.ruff_cache/ .gitignore:6: trailing whitespace. +.superpowers/ .gitignore:7: trailing whitespace. +.venv/ .gitignore:8: trailing whitespace. +venv/ .gitignore:9: trailing whitespace. +env/ .gitignore:10: trailing whitespace. +logs/ .gitignore:11: trailing whitespace. +/data/ .gitignore:12: trailing whitespace. +/reports/ .gitignore:13: trailing whitespace. +*.log .gitignore:14: trailing whitespace. +.env .gitignore:15: trailing whitespace. +.env.* .gitignore:16: trailing whitespace. +*.pem .gitignore:17: trailing whitespace. +*.key .gitignore:18: trailing whitespace. +*.p12 .gitignore:19: trailing whitespace. +*.pfx .gitignore:20: trailing whitespace. +id_rsa .gitignore:21: trailing whitespace. +id_ed25519 .gitignore:22: trailing whitespace. + .gitignore:23: trailing whitespace. +# WorkBuddy agent workspace (memory / session state; do not commit) .gitignore:24: trailing whitespace. +.workbuddy/ .gitignore:25: trailing whitespace. + .gitignore:26: trailing whitespace. +# AOCI agent host integration (machine-bound; do not commit) .gitignore:27: trailing whitespace. +.mcp.json .gitignore:28: trailing whitespace. +.mcp.json.backup.* docs/AI300_GitHub策略研究与强制闭环优化任务书_20270101.md:2: trailing whitespace`
 - PyYAML 外部 YAML 解析：`NOT_RUN`（`PYYAML_NOT_INSTALLED_JSON_SUBSET_VERIFIED`；registry 是合法 YAML 1.2 JSON 子集，`json.loads` 已验证）。
 - ruff：`NOT_RUN`（`RUFF_BINARY_ON_SYSTEM_PATH_BUT_NO_REPO_CONFIG_OR_GATE`，二进制在系统 PATH=True，仓库配置数=0）；mypy：`NOT_RUN`（`MYPY_NOT_INSTALLED_AND_NOT_CONFIGURED`）。
 - GitHub CI：`NOT_RUN`（`NO_GITHUB_WORKFLOWS_AND_ZERO_RUNS`；只读未认证 GET Actions API 实测 `total_count=0`，仓库 `.github/workflows` 存在=False，原始响应存 `reports/research/20270101_logs/github_actions_runs_initial.json`，绝不写绿）。
-- git / 远端：当前分支 `20270101`、HEAD `2c408aa635bf1fca061e2e1c56511c1acc851352`、tracked 干净 `False`；远端 `origin` 当前基线 `5aa9a8f` 尚未含 Task 1–5 提交，初始 push 状态 `PENDING_PUSH`（`AWAITING_FINAL_PUSH_BY_MAIN_AGENT`，观测远端 SHA `5aa9a8fb80bee2ce5f198556411ce7f5de6802db`），push 后须用 `--refresh-push-status` 只读 `git ls-remote` 并核对 `verified_remote_sha` 为当前 HEAD 祖先。
+- git / 远端：当前分支 `20270101`、HEAD `18ca925c165895dd05148ad196ebc2f335e0fe13`、tracked 干净 `True`；远端 `origin` 当前基线 `5aa9a8f` 尚未含 Task 1–5 提交，初始 push 状态 `PENDING_PUSH`（`AWAITING_FINAL_PUSH_BY_MAIN_AGENT`，观测远端 SHA `5aa9a8fb80bee2ce5f198556411ce7f5de6802db`），push 后须用 `--refresh-push-status` 只读 `git ls-remote` 并核对 `verified_remote_sha` 为当前 HEAD 祖先。
 
 ## 7. 基线复现、9 测试漂移根因与 F10 双 sha
 
