@@ -1,7 +1,7 @@
 # AI300 20270101 离线策略研究与强制闭环 —— 最终执行总结报告（Task 5 / Phase 6 收口）
 
-- 生成时间（UTC）：`2027-01-01T15:59:19.899Z`
-- 分支：`20270101`；生成时快照 HEAD（`head_is_snapshot_at_generation=true`）：`3379652e5d94ecaacc37ec517ad05447d78ac640`（生成时快照；最终提交与推送后由主 agent 用 `--refresh-push-status` 与 `git rev-parse HEAD` 更新/核验）
+- 生成时间（UTC）：`2027-01-01T16:01:54.008Z`
+- 分支：`20270101`；生成时快照 HEAD（`head_is_snapshot_at_generation=true`）：`164a57b6f8950865e066f627be90e0756ce74279`（生成时快照；最终提交与推送后由主 agent 用 `--refresh-push-status` 与 `git rev-parse HEAD` 更新/核验）
 - 任务书：`docs/AI300_GitHub策略研究与强制闭环优化任务书_20270101.md`（实测 sha256 `8c5b531e59f74c63234e47f7e1a1e7fc22b8f57c4508448b7a6659a754ad133f` 与期望值一致）
 - 收口状态说明：dev-loop S2–S7、整体 final code reviewer 与远端 `git push` 均**待主 agent 在本 implementer 交接后继续执行**（本报告不对 final code reviewer 结果或远端推送状态提前下结论）。
 
@@ -9,7 +9,7 @@
 
 | 状态字段 | 当前值 | 语义说明 |
 | --- | --- | --- |
-| `engineering_status` | `PASS` | PASS 仅代表离线工程、治理与测试完整性通过（pytest 0 failed/0 skipped、passed=1660>=1434、保护路径 0 diff、criterion_hash 不变、AST 0 引用、SHA256 回读一致），不代表策略有效或可上实盘。 |
+| `engineering_status` | `PASS` | PASS 仅代表离线工程、治理与测试完整性通过（pytest 0 failed/0 skipped、passed=1666>=1434、保护路径 0 diff、criterion_hash 不变、AST 0 引用、SHA256 回读一致），不代表策略有效或可上实盘。 |
 | `research_status` | `NO_GO` | NO_GO：探索候选均未建立正期望（且多呈负期望显著亏损），A1 真实 M18 负控 MISS，正式确认性 readout 未到；细标签 EXPLORATORY_CANDIDATES_NOT_ESTABLISHED_OR_NEGATIVE_EXPECTANCY_CONFIRMATORY_NOT_RUN。 |
 | `strategy_verdict` | `NO_GO` | NO_GO：无任何策略主张通过预注册确认与风险门槛，禁止宣布盈利或晋级。 |
 | `live_permission` | `NO_GO` | NO_GO：live 权限恒关闭（live_permission_bool=false）；只有正式确认性 readout 与另行独立安全审批全部通过后才可能讨论，本轮绝不放开。 |
@@ -31,7 +31,7 @@
 - **task2_health_m18_nc**（需求 AC3, AC4, AC5，状态 `PASS`）：8 条陈旧 K 线扫描与双分母、健康六维分离、M18 先锁 44 分母与半衰期、size-matched 置换与外部 intake 校验、S26-01 五桩替换。代码：`scripts/analysis/opt20270101/stale_kline_audit.py`、`scripts/analysis/opt20270101/health_state_separation.py`、`scripts/analysis/opt20270101/m18_criterion_governance.py`；证据：`reports/research/20270101_stale_kline_audit.csv`、`docs/research/20270101_data_health_audit.md`、`docs/research/20270101_criterion_governance_audit.md`；commit 实测数 2 个。
 - **task3_fill_cost_tree**（需求 AC6, AC2，状态 `PASS`）：1m/15m 双序与跳空压力、0.75x/1.25x 止损、四成本场景与 funding 不补 0、生产 cost_headroom 负控、8 标签决策树 22 用例回放。代码：`scripts/analysis/opt20270101/fill_model_stress.py`、`scripts/analysis/opt20270101/cost_funding_scenarios.py`、`scripts/analysis/opt20270101/readout_decision_tree.py`；证据：`docs/research/20270101_fill_model_stress.md`、`reports/research/20270101_fill_model_stress.json`、`reports/research/20270101_cost_funding_scenarios.json`；commit 实测数 2 个。
 - **task4_pit_github_matrix**（需求 AC7, AC8，状态 `PASS`）：GitHub 9 仓审查与注册表、prereg 先锁后跑、PIT harness/池 manifest、A0–A9 探索矩阵 q2 canonical 与 20 个 superseded 保留、参数接线审计。代码：`scripts/analysis/opt20270101/pit_harness.py`、`scripts/analysis/opt20270101/experiment_matrix.py`；证据：`docs/research/20270101_github_strategy_review.md`、`docs/research/20270101_exploratory_matrix_report.md`、`reports/research/20270101_candidate_matrix_summary.json`；commit 实测数 3 个。
-- **task5_final_closure**（需求 AC2, AC9，状态 `PASS`）：收口回执生成器、中文总结报告、SHA256SUMS 与独立回读、delivery manifest、AC2/AC9 单文件断言闭合（注：Task 5 产物提交 commit 见 git log，生成时本 commit 前的代码提交已实测）。代码：`scripts/analysis/opt20270101/final_receipt.py`、`tests/test_opt20270101_final_receipt.py`；证据：`reports/research/20270101_final_execution_receipt.json`、`reports/research/20270101_final_execution_report.md`、`reports/research/20270101_SHA256SUMS.txt`；commit 实测数 3 个。
+- **task5_final_closure**（需求 AC2, AC9，状态 `PASS`）：收口回执生成器、中文总结报告、SHA256SUMS 与独立回读、delivery manifest、AC2/AC9 单文件断言闭合（注：Task 5 产物提交 commit 见 git log，生成时本 commit 前的代码提交已实测）。代码：`scripts/analysis/opt20270101/final_receipt.py`、`tests/test_opt20270101_final_receipt.py`；证据：`reports/research/20270101_final_execution_receipt.json`、`reports/research/20270101_final_execution_report.md`、`reports/research/20270101_SHA256SUMS.txt`；commit 实测数 4 个。
 
 12 个必交文件路径见第 4 节表。其中 #10（本回执 JSON）、#11（本中文报告 MD）、#12（SHA256SUMS.txt）在 Task 5 统一生成：报告先定稿，再写含报告 sha 的回执，最后写覆盖回执与报告的最终 SHA256SUMS，严格单向无环。
 
@@ -137,7 +137,7 @@ SHA256SUMS.txt 覆盖：(1) 12 必交中除 #12 自身外的 11 个文件（含 
 ## 6. 工程核验
 
 - 全量 pytest 命令：`.venv/Scripts/python.exe -m pytest tests/ -q --ignore=tests/test_verify_five_factor_orthogonality.py`（tracked 工作树干净时执行）。
-- 全量实测：`passed_n=1660`、`failed_n=0`、`skipped_n=0`、`error_n=0`、退出码 `0`、耗时 `123.95s`；汇总行 `1660 passed in 123.95s (0:02:03)`；完整日志 `reports/research/20270101_logs/pytest_final.log`。
+- 全量实测：`passed_n=1666`、`failed_n=0`、`skipped_n=0`、`error_n=0`、退出码 `0`、耗时 `125.94s`；汇总行 `1666 passed in 125.94s (0:02:05)`；完整日志 `reports/research/20270101_logs/pytest_final.log`。
 - pytest ignore 单独披露：`tests/test_verify_five_factor_orthogonality.py` 顶层 import numpy，本机无 numpy 且绝不 pip install，原因码 `MISSING_OPTIONAL_DEP_NUMPY_NOT_INSTALLED`（未收集文件，不计入 skipped_n）。
 - 保护路径相对 `9814ae6f98b7397ffa23220470cb045bdf32fda0` diff 文件数 = `0`（逐路径：{'src/': 0, 'scripts/run_live_dry_run.py': 0, 'scripts/vps_dry_run_healthcheck.py': 0, 'scripts/analysis/opt20261226/exit_sim.py': 0, 'configs/': 0, 'docs/plans/ai300_oos_prereg_v2.json': 0}），保护路径包括 `src/`、`scripts/run_live_dry_run.py`、`scripts/vps_dry_run_healthcheck.py`、`scripts/analysis/opt20261226/exit_sim.py`、`configs/`、`docs/plans/ai300_oos_prereg_v2.json`。
 - `criterion_hash()` 实测 = `9b3a17eff99c445b9669cd01b24603ba883ee286e2d39d1b3c6c9a97f4fa97c4`（期望一致=True）；生产 `src/` AST 引用 `scripts.analysis.opt20270101` 文件数 `runtime_import_ref_n=0`。
@@ -148,14 +148,14 @@ SHA256SUMS.txt 覆盖：(1) 12 必交中除 #12 自身外的 11 个文件（含 
 - PyYAML 外部 YAML 解析：`NOT_RUN`（`PYYAML_NOT_INSTALLED_JSON_SUBSET_VERIFIED`；registry 是合法 YAML 1.2 JSON 子集，`json.loads` 已验证）。
 - ruff：`NOT_RUN`（`RUFF_BINARY_ON_SYSTEM_PATH_BUT_NO_REPO_CONFIG_OR_GATE`，二进制在系统 PATH=True，仓库配置数=0）；mypy：`NOT_RUN`（`MYPY_NOT_INSTALLED_AND_NOT_CONFIGURED`）。
 - GitHub CI：`NOT_RUN`（`NO_GITHUB_WORKFLOWS_AND_ZERO_RUNS`；只读未认证 GET Actions API 实测 `total_count=0`，仓库 `.github/workflows` 存在=False，原始响应存 `reports/research/20270101_logs/github_actions_runs_initial.json`，绝不写绿）。
-- git / 远端：当前分支 `20270101`、生成时快照 HEAD `3379652e5d94ecaacc37ec517ad05447d78ac640`、生成时 tracked 干净 `False`（产物生成后 commit 前短暂为 False 属正常，最终干净树由全量 pytest 与测试断言核验）；push 状态 `PENDING_PUSH`（原因码 `AWAITING_FINAL_PUSH_BY_MAIN_AGENT`，观测远端 SHA `5aa9a8fb80bee2ce5f198556411ce7f5de6802db`），未 push 远端（由主 agent 后续执行；本次观测远端 SHA `5aa9a8fb80bee2ce5f198556411ce7f5de6802db`）。
+- git / 远端：当前分支 `20270101`、生成时快照 HEAD `164a57b6f8950865e066f627be90e0756ce74279`、生成时 tracked 干净 `False`（产物生成后 commit 前短暂为 False 属正常，最终干净树由全量 pytest 与测试断言核验）；push 状态 `PENDING_PUSH`（原因码 `AWAITING_FINAL_PUSH_BY_MAIN_AGENT`，观测远端 SHA `5aa9a8fb80bee2ce5f198556411ce7f5de6802db`），未 push 远端（由主 agent 后续执行；本次观测远端 SHA `5aa9a8fb80bee2ce5f198556411ce7f5de6802db`）。
 
 ## 7. 基线复现、9 测试漂移根因与 F10 双 sha
 
 - W_all（n=23，8 胜 15 负）账本 `net_pnl_full=-62.7701`（4dp），exit_sim 模拟基线 `sim_baseline_net_sum=-61.397`（C-JSON 参考 -61.397），账本−模拟差 `-1.3731` USDT。账本 net_pnl_full=-62.7701 为主账本逐仓实际记录口径；exit_sim 固定入场 legacy 模拟基线 -61.3970 由模拟器重放出场路径得到，两者差 -1.3731 USDT 属账本真实出场记录与模拟出场口径差（非随机误差）。
 - 账本闭合最大残差 `3.55e-15`；A/C 临时目录隔离重跑核心指标相同 `True`、C 字节完全一致 `True`。A 全量 diff 路径：['section1_run_and_rules_stability.git_and_working_tree.local_HEAD', 'section1_run_and_rules_stability.git_and_working_tree.local_untracked_files_count']（环境元数据字段如 `local_untracked_files_count`、`local_HEAD` 随重跑工作区/commit 变化，诚实披露：F01 封存时 git HEAD 尚为 9814ae6（S6 基线测试隔离提交 5aa9a8f 及本轮任务提交尚未落盘），因此除任务书白名单的 local_untracked_files_count 外，git_and_working_tree.local_HEAD 也随提交前移。该差异不隐瞒、不判为业务指标差异：仅在通过 git merge-base 祖先链验证且 9814ae6..HEAD 对 src/ 的 diff 为空时视为已核实的环境元数据差异；若出现任何其他路径差异则 unexpected_diff_paths 非空且 baseline_status=BASELINE_REPRODUCTION_FAIL。）。
 - F01–F14：共 14 项，工作树 sha 直接匹配 13 项；F10（`cost_headroom.py`）封存 `9814ae6` blob sha `40d86e574861ed13831e30893d7d725f385252db0a4260f4dbf5d1baf25a904c` 匹配 True，工作树 sha `56ef6c04ada5e95b009051aabd1b64e1b8b35bbb2dbe284b1d75951015a0235d` 不匹配原 sha（如实保留 False）。原因：commit 5aa9a8f 为封口历史窗口测试在 window_cost_headroom 增加 recorded_before_ts=end_ts 过滤，改变整文件 sha256；纯函数 classify_cost_headroom 源码 AST 逐节点完全一致，因此工作树 sha 不符如实保留 False。 `classify_cost_headroom` AST 完全一致，`criterion_hash` 不变。
-- 基线 9 测试漂移三类根因：封口窗口后 `recorded_at` 混入 6 项、移动 `HEAD` 基线 2 项、QNT 快照覆写 `{}` 1 项。修复 commit `5aa9a8fb80bee2ce5f198556411ce7f5de6802db`。6 项封口后 recorded_at 混入（common.window_positions/select_window_legs/cost_headroom/cooldown 加 recorded_before_ts 过滤）；2 项移动 HEAD 基线锚定到固定 commit ce494bc；1 项 QNT catchup 快照被覆写成 {} 改用冻结 fixture（sha f72ce96a…）。 Task 5 后全量实测 passed=1660。
+- 基线 9 测试漂移三类根因：封口窗口后 `recorded_at` 混入 6 项、移动 `HEAD` 基线 2 项、QNT 快照覆写 `{}` 1 项。修复 commit `5aa9a8fb80bee2ce5f198556411ce7f5de6802db`。6 项封口后 recorded_at 混入（common.window_positions/select_window_legs/cost_headroom/cooldown 加 recorded_before_ts 过滤）；2 项移动 HEAD 基线锚定到固定 commit ce494bc；1 项 QNT catchup 快照被覆写成 {} 改用冻结 fixture（sha f72ce96a…）。 Task 5 后全量实测 passed=1666。
 
 ## 8. 数据健康、reason/账本隔离、S26-01、M18、size-matched 与 intake
 
