@@ -81,7 +81,13 @@ scripts/analysis/opt20270101/                           # pit_harness / candidat
 | 本任务矩阵 summary JSON（冻结，不重写） | `reports/research/20270101_candidate_matrix_summary.json` | `7b6d4448d051c89f4c0381b9651b308372538717ff1c13d238e9f079462f1643` | 2027-01-01T13:32:10.560Z |
 | 本任务矩阵 CSV（固定 10 行 A0–A9，冻结） | `reports/research/20270101_candidate_matrix.csv` | `bd1f48b79e1bc0de24e990216dd917b9a0d390a212407ecea8b7b7261c0b0d39` | 2027-01-01T13:32:10.560Z |
 
-### 4.1 历史 `logs/` manifest 与运行目录只读规则
+### 4.1 缓存 bar 总量与 HTTP GET 计数
+
+- pre-v2 K 线缓存共 30/30 symbol 成功、0 失败（`fetch_errors_by_symbol_and_endpoint={}`）：15m 合计 `369,600` 根（每币 12,320），1h 合计 `92,400` 根（每币 3,080）；最小 bar open `1787184000`，15m 最大 open `1798271100`、1h 最大 open `1798268400`。
+- `requests_total_count = 423` 次公网 GET = `362` 次 `https://fapi.binance.com/fapi/v1/klines` + `61` 次 `https://fapi.binance.com/fapi/v1/fundingRate`；资金费缓存里的 61 条 `requests_provenance_funding_only` 即这同一批 61 次 funding GET（已计入 423，不重复相加）。
+- 资金费缓存 30/30 symbol 有数据、`max funding_time_ms = 1798268400000`，跨 symbol `symbol_coverage_ratio=1.0`、`settlement_coverage_ratio` min/median 均 `1.0`、span 覆盖率 min/median `0.997134670487106`。
+
+### 4.2 历史 `logs/` manifest 与运行目录只读规则
 
 - PIT universe 从 `logs/**/run_manifest-*.json` **只读**解析：扫描 16 个，使用 16 个，`skipped_manifest_count=0`；每个分段记录 `manifest_file_sha256` 与 `source_manifest_paths`。绝不在 `logs/` 下写任何文件。
 - 矩阵 canonical run 目录全部位于 `reports/research/runs/<run_id>/`（`run_id` 为 `20270101_prereg_70f2fb84d2d5_A0` … `_A9`）。每个目录含 `result.json`、`trades.csv`、`skipped_opportunities.csv`、`readback_verification.json`（A5 另有 `tradeability_untradeable_skipped.csv`，A9 另有 `potential_breakout_events.csv`）。
