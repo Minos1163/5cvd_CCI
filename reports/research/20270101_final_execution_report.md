@@ -1,9 +1,9 @@
 # AI300 20270101 离线策略研究与强制闭环 —— 最终执行总结报告（Task 5 / Phase 6 收口）
 
-- 生成时间（UTC）：`2027-01-02T14:45:28.166Z`
-- 分支：`20270102`；生成时快照 HEAD（`head_is_snapshot_at_generation=true`）：`6874b310956f94c00bb730cb63eb278db1957f36`（生成时快照；最终提交与推送后由主 agent 用 `--refresh-push-status` 与 `git rev-parse HEAD` 更新/核验）
+- 生成时间（UTC）：`2027-01-02T14:50:43.510Z`
+- 分支：`20270102`；生成时快照 HEAD（`head_is_snapshot_at_generation=true`）：`cbe8f6dcc8034764f1dce1828a6a569c7b37d716`（生成时快照；最终提交与推送后由主 agent 用 `--refresh-push-status` 与 `git rev-parse HEAD` 更新/核验）
 - 任务书：`docs/AI300_GitHub策略研究与强制闭环优化任务书_20270101.md`（实测 sha256 `8c5b531e59f74c63234e47f7e1a1e7fc22b8f57c4508448b7a6659a754ad133f` 与期望值一致）
-- 收口状态说明：dev-loop S2–S7、整体 final code reviewer 与远端 `git push` 均**待主 agent 在本 implementer 交接后继续执行**（本报告不对 final code reviewer 结果或远端推送状态提前下结论）。
+- 收口状态说明：远端 `git ls-remote` 只读核验状态为 `VERIFIED`（远端 SHA 与目标提交一致）。
 
 ## 1. 结论先行：四个独立状态与安全布尔
 
@@ -41,7 +41,7 @@
 - 未重启 VPS 或任何本机线上 dry-run 进程（`vps_restarted=false`），未向 `oos_deviation_log.jsonl` 追加 restart 事件（仍 7 行、0 条 restart）。
 - 未改 `docs/plans/ai300_oos_prereg_v2.json` 或任何 prereg/历史报告/历史账本/run 目录（30 个 run 目录全保留，`overwrites_performed_n=0`）。
 - 未提前运行正式 H1/H4/H5 Holm 裁决（全程 `NOT_RUN`），A6/A7 未做确认性评估（`NOT_EVALUATED`）。
-- 未合并 main/master 主分支，未 `pip install`（未装 numpy/PyYAML，mypy 未装）；未 push 远端（由主 agent 后续执行；本次观测远端 SHA `5aa9a8fb80bee2ce5f198556411ce7f5de6802db`）；ruff/mypy 未作为门禁运行，GitHub Actions 实测状态见 §6。
+- 未合并 main/master 主分支，未 `pip install`（未装 numpy/PyYAML，mypy 未装）；已执行只读 `git ls-remote` 核验远端 SHA 与目标提交一致（`push_status=VERIFIED`，观测远端 SHA `cbe8f6dcc8034764f1dce1828a6a569c7b37d716`）；ruff/mypy 未作为门禁运行，GitHub Actions 实测状态见 §6。
 
 ## 4. 12 必交文件与 SHA256 独立回读机制
 
@@ -148,7 +148,7 @@ SHA256SUMS.txt 覆盖：(1) 12 必交中除 #12 自身外的 11 个文件（含 
 - PyYAML 外部 YAML 解析：`NOT_RUN`（`PYYAML_NOT_INSTALLED_JSON_SUBSET_VERIFIED`；registry 是合法 YAML 1.2 JSON 子集，`json.loads` 已验证）。
 - ruff：`NOT_RUN`（`RUFF_BINARY_ON_SYSTEM_PATH_BUT_NO_REPO_CONFIG_OR_GATE`，二进制在系统 PATH=True，仓库配置数=0）；mypy：`NOT_RUN`（`MYPY_NOT_INSTALLED_AND_NOT_CONFIGURED`）。
 - GitHub CI：`NOT_RUN`（`NO_GITHUB_WORKFLOWS_AND_ZERO_RUNS`；只读未认证 GET Actions API 实测 `total_count=0`，仓库 `.github/workflows` 存在=False，原始响应存 `reports/research/20270101_logs/github_actions_runs_initial.json`，绝不写绿）。
-- git / 远端：当前分支 `20270102`、生成时快照 HEAD `6874b310956f94c00bb730cb63eb278db1957f36`、生成时 tracked 干净 `False`（产物生成后 commit 前短暂为 False 属正常，最终干净树由全量 pytest 与测试断言核验）；push 状态 `PENDING_PUSH`（原因码 `AWAITING_FINAL_PUSH_BY_MAIN_AGENT`，观测远端 SHA `5aa9a8fb80bee2ce5f198556411ce7f5de6802db`），未 push 远端（由主 agent 后续执行；本次观测远端 SHA `5aa9a8fb80bee2ce5f198556411ce7f5de6802db`）。
+- git / 远端：当前分支 `20270102`、生成时快照 HEAD `cbe8f6dcc8034764f1dce1828a6a569c7b37d716`、生成时 tracked 干净 `True`（产物生成后 commit 前短暂为 False 属正常，最终干净树由全量 pytest 与测试断言核验）；push 状态 `VERIFIED`（原因码 `LS_REMOTE_SHA_MATCHES_EXPECTED`，观测远端 SHA `cbe8f6dcc8034764f1dce1828a6a569c7b37d716`），已执行只读 `git ls-remote` 核验远端 SHA 与目标提交一致（`push_status=VERIFIED`，观测远端 SHA `cbe8f6dcc8034764f1dce1828a6a569c7b37d716`）。
 
 ## 7. 基线复现、9 测试漂移根因与 F10 双 sha
 
@@ -287,7 +287,6 @@ SHA256SUMS.txt 覆盖：(1) 12 必交中除 #12 自身外的 11 个文件（含 
 | sidecar_governance | 12-26 manifest sidecar 证据链哈希绑定成立但治理合规未裁决（working_tree_dirty=True、缺内嵌 prereg_hash 等） | NOT_EVALUATED | `SIDECAR_GOVERNANCE_COMPLIANCE_NOT_EVALUATED` | 主理人（用户）/OOS 治理裁决人 | 保持 governance_compliance_status=NOT_EVALUATED；readout 后由人类治理裁决是否采信 | 2027-01-11 16:00 BJT |
 | author_claims_unverified | 外部 GitHub 仓库 README/报告收益自述未由 AI300 独立复现 | UNKNOWN | `AUTHOR_RETURN_CLAIMS_UNVERIFIED_NOT_ALPHA` | 研究主理人 | 全部标记 UNVERIFIED_AUTHOR_CLAIM / G3，不作为策略有效性或仓位依据 | 独立本地复现通过前持续有效 |
 | fund_flow_empty | Minos1163/fund_flow 为空库（size_kb=0），无可审策略代码 | NOT_EVALUATED | `EMPTY_REPOSITORY_NO_STRATEGY_CODE` | 主理人（用户） | 如实记 NOT_EVALUATED 与原因码；若未来推送代码需另起 commit 固定审查 | 该仓库推送策略代码后 |
-| push_pending | 推送 origin/20270102 由主 agent 在 final reviewer 与 dev-loop S2–S7 后统一执行（本次观测远端 SHA 5aa9a8fb80bee2ce5f198556411ce7f5de6802db） | NOT_RUN | `AWAITING_FINAL_PUSH_BY_MAIN_AGENT` | 主 agent（收口编排者） | Task 5 implementer 绝不 push；主 agent 推送后用 --refresh-push-status 只读 ls-remote 更新回执 | 主 agent 完成审查并 push 后 |
 
 ## 14. 子代理评审与 dev-loop 记录
 
@@ -295,7 +294,7 @@ SHA256SUMS.txt 覆盖：(1) 12 必交中除 #12 自身外的 11 个文件（含 
 - 已实测的关键质量修复 commits：Task 2 `d525646`；Task 3 `bf86849`；Task 4 `5e2fc54` 与 `7e74190`（另有 Task 4 首次质量修复提交见 git log）；Task 1–4 各轮 `red.log`/`green.log` 与全量 pytest 日志保留在 `.workbuddy/tdd_task*/`（gitignored 本地证据）。
 - Task 5 采用 TDD：先写 `tests/test_opt20270101_final_receipt.py` 跑出预期 `ImportError` 红（`.workbuddy/tdd_task5/red.log`），再实现 stdlib `final_receipt.py` 转绿。
 - dev-loop 进度：本轮（独立复核 20270101 并推送分支 20270102）已按 S0 到 S7 全阶段完成并逐阶段 gate 确认，记录见 `.devloop/`（不随仓库提交）；整体 final code reviewer 由主 agent 在推送前独立完成。
-- 远端推送核验：当前状态 `PENDING_PUSH`（观测远端 SHA `5aa9a8fb80bee2ce5f198556411ce7f5de6802db`），由主 agent 在审查后执行推送并用 `--refresh-push-status` 更新。
+- 远端推送核验：已执行只读 `git ls-remote` 核验远端 SHA 与目标提交一致（观测远端 SHA `cbe8f6dcc8034764f1dce1828a6a569c7b37d716`，状态 `VERIFIED`）；implementer 本人未执行 push。
 
 ## 15. VPS 拉取与重启命令（四段 A/B/C/D，主 agent 最终回复将逐字引用）
 
