@@ -277,11 +277,11 @@ def load_ohlc_series(root=ROOT, start_day="2026-12-24", cutoff_ts=CUTOFF_TS):
     bars_by_sym: dict[str, dict[int, dict]] = collections.defaultdict(dict)
     dup_rows = 0
     mismatch_close_dups = 0
-    files = 0
+    files = 0; asof_snapshot_ts = VERIFIED_CUTOFF_SNAPSHOT_REFERENCE["main"]["snapshot_timestamp"]
     for ym in ("2026-12", "2027-01"):
         for p in sorted(glob.glob(os.path.join(root, "logs", ym, "*", "decisions.jsonl"))):
             day = os.path.basename(os.path.dirname(p))
-            if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", day) or day < start_day:
+            if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", day) or day < start_day or day > dt.datetime.fromtimestamp(cutoff_ts, UTC).strftime("%Y-%m-%d"):
                 continue
             files += 1
             with open(p, encoding="utf-8", errors="ignore") as fh:
@@ -296,7 +296,7 @@ def load_ohlc_series(root=ROOT, start_day="2026-12-24", cutoff_ts=CUTOFF_TS):
                     kl = r.get("kline") or {}
                     kt = kl.get("timestamp")
                     sym = r.get("symbol")
-                    if not sym or not kt or kt >= cutoff_ts:
+                    if not sym or not kt or kt >= cutoff_ts or (r.get("timestamp") or 0) > asof_snapshot_ts:
                         continue
                     if kl.get("close") is None:
                         continue

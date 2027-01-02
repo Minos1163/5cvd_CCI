@@ -100,9 +100,10 @@
           "initial_equity": 10000.0
         },
         "end_cutoff_snapshot": {
-          "file": "logs/2027-01/2027-01-01/paper_equity.json (on-disk updated_at 为 CUTOFF 收盘后 15s 落盘且 equity 与 A pinned 精确一致)",
-          "used_pinned_fallback": false,
-          "on_disk_updated_at_if_any": 1798787715,
+          "file": "A-JSON pinned CUTOFF snapshot fallback（磁盘 paper_equity.json 已被后续同步覆写或不存在）",
+          "used_pinned_fallback": true,
+          "on_disk_snapshot_is_pinned_cutoff": false,
+          "on_disk_updated_at_if_pinned_cutoff": null,
           "updated_at": 1798787715,
           "equity": 9529.424693188472,
           "realized_pnl": -470.5753068115289,
@@ -122,6 +123,7 @@
       "open_positions_at_cutoff": {
         "file": "logs/2027-01/2027-01-01/paper_positions.json",
         "open_positions_count_from_paper_positions_json": 0,
+        "cutoff_filter_rule": "entry_time <= CUTOFF_TS；实时文件被 VPS 持续覆写，CUTOFF 后新开仓不改变 CUTOFF 时点计数",
         "open_positions_from_paper_equity_json": 0,
         "unrealized_pnl_at_cutoff": 0.0,
         "unrealized_mtm_note": "CUTOFF 时四个账本均未平仓持仓（0 open、unrealized_pnl=0.0），故 CUTOFF 点净值无未平仓 MTM 残差；窗口中途 MTM 波动见期初/快照 unrealized_pnl，entry cohort 只统计已平仓实现全周期净额。"
@@ -209,9 +211,10 @@
           "initial_equity": 10000.0
         },
         "end_cutoff_snapshot": {
-          "file": "logs/2027-01/2027-01-01/paper_ab/legacy/paper_equity.json (on-disk updated_at 为 CUTOFF 收盘后 15s 落盘且 equity 与 A pinned 精确一致)",
-          "used_pinned_fallback": false,
-          "on_disk_updated_at_if_any": 1798787715,
+          "file": "A-JSON pinned CUTOFF snapshot fallback（磁盘 paper_equity.json 已被后续同步覆写或不存在）",
+          "used_pinned_fallback": true,
+          "on_disk_snapshot_is_pinned_cutoff": false,
+          "on_disk_updated_at_if_pinned_cutoff": null,
           "updated_at": 1798787715,
           "equity": 9509.846497996496,
           "realized_pnl": -490.1535020035047,
@@ -231,6 +234,7 @@
       "open_positions_at_cutoff": {
         "file": "logs/2027-01/2027-01-01/paper_ab/legacy/paper_positions.json",
         "open_positions_count_from_paper_positions_json": 0,
+        "cutoff_filter_rule": "entry_time <= CUTOFF_TS；实时文件被 VPS 持续覆写，CUTOFF 后新开仓不改变 CUTOFF 时点计数",
         "open_positions_from_paper_equity_json": 0,
         "unrealized_pnl_at_cutoff": 0.0,
         "unrealized_mtm_note": "CUTOFF 时四个账本均未平仓持仓（0 open、unrealized_pnl=0.0），故 CUTOFF 点净值无未平仓 MTM 残差；窗口中途 MTM 波动见期初/快照 unrealized_pnl，entry cohort 只统计已平仓实现全周期净额。"
@@ -318,9 +322,10 @@
           "initial_equity": 10000.0
         },
         "end_cutoff_snapshot": {
-          "file": "logs/2027-01/2027-01-01/paper_ab/trend_capture/paper_equity.json (on-disk updated_at 为 CUTOFF 收盘后 15s 落盘且 equity 与 A pinned 精确一致)",
-          "used_pinned_fallback": false,
-          "on_disk_updated_at_if_any": 1798787715,
+          "file": "A-JSON pinned CUTOFF snapshot fallback（磁盘 paper_equity.json 已被后续同步覆写或不存在）",
+          "used_pinned_fallback": true,
+          "on_disk_snapshot_is_pinned_cutoff": false,
+          "on_disk_updated_at_if_pinned_cutoff": null,
           "updated_at": 1798787715,
           "equity": 9109.806104749016,
           "realized_pnl": -890.1938952509843,
@@ -340,6 +345,7 @@
       "open_positions_at_cutoff": {
         "file": "logs/2027-01/2027-01-01/paper_ab/trend_capture/paper_positions.json",
         "open_positions_count_from_paper_positions_json": 0,
+        "cutoff_filter_rule": "entry_time <= CUTOFF_TS；实时文件被 VPS 持续覆写，CUTOFF 后新开仓不改变 CUTOFF 时点计数",
         "open_positions_from_paper_equity_json": 0,
         "unrealized_pnl_at_cutoff": 0.0,
         "unrealized_mtm_note": "CUTOFF 时四个账本均未平仓持仓（0 open、unrealized_pnl=0.0），故 CUTOFF 点净值无未平仓 MTM 残差；窗口中途 MTM 波动见期初/快照 unrealized_pnl，entry cohort 只统计已平仓实现全周期净额。"
@@ -427,9 +433,10 @@
           "initial_equity": 10000.0
         },
         "end_cutoff_snapshot": {
-          "file": "logs/2027-01/2027-01-01/scout_micro/paper_equity.json (on-disk updated_at 为 CUTOFF 收盘后 15s 落盘且 equity 与 A pinned 精确一致)",
-          "used_pinned_fallback": false,
-          "on_disk_updated_at_if_any": 1798787715,
+          "file": "A-JSON pinned CUTOFF snapshot fallback（磁盘 paper_equity.json 已被后续同步覆写或不存在）",
+          "used_pinned_fallback": true,
+          "on_disk_snapshot_is_pinned_cutoff": false,
+          "on_disk_updated_at_if_pinned_cutoff": null,
           "updated_at": 1798787715,
           "equity": 9979.278422317191,
           "realized_pnl": -20.721577682808924,
@@ -449,6 +456,7 @@
       "open_positions_at_cutoff": {
         "file": "logs/2027-01/2027-01-01/scout_micro/paper_positions.json",
         "open_positions_count_from_paper_positions_json": 0,
+        "cutoff_filter_rule": "entry_time <= CUTOFF_TS；实时文件被 VPS 持续覆写，CUTOFF 后新开仓不改变 CUTOFF 时点计数",
         "open_positions_from_paper_equity_json": 0,
         "unrealized_pnl_at_cutoff": 0.0,
         "unrealized_mtm_note": "CUTOFF 时四个账本均未平仓持仓（0 open、unrealized_pnl=0.0），故 CUTOFF 点净值无未平仓 MTM 残差；窗口中途 MTM 波动见期初/快照 unrealized_pnl，entry cohort 只统计已平仓实现全周期净额。"
@@ -740,18 +748,22 @@
     "main_matches_a_w_all_cohort": true,
     "main_realized_bridge_ok": true,
     "main_position_closure_residual_ok": true,
+    "main_open_positions_at_cutoff_matches_equity_snapshot": true,
     "ab_legacy_initial_equity_10000": true,
     "ab_legacy_matches_a_w_all_cohort": true,
     "ab_legacy_realized_bridge_ok": true,
     "ab_legacy_position_closure_residual_ok": true,
+    "ab_legacy_open_positions_at_cutoff_matches_equity_snapshot": true,
     "ab_trend_capture_initial_equity_10000": true,
     "ab_trend_capture_matches_a_w_all_cohort": true,
     "ab_trend_capture_realized_bridge_ok": true,
     "ab_trend_capture_position_closure_residual_ok": true,
+    "ab_trend_capture_open_positions_at_cutoff_matches_equity_snapshot": true,
     "scout_micro_initial_equity_10000": true,
     "scout_micro_matches_a_w_all_cohort": true,
     "scout_micro_realized_bridge_ok": true,
-    "scout_micro_position_closure_residual_ok": true
+    "scout_micro_position_closure_residual_ok": true,
+    "scout_micro_open_positions_at_cutoff_matches_equity_snapshot": true
   },
   "passed": true
 }

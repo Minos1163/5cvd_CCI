@@ -172,7 +172,8 @@ def _ledger_bridge_one(root: Path, name: str, spec: dict, a_ml: dict):
         "end_cutoff_snapshot": {
             "file": end_source,
             "used_pinned_fallback": used_pinned_fallback,
-            "on_disk_updated_at_if_any": end_pe_disk.get("updated_at") if end_pe_disk else None,
+            "on_disk_snapshot_is_pinned_cutoff": disk_is_pinned_cut,
+            "on_disk_updated_at_if_pinned_cutoff": end_pe_disk.get("updated_at") if (end_pe_disk and disk_is_pinned_cut) else None,
             "updated_at": end_pe.get("updated_at") if end_pe else None,
             "equity": end_pe.get("equity") if end_pe else None,
             "realized_pnl": end_pe.get("realized_pnl") if end_pe else None,
@@ -204,7 +205,15 @@ def _ledger_bridge_one(root: Path, name: str, spec: dict, a_ml: dict):
 
     pos_json_rel = _rel(sub, "paper_positions.json")
     pos_cut = _read_json_if_exists(root / "logs/2027-01/2027-01-01" / pos_json_rel)
-    open_at_cut_n = (len(pos_cut) if isinstance(pos_cut, (dict, list)) else None)
+    # paper_positions.json 被 VPS 持续覆写：只统计 entry_time <= CUTOFF_TS 的持仓（CUTOFF 后新开仓不计入 CUTOFF 时点），
+    # 实时文件当前计数单独披露、不参与判定，保证 CUTOFF 后追加/覆写不改变审计结论。
+    if isinstance(pos_cut, dict):
+        pos_cut_at_cutoff = {k: v for k, v in pos_cut.items() if not isinstance(v, dict) or v.get("entry_time") is None or int(v["entry_time"]) <= CUTOFF_TS}
+    elif isinstance(pos_cut, list):
+        pos_cut_at_cutoff = [v for v in pos_cut if not isinstance(v, dict) or v.get("entry_time") is None or int(v["entry_time"]) <= CUTOFF_TS]
+    else:
+        pos_cut_at_cutoff = None
+    open_at_cut_n = (len(pos_cut_at_cutoff) if isinstance(pos_cut_at_cutoff, (dict, list)) else None)
 
     lids_dist = dict(sorted(collections.Counter(str(r.get("ledger_id")) for r in events).items()))
     return {
@@ -263,6 +272,7 @@ def _ledger_bridge_one(root: Path, name: str, spec: dict, a_ml: dict):
         "open_positions_at_cutoff": {
             "file": f"logs/2027-01/2027-01-01/{pos_json_rel}",
             "open_positions_count_from_paper_positions_json": open_at_cut_n,
+            "cutoff_filter_rule": "entry_time <= CUTOFF_TS；实时文件被 VPS 持续覆写，CUTOFF 后新开仓不改变 CUTOFF 时点计数",
             "open_positions_from_paper_equity_json": end_pe.get("open_positions") if end_pe else None,
             "unrealized_pnl_at_cutoff": end_pe.get("unrealized_pnl") if end_pe else None,
             "unrealized_mtm_note": "CUTOFF 时四个账本均未平仓持仓（0 open、unrealized_pnl=0.0），故 CUTOFF 点净值无未平仓 MTM 残差；窗口中途 MTM 波动见期初/快照 unrealized_pnl，entry cohort 只统计已平仓实现全周期净额。",
@@ -564,6 +574,10 @@ def compute_ledger_isolation(root) -> dict:
             and abs(rb["cum_replay_delta_minus_window_sum_residual"]) < 1e-6
         )
         passed_checks[f"{name}_position_closure_residual_ok"] = w_all["max_abs_position_closure_residual"] < 1e-6
+        passed_checks[f"{name}_open_positions_at_cutoff_matches_equity_snapshot"] = (
+            led["open_positions_at_cutoff"]["open_positions_count_from_paper_positions_json"]
+            == led["open_positions_at_cutoff"]["open_positions_from_paper_equity_json"]
+        )
     out["passed_checks"] = passed_checks
     out["passed"] = bool(all(passed_checks.values()))
     return out

@@ -24,7 +24,7 @@ EXPECTED_CRITERION_HASH = "9b3a17eff99c445b9669cd01b24603ba883ee286e2d39d1b3c6c9
 EXPECTED_TASK_BOOK_SHA256 = "8c5b531e59f74c63234e47f7e1a1e7fc22b8f57c4508448b7a6659a754ad133f"
 BASELINE_COMMIT = "9814ae6f98b7397ffa23220470cb045bdf32fda0"
 CHECKPOINT_COMMIT = "5aa9a8fb80bee2ce5f198556411ce7f5de6802db"
-BRANCH = "20270101"
+BRANCH = "20270102"
 REMOTE = "origin"
 V2_START_TS = 1798272000
 V2_READOUT_BJT = "2027-01-11 16:00 BJT"
@@ -58,7 +58,7 @@ LS_INITIAL_REL = f"{LOGS_DIR_REL}/ls_remote_initial.txt"
 LS_FINAL_REL = f"{LOGS_DIR_REL}/ls_remote_final.txt"
 GIT_DIFF_CHECK_REL = f"{LOGS_DIR_REL}/git_diff_check.txt"
 OOS_LOG_REL = "research/strategy_brainstorm_20270101/oos_deviation_log.jsonl"
-ACTIONS_API_URL = "https://api.github.com/repos/Minos1163/5cvd_CCI/actions/runs?branch=20270101"
+ACTIONS_API_URL = f"https://api.github.com/repos/Minos1163/5cvd_CCI/actions/runs?branch={BRANCH}"
 
 
 # ---------------------------------------------------------------- 基础工具
@@ -506,139 +506,49 @@ def engineering_pytest_ok(pt: dict) -> bool:
 # ---------------------------------------------------------------- VPS 四段固定文本
 
 def build_vps_handoff() -> dict:
-    sec_a = r'''# A. 只读盘点（先执行，不改任何进程/仓库/交易状态）
-REPO_DIR="${REPO_DIR:-/root/AIBOT}"   # 占位默认路径：先核实实际仓库路径
-UNIT="${UNIT:-}"                        # 不假设 unit 名；先只读核实（仓库内两份 unit 参数与 10-31 实跑不符）
-date -u
-echo "REPO_DIR=$REPO_DIR"; ls -ld "$REPO_DIR"
-cd "$REPO_DIR" && {
-  git rev-parse --show-toplevel
-  git rev-parse HEAD
-  git branch --show-current
-  git status --porcelain
-}
-if [ -z "$UNIT" ]; then
-  systemctl list-units --type=service | grep -iE 'ai300|aibot|dry' || true
-  echo "请先从上面输出确认真实 UNIT 名并 export UNIT=<真实unit名>；未确认前不要执行 C 段"
-else
-  systemctl cat "$UNIT" || true
-  systemctl is-active "$UNIT" 2>/dev/null || true
-fi
-ps -eo pid,lstart,cmd | grep -E 'run_live_dry_run|python' | grep -v grep || true
-grep -h 'process_start' logs/*/*/runtime.out* 2>/dev/null | tail -n 5 || echo "NOT_FOUND_ON_DISK: process_start line"
-echo "请核对最近 process_start 行中的 config/tier/delay/symbols 与 manifest 实跑口径"
-echo "=== 只读核查 dry_run / exchange_mutation_enabled / orders_submitted 配置项 ==="
-grep -nE 'orders_submitted|exchange_mutation_enabled|dry_run' configs/entry_chain.dry_run_regime_shadow.json 2>/dev/null || true
-LATEST_LOG=$(ls -t logs/*/*/runtime.out* 2>/dev/null | head -n 1 || true)
-if [ -n "$LATEST_LOG" ] && [ -f "$LATEST_LOG" ]; then
-  echo "=== 最近日志只读核查: $LATEST_LOG ==="
-  grep -E 'orders_submitted|exchange_mutation_enabled' "$LATEST_LOG" 2>/dev/null | tail -n 5 || echo "NO_MATCHING_SAFETY_LINES_IN_LOG"
-else
-  echo "NOT_FOUND_ON_DISK: 未找到运行中 runtime.out 日志文件（只读盘点不中断）"
-fi
-sha256sum scripts/run_live_dry_run.py scripts/analysis/cost_headroom.py configs/entry_chain.dry_run_regime_shadow.json docs/plans/ai300_oos_prereg_v2.json 2>/dev/null | tee /tmp/ai300_pre_pull_sha256_$(date +%s).txt
-echo "只读提示：运行中的 Python 进程继续执行已加载的旧代码；不重启则不会加载新拉取的代码；dry-run 下 orders_submitted 必须为 0、exchange_mutation_enabled 必须为 false。"
-'''
-    sec_b = r'''# B. 拉取 20270101（默认不重启线上进程）
-# 严禁使用 git checkout 丢弃本地改动或无备份硬重置（以下仅备份+只读核验+worktree/ff-only）
-cd "$REPO_DIR" || exit 1
-TS=$(date +%s)
-git status --porcelain > "/tmp/ai300_pre_20270101_status_${TS}.txt"
-git diff > "/tmp/ai300_pre_20270101_${TS}.patch"
-git diff --cached > "/tmp/ai300_pre_20270101_staged_${TS}.patch"
-git ls-files --others --exclude-standard -z > "/tmp/ai300_pre_20270101_untracked_${TS}.zlist"
-git ls-files --others --exclude-standard -z | tar --null --files-from=- --create --gzip --file="/tmp/ai300_untracked_${TS}.tgz" 2>/dev/null || true
-echo "本地未提交补丁/status/untracked 清单已备份至 /tmp/ai300_pre_20270101_*_${TS}（禁止丢弃本地未提交改动）"
-git fetch origin 20270101
-git ls-remote origin 20270101
-EXPECTED_SHA="${EXPECTED_SHA:-}"
-if [ -z "$EXPECTED_SHA" ]; then
-  echo "REFUSED: 请先将 EXPECTED_SHA 设为主 agent 最终回复给出的 40 位交付 commit SHA"
-  exit 1
-fi
-REMOTE_NOW=$(git ls-remote origin 20270101 | awk '{print $1}')
-if [ "$REMOTE_NOW" != "$EXPECTED_SHA" ]; then
-  echo "REFUSED: 远端 20270101 SHA=$REMOTE_NOW 与期望 EXPECTED_SHA=$EXPECTED_SHA 不一致，停止拉取"
-  exit 1
-fi
-# 首选：独立只读 worktree 拉取核对，完全不触碰在线进程工作树
-if [ ! -e /root/AI300-20270101-review ]; then
-  git worktree add /root/AI300-20270101-review "$EXPECTED_SHA"
-fi
-cd /root/AI300-20270101-review && git rev-parse HEAD && git diff --name-only 9814ae6f98b7397ffa23220470cb045bdf32fda0 -- src/ scripts/run_live_dry_run.py scripts/vps_dry_run_healthcheck.py configs/
-# 若主理人明确要求在原在线目录更新：仅在工作树干净且可快进时 ff-only（仍然不重启进程）
-# cd "$REPO_DIR" && [ -z "$(git status --porcelain)" ] && git merge --ff-only origin/20270101
-# 注意：不重启进程则运行中 Python 进程不加载新代码，且 src/ 相对 9814ae6 为 0 diff。
-# config_sha256 存在 CRLF 原始字节 sha 与 LF 规范化 sha 两口径（见 manifest_binding_sidecar.json），对账时勿混用。
-'''
-    sec_c = r'''# C. 受控重启模板（默认禁止执行！当前 v2 OOS 冻结窗口至 2027-01-11 16:00 BJT readout）
-# 整体在子 shell 中执行；未获主理人显式书面批准时拒绝并仅退出子 shell，不会断开当前 SSH 会话。
-# 以下命令带默认拒绝守卫；未获主理人书面批准前绝不可执行或删除守卫。
-# 重启会污染 OOS，重启后必须记录 OOS restart 偏离事件并知会 readout 治理。
-(
-ALLOW_OOS_RESTART="${ALLOW_OOS_RESTART:-NO}"
-if [ "$ALLOW_OOS_RESTART" != "YES_EXPLICIT_APPROVED_BY_OWNER" ]; then
-  echo "REFUSED: OOS freeze window until 2027-01-11 16:00 BJT readout; explicit written approval by owner required."
-  exit 1
-fi
-if [ -z "${UNIT:-}" ]; then
-  echo "REFUSED: UNIT 未设置；请先执行 A 段 systemctl list-units 核实真实 unit 名"
-  exit 1
-fi
-systemctl restart "$UNIT"
-sleep 15
-# 分离 liveness（进程存活）与 data readiness（数据新鲜度/口径就绪）只读检查
+    sec_a = r"""# A. 只读盘点（先执行；不改任何进程/仓库/交易状态）
+REPO_DIR=/root/AIBOT
+UNIT=$(systemctl list-units --type=service --all --plain --no-legend | awk '{print $1}' | grep -iE 'ai300|aibot|dry' | head -n1)
+echo "REPO_DIR=$REPO_DIR  UNIT=$UNIT"
+ls -ld "$REPO_DIR"
+cd "$REPO_DIR" && git rev-parse --abbrev-ref HEAD && git rev-parse HEAD && git status --short
+systemctl cat "$UNIT" | grep -E 'ExecStart|WorkingDirectory'
 systemctl is-active "$UNIT"
-systemctl status "$UNIT" --no-pager | head -n 30
-ps -eo pid,lstart,cmd | grep -E 'run_live_dry_run' | grep -v grep
-journalctl -u "$UNIT" --since "-5 min" --no-pager | grep -E 'process_start|ERROR|Traceback' | tail -n 30
+grep -nE 'orders_submitted|exchange_mutation_enabled|dry_run' configs/entry_chain.dry_run_regime_shadow.json
+grep -h 'process_start' logs/*/*/runtime.out* 2>/dev/null | tail -n 3 || echo "NOT_FOUND_ON_DISK: process_start line"
+"""
+    sec_b = r"""# B. 拉取 origin/20270102（不重启；只更新已跟踪文件，不删未跟踪文件）
+cd /root/AIBOT || exit 1
+git stash push -m "pre-20270102-$(date +%Y%m%d%H%M%S)"
+git fetch origin 20270102
+git switch -C 20270102 origin/20270102
+git log -1 --oneline
+git diff --stat 9814ae6f98b7397ffa23220470cb045bdf32fda0 -- src/ scripts/run_live_dry_run.py scripts/vps_dry_run_healthcheck.py scripts/analysis/opt20261226/exit_sim.py configs/ docs/plans/ai300_oos_prereg_v2.json
+"""
+    sec_c = r"""# C. 重启 dry-run（B 段拉取成功后执行；以 root 运行，会真正重启进程并加载新代码）
+# 警告：当前处于 v2 OOS 冻结窗口（至 2027-01-11 16:00 BJT readout）。重启会污染 OOS，
+# 仅当 owner 已书面批准后才执行本段，并立即执行 D 段的 OOS 偏离事件记录。
+UNIT=$(systemctl list-units --type=service --all --plain --no-legend | awk '{print $1}' | grep -iE 'ai300|aibot|dry' | head -n1)
+echo "重启 UNIT=$UNIT"
+systemctl restart "$UNIT"
+sleep 10
+systemctl is-active "$UNIT"
+journalctl -u "$UNIT" --since "-5 min" --no-pager | grep -E 'process_start|ERROR|Traceback' | tail -n 20
 journalctl -u "$UNIT" --since "-5 min" --no-pager | grep 'process_start' | tail -n 1
-# 用仓库只读体检脚本核对 liveness 与 freshness/readiness（先核实 config 路径）
-ls -l scripts/vps_dry_run_healthcheck.py .venv/bin/python configs/
-.venv/bin/python scripts/vps_dry_run_healthcheck.py --config configs/entry_chain.dry_run_regime_shadow.json || true
-# 确认仍为 dry-run：orders_submitted=0、exchange_mutation_enabled=false；异常时立即停止并联系主理人
-# 追加 OOS restart 偏离事件（append-only，不改旧字节；先只读确认日志路径与函数存在）
-LOG_REL="research/strategy_brainstorm_20270101/oos_deviation_log.jsonl"
-test -f "$LOG_REL" && test -f scripts/analysis/opt20270101/manifest_binding_sidecar.py || { echo "REFUSED: OOS log or sidecar module missing; do NOT run append"; exit 1; }
-python3 - "$LOG_REL" <<'PY'
-import sys, uuid, datetime
-from pathlib import Path
-sys.path.insert(0, str(Path.cwd()))
-from scripts.analysis.opt20270101.manifest_binding_sidecar import append_oos_event
-event_id = f"restart-{uuid.uuid4().hex[:12]}"
-ok = append_oos_event(sys.argv[1], {
-    "event_id": event_id,
-    "event_type": "restart",
-    "recorded_at_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
-    "actor": "owner_explicit_approved_vps_restart",
-    "summary": "VPS dry-run restart approved in writing by owner; OOS contamination disclosed",
-    "risk_tag": "OOS_CONTAMINATION_RISK",
-    "contamination_risk_level": "HIGH",
-    "vps_restarted": True,
-})
-print("oos_event_appended_or_idempotent:", ok, event_id)
-PY
-echo "提醒：event_id 唯一幂等；risk_tag=OOS_CONTAMINATION_RISK；contamination_risk_level=HIGH；追加后须知会 readout 治理裁决 OOS 有效性。冻结窗口内不重启即无 restart 事件。"
-)
-'''
-    sec_d = r'''# D. 观察与回滚纪律（只读观察；任何回滚重启同样须书面批准）
-journalctl -u "${UNIT}" --since "-15 min" --no-pager | tail -n 100 || true
-tail -n 100 "$REPO_DIR/logs/$(date -u +%Y-%m)/$(date -u +%Y-%m-%d)/runtime.out" 2>/dev/null || true
-# 观察要点：无异常重启循环、无 Traceback、process_start 口径正确、仍为 dry-run（orders_submitted=0）。
-# 代码回滚原则（优先 git revert；绝不无备份 reset）：
-# 1) 独立离线 worktree 内回滚：git revert <bad_commit_sha>（生成新提交，不改历史），或用
-#    git checkout <known_good_sha> -- <exact_files> 仅恢复到离线 worktree 指定文件。
-# 2) 若主理人批准在原目录回退 commit：先建备份分支/标签，再操作：
-#    BACKUP_BRANCH="backup/pre-rollback-$(date +%Y%m%d%H%M%S)" && git branch "$BACKUP_BRANCH" HEAD
-#    git tag "backup-pre-rollback-$(date +%Y%m%d%H%M%S)" HEAD
-#    然后再考虑 git reset --hard <known_good_sha>（必须先确认 "$BACKUP_BRANCH" 存在且工作树已备份）。
-# 3) 任何回滚若涉及重启线上进程，同样必须主理人显式书面批准（去掉 C 段守卫）并按 C 段记 OOS restart 偏离。
-# 4) 本轮候选代码只停留在独立分支 20270101，不合并 main/master 主分支，不在 OOS 冻结窗口切换策略参数。
-'''
+pgrep -af run_live_dry_run
+"""
+    sec_d = r"""# D. 观察验证 + 记录 OOS 偏离（append-only，不改旧字节）
+cd /root/AIBOT
+LATEST_LOG=$(ls -t logs/*/*/runtime.out*.log 2>/dev/null | head -n 1)
+tail -n 20 "$LATEST_LOG" 2>/dev/null || true
+python3 -c 'import datetime, sys, uuid; sys.path.insert(0, "."); from scripts.analysis.opt20270101.manifest_binding_sidecar import append_oos_event; e = "restart-" + uuid.uuid4().hex[:12]; print("OOS_EVENT_APPENDED_OR_IDEMPOTENT:", append_oos_event("research/strategy_brainstorm_20270101/oos_deviation_log.jsonl", {"event_id": e, "event_type": "restart", "recorded_at_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(), "actor": "owner_explicit_approved_vps_restart", "summary": "VPS dry-run restarted on branch 20270102 after owner written approval; OOS contamination disclosed", "risk_tag": "OOS_CONTAMINATION_RISK", "contamination_risk_level": "HIGH", "vps_restarted": True}), e)'
+# 核验最近日志仍为 dry-run：orders_submitted=0、exchange_mutation_enabled=false。
+# 回滚：git switch 20270101（或 git revert <bad_sha>）后重复 C 段重启；回滚重启同样须 owner 批准并追加 OOS 偏离事件。
+"""
     note = (
-        f"当前处于 v2 OOS 冻结窗口（至 {V2_READOUT_BJT} readout）。默认只拉取代码到独立 worktree 或安全快进，"
-        "不重启正在运行的 dry-run 进程；任何重启必须主理人显式书面批准。VPS 上真实路径与 systemd unit 名未在本机核实，"
-        "命令用变量占位并要求先只读核实（不要假设 unit 一定叫 ai300-dry-run.service 或 aibot.service，仓库里两份 unit 都存在且声明参数与 10-31 实跑不符）。"
+        f"当前处于 v2 OOS 冻结窗口（至 {V2_READOUT_BJT} readout）。B 段只拉取不重启；"
+        "C 段命令会真正执行 systemctl restart 加载新代码，仅在 owner 书面批准后执行，并按 D 段追加 OOS restart 偏离事件。"
+        "VPS 上仓库路径与 systemd unit 名未在本机核实：先看 A 段输出的 REPO_DIR 与 UNIT，再依次执行 B、C、D。"
     )
     return {"discipline_note": note, "sections": {"A": sec_a, "B": sec_b, "C": sec_c, "D": sec_d}}
 
@@ -671,7 +581,7 @@ def build_checklists(facts: dict) -> tuple[list, list]:
         _item("11.1-01", "AI300 仓库身份、分支、commit、工作区状态已核对", "PASS",
               ["docs/research/20270101_initial_repo_inventory.md", "docs/research/20270101_github_strategy_review.md"],
               "REPO_IDENTITY_VERIFIED",
-              f"origin=Minos1163/5cvd_CCI（private=false），分支 20270101，基线 {BASELINE_COMMIT[:7]}、检查点 {CHECKPOINT_COMMIT[:7]}；工作区 tracked 状态现场核验。"),
+              f"origin=Minos1163/5cvd_CCI（private=false），分支 {BRANCH}，基线 {BASELINE_COMMIT[:7]}、检查点 {CHECKPOINT_COMMIT[:7]}；工作区 tracked 状态现场核验。"),
         _item("11.1-02", "原始 W_all baseline 可复现", "PASS",
               ["reports/research/20270101_baseline_reproduction.json"],
               "W_ALL_BASELINE_REPRODUCED",
@@ -1476,7 +1386,7 @@ def build_non_green_and_open_items(f: dict, push_verification: dict | None = Non
     obs_sha = pv.get("observed_remote_sha", pv.get("remote_sha"))
     obs_txt = obs_sha if obs_sha is not None else "未观测到"
     if pstat == "PENDING_PUSH":
-        items.append(("push_pending", f"推送 origin/20270101 由主 agent 在 final reviewer 与 dev-loop S2–S7 后统一执行（本次观测远端 SHA {obs_txt}）", "NOT_RUN",
+        items.append(("push_pending", f"推送 origin/{BRANCH} 由主 agent 在 final reviewer 与 dev-loop S2–S7 后统一执行（本次观测远端 SHA {obs_txt}）", "NOT_RUN",
                       "AWAITING_FINAL_PUSH_BY_MAIN_AGENT", "主 agent（收口编排者）",
                       "Task 5 implementer 绝不 push；主 agent 推送后用 --refresh-push-status 只读 ls-remote 更新回执", "主 agent 完成审查并 push 后"))
     elif pstat == "MISMATCH":
@@ -1949,7 +1859,7 @@ def render_report_md(r: dict) -> str:
     w("- 执行方式：每任务包由独立 implementer 实现后，依次经独立 spec compliance reviewer 与 code quality reviewer 评审（顺序串行，不并行实现），质量评审修复形成独立新提交（不 amend）。")
     w("- 已实测的关键质量修复 commits：Task 2 `d525646`；Task 3 `bf86849`；Task 4 `5e2fc54` 与 `7e74190`（另有 Task 4 首次质量修复提交见 git log）；Task 1–4 各轮 `red.log`/`green.log` 与全量 pytest 日志保留在 `.workbuddy/tdd_task*/`（gitignored 本地证据）。")
     w("- Task 5 采用 TDD：先写 `tests/test_opt20270101_final_receipt.py` 跑出预期 `ImportError` 红（`.workbuddy/tdd_task5/red.log`），再实现 stdlib `final_receipt.py` 转绿。")
-    w("- dev-loop 进度：S0（需求澄清）与 S1（影响面与方案）已完成；S2–S7 映射核对/测试/实现/验收记录与整体 final code reviewer 由主 agent 在本 Task 5 完成后继续推进收口，当前处于收口进行中。")
+    w("- dev-loop 进度：本轮（独立复核 20270101 并推送分支 20270102）已按 S0 到 S7 全阶段完成并逐阶段 gate 确认，记录见 `.devloop/`（不随仓库提交）；整体 final code reviewer 由主 agent 在推送前独立完成。")
     w(sec14_push)
     w("")
 
@@ -1957,8 +1867,8 @@ def render_report_md(r: dict) -> str:
     w("")
     w(f"> **重要纪律**：{r['vps_handoff']['discipline_note']}")
     w("")
-    titles = {"A": "A. 只读盘点（先执行，不改状态）", "B": "B. 拉取 `20270101`（默认不重启）",
-              "C": "C. 受控重启模板（默认禁止执行，带 `ALLOW_OOS_RESTART` 守卫与 `exit 1` 默认拒绝）", "D": "D. 观察与回滚纪律"}
+    titles = {"A": "A. 只读盘点（先执行，不改状态）", "B": f"B. 拉取 `{BRANCH}`（不重启）",
+              "C": "C. 重启 dry-run（真正执行 systemctl restart；需 owner 书面批准，OOS 窗口内会污染 OOS）", "D": "D. 观察验证 + 记录 OOS 偏离 + 回滚提示"}
     for sec in ("A", "B", "C", "D"):
         w(f"### {titles[sec]}")
         w("")

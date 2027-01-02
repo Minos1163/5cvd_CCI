@@ -222,8 +222,16 @@ def evaluate_a1_m18_series(
         m = _regime_spread(perm, r_fwd)
         if m is not None:
             null_metrics.append(m)
-    mean_null = sum(null_metrics) / len(null_metrics) if null_metrics else 0.0
-    se_null = statistics.stdev(null_metrics) if len(null_metrics) >= 2 else 0.0
+    if len(null_metrics) < 2:
+        # 空/单个 null 样本无法构成 null 分布（se 与 q95 无定义）：绝不能把 0 当统计量导致伪通过
+        return {
+            "m18_verdict": "NOT_EVALUATED", "negative_control_caught": False,
+            "reason_code": "INSUFFICIENT_NULL_SAMPLES",
+            "metric_clean": clean_m, "metric_shifted": shift_m,
+            "n_null_requested": int(n_null), "n_null_effective": len(null_metrics),
+        }
+    mean_null = sum(null_metrics) / len(null_metrics)
+    se_null = statistics.stdev(null_metrics)
     q95_null = quantile_linear([abs(m - mean_null) for m in null_metrics], 0.95) or 0.0
     delta_min = max(float(kappa) * se_null, q95_null, float(delta_floor))
     collapse_amount = abs(clean_m) - abs(shift_m)
@@ -247,7 +255,7 @@ def evaluate_a1_m18_series(
         "se_null": se_null, "q95_abs_delta_null": q95_null,
         "kappa": float(kappa), "delta_floor": float(delta_floor),
         "shift_bars": int(shift_bars), "n_null": int(n_null), "seed": int(seed),
-        "null_block_size": bs, "n_paired_obs": len(labels),
+        "null_block_size": bs, "n_paired_obs": len(labels), "n_null_effective": len(null_metrics),
     }
 
 

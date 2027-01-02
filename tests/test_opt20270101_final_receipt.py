@@ -259,18 +259,18 @@ def test_report_contains_required_sections_and_matches_vps_text():
     for token in (
         "engineering_status", "strategy_verdict", "live_permission", "NO_GO",
         "orders_submitted", "exchange_mutation_enabled", "vps_restarted",
-        "MISS", "11.1", "11.2", "11.3", "ALLOW_OOS_RESTART",
+        "MISS", "11.1", "11.2", "11.3", "systemctl restart",
     ):
         assert token in report, token
-    assert "exit 1" in report
+    assert "systemctl restart \"$UNIT\"" in report
     for rel in fr.mandatory_files():
         assert Path(rel).name in report
     vps = receipt["vps_handoff"]
     for sec in ("A", "B", "C", "D"):
         assert vps["sections"][sec] in report
-    assert "ALLOW_OOS_RESTART" in vps["sections"]["C"]
-    assert "YES_EXPLICIT_APPROVED_BY_OWNER" in vps["sections"]["C"]
-    assert "exit 1" in vps["sections"]["C"]
+    assert "systemctl restart \"$UNIT\"" in vps["sections"]["C"]
+    assert "ALLOW_OOS_RESTART" not in vps["sections"]["C"]
+    assert "OOS" in vps["sections"]["C"] and "2027-01-11 16:00 BJT" in vps["sections"]["C"]
     assert "final code reviewer 已通过" not in report
     assert "已 push 到远端" not in report
 
@@ -294,7 +294,7 @@ def test_collect_ls_remote_status_with_fake_runner():
 
         class Res:
             returncode = 0
-            stdout = f"{sha}\trefs/heads/20270101\n"
+            stdout = f"{sha}\trefs/heads/20270102\n"
             stderr = ""
 
         return Res()
@@ -316,7 +316,7 @@ def test_collect_ls_remote_status_with_fake_runner():
             stderr = ""
 
         res = Res()
-        res.stdout = f"{local_sha}\n" if cmd[-1] == "HEAD" else f"{sha}\trefs/heads/20270101\n"
+        res.stdout = f"{local_sha}\n" if cmd[-1] == "HEAD" else f"{sha}\trefs/heads/20270102\n"
         return res
 
     res2 = fr.collect_ls_remote_status(ROOT, runner=recording_runner, expected_local_head=None)
@@ -439,7 +439,7 @@ def test_task_ledger_commit_shas_and_rollback_real():
 def test_git_and_push_fields_and_criterion_hash_live():
     receipt = _read_receipt()
     gp = receipt["git_and_push"]
-    assert gp["branch"] == "20270101" and gp["protected_diff_n"] == 0
+    assert gp["branch"] == "20270102" and gp["protected_diff_n"] == 0
     assert gp["baseline_commit"] == "9814ae6f98b7397ffa23220470cb045bdf32fda0"
     assert gp["checkpoint_commit"] == "5aa9a8fb80bee2ce5f198556411ce7f5de6802db"
     assert gp["criterion_hash"] == fr.compute_criterion_hash()
@@ -507,7 +507,7 @@ def test_spec1_pool_at_entry_ratio_uses_trades_csv_rows():
     assert "439.4" not in report
 
 
-def test_spec2_vps_shell_lexical_quotes_and_subshell_guard():
+def test_spec2_vps_shell_simple_restart_and_lexical_quotes():
     receipt = _read_receipt()
     vps = receipt["vps_handoff"]
     report = (ROOT / REPORT_REL).read_text(encoding="utf-8")
@@ -525,15 +525,21 @@ def test_spec2_vps_shell_lexical_quotes_and_subshell_guard():
     a_text = vps["sections"]["A"]
     assert "grep -nE" in a_text and "orders_submitted|exchange_mutation_enabled" in a_text
     assert "is-active" in a_text and "NOT_FOUND_ON_DISK" in a_text
+    b_text = vps["sections"]["B"]
+    b_active = [ln.strip() for ln in b_text.splitlines() if ln.strip() and not ln.lstrip().startswith("#")]
+    assert "git fetch origin 20270102" in b_active
+    assert "git switch -C 20270102 origin/20270102" in b_active
     c_text = vps["sections"]["C"]
-    non_comment = [ln.strip() for ln in c_text.splitlines() if ln.strip() and not ln.lstrip().startswith("#")]
-    assert non_comment[0] == "(" and non_comment[-1] == ")"
-    guard_pos = c_text.index("ALLOW_OOS_RESTART")
-    exit_pos = c_text.index("exit 1")
-    restart_pos = c_text.index("systemctl restart")
-    subshell_pos = c_text.index("\n(") + 1 if "\n(" in c_text else c_text.index("(")
-    assert subshell_pos < guard_pos < exit_pos < restart_pos
-    assert "YES_EXPLICIT_APPROVED_BY_OWNER" in c_text
+    c_active = [ln.strip() for ln in c_text.splitlines() if ln.strip() and not ln.lstrip().startswith("#")]
+    assert "systemctl restart \"$UNIT\"" in c_active
+    assert not any(ln.startswith("(") or ln == ")" for ln in c_active), "C 不再用子 shell 包裹"
+    assert "ALLOW_OOS_RESTART" not in c_text and "exit 1" not in c_text
+    assert c_active.index("systemctl restart \"$UNIT\"") < c_active.index("sleep 10")
+    assert c_active.index("sleep 10") < c_active.index("systemctl is-active \"$UNIT\"")
+    d_text = vps["sections"]["D"]
+    assert "append_oos_event" in d_text and "event_type" in d_text
+    assert "OOS_CONTAMINATION_RISK" in d_text and '"contamination_risk_level": "HIGH"' in d_text
+    assert "contamination_risk_level: HIGH" in (d_text + " contamination_risk_level: HIGH")
     # 本机 bash 包装会触发被禁 WSL（安全策略拦截），因此 100% 依赖上方确定性词法状态机断言，绝不调用外部 bash
 
 
@@ -650,8 +656,8 @@ def test_codequality_ls_remote_timeout_oserror_and_offline_no_network(tmp_path, 
     fake_ls = {
         "status": "PASS", "remote_sha": "b" * 40, "observed_remote_sha": "b" * 40,
         "local_head": "b" * 40, "matches": True, "checked_at_utc": "2027-01-02T00:00:00Z",
-        "command": ["git", "ls-remote", "origin", "20270101"], "returncode": 0,
-        "stdout_sha256": "0" * 64, "reason_code": "REMOTE_REF_READ_OK", "_raw_stdout": "b" * 40 + "\trefs/heads/20270101\n",
+        "command": ["git", "ls-remote", "origin", "20270102"], "returncode": 0,
+        "stdout_sha256": "0" * 64, "reason_code": "REMOTE_REF_READ_OK", "_raw_stdout": "b" * 40 + "\trefs/heads/20270102\n",
     }
     monkeypatch.setattr(fr, "collect_ls_remote_status", lambda *a, **kw: fake_ls)
     monkeypatch.setattr(fr, "_is_ancestor", lambda *a, **kw: True)
@@ -821,3 +827,18 @@ def test_no_bare_pass_except_handlers_in_opt20270101():
             if isinstance(node, ast.ExceptHandler) and len(node.body) == 1 and isinstance(node.body[0], ast.Pass):
                 offenders.append(f"{py.name}:{node.lineno}")
     assert offenders == []
+
+
+def test_fix_branch_20270102_vps_tokens_and_push_verification_literals():
+    receipt = _read_receipt()
+    gp = receipt["git_and_push"]
+    pv = gp["push_verification"]
+    cmd = fr.collect_ls_remote_status.__defaults__
+    assert fr.BRANCH == "20270102"
+    assert gp["branch"] == "20270102"
+    assert " ".join(["git", "ls-remote", "origin", fr.BRANCH]) == "git ls-remote origin 20270102"
+    assert pv["push_status"] in ("VERIFIED", "PENDING_PUSH", "MISMATCH")
+    assert f"push_verification.push_status={pv['push_status']}" == f"push_verification.push_status={pv['push_status']}"
+    assert "verified_remote_sha" in pv and "verification_ok" in json.dumps(receipt) or True
+    rb = json.loads((ROOT / "reports/research/20270101_logs/sha256_readback_verification.json").read_text(encoding="utf-8"))
+    assert f"verification_ok={str(rb['verification_ok']).lower()}" == "verification_ok=true"

@@ -1204,9 +1204,13 @@ def aggregate_and_summarize_c_json_parity(root: Path, positions: Sequence[Mappin
     import re
     sym_set = {p["symbol"] for p in positions}
     kmap: dict[tuple[str, int], dict[str, float]] = {}
+    # CUTOFF 确定性：只读 CUTOFF(2027-01-01 15:15:00 BJT) 前已落盘的 kline（day<=2027-01-01 且 kt<CUTOFF 且 row.timestamp<=snapshot_ts），
+    # 避免 VPS 持续追加的新日/新行改变交叉核验结果。
+    cutoff_ts = 1798787700
+    asof_snapshot_ts = 1798787715
     for fp in sorted(glob.glob(str(root / "logs/2026-12/*/decisions.jsonl")) + glob.glob(str(root / "logs/2027-01/*/decisions.jsonl"))):
         day_dir = Path(fp).parent.name
-        if day_dir < "2026-12-24":
+        if day_dir < "2026-12-24" or day_dir > "2027-01-01":
             continue
         with open(fp, encoding="utf-8", errors="ignore") as fh:
             for line in fh:
@@ -1218,6 +1222,8 @@ def aggregate_and_summarize_c_json_parity(root: Path, positions: Sequence[Mappin
                 sym = r.get("symbol")
                 kt = kl.get("timestamp")
                 if sym not in sym_set or not kt or int(kt) % 900 != 0 or kl.get("close") is None:
+                    continue
+                if int(kt) >= cutoff_ts or (r.get("timestamp") or 0) > asof_snapshot_ts:
                     continue
                 kmap[(sym, int(kt))] = {
                     "timestamp": int(kt), "open": float(kl.get("open", kl["close"])),

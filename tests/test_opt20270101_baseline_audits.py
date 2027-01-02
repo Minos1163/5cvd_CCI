@@ -589,3 +589,102 @@ def test_ledger_isolation_passed_summary_and_cli_exit(tmp_path):
     obj = json.loads(out_p.read_text(encoding="utf-8"))
     assert obj["passed"] is True
     assert obj["cross_ledger_summed_equity"] is None
+
+
+# ---------------------------------------------------------------- 20270102 独立复核回归测试
+
+
+def test_fix_m18_null_metrics_empty_or_single_is_not_evaluated_never_false_pass():
+    from scripts.analysis.opt20270101 import candidate_signals as cs
+
+    labels = ["TREND_UP"] * 4 + ["TREND_DOWN"] * 4
+    r_fwd = [0.012 + (0.0003 if (i % 4) < 2 else -0.0003) if labels[i] == "TREND_UP"
+             else -0.012 + (0.0003 if (i % 4) < 2 else -0.0003) for i in range(len(labels))]
+    # 强机制 planted 序列在 shift=4 时崩塌幅度远大于 delta_floor；但 null 样本数 0/1 不能构成 null 分布
+    for n_null in (0, 1):
+        res = cs.evaluate_a1_m18_series(labels, r_fwd, 2, n_null, 20270101, 1.0, 0.0005, null_block_size=8)
+        assert res["m18_verdict"] == "NOT_EVALUATED", n_null
+        assert res["reason_code"] == "INSUFFICIENT_NULL_SAMPLES"
+        assert res["negative_control_caught"] is False
+        assert res["n_null_effective"] == n_null
+        assert res["metric_clean"] is not None and res["metric_shifted"] is not None
+    good = cs.run_a1_m18_synthetic_control(
+        {"ema_fast": 20, "ema_slow": 50, "atr_period": 14, "regime_atr_band": 0.5},
+        shift_bars=2, n_null=20, seed=20270101, kappa=1.0, delta_floor=0.0005,
+    )
+    assert good["m18_verdict"] == "FAIL_EXPECTED_NEGATIVE_CONTROL" and good["negative_control_caught"] is True
+
+
+def test_fix_ledger_isolation_cutoff_deterministic_and_self_consistent():
+    rep1 = lia.compute_ledger_isolation(ROOT)
+    rep2 = lia.compute_ledger_isolation(ROOT)
+    assert rep1 == rep2
+    assert rep1["passed"] is True
+    for name, led in rep1["ledgers"].items():
+        op = led["open_positions_at_cutoff"]
+        assert op["open_positions_count_from_paper_positions_json"] == op["open_positions_from_paper_equity_json"], name
+        assert "cutoff_filter_rule" in op and "paper_positions_json_live_file_count_not_used" not in op
+        snap = led["equity_snapshots_and_mtm"]["end_cutoff_snapshot"]
+        assert isinstance(snap["on_disk_snapshot_is_pinned_cutoff"], bool)
+        assert "on_disk_updated_at_if_any" not in snap
+        assert rep1["passed_checks"][f"{name}_open_positions_at_cutoff_matches_equity_snapshot"] is True
+    assert f"passed={str(rep1['passed']).lower()}" == "passed=true"
+    health_rep = ROOT / "reports/research/20270101_health_state_separation.json"
+    assert hashlib.sha256(health_rep.read_bytes()).hexdigest() == "e0539ce6a71cc17c8faa63047535f955b232284f5e3bd609857f4f0d49ea3c7b"
+
+
+def test_fix_health_state_paper_trades_hash_is_cutoff_truncated_and_stable(tmp_path):
+    from scripts.analysis.opt20270101 import health_state_separation as hss
+
+    p = tmp_path / "paper_trades.jsonl"
+    pre1 = json.dumps({"recorded_at": 1798787600, "event": "PAPER_OPEN", "position_id": "A"}) + "\n"
+    pre2 = json.dumps({"recorded_at": 1798787700, "event": "PAPER_CLOSE", "position_id": "A"}) + "\n"
+    post = json.dumps({"recorded_at": 1798842600, "event": "PAPER_OPEN", "position_id": "B"}) + "\n"
+    p.write_bytes((pre1 + pre2 + post).encode("utf-8"))
+    h1 = hss._paper_trades_sha256_upto_cutoff(p, 1798787700)
+    assert h1 == hashlib.sha256((pre1 + pre2).encode("utf-8")).hexdigest()
+    with p.open("a", encoding="utf-8") as fh:
+        fh.write(json.dumps({"recorded_at": 1798846200, "event": "PAPER_OPEN", "position_id": "C"}) + "\n")
+    assert hss._paper_trades_sha256_upto_cutoff(p, 1798787700) == h1
+    committed = json.loads((ROOT / "reports/research/20270101_health_state_separation.json").read_text(encoding="utf-8"))
+    real = ROOT / "logs/2027-01/2027-01-01/paper_trades.jsonl"
+    assert committed["input_files_sha256"]["logs/2027-01/2027-01-01/paper_trades.jsonl"] == hss._paper_trades_sha256_upto_cutoff(real, 1798787700)
+
+
+def test_fix_fill_model_crosscheck_ignores_post_cutoff_kline_rows(tmp_path, monkeypatch):
+    from scripts.analysis.opt20270101 import fill_model_stress as fms
+
+    root = tmp_path
+    d1 = root / "logs/2026-12/2026-12-24"
+    d2 = root / "logs/2027-01/2027-01-02"
+    d1.mkdir(parents=True)
+    d2.mkdir(parents=True)
+    pre_row = {"symbol": "AAAUSDT", "timestamp": 1798000500, "kline": {"timestamp": 1798000000, "open": 100.0, "high": 101.0, "low": 99.0, "close": 100.0}}
+    post_row = {"symbol": "AAAUSDT", "timestamp": 1798870500, "kline": {"timestamp": 1798870000, "open": 100.0, "high": 101.0, "low": 99.0, "close": 100.0}}
+    edge_row = {"symbol": "AAAUSDT", "timestamp": 1798787716, "kline": {"timestamp": 1798786500, "open": 100.0, "high": 101.0, "low": 99.0, "close": 100.0}}
+    (d1 / "decisions.jsonl").write_text(json.dumps(pre_row) + "\n", encoding="utf-8")
+    (d2 / "decisions.jsonl").write_text(json.dumps(post_row) + "\n", encoding="utf-8")
+    (d1 / "decisions.jsonl").write_text(json.dumps(pre_row) + "\n" + json.dumps(edge_row) + "\n" + "{broken\n", encoding="utf-8")
+    cj = root / fms.C_JSON_REL
+    cj.parent.mkdir(parents=True)
+    cj.write_text(json.dumps({"counterfactual_scenarios_W_all": {"stop_tight_0_75x__fixed_quantity": {"baseline_sum": 0.0}}}), encoding="utf-8")
+
+    captured = {}
+
+    def fake_simulate_exit(**kw):
+        captured["bars"] = kw["bars"]
+        return {"admin_net_full": 0.0}
+
+    monkeypatch.setattr(fms, "simulate_exit", fake_simulate_exit)
+    pos = {"symbol": "AAAUSDT", "position_id": "P1", "entry_time": 1798000000, "side": "LONG",
+           "entry_price": 100.0, "quantity": 1.0, "stop_pct": 0.01}
+    out = fms.aggregate_and_summarize_c_json_parity(root, [pos])
+    assert [b["timestamp"] for b in captured["bars"]] == []
+    assert out["logs_15m_baseline_admin_net_sum"] == 0.0
+
+
+def test_fix_cutoff_reproduction_matches_sealed_f02_and_baseline_reproduced(baseline_full):
+    rep = baseline_full
+    assert rep["baseline_status"] == "BASELINE_REPRODUCED"
+    assert rep["isolated_reruns"]["c"]["out_sha256"] == "2d27d9f57e8a4068482e05d6ce78c304b85ec9eac7998b81a10639820091e2d7"
+    assert rep["isolated_reruns"]["a_diff"]["unexpected_diff_paths"] == []

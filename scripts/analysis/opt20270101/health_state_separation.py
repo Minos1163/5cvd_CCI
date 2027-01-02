@@ -204,6 +204,24 @@ def build_health_state(
     }
 
 
+def _paper_trades_sha256_upto_cutoff(p: Path, cutoff_ts: int) -> str:
+    """持续追加的 paper_trades.jsonl 只哈希 recorded_at <= cutoff 的完整行字节；CUTOFF 后追加不改变结果。"""
+    import hashlib
+    h = hashlib.sha256()
+    try:
+        raw_lines = p.read_bytes().splitlines(keepends=True)
+    except OSError:
+        return ""
+    for raw in raw_lines:
+        try:
+            rec = json.loads(raw.decode("utf-8", errors="ignore"))
+        except Exception:
+            continue
+        if (rec.get("recorded_at") or 0) <= cutoff_ts:
+            h.update(raw)
+    return h.hexdigest()
+
+
 def build_real_health_state(root: str | Path = _REPO_ROOT) -> dict:
     root = Path(root)
     # 真实 W_all 成本计算（直接读原始主账本事件聚合，独立算 expectancy/cost/bootstrap CI）
@@ -271,7 +289,7 @@ def build_real_health_state(root: str | Path = _REPO_ROOT) -> dict:
         rel = f"logs/{d[:7]}/{d}/paper_trades.jsonl"
         p = root / rel
         if p.exists():
-            input_files[rel] = sha256_file(p)
+            input_files[rel] = _paper_trades_sha256_upto_cutoff(p, DEFAULT_CUTOFF_TS)
 
     sidecar_summary = None
     sidecar_p = root / SIDECAR_REL

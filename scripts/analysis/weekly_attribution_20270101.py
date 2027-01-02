@@ -621,7 +621,7 @@ def compute(root=ROOT):
         ym = d[:7]
         for p in sorted(glob.glob(os.path.join(root, "logs", ym, d, "runtime.out*.log"))):
             rel_p = os.path.relpath(p, root).replace("\\", "/")
-            runtime_files.append(rel_p)
+            file_pre_cutoff = False
             with open(p, encoding="utf-8", errors="ignore") as fh:
                 for i, line in enumerate(fh, 1):
                     if "process_start" in line:
@@ -629,11 +629,17 @@ def compute(root=ROOT):
                         if m:
                             ts = int(dt.datetime.strptime(m.group(1), "%Y-%m-%d %H:%M:%S").replace(tzinfo=UTC).timestamp())
                             ps_hits.append({"file": rel_p, "line": i, "ts": ts, "bjt": wc.bjt_str(ts), "utc": wc.utc_str(ts), "text": line.strip()[:180]})
+                            if ts < CUTOFF_TS:
+                                file_pre_cutoff = True
                     m2 = re.search(r"=== AI300_DRY_RUN cycle (\d+) @ (\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}) UTC ===", line)
                     if m2:
                         cts = int(dt.datetime.strptime(m2.group(2), "%Y-%m-%d %H:%M:%S").replace(tzinfo=UTC).timestamp())
+                        if cts < CUTOFF_TS:
+                            file_pre_cutoff = True
                         if W_ALL_LO <= cts < CUTOFF_TS:
                             runtime_cycle_ts.append((cts, int(m2.group(1)), f"{rel_p}:{i}"))
+            if file_pre_cutoff:
+                runtime_files.append(rel_p)
     runtime_cycle_ts = sorted(set((t, n, f) for t, n, f in runtime_cycle_ts))
     # 精确正则扫 runtime（遇到 >= CUTOFF 的 cycle 即停止后续行计数，保证后续追加日志不影响结果）
     rt_patterns = {
@@ -692,7 +698,10 @@ def compute(root=ROOT):
         for line in open(p, encoding="utf-8", errors="ignore"):
             if not line.strip():
                 continue
-            r = json.loads(line)
+            try:
+                r = json.loads(line)
+            except Exception:
+                continue
             kt = (r.get("kline") or {}).get("timestamp")
             if kt and W_ALL_LO <= kt < CUTOFF_TS and (r.get("timestamp") or 0) < CUTOFF_TS:
                 mv_counter[str(r.get("model_version"))] += 1
@@ -929,7 +938,7 @@ def compute(root=ROOT):
         "dec_31_snapshot_realized": pe31_abl["realized_pnl"], "dec_31_paper_summary_realized": ps31_abl["realized_pnl"],
         "cutoff_snapshot_realized_pinned": ps01_abl_ref["realized_pnl"],
         "diff_realized_exact": ps01_abl_ref["realized_pnl"] - pe31_abl["realized_pnl"],
-        "main_paper_trades_2027_01_01_size_bytes": os.path.getsize(os.path.join(root, "logs/2027-01/2027-01-01/paper_trades.jsonl")),
+        "main_paper_trades_2027_01_01_size_bytes": sum(len(_raw) for _raw in open(os.path.join(root, "logs/2027-01/2027-01-01/paper_trades.jsonl"), "rb") if (json.loads(_raw.decode("utf-8", errors="ignore")).get("recorded_at") or 0) <= CUTOFF_TS) if os.path.isfile(os.path.join(root, "logs/2027-01/2027-01-01/paper_trades.jsonl")) else 0,
         "main_last_event_recorded_at_bjt_and_utc": {"bjt": wc.bjt_str(max(r["recorded_at"] for r in ded_main)), "utc": wc.utc_str(max(r["recorded_at"] for r in ded_main)), "epoch": max(r["recorded_at"] for r in ded_main)},
         "main_utc_day_boundary_2027_01_01_00_UTC_bjt": wc.bjt_str(U_2027_01_01_UTC),
         "main_events_on_utc_2027_01_01_count": sum(1 for r in ded_main if U_2027_01_01_UTC <= (r.get("recorded_at") or 0) <= CUTOFF_TS),
@@ -1294,7 +1303,10 @@ def compute(root=ROOT):
             for line in open(p, encoding="utf-8", errors="ignore"):
                 if not line.strip():
                     continue
-                r = json.loads(line)
+                try:
+                    r = json.loads(line)
+                except Exception:
+                    continue
                 ts = r.get("timestamp") or 0
                 if target is None:
                     kt = (r.get("kline") or {}).get("timestamp")
