@@ -1,7 +1,7 @@
 # AI300 20270101 离线策略研究与强制闭环 —— 最终执行总结报告（Task 5 / Phase 6 收口）
 
-- 生成时间（UTC）：`2027-01-02T14:42:58.710Z`
-- 分支：`20270102`；生成时快照 HEAD（`head_is_snapshot_at_generation=true`）：`33efb00f98d365e2b2e17d72b4ab9cea599ac842`（生成时快照；最终提交与推送后由主 agent 用 `--refresh-push-status` 与 `git rev-parse HEAD` 更新/核验）
+- 生成时间（UTC）：`2027-01-02T14:45:28.166Z`
+- 分支：`20270102`；生成时快照 HEAD（`head_is_snapshot_at_generation=true`）：`6874b310956f94c00bb730cb63eb278db1957f36`（生成时快照；最终提交与推送后由主 agent 用 `--refresh-push-status` 与 `git rev-parse HEAD` 更新/核验）
 - 任务书：`docs/AI300_GitHub策略研究与强制闭环优化任务书_20270101.md`（实测 sha256 `8c5b531e59f74c63234e47f7e1a1e7fc22b8f57c4508448b7a6659a754ad133f` 与期望值一致）
 - 收口状态说明：dev-loop S2–S7、整体 final code reviewer 与远端 `git push` 均**待主 agent 在本 implementer 交接后继续执行**（本报告不对 final code reviewer 结果或远端推送状态提前下结论）。
 
@@ -137,7 +137,7 @@ SHA256SUMS.txt 覆盖：(1) 12 必交中除 #12 自身外的 11 个文件（含 
 ## 6. 工程核验
 
 - 全量 pytest 命令：`.venv/Scripts/python.exe -m pytest tests/ -q --ignore=tests/test_verify_five_factor_orthogonality.py`（tracked 工作树干净时执行）。
-- 全量实测：`passed_n=1673`、`failed_n=0`、`skipped_n=0`、`error_n=0`、退出码 `0`、耗时 `133.86s`；汇总行 `1673 passed in 133.86s (0:02:13)`；完整日志 `reports/research/20270101_logs/pytest_final.log`。
+- 全量实测：`passed_n=1673`、`failed_n=0`、`skipped_n=0`、`error_n=0`、退出码 `0`、耗时 `133.46s`；汇总行 `1673 passed in 133.46s (0:02:13)`；完整日志 `reports/research/20270101_logs/pytest_final.log`。
 - pytest ignore 单独披露：`tests/test_verify_five_factor_orthogonality.py` 顶层 import numpy，本机无 numpy 且绝不 pip install，原因码 `MISSING_OPTIONAL_DEP_NUMPY_NOT_INSTALLED`（未收集文件，不计入 skipped_n）。
 - 保护路径相对 `9814ae6f98b7397ffa23220470cb045bdf32fda0` diff 文件数 = `0`（逐路径：{'src/': 0, 'scripts/run_live_dry_run.py': 0, 'scripts/vps_dry_run_healthcheck.py': 0, 'scripts/analysis/opt20261226/exit_sim.py': 0, 'configs/': 0, 'docs/plans/ai300_oos_prereg_v2.json': 0}），保护路径包括 `src/`、`scripts/run_live_dry_run.py`、`scripts/vps_dry_run_healthcheck.py`、`scripts/analysis/opt20261226/exit_sim.py`、`configs/`、`docs/plans/ai300_oos_prereg_v2.json`。
 - `criterion_hash()` 实测 = `9b3a17eff99c445b9669cd01b24603ba883ee286e2d39d1b3c6c9a97f4fa97c4`（期望一致=True）；生产 `src/` AST 引用 `scripts.analysis.opt20270101` 文件数 `runtime_import_ref_n=0`。
@@ -148,7 +148,7 @@ SHA256SUMS.txt 覆盖：(1) 12 必交中除 #12 自身外的 11 个文件（含 
 - PyYAML 外部 YAML 解析：`NOT_RUN`（`PYYAML_NOT_INSTALLED_JSON_SUBSET_VERIFIED`；registry 是合法 YAML 1.2 JSON 子集，`json.loads` 已验证）。
 - ruff：`NOT_RUN`（`RUFF_BINARY_ON_SYSTEM_PATH_BUT_NO_REPO_CONFIG_OR_GATE`，二进制在系统 PATH=True，仓库配置数=0）；mypy：`NOT_RUN`（`MYPY_NOT_INSTALLED_AND_NOT_CONFIGURED`）。
 - GitHub CI：`NOT_RUN`（`NO_GITHUB_WORKFLOWS_AND_ZERO_RUNS`；只读未认证 GET Actions API 实测 `total_count=0`，仓库 `.github/workflows` 存在=False，原始响应存 `reports/research/20270101_logs/github_actions_runs_initial.json`，绝不写绿）。
-- git / 远端：当前分支 `20270102`、生成时快照 HEAD `33efb00f98d365e2b2e17d72b4ab9cea599ac842`、生成时 tracked 干净 `True`（产物生成后 commit 前短暂为 False 属正常，最终干净树由全量 pytest 与测试断言核验）；push 状态 `PENDING_PUSH`（原因码 `AWAITING_FINAL_PUSH_BY_MAIN_AGENT`，观测远端 SHA `5aa9a8fb80bee2ce5f198556411ce7f5de6802db`），未 push 远端（由主 agent 后续执行；本次观测远端 SHA `5aa9a8fb80bee2ce5f198556411ce7f5de6802db`）。
+- git / 远端：当前分支 `20270102`、生成时快照 HEAD `6874b310956f94c00bb730cb63eb278db1957f36`、生成时 tracked 干净 `False`（产物生成后 commit 前短暂为 False 属正常，最终干净树由全量 pytest 与测试断言核验）；push 状态 `PENDING_PUSH`（原因码 `AWAITING_FINAL_PUSH_BY_MAIN_AGENT`，观测远端 SHA `5aa9a8fb80bee2ce5f198556411ce7f5de6802db`），未 push 远端（由主 agent 后续执行；本次观测远端 SHA `5aa9a8fb80bee2ce5f198556411ce7f5de6802db`）。
 
 ## 7. 基线复现、9 测试漂移根因与 F10 双 sha
 
