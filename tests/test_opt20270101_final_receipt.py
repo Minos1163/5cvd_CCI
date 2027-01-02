@@ -539,7 +539,7 @@ def test_spec2_vps_shell_simple_restart_and_lexical_quotes():
     d_text = vps["sections"]["D"]
     assert "append_oos_event" in d_text and "event_type" in d_text
     assert "OOS_CONTAMINATION_RISK" in d_text and '"contamination_risk_level": "HIGH"' in d_text
-    assert "contamination_risk_level: HIGH" in (d_text + " contamination_risk_level: HIGH")
+    assert "contamination_risk_level: HIGH" in d_text.replace('"', '')
     # 本机 bash 包装会触发被禁 WSL（安全策略拦截），因此 100% 依赖上方确定性词法状态机断言，绝不调用外部 bash
 
 
@@ -839,6 +839,7 @@ def test_fix_branch_20270102_vps_tokens_and_push_verification_literals():
     assert " ".join(["git", "ls-remote", "origin", fr.BRANCH]) == "git ls-remote origin 20270102"
     assert pv["push_status"] in ("VERIFIED", "PENDING_PUSH", "MISMATCH")
     assert f"push_verification.push_status={pv['push_status']}" in ("push_verification.push_status=VERIFIED", "push_verification.push_status=PENDING_PUSH")
-    assert "verified_remote_sha" in pv and "verification_ok" in json.dumps(receipt) or True
+    assert "verified_remote_sha" in pv
     rb = json.loads((ROOT / "reports/research/20270101_logs/sha256_readback_verification.json").read_text(encoding="utf-8"))
+    assert "verification_ok" in rb and rb["verification_ok"] is True
     assert f"verification_ok={str(rb['verification_ok']).lower()}" == "verification_ok=true"
