@@ -222,16 +222,8 @@ def evaluate_a1_m18_series(
         m = _regime_spread(perm, r_fwd)
         if m is not None:
             null_metrics.append(m)
-    if len(null_metrics) < 2:
-        # 空/单个 null 样本无法构成 null 分布（se 与 q95 无定义）：绝不能把 0 当统计量导致伪通过
-        return {
-            "m18_verdict": "NOT_EVALUATED", "negative_control_caught": False,
-            "reason_code": "INSUFFICIENT_NULL_SAMPLES",
-            "metric_clean": clean_m, "metric_shifted": shift_m,
-            "n_null_requested": int(n_null), "n_null_effective": len(null_metrics),
-        }
-    mean_null = sum(null_metrics) / len(null_metrics)
-    se_null = statistics.stdev(null_metrics)
+    if len(null_metrics) < 2: return {"m18_verdict": "NOT_EVALUATED", "negative_control_caught": False, "reason_code": "INSUFFICIENT_NULL_SAMPLES", "metric_clean": clean_m, "metric_shifted": shift_m, "n_null_requested": int(n_null), "n_null_effective": len(null_metrics)}  # 空/单 null 样本无法构成分布：禁止把 0 当统计量导致伪通过
+    mean_null = sum(null_metrics) / len(null_metrics); se_null = statistics.stdev(null_metrics)
     q95_null = quantile_linear([abs(m - mean_null) for m in null_metrics], 0.95) or 0.0
     delta_min = max(float(kappa) * se_null, q95_null, float(delta_floor))
     collapse_amount = abs(clean_m) - abs(shift_m)

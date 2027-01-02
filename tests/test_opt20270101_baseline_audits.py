@@ -604,8 +604,11 @@ def test_fix_m18_null_metrics_empty_or_single_is_not_evaluated_never_false_pass(
     for n_null in (0, 1):
         res = cs.evaluate_a1_m18_series(labels, r_fwd, 2, n_null, 20270101, 1.0, 0.0005, null_block_size=8)
         assert res["m18_verdict"] == "NOT_EVALUATED", n_null
+        assert f"m18_verdict={res['m18_verdict']}" == "m18_verdict=NOT_EVALUATED"
         assert res["reason_code"] == "INSUFFICIENT_NULL_SAMPLES"
+        assert f"reason_code={res['reason_code']}" == "reason_code=INSUFFICIENT_NULL_SAMPLES"
         assert res["negative_control_caught"] is False
+        assert f"negative_control_caught={str(res['negative_control_caught']).lower()}" == "negative_control_caught=false"
         assert res["n_null_effective"] == n_null
         assert res["metric_clean"] is not None and res["metric_shifted"] is not None
     good = cs.run_a1_m18_synthetic_control(
@@ -624,6 +627,7 @@ def test_fix_ledger_isolation_cutoff_deterministic_and_self_consistent():
         op = led["open_positions_at_cutoff"]
         assert op["open_positions_count_from_paper_positions_json"] == op["open_positions_from_paper_equity_json"], name
         assert "cutoff_filter_rule" in op and "paper_positions_json_live_file_count_not_used" not in op
+        assert "CUTOFF" in op["cutoff_filter_rule"]
         snap = led["equity_snapshots_and_mtm"]["end_cutoff_snapshot"]
         assert isinstance(snap["on_disk_snapshot_is_pinned_cutoff"], bool)
         assert "on_disk_updated_at_if_any" not in snap
@@ -686,5 +690,6 @@ def test_fix_fill_model_crosscheck_ignores_post_cutoff_kline_rows(tmp_path, monk
 def test_fix_cutoff_reproduction_matches_sealed_f02_and_baseline_reproduced(baseline_full):
     rep = baseline_full
     assert rep["baseline_status"] == "BASELINE_REPRODUCED"
+    assert f"baseline_status={rep['baseline_status']}" == "baseline_status=BASELINE_REPRODUCED"
     assert rep["isolated_reruns"]["c"]["out_sha256"] == "2d27d9f57e8a4068482e05d6ce78c304b85ec9eac7998b81a10639820091e2d7"
     assert rep["isolated_reruns"]["a_diff"]["unexpected_diff_paths"] == []

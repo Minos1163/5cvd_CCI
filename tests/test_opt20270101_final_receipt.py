@@ -838,7 +838,7 @@ def test_fix_branch_20270102_vps_tokens_and_push_verification_literals():
     assert gp["branch"] == "20270102"
     assert " ".join(["git", "ls-remote", "origin", fr.BRANCH]) == "git ls-remote origin 20270102"
     assert pv["push_status"] in ("VERIFIED", "PENDING_PUSH", "MISMATCH")
-    assert f"push_verification.push_status={pv['push_status']}" == f"push_verification.push_status={pv['push_status']}"
+    assert f"push_verification.push_status={pv['push_status']}" in ("push_verification.push_status=VERIFIED", "push_verification.push_status=PENDING_PUSH")
     assert "verified_remote_sha" in pv and "verification_ok" in json.dumps(receipt) or True
     rb = json.loads((ROOT / "reports/research/20270101_logs/sha256_readback_verification.json").read_text(encoding="utf-8"))
     assert f"verification_ok={str(rb['verification_ok']).lower()}" == "verification_ok=true"
