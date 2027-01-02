@@ -104,9 +104,9 @@
     {
       "id": "F07",
       "path": "scripts/analysis/weekly_attribution_20270101.py",
-      "expected_sha256": "7a36e060caf285e25ea0567af5d80f10d9815cd04ea0be66d8329cce1bf34878",
+      "expected_sha256": "86b9c130b19eb54a73ca6aae66e42a75b5b01af64be4e434b4860ddcab1a7bf1",
       "exists_on_disk": true,
-      "working_tree_sha256": "7a36e060caf285e25ea0567af5d80f10d9815cd04ea0be66d8329cce1bf34878",
+      "working_tree_sha256": "86b9c130b19eb54a73ca6aae66e42a75b5b01af64be4e434b4860ddcab1a7bf1",
       "working_tree_matches_expected": true,
       "is_tracked_by_git": true,
       "storage_note": "git tracked file; hash computed on raw working-tree bytes",
@@ -115,9 +115,9 @@
     {
       "id": "F08",
       "path": "scripts/analysis/weekly_counterfactual_20270101.py",
-      "expected_sha256": "5f215067f88993f0f167e569ff80e7f9ecfc1f6d762fbe6b2c3dcb45f1888114",
+      "expected_sha256": "71d20f3cd0a15eaa18ddca2dd24c9c8a4b235a662650fecf547866f7c0284008",
       "exists_on_disk": true,
-      "working_tree_sha256": "5f215067f88993f0f167e569ff80e7f9ecfc1f6d762fbe6b2c3dcb45f1888114",
+      "working_tree_sha256": "71d20f3cd0a15eaa18ddca2dd24c9c8a4b235a662650fecf547866f7c0284008",
       "working_tree_matches_expected": true,
       "is_tracked_by_git": true,
       "storage_note": "git tracked file; hash computed on raw working-tree bytes",
@@ -214,20 +214,20 @@
         "--root",
         "D:\\AIDCA\\AI300-fwdlib",
         "--out-json",
-        "C:\\Users\\Huang\\AppData\\Local\\Temp\\opt20270101_rerun_nv6rj7y9\\a.json",
+        "C:\\Users\\Huang\\AppData\\Local\\Temp\\opt20270101_rerun_r8ullfm5\\a.json",
         "--out-md",
-        "C:\\Users\\Huang\\AppData\\Local\\Temp\\opt20270101_rerun_nv6rj7y9\\a_member.md"
+        "C:\\Users\\Huang\\AppData\\Local\\Temp\\opt20270101_rerun_r8ullfm5\\a_member.md"
       ],
       "exit_code": 0,
       "error": null,
       "timeout_s": 300.0,
       "timed_out": false,
-      "duration_seconds": 20.668,
+      "duration_seconds": 20.925,
       "stderr_tail": "",
       "out_json_in_tempdir": true,
       "out_md_in_tempdir": true,
-      "out_json_sha256": "e5f751b99e0122aa159963fb8e4f4fa7cf0161ad8420e8dc8e64eb8626560540",
-      "out_md_sha256": "ca9b2f3180e5d51ab81a77267d02f21ebc92c8a4b09629e55526452a20b6e121"
+      "out_json_sha256": "d364ce34b693397e692a8cb79f9992757e6ccf042b039b614753a9120f6d5d2e",
+      "out_md_sha256": "878fcb68b8616b269045aa548b940b61ffec94fa4a41d2c5cb03f7893fc57d5f"
     },
     "c": {
       "script": "scripts/analysis/weekly_counterfactual_20270101.py",
@@ -237,13 +237,13 @@
         "--root",
         "D:\\AIDCA\\AI300-fwdlib",
         "--out",
-        "C:\\Users\\Huang\\AppData\\Local\\Temp\\opt20270101_rerun_nv6rj7y9\\c.json"
+        "C:\\Users\\Huang\\AppData\\Local\\Temp\\opt20270101_rerun_r8ullfm5\\c.json"
       ],
       "exit_code": 0,
       "error": null,
       "timeout_s": 300.0,
       "timed_out": false,
-      "duration_seconds": 3.858,
+      "duration_seconds": 3.796,
       "stderr_tail": "",
       "out_in_tempdir": true,
       "out_sha256": "2d27d9f57e8a4068482e05d6ce78c304b85ec9eac7998b81a10639820091e2d7",
@@ -260,7 +260,7 @@
         {
           "path": "section1_run_and_rules_stability.git_and_working_tree.local_HEAD",
           "before": "9814ae6f98b7397ffa23220470cb045bdf32fda0",
-          "after": "c03d1a4ca30c1e44ee53781cf2d0828239df3e6b",
+          "after": "8fd5957524ae7c04523f2c667be1ff895f168d87",
           "reason": "EXPECTED_GIT_HEAD_MOVED_SINCE_F01_SEAL_VERIFIED_NO_SRC_CHANGE",
           "is_ancestor_chain": true,
           "src_diff_between_heads_empty": true,
@@ -278,7 +278,7 @@
         {
           "path": "section1_run_and_rules_stability.git_and_working_tree.local_HEAD",
           "before": "9814ae6f98b7397ffa23220470cb045bdf32fda0",
-          "after": "c03d1a4ca30c1e44ee53781cf2d0828239df3e6b",
+          "after": "8fd5957524ae7c04523f2c667be1ff895f168d87",
           "reason": "EXPECTED_GIT_HEAD_MOVED_SINCE_F01_SEAL_VERIFIED_NO_SRC_CHANGE",
           "is_ancestor_chain": true,
           "src_diff_between_heads_empty": true,
