@@ -1,6 +1,6 @@
 {
   "schema_version": "task5-final-execution-receipt-v1",
-  "generated_at_utc": "2027-01-02T14:19:11.407Z",
+  "generated_at_utc": "2027-01-02T14:22:53.892Z",
   "task_book_sha256": "8c5b531e59f74c63234e47f7e1a1e7fc22b8f57c4508448b7a6659a754ad133f",
   "task_book_sha256_expected": "8c5b531e59f74c63234e47f7e1a1e7fc22b8f57c4508448b7a6659a754ad133f",
   "engineering_status": "PASS",
@@ -134,7 +134,7 @@
       "path": "reports/research/20270101_final_execution_report.md",
       "exists": true,
       "size_bytes": 68020,
-      "sha256": "15562e12f3e86ccf25fcf09498de6abf9ef97ce1e74403be6fbdad70f6affa95",
+      "sha256": "a64adfaa7771793b131c398d9d1d177655fe0f5d69d3ddd89530fc94c0d28219",
       "self_reference_excluded": false,
       "sha256_source": "INLINE_VERIFIED_AGAINST_DISK"
     },
@@ -2241,7 +2241,7 @@
       ],
       "hashes": {
         "scripts/analysis/opt20270101/final_receipt.py": "95007ac44fe8114ea3e31f9a154cb32fee44feff263cdc2b63c5dd3ac1a6dd8f",
-        "tests/test_opt20270101_final_receipt.py": "7a51c2af0188b105f1f5d8dc57bd89aa2451c68222ff688a01fe8b9464a94d54"
+        "tests/test_opt20270101_final_receipt.py": "4560a81cce9e0469d5fea03daf40d92121d479c8ec11149d335d998d7e0a8c5b"
       },
       "rollback_method": "git revert 8fd5957524ae7c04523f2c667be1ff895f168d87（在独立分支用 revert 生成反向提交；回滚前打备份分支，禁止无备份 reset 或手工拼回参数）"
     }
@@ -2317,7 +2317,7 @@
   },
   "git_and_push": {
     "branch": "20270102",
-    "head": "02015f70fa0cf3e3a2f385e3f79ce250329c719d",
+    "head": "70247f94c0efaf2c8bbc9e9a1a3fbd98e44c1b60",
     "head_is_snapshot_at_generation": true,
     "head_semantics": "本字段为回执生成时刻的本地 HEAD 快照，不断言永久等于后续动态 HEAD；推送后由主 agent 用 --refresh-push-status 核验 verified_remote_sha 为当前 HEAD 祖先。",
     "baseline_commit": "9814ae6f98b7397ffa23220470cb045bdf32fda0",
@@ -2371,11 +2371,11 @@
       "push_verified": false,
       "remote_sha": "5aa9a8fb80bee2ce5f198556411ce7f5de6802db",
       "observed_remote_sha": "5aa9a8fb80bee2ce5f198556411ce7f5de6802db",
-      "local_head_at_check": "02015f70fa0cf3e3a2f385e3f79ce250329c719d",
-      "expected_remote_sha": "02015f70fa0cf3e3a2f385e3f79ce250329c719d",
+      "local_head_at_check": "70247f94c0efaf2c8bbc9e9a1a3fbd98e44c1b60",
+      "expected_remote_sha": "70247f94c0efaf2c8bbc9e9a1a3fbd98e44c1b60",
       "verified_remote_sha": null,
       "verified_against_local_head": null,
-      "checked_at_utc": "2027-01-02T14:19:10.004Z",
+      "checked_at_utc": "2027-01-02T14:22:52.558Z",
       "command": [
         "git",
         "ls-remote",
