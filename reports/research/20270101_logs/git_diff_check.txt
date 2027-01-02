@@ -62681,7 +62681,7 @@ scripts/analysis/opt20261226/offline_studies_extra.py:682: trailing whitespace.
 +        },
 scripts/analysis/opt20261226/offline_studies_extra.py:683: trailing whitespace.
 +        "overall_governance_checks_pass": bool(probes_ok and exercise_ok and reason_schema_ok and strict_audit["untriggered_negative_ids"] == [] and positive_control_checks_passed),
-scripts/analysis/opt20270101/final_receipt.py:2236: new blank line at EOF.
+scripts/analysis/opt20270101/final_receipt.py:2146: new blank line at EOF.
 tests/fixtures/qnt_catchup_20261226/FIXTURE_PROVENANCE.json:1: trailing whitespace.
 +{
 tests/fixtures/qnt_catchup_20261226/FIXTURE_PROVENANCE.json:2: trailing whitespace.

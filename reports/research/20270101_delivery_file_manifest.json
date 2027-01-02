@@ -1,17 +1,17 @@
 {
   "artifact_id": "20270101_delivery_file_manifest",
-  "generated_at_utc": "2027-01-01T16:45:52.171Z",
+  "generated_at_utc": "2027-01-02T14:19:11.899Z",
   "source_rule": "git diff --name-only 5aa9a8f..HEAD 并集本轮新增 20270101 产物、30 个 run 目录全部文件、brainstorm 研究文件、代码测试文件与 20270101_logs 日志；标记是否精确命中 S1 C1–C32 表内路径。",
-  "files_count": 222,
-  "in_s1_c1_c32_count": 39,
-  "outside_s1_c1_c32_count": 183,
+  "files_count": 224,
+  "in_s1_c1_c32_count": 3,
+  "outside_s1_c1_c32_count": 221,
   "files": [
     {
       "path": "docs/research/20270101_candidate_registry.yaml",
       "exists": true,
       "size_bytes": 41815,
-      "in_s1_c1_c32": true,
-      "note": "S1 C1–C32 清单内文件"
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
     },
     {
       "path": "docs/research/20270101_criterion_governance_audit.md",
@@ -24,15 +24,15 @@
       "path": "docs/research/20270101_data_health_audit.md",
       "exists": true,
       "size_bytes": 22576,
-      "in_s1_c1_c32": true,
-      "note": "S1 C1–C32 清单内文件"
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
     },
     {
       "path": "docs/research/20270101_experiment_prereg_template.json",
       "exists": true,
       "size_bytes": 5775,
-      "in_s1_c1_c32": true,
-      "note": "S1 C1–C32 清单内文件"
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
     },
     {
       "path": "docs/research/20270101_exploratory_matrix_report.md",
@@ -45,43 +45,43 @@
       "path": "docs/research/20270101_fill_model_stress.md",
       "exists": true,
       "size_bytes": 65853,
-      "in_s1_c1_c32": true,
-      "note": "S1 C1–C32 清单内文件"
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
     },
     {
       "path": "docs/research/20270101_github_strategy_review.md",
       "exists": true,
       "size_bytes": 31874,
-      "in_s1_c1_c32": true,
-      "note": "S1 C1–C32 清单内文件"
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
     },
     {
       "path": "docs/research/20270101_initial_repo_inventory.md",
       "exists": true,
       "size_bytes": 15038,
-      "in_s1_c1_c32": true,
-      "note": "S1 C1–C32 清单内文件"
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
     },
     {
       "path": "reports/research/20270101_SHA256SUMS.txt",
       "exists": true,
       "size_bytes": 19157,
-      "in_s1_c1_c32": true,
-      "note": "S1 C1–C32 清单内文件"
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
     },
     {
       "path": "reports/research/20270101_baseline_reproduction.json",
       "exists": true,
       "size_bytes": 36783,
-      "in_s1_c1_c32": true,
-      "note": "S1 C1–C32 清单内文件"
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
     },
     {
       "path": "reports/research/20270101_candidate_matrix.csv",
       "exists": true,
       "size_bytes": 15112,
-      "in_s1_c1_c32": true,
-      "note": "S1 C1–C32 清单内文件"
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
     },
     {
       "path": "reports/research/20270101_candidate_matrix_summary.json",
@@ -107,7 +107,7 @@
     {
       "path": "reports/research/20270101_delivery_file_manifest.json",
       "exists": true,
-      "size_bytes": 59342,
+      "size_bytes": 61833,
       "in_s1_c1_c32": false,
       "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
     },
@@ -135,16 +135,16 @@
     {
       "path": "reports/research/20270101_final_execution_receipt.json",
       "exists": true,
-      "size_bytes": 120369,
-      "in_s1_c1_c32": true,
-      "note": "S1 C1–C32 清单内文件"
+      "size_bytes": 115311,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
     },
     {
       "path": "reports/research/20270101_final_execution_report.md",
       "exists": true,
-      "size_bytes": 73209,
-      "in_s1_c1_c32": true,
-      "note": "S1 C1–C32 清单内文件"
+      "size_bytes": 68020,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
     },
     {
       "path": "reports/research/20270101_health_event_ledger.jsonl",
@@ -163,9 +163,9 @@
     {
       "path": "reports/research/20270101_ledger_isolation.json",
       "exists": true,
-      "size_bytes": 39458,
-      "in_s1_c1_c32": false,
-      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+      "size_bytes": 40399,
+      "in_s1_c1_c32": true,
+      "note": "S1 C1–C32 清单内文件"
     },
     {
       "path": "reports/research/20270101_logs/git_diff_check.txt",
@@ -269,8 +269,8 @@
       "path": "reports/research/20270101_stale_kline_audit.csv",
       "exists": true,
       "size_bytes": 2937,
-      "in_s1_c1_c32": true,
-      "note": "S1 C1–C32 清单内文件"
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
     },
     {
       "path": "reports/research/20270101_stale_kline_controls.json",
@@ -1165,8 +1165,8 @@
       "path": "research/strategy_brainstorm_20270101/README.md",
       "exists": true,
       "size_bytes": 19712,
-      "in_s1_c1_c32": true,
-      "note": "S1 C1–C32 清单内文件"
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
     },
     {
       "path": "research/strategy_brainstorm_20270101/cost_scenarios_prereg.json",
@@ -1305,8 +1305,8 @@
       "path": "research/strategy_brainstorm_20270101/oos_deviation_log.jsonl",
       "exists": true,
       "size_bytes": 5486,
-      "in_s1_c1_c32": true,
-      "note": "S1 C1–C32 清单内文件"
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
     },
     {
       "path": "research/strategy_brainstorm_20270101/pit_nc_manifest.json",
@@ -1340,8 +1340,8 @@
       "path": "research/strategy_brainstorm_20270101/prereg.json",
       "exists": true,
       "size_bytes": 40047,
-      "in_s1_c1_c32": true,
-      "note": "S1 C1–C32 清单内文件"
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
     },
     {
       "path": "research/strategy_brainstorm_20270101/prereg_lock_receipt.json",
@@ -1354,29 +1354,29 @@
       "path": "scripts/analysis/opt20261220/negative_controls.py",
       "exists": true,
       "size_bytes": 43328,
-      "in_s1_c1_c32": true,
-      "note": "S1 C1–C32 清单内文件"
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
     },
     {
       "path": "scripts/analysis/opt20261226/offline_studies_extra.py",
       "exists": true,
       "size_bytes": 57364,
-      "in_s1_c1_c32": true,
-      "note": "S1 C1–C32 清单内文件"
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
     },
     {
       "path": "scripts/analysis/opt20270101/__init__.py",
       "exists": true,
       "size_bytes": 423,
-      "in_s1_c1_c32": true,
-      "note": "S1 C1–C32 清单内文件"
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
     },
     {
       "path": "scripts/analysis/opt20270101/baseline_reproduction.py",
       "exists": true,
       "size_bytes": 64196,
-      "in_s1_c1_c32": true,
-      "note": "S1 C1–C32 清单内文件"
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
     },
     {
       "path": "scripts/analysis/opt20270101/candidate_registry_audit.py",
@@ -1388,7 +1388,7 @@
     {
       "path": "scripts/analysis/opt20270101/candidate_signals.py",
       "exists": true,
-      "size_bytes": 42005,
+      "size_bytes": 42451,
       "in_s1_c1_c32": false,
       "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
     },
@@ -1396,22 +1396,22 @@
       "path": "scripts/analysis/opt20270101/cost_funding_scenarios.py",
       "exists": true,
       "size_bytes": 50518,
-      "in_s1_c1_c32": true,
-      "note": "S1 C1–C32 清单内文件"
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
     },
     {
       "path": "scripts/analysis/opt20270101/experiment_matrix.py",
       "exists": true,
       "size_bytes": 302068,
-      "in_s1_c1_c32": true,
-      "note": "S1 C1–C32 清单内文件"
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
     },
     {
       "path": "scripts/analysis/opt20270101/external_intake_validator.py",
       "exists": true,
       "size_bytes": 22586,
-      "in_s1_c1_c32": true,
-      "note": "S1 C1–C32 清单内文件"
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
     },
     {
       "path": "scripts/analysis/opt20270101/fetch_pre_v2_research_cache.py",
@@ -1424,22 +1424,22 @@
       "path": "scripts/analysis/opt20270101/fetch_public_market_cache.py",
       "exists": true,
       "size_bytes": 33980,
-      "in_s1_c1_c32": true,
-      "note": "S1 C1–C32 清单内文件"
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
     },
     {
       "path": "scripts/analysis/opt20270101/fill_model_stress.py",
       "exists": true,
-      "size_bytes": 103072,
-      "in_s1_c1_c32": true,
-      "note": "S1 C1–C32 清单内文件"
+      "size_bytes": 103505,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
     },
     {
       "path": "scripts/analysis/opt20270101/final_receipt.py",
       "exists": true,
-      "size_bytes": 156584,
-      "in_s1_c1_c32": true,
-      "note": "S1 C1–C32 清单内文件"
+      "size_bytes": 150977,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
     },
     {
       "path": "scripts/analysis/opt20270101/github_strategy_review_fetch.py",
@@ -1451,30 +1451,30 @@
     {
       "path": "scripts/analysis/opt20270101/health_state_separation.py",
       "exists": true,
-      "size_bytes": 21086,
-      "in_s1_c1_c32": true,
-      "note": "S1 C1–C32 清单内文件"
+      "size_bytes": 21742,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
     },
     {
       "path": "scripts/analysis/opt20270101/ledger_isolation_audit.py",
       "exists": true,
-      "size_bytes": 36556,
-      "in_s1_c1_c32": true,
-      "note": "S1 C1–C32 清单内文件"
+      "size_bytes": 37783,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
     },
     {
       "path": "scripts/analysis/opt20270101/m18_criterion_governance.py",
       "exists": true,
       "size_bytes": 43472,
-      "in_s1_c1_c32": true,
-      "note": "S1 C1–C32 清单内文件"
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
     },
     {
       "path": "scripts/analysis/opt20270101/manifest_binding_sidecar.py",
       "exists": true,
       "size_bytes": 23519,
-      "in_s1_c1_c32": true,
-      "note": "S1 C1–C32 清单内文件"
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
     },
     {
       "path": "scripts/analysis/opt20270101/performance_metrics.py",
@@ -1487,8 +1487,8 @@
       "path": "scripts/analysis/opt20270101/pit_harness.py",
       "exists": true,
       "size_bytes": 49927,
-      "in_s1_c1_c32": true,
-      "note": "S1 C1–C32 清单内文件"
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
     },
     {
       "path": "scripts/analysis/opt20270101/prereg_common.py",
@@ -1501,34 +1501,48 @@
       "path": "scripts/analysis/opt20270101/readout_decision_tree.py",
       "exists": true,
       "size_bytes": 26700,
-      "in_s1_c1_c32": true,
-      "note": "S1 C1–C32 清单内文件"
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
     },
     {
       "path": "scripts/analysis/opt20270101/reason_provenance_audit.py",
       "exists": true,
       "size_bytes": 28234,
-      "in_s1_c1_c32": true,
-      "note": "S1 C1–C32 清单内文件"
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
     },
     {
       "path": "scripts/analysis/opt20270101/stale_kline_audit.py",
       "exists": true,
       "size_bytes": 51204,
-      "in_s1_c1_c32": true,
-      "note": "S1 C1–C32 清单内文件"
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
     },
     {
       "path": "scripts/analysis/opt20270101/stats_size_matched.py",
       "exists": true,
       "size_bytes": 15676,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "scripts/analysis/weekly_attribution_20270101.py",
+      "exists": true,
+      "size_bytes": 299082,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
+    },
+    {
+      "path": "scripts/analysis/weekly_counterfactual_20270101.py",
+      "exists": true,
+      "size_bytes": 66186,
       "in_s1_c1_c32": true,
       "note": "S1 C1–C32 清单内文件"
     },
     {
       "path": "tests/test_opt20270101_baseline_audits.py",
       "exists": true,
-      "size_bytes": 28023,
+      "size_bytes": 34019,
       "in_s1_c1_c32": true,
       "note": "S1 C1–C32 清单内文件"
     },
@@ -1536,29 +1550,29 @@
       "path": "tests/test_opt20270101_fill_cost_tree.py",
       "exists": true,
       "size_bytes": 57579,
-      "in_s1_c1_c32": true,
-      "note": "S1 C1–C32 清单内文件"
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
     },
     {
       "path": "tests/test_opt20270101_final_receipt.py",
       "exists": true,
-      "size_bytes": 41311,
-      "in_s1_c1_c32": true,
-      "note": "S1 C1–C32 清单内文件"
+      "size_bytes": 42823,
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
     },
     {
       "path": "tests/test_opt20270101_health_m18_nc.py",
       "exists": true,
       "size_bytes": 46981,
-      "in_s1_c1_c32": true,
-      "note": "S1 C1–C32 清单内文件"
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
     },
     {
       "path": "tests/test_opt20270101_pit_matrix.py",
       "exists": true,
       "size_bytes": 113765,
-      "in_s1_c1_c32": true,
-      "note": "S1 C1–C32 清单内文件"
+      "in_s1_c1_c32": false,
+      "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
     }
   ]
 }
