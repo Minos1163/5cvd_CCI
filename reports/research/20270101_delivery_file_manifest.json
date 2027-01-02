@@ -1,6 +1,6 @@
 {
   "artifact_id": "20270101_delivery_file_manifest",
-  "generated_at_utc": "2027-01-02T14:25:32.933Z",
+  "generated_at_utc": "2027-01-02T14:42:59.202Z",
   "source_rule": "git diff --name-only 5aa9a8f..HEAD 并集本轮新增 20270101 产物、30 个 run 目录全部文件、brainstorm 研究文件、代码测试文件与 20270101_logs 日志；标记是否精确命中 S1 C1–C32 表内路径。",
   "files_count": 224,
   "in_s1_c1_c32_count": 3,
@@ -135,14 +135,14 @@
     {
       "path": "reports/research/20270101_final_execution_receipt.json",
       "exists": true,
-      "size_bytes": 115312,
+      "size_bytes": 115311,
       "in_s1_c1_c32": false,
       "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
     },
     {
       "path": "reports/research/20270101_final_execution_report.md",
       "exists": true,
-      "size_bytes": 68021,
+      "size_bytes": 68020,
       "in_s1_c1_c32": false,
       "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
     },
@@ -1556,7 +1556,7 @@
     {
       "path": "tests/test_opt20270101_final_receipt.py",
       "exists": true,
-      "size_bytes": 42859,
+      "size_bytes": 42854,
       "in_s1_c1_c32": false,
       "note": "S1 清单外补充产物/审计报告/run 目录/缓存/日志/前置基线文件"
     },

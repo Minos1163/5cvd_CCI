@@ -1,6 +1,6 @@
 {
   "schema_version": "task5-final-execution-receipt-v1",
-  "generated_at_utc": "2027-01-02T14:25:32.463Z",
+  "generated_at_utc": "2027-01-02T14:42:58.710Z",
   "task_book_sha256": "8c5b531e59f74c63234e47f7e1a1e7fc22b8f57c4508448b7a6659a754ad133f",
   "task_book_sha256_expected": "8c5b531e59f74c63234e47f7e1a1e7fc22b8f57c4508448b7a6659a754ad133f",
   "engineering_status": "PASS",
@@ -133,8 +133,8 @@
       "index": 11,
       "path": "reports/research/20270101_final_execution_report.md",
       "exists": true,
-      "size_bytes": 68021,
-      "sha256": "e26e2382b64ac537b2b0fd879b314f039e20b88beed1cf1d04d76f54179825a8",
+      "size_bytes": 68020,
+      "sha256": "1f3cf5d24dcea0871cdef5d5bd931f75ba2c31f0c647df9f95e2931dc7f697ed",
       "self_reference_excluded": false,
       "sha256_source": "INLINE_VERIFIED_AGAINST_DISK"
     },
@@ -2241,7 +2241,7 @@
       ],
       "hashes": {
         "scripts/analysis/opt20270101/final_receipt.py": "95007ac44fe8114ea3e31f9a154cb32fee44feff263cdc2b63c5dd3ac1a6dd8f",
-        "tests/test_opt20270101_final_receipt.py": "4560a81cce9e0469d5fea03daf40d92121d479c8ec11149d335d998d7e0a8c5b"
+        "tests/test_opt20270101_final_receipt.py": "0cc40b74b7cb3dbe322505fe5f28f9647e2500c5ab24636ad15aa665bbf5ff81"
       },
       "rollback_method": "git revert 8fd5957524ae7c04523f2c667be1ff895f168d87（在独立分支用 revert 生成反向提交；回滚前打备份分支，禁止无备份 reset 或手工拼回参数）"
     }
@@ -2317,12 +2317,12 @@
   },
   "git_and_push": {
     "branch": "20270102",
-    "head": "2fee4547c252fb6f125b090068ec7e99db4d2d0d",
+    "head": "33efb00f98d365e2b2e17d72b4ab9cea599ac842",
     "head_is_snapshot_at_generation": true,
     "head_semantics": "本字段为回执生成时刻的本地 HEAD 快照，不断言永久等于后续动态 HEAD；推送后由主 agent 用 --refresh-push-status 核验 verified_remote_sha 为当前 HEAD 祖先。",
     "baseline_commit": "9814ae6f98b7397ffa23220470cb045bdf32fda0",
     "checkpoint_commit": "5aa9a8fb80bee2ce5f198556411ce7f5de6802db",
-    "tracked_worktree_clean_at_build": false,
+    "tracked_worktree_clean_at_build": true,
     "tracked_worktree_clean_note": "如实反映回执生成瞬间 tracked 工作树状态；生成产物后、提交前短暂为 False 属正常，最终干净树由干净树全量 pytest 与测试核验。",
     "protected_base_commit": "9814ae6f98b7397ffa23220470cb045bdf32fda0",
     "protected_paths": [
@@ -2371,11 +2371,11 @@
       "push_verified": false,
       "remote_sha": "5aa9a8fb80bee2ce5f198556411ce7f5de6802db",
       "observed_remote_sha": "5aa9a8fb80bee2ce5f198556411ce7f5de6802db",
-      "local_head_at_check": "2fee4547c252fb6f125b090068ec7e99db4d2d0d",
-      "expected_remote_sha": "2fee4547c252fb6f125b090068ec7e99db4d2d0d",
+      "local_head_at_check": "33efb00f98d365e2b2e17d72b4ab9cea599ac842",
+      "expected_remote_sha": "33efb00f98d365e2b2e17d72b4ab9cea599ac842",
       "verified_remote_sha": null,
       "verified_against_local_head": null,
-      "checked_at_utc": "2027-01-02T14:25:31.123Z",
+      "checked_at_utc": "2027-01-02T14:42:57.313Z",
       "command": [
         "git",
         "ls-remote",
